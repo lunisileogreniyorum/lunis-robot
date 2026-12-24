@@ -1,0 +1,246 @@
+{
+  "kimlik": "09-08-sayilar-1den-5e",
+  "baslik": "Sayılar Şarkısı: Sepette Kaç Meyve Var?",
+  "kanca": "Sepete beş lezzetli meyve sığar mı?",
+  "kapak_yazi": "SAYILAR",
+  "kapak_sahne": "bahce",
+  "kapak_nesneler": [
+    "sepet",
+    "elma"
+  ],
+  "aciklama": "Sayılar konusunu neşeyle öğrenen Luniş, piknik sepetini doldururken birden beşe kadar saymayı keşfediyor. Çocuklar parmaklarını açıp kapatarak, ritim tutup zıplayarak 1'den 5'e kadar saymayı kolayca öğreniyor.",
+  "etiketler": [
+    "sayılar şarkısı",
+    "1 den 5 e kadar sayılar",
+    "sayıları öğreniyorum",
+    "sayı sayma şarkısı",
+    "beşe kadar sayma",
+    "çocuk şarkıları",
+    "eğitici çocuk şarkısı",
+    "okul öncesi sayılar",
+    "türkçe çocuk şarkıları"
+  ],
+  "nesneler": {},
+  "sarkilar": [
+    {
+      "ad": "Piknik Sepeti",
+      "bpm": 110,
+      "ton": "C major",
+      "sure": 82,
+      "tarz": "Turkish children's song, playful acoustic folk pop, ukulele, glockenspiel, upbeat clapping, bright accordion, clear vocals, simple catchy melody",
+      "bas": "lunis",
+      "ekip": [
+        "vakvak",
+        "karamel"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Sepeti aldı Luniş",
+            "Güneş neşeyle gülmüş",
+            "Acaba kaç meyveyle",
+            "Dolar bu sepet demiş"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Kolları aç yukarı",
+            "Haydi salla onları",
+            "Sağa sola dönelim",
+            "Pikniğe gidelim"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Ağaç altında durduk",
+            "Güzel bir çiçek bulduk",
+            "Aç parmakları şimdi",
+            "Nasıl sayarız bildik"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Kolları aç yukarı",
+            "Haydi salla onları",
+            "Sağa sola dönelim",
+            "Pikniğe gidelim"
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Parmaklar Sayıyor",
+      "bpm": 105,
+      "ton": "G major",
+      "sure": 86,
+      "tarz": "Turkish children's song, bouncy rhythmic nursery rhyme, xylophone, woodblocks, hand claps, playful bassline, clear vocals, simple melody",
+      "bas": "vakvak",
+      "ekip": [
+        "lunis",
+        "zipzip"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Kaldır bakalım elini",
+            "Göster bütün parmağını",
+            "Saymak ne güzel oyun",
+            "Aç yumuk avucunu"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Zıpla zıpla havaya",
+            "El çırp neşeyle bak",
+            "Sayıları sayalım",
+            "Ritim tutup coşarak"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Mavi bir balon uçtu",
+            "Pembe bir kelebek kondu",
+            "Meyveler sırayla",
+            "Sepete doğru koştu"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Zıpla zıpla havaya",
+            "El çırp neşeyle bak",
+            "Sayıları sayalım",
+            "Ritim tutup coşarak"
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "1'den 5'e Sepet Doldu",
+      "bpm": 112,
+      "ton": "F major",
+      "sure": 81,
+      "tarz": "Turkish children's song, cheerful counting march, lively tuba, xylophone, rhythmic clapping, bright bells, clear vocals, engaging sing-along",
+      "bas": "zipzip",
+      "ekip": [
+        "lunis",
+        "tonton"
+      ],
+      "say": "elma",
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Bir elma düştü dala",
+            "İki portakal sepete",
+            "Üç muz geldi neşeyle",
+            "Gülümsedi hepimize"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Say say sayalım",
+            "Parmakları açalım",
+            "Hep birlikte dönelim",
+            "Sepeti dolduralım"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Dört çilek kırmızıca",
+            "Beş havuç girdi kaba",
+            "Doldu işte sepetimiz",
+            "Koşalım dostlara"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Say say sayalım",
+            "Parmakları açalım",
+            "Hep birlikte dönelim",
+            "Sepeti dolduralım"
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Beş Arkadaş Çayırda",
+      "bpm": 100,
+      "ton": "D major",
+      "sure": 89,
+      "tarz": "Turkish children's song, joyful celebratory acoustic pop, acoustic guitar, soft tambourine, playful piano, smiling warm vocals, sing-along chorus",
+      "bas": "lunis",
+      "ekip": [
+        "vakvak",
+        "karamel",
+        "zipzip",
+        "tonton"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "cayir",
+          "satirlar": [
+            "Gökkuşağı parladı",
+            "Beş meyve tat verdi",
+            "Yeşil çayır üstünde",
+            "Meyveleri paylaştı Luniş"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "cayir",
+          "satirlar": [
+            "El çırpalım hepimiz",
+            "Çok mutlu kalbimiz",
+            "Birden beşe öğrendik",
+            "Birlikte eğlendik"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "cayir",
+          "satirlar": [
+            "Ağaç dalında bir kuş",
+            "Güzelce şarkı söyler",
+            "Beş arkadaş yan yana",
+            "Neşeyle dans eder"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "cayir",
+          "satirlar": [
+            "El çırpalım hepimiz",
+            "Çok mutlu kalbimiz",
+            "Birden beşe öğrendik",
+            "Birlikte eğlendik"
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "1 den 5 e kadar sayılara öğreten eğitici video"
+}
