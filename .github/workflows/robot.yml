@@ -1,11 +1,13 @@
 name: YouTube robotu
 
-# Konu vermek: depoda Issues > New issue, başlığa konuyu yaz, gönder. Robot hemen başlar.
+# Konu vermek: depoda Issues > New issue, başlığa konuyu yaz, gönder. Konu sıraya girer, video aşağıdaki saatte yapılıp yayınlanır.
 on:
   issues:
     types: [opened, reopened]
   schedule:
-    - cron: "23 12 * * *"        # Her gün 15:23 (Türkiye): sırada bekleyen konu varsa yapılır, yoksa hemen biter.
+    # Türkiye saatiyle 07:23. 15:23 yedektir: sabah video çıkmadıysa (hata, atlanan çalışma ya da boş sıra) o zaman yapılır.
+    # Günlük sınır: ayarlar.json, gunde_en_fazla. Robot saatleri bu satırdan okur, biçimini bozma (UTC = Türkiye - 3).
+    - cron: "23 4,12 * * *"
   workflow_dispatch:
     inputs:
       ne:
@@ -25,9 +27,9 @@ permissions:
   contents: write
   issues: write
 
-# Aynı anda tek video. Araya giren çalışma iptal olsa bile konu Issues listesinde kalır, kaybolmaz.
+# Aynı anda tek video. Yeni konular yalnızca sıraya yazılır, bu yüzden beklemez ve birbirini iptal etmez.
 concurrency:
-  group: robot-${{ (github.event_name == 'issues' && github.event.issue.user.login != github.repository_owner) && github.run_id || 'sira' }}
+  group: robot-${{ github.event_name == 'issues' && github.run_id || 'sira' }}
   cancel-in-progress: false
 
 env:
