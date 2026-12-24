@@ -19,8 +19,8 @@ NESNE_KOK = [
     ("damla", "=su =suyla =suyu =sular damla"), ("kitap", "kitap kitab"), ("pasta", "pasta"), ("yastik", "yastı"),
     ("gokkusagi", "gökkuşa"), ("kardanadam", "kardan"), ("kar", "=kar =karlar kartopu"), ("semsiye", "şemsiye yağmur"),
     ("agac", "ağa"), ("ev", "=ev =evim =evimiz =evde =eve"), ("sut", "=süt =sütü =sütüm =sütler"), ("davul", "davul"),
-    ("nota", "şarkı müzi melodi"), ("el", "=el =elini =elleri =ellerini =ellerimi =elim alkış"),
-    ("parmak", "parma"), ("mum", "=mum =mumlar =mumu"), ("hediye", "hediye"), ("dilim", "dilim"),
+    ("nota", "şarkı müzi melodi"), ("el", "=el =elini =elleri =ellerini =ellerimi =elim =elinde alkış avuc avuç"),
+    ("parmak", "parma tırna"), ("mum", "=mum =mumlar =mumu"), ("hediye", "hediye"), ("dilim", "dilim"),
     ("bas_tavsan", "tavşan"), ("bas_kedi", "kedi"), ("bas_kopek", "köpe"), ("bas_ordek", "örde"), ("bas_koyun", "koyun kuzu"),
     ("bas_inek", "=inek ineğ inekle"), ("bas_kurbaga", "kurbağa"),
     ("renk_kirmizi", "kırmızı"), ("renk_mavi", "mavi"), ("renk_sari", "=sarı =sarıdır"), ("renk_yesil", "yeşil"),
@@ -29,7 +29,7 @@ NESNE_KOK = [
 HAREKET_KOK = [
     ("ufle", "üfle nefes"), ("burun", "burnu"),
     ("fircala", "fırça"), ("zipla", "zıp hop"), ("kaldir", "kaldır yukarı uzan havaya"), ("sallan", "sağa sola salla"),
-    ("alkis", "çırp alkış şap"), ("uyu", "uyu uyku yastı ninni rüya =gözünü"), ("yika", "yıka çalkala"), ("don", "=dön döne döner dönü döndü"),
+    ("alkis", "çırp alkış şap"), ("uyu", "uyu uyku yastı ninni rüya =gözünü"), ("yika", "yıka çalkala ovala durula sabunla"), ("don", "=dön döne döner dönü döndü"),
     ("kos", "koş yürü"), ("uc", "uçu uçar uçal"), ("saril", "sarıl kucak paylaş"), ("elsalla", "günaydın merhaba hoşça selam görüş"),
     ("mutlu", "gül mutlu neşe"),
 ]
@@ -139,6 +139,29 @@ def ace_sozu(sarki):
     return "\n\n".join(parca)
 
 
+_SAYI = "|".join(["bir buçuk", "iki buçuk", "üç buçuk", *list(SAYILAR)[:10]])
+_SURE = re.compile(
+    rf"(?:süre\w*\s*:?\s*)?(?<![\w.,])(?P<a>\d+(?:[.,]\d+)?|{_SAYI})(?:(?P<ara>\s*(?:-|–|/|ile|ila|veya|ya da|,)\s*|\s+)(?P<b>\d+(?:[.,]\d+)?|{_SAYI}))?"
+    rf"\s*(?:dakika|dak|dk)\.?(?P<ek>\s*['’]?\s*l[ıi][kğ]\w*|\s+(?:olsun|sürsün|süreli|süren|uzunluğunda|video\w*)|(?=\s*(?:$|[.,;)\n])))?")
+
+
+def sure_hedefi(metin):
+    """Konuda ya da notta istenen video süresi: ([şarkıların en az, en çok toplam saniyesi], süresi çıkarılmış metin).
+
+    "2-3 dk'lık", "2/3 dk lık", "3 dakika olsun" süre sayılır; "günde 2 dakika diş fırçala" konunun parçasıdır, sayılmaz.
+    """
+    for m in _SURE.finditer(kucuk(metin)):
+        if m["ek"] is None and not m["b"] and not m[0].startswith("süre"):
+            continue
+        dk = [float(x.replace(",", ".")) if x[0].isdigit() else SAYILAR[x.split()[0]] + (0.5 if "buçuk" in x else 0) for x in (m["a"], m["b"]) if x]
+        dk = sorted(min(10.0, max(1.0, d)) for d in dk)
+        az, cok = (dk[0], dk[-1]) if dk[-1] - dk[0] >= 0.5 else (dk[0] - 0.4, dk[0] + 0.4)
+        # Açılış ve kapanış 10,6 sn tutar; şarkının boş kuyruğu kesilince süre %8'e kadar kısalır.
+        en_az = max(50, round((az * 60 - 10.6) / 0.92))
+        return [en_az, max(en_az + 15, int(cok * 60 - 10.6))], re.sub(r"\(\s*\)|\s+", " ", metin[:m.start()] + metin[m.end():]).strip(" ,;-")
+    return None, metin
+
+
 def denetle(bolum):
     """Bölüm dosyasındaki sorunların listesi. Boşsa bölüm kullanılabilir."""
     from .cizim import KAHRAMAN, KARAKTERLER, cizilir
@@ -164,10 +187,13 @@ def denetle(bolum):
     for ad in bolum.get("kapak_nesneler") or []:
         if not cizilir(nesne_adi(bolum, ad)):
             s.append(f"kapak_nesneler: bilinmeyen nesne {ad}")
-    if not 3 <= len(bolum["sarkilar"]) <= 6:
-        s.append("3-6 şarkı olmalı")
-    if sum(q.get("sure", 0) for q in bolum["sarkilar"]) < 325:
-        s.append("şarkıların toplam süresi en az 325 saniye olmalı (video 5 dakikayı geçsin)")
+    hedef, toplam = bolum.get("hedef"), sum(q.get("sure", 0) for q in bolum["sarkilar"])
+    if not (1 if hedef else 3) <= len(bolum["sarkilar"]) <= 6:
+        s.append("en fazla 6 şarkı olmalı" if hedef else "3-6 şarkı olmalı")
+    if hedef and not hedef[0] <= toplam <= hedef[1]:
+        s.append(f"şarkıların \"sure\" toplamı {hedef[0]}-{hedef[1]} saniye olmalı, şimdi {toplam}: şarkı ya da kıta {'ekle' if toplam < hedef[0] else 'çıkar'}")
+    elif not hedef and toplam < 325:
+        s.append("şarkıların toplam süresi en az 325 saniye olmalı (video 5 dakikayı geçsin): şarkı ya da kıta ekle")
     for i, q in enumerate(bolum["sarkilar"], 1):
         ad = f"{i}. şarkı"
         for alan in ("ad", "bpm", "ton", "sure", "tarz", "bas", "ekip", "bolumler"):

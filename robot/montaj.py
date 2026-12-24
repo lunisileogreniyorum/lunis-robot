@@ -76,12 +76,13 @@ def kapak(bolum, yol):
         karakter_ciz(c, e[i], *yer[i], pz[i])
     for i, ad in enumerate((bolum.get("kapak_nesneler") or [])[:2]):
         ad = nesne_adi(bolum, ad)
-        x = ([150, 1770] if ad in NESNELER else [225, 1695])[i]
+        cizim = ad in NESNELER
+        x = ([150, 1770] if cizim else [185, 1738])[i]           # karakterlerin yüzünü kapatmasın
         c.save()
-        c.translate(x, 620)
+        c.translate(x, 620 if cizim else 640)
         c.rotate([-10, 10][i])
-        c.scale(1.7, 1.7)
-        if ad in NESNELER:
+        c.scale(*[1.7 if cizim else 1.35] * 2)
+        if cizim:
             oval(c, 0, 0, 170, 170, isik("#ffffff", "#ffffff", 0, 0, 170, 220, 0))
         nesne(c, ad, 0.4)
         c.restore()

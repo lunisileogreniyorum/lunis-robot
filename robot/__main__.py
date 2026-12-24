@@ -17,16 +17,17 @@ import sys
 
 from . import konu
 from .ortam import CALISMA, KOK, ayarlar, durum, durum_yaz, yaz
-from .sozler import denetle, kucuk, oku, yalin
+from .sozler import denetle, oku, sure_hedefi, yalin
 
 BOLUM = KOK / "bolumler"
 
 
-def _yeni_yaz(tum, konu=None):
+def _yeni_yaz(tum, konu=None, yapilan=()):
     from .yazar import yeni_bolum
 
-    eski = [f"{b['baslik']}: {b['aciklama']}" for _, b in tum]
-    satir = {yalin(s) for _, b in tum for q in b["sarkilar"] for x in q["bolumler"] for s in x["satirlar"]}
+    cikan = [b for _, b in tum if b["kimlik"] in yapilan or not b.get("konu")]      # yayınlanmamış denemeler tekrar sayılmaz
+    eski = [f"{b['baslik']}: {b['aciklama']}" for b in cikan]
+    satir = {yalin(s) for b in cikan for q in b["sarkilar"] for x in q["bolumler"] for s in x["satirlar"]}
     b = yeni_bolum(eski, satir, *((konu["konu"], konu.get("not", "")) if konu else ()))
     no = 1 + max((int(y.name.split("-")[0]) for y, _ in tum if y.name.split("-")[0].isdigit()), default=0)
     b["kimlik"] = f"{no:02d}-{b['kimlik']}"
@@ -40,6 +41,11 @@ def _yeni_yaz(tum, konu=None):
     return y
 
 
+def _ayni(a, b):
+    """"El yıkama, 2-3 dakikalık" ile "el yıkama 2/3 dk" aynı konudur; süre ayrıca karşılaştırılır."""
+    return yalin(sure_hedefi(a)[1]) == yalin(sure_hedefi(b)[1])
+
+
 def bolum_hazirla():
     """Seçilen işin bölüm dosyasını bulur ya da yazdırır. Uygunsuz konuyu kapatıp sıradakine geçer."""
     from .yazar import KonuUygunDegil
@@ -49,12 +55,13 @@ def bolum_hazirla():
         yapilan = {v["kimlik"] for v in durum()["yuklenen"]}
         tum = [(y, oku(y)) for y in sorted(BOLUM.glob("*.json"))]
         if i["tur"] == "konu":
-            y = next((y for y, b in tum if b["kimlik"] not in yapilan and b.get("konu") and
-                      ((i.get("no") and b.get("konu_no") == i["no"]) or kucuk(b["konu"]) == kucuk(i["konu"]))), None)
+            hedef = sure_hedefi(i["konu"])[0] or sure_hedefi(i.get("not") or "")[0]
+            y = next((y for y, b in tum if b["kimlik"] not in yapilan and b.get("konu") and b.get("hedef") == hedef and
+                      ((i.get("no") and b.get("konu_no") == i["no"]) or _ayni(b["konu"], i["konu"]))), None)
         else:
             y = next((y for y, b in tum if b["kimlik"] not in yapilan and not b.get("konu")), None)
         try:
-            y = y or _yeni_yaz(tum, i if i["tur"] == "konu" else None)
+            y = y or _yeni_yaz(tum, i if i["tur"] == "konu" else None, yapilan)
         except KonuUygunDegil as e:
             yaz(f"Konu uygun değil: {e}")
             konu.yorum(i.get("no"), f"Bu konuyu çocuk videosuna çeviremedim: {e}\n\nBaşka bir konu ya da daha sade bir anlatımla yeniden açabilirsin.")
@@ -129,16 +136,21 @@ def kontrol():
     except youtube.YukleHatasi as e:
         kotu.append(f"YouTube anahtarları: {e}")
     if os.environ.get("GEMINI_API_KEY", "").strip():
-        from .yazar import _modeller
+        from .yazar import _modeller, _sor
 
         try:
-            yaz(f"Gemini anahtarı: çalışıyor ({_modeller(os.environ['GEMINI_API_KEY'].strip())[0]})")
+            anahtar = os.environ["GEMINI_API_KEY"].strip()
+            ad = _modeller(anahtar)[0]
+            if os.environ.get("NE", "kontrol") == "kontrol":        # elle kontrolde gerçekten bir cevap istenir
+                _sor(anahtar, 'Yalnızca {"tamam": true} yaz.', 2)
+            yaz(f"Gemini anahtarı: çalışıyor ({ad})")
         except Exception as e:
             kotu.append(f"Gemini anahtarı: {e}")
     else:
         kotu.append("Gemini anahtarı: GEMINI_API_KEY eklenmemiş, konudan bölüm yazmak için gerekli")
     if kotu:
         konu.hata_yaz("; ".join(kotu), False)
+        _ilan("\n".join(kotu))
         sys.exit("\n".join(kotu))
 
 
@@ -151,6 +163,12 @@ def denetle_hepsi():
     sys.exit(1 if kotu else 0)
 
 
+def _ilan(mesaj):
+    """GitHub'da hatanın nedeni çalışmanın özet sayfasında da görünsün."""
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("::error title=Neden durdu::" + mesaj[:900].replace("%", "%25").replace("\r", "").replace("\n", "%0A"), flush=True)
+
+
 def _hatayla(is_, *a):
     """Hata olursa nedeni saklanır; "bozuldu" adımı onu konunun altına yazar."""
     from .yazar import AnahtarHatasi
@@ -160,12 +178,16 @@ def _hatayla(is_, *a):
         return is_(*a)
     except (AnahtarHatasi, YukleHatasi) as e:
         konu.hata_yaz(str(e), False)
+        _ilan(str(e))
         sys.exit(f"HATA: {e}")
     except OSError as e:                        # bağlantı ve disk sorunları konunun suçu değil
         konu.hata_yaz(f"Bağlantı ya da dosya sorunu ({type(e).__name__}).", False)
+        _ilan(f"Bağlantı ya da dosya sorunu: {type(e).__name__}: {e}")
         raise
     except Exception as e:
-        konu.hata_yaz(str(e) if isinstance(e, RuntimeError) else f"Beklenmeyen hata: {type(e).__name__}: {e}", True)
+        mesaj = str(e) if isinstance(e, RuntimeError) else f"Beklenmeyen hata: {type(e).__name__}: {e}"
+        konu.hata_yaz(mesaj, True)
+        _ilan(mesaj)
         raise
 
 

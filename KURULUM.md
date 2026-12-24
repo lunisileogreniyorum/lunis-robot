@@ -20,19 +20,22 @@ Bilgisayarının açık olması gerekmez, GitHub'ın sunucusunda çalışır.
 **Neden Public?** Günlük video için ücretsiz süre sınırsız olur ve sunucu daha hızlıdır. Dosyalar ve konular herkese görünür, anahtarların görünmez. Senden başkasının açtığı Issue'lar robotu çalıştırmaz. **Private** depoda ayda 2.000 dakika ücretsizdir; denememde bir video 35 dakika kadar sürdü (GitHub'da ölçülmedi), yani her güne yeter ama bol denemeye yetmez.
 
 ### 2. Google izni
-1. console.cloud.google.com adresinde yeni proje aç.
-2. **APIs & Services > Library** içinde **YouTube Data API v3** için **Enable** de.
-3. **Google Auth Platform** bölümünde uygulamayı oluştur: ad, e-posta, **External**.
-4. **Audience** sayfasında **Publish app** ile durumu **In production** yap. "Testing" kalırsa izin 7 günde bir düşer.
-5. **Clients > Create client**: tür **Web application**. **Authorized redirect URIs** alanına şunu ekle:
+Kanalı açtığın Google hesabıyla yap. Kart istemez, "Free Trial" teklifini geç.
+1. youtube.com/account_advanced sayfasına bak. **Kanalı Marka Hesabına taşı** yazıyorsa kanal kişiseldir, devam et. "Google Hesabınıza veya farklı bir Marka Hesabına taşı" yazıyorsa aşağıdaki nota git.
+2. console.cloud.google.com/auth/overview/personal adresini aç (kişisel kullanım kurulumu; proje kendiliğinden oluşur).
+3. **Application type:** Web application. **Authorized redirect URIs** alanına şunu ekle:
    `https://developers.google.com/oauthplayground`
-6. Çıkan **Client ID** ve **Client secret** değerlerini sakla.
+4. "AI-powered agent" kutusunu boş bırak, şartları kabul et, **Continue** de.
+5. Çıkan **Client ID** ve **Client secret** değerlerini hemen sakla, secret bir daha gösterilmez.
+6. Üstte yeni proje seçiliyken **APIs & Services > Library** içinde **YouTube Data API v3** için **Enable** de.
+
+**Kanal Marka Hesabındaysa** kişisel kurulum çalışmaz. Google Auth Platform'da **External** uygulama açıp **Audience > Publish app** ile **In production** yapman gerekir ("Testing" kalırsa izin 7 günde bir düşer). Düğmenin açılması için **Branding** sayfasına bir ana sayfa ve gizlilik sayfası adresi girilir; ikisi de ücretsiz GitHub Pages ile yapılabilir.
 
 ### 3. Yenileme anahtarı
 1. developers.google.com/oauthplayground adresini aç.
 2. Sağ üstteki dişliye tıkla, **Use your own OAuth credentials** kutusunu işaretle, Client ID ve secret'ı yapıştır.
 3. Soldaki **Input your own scopes** kutusuna yapıştır: `https://www.googleapis.com/auth/youtube.upload`
-4. **Authorize APIs** de, kanalın olduğu hesabı seç. "Google bu uygulamayı doğrulamadı" uyarısında **Advanced** ile devam et; uygulama senin.
+4. **Authorize APIs** de, kanalın olduğu hesabı seç ve izin ver. "Google bu uygulamayı doğrulamadı" uyarısı çıkarsa **Advanced** ile devam et; uygulama senin.
 5. **Exchange authorization code for tokens** de, **Refresh token** değerini kopyala.
 
 ### 4. Anahtarları GitHub'a koy
@@ -65,6 +68,7 @@ Depoda **Actions > YouTube robotu > Run workflow**:
 
 Robot hemen başlar. Kurallar:
 
+- **Süre:** Yazmazsan video 5-6 dakika olur. Kısa istersen başlığa yaz: `El yıkama, 2-3 dakikalık`. 1 ile 10 dakika arası olur.
 - **Günde 1 video.** Birden çok konu açarsan sıraya girer, her gün 15:23'te sıradaki yapılır. Pazar günü 7 konu yazıp haftayı doldurabilirsin.
 - **Konu yoksa video yok.** O gün bir şey yayınlanmaz.
 - **Vazgeçmek:** Issue'yu robot başlamadan kapat. Başladıysa **Actions** sayfasında çalışmayı **Cancel** et ve Issue'yu kapat.

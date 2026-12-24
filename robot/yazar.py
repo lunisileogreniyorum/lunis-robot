@@ -1,15 +1,16 @@
 """Bölüm yazarı: verilen konuyu Gemini'nin ücretsiz katmanıyla şarkılı bölüme çevirir."""
 import json
+import math
 import os
 import re
 import time
 
 import requests
 
-from .cizim import KAHRAMAN, KARAKTERLER, NESNELER
+from .cizim import KAHRAMAN, KARAKTERLER, NESNELER, cizilir
 from .ortam import KOK, yaz
 from .sahneler import SAHNELER
-from .sozler import denetle, kelime_nesnesi, kelimeler, kucuk, oku, ozel_nesne, yalin
+from .sozler import denetle, kelime_nesnesi, kelimeler, kucuk, oku, sure_hedefi, yalin
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 KISILIK = {"lunis": "Luniş, tavşan, meraklı ve neşeli", "boncuk": "Boncuk, kedi, titiz", "tonton": "Tonton, ayı, yumuşak kalpli",
@@ -26,28 +27,43 @@ def _modeller(anahtar):
     if not r.ok:
         raise AnahtarHatasi(f"Gemini anahtarı çalışmadı (HTTP {r.status_code})")
     ad = [m["name"].split("/")[-1] for m in r.json().get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
-    uy = [a for a in ad if re.fullmatch(r"gemini-\d+(\.\d+)?-flash(-lite)?(-latest)?", a)]
+    uy = [a for a in ad if re.fullmatch(r"gemini-\d+(\.\d+)?-(flash|hydrogen)(-lite)?(-latest)?", a)]
     uy.sort(key=lambda a: (float(re.search(r"\d+(\.\d+)?", a)[0]), "lite" not in a), reverse=True)
     return uy or [a for a in ad if "flash" in a][:4]
 
 
-def _sor(anahtar, metin):
-    son = None
-    for m in _modeller(anahtar)[:5]:
-        for bekle in (0, 20):
-            time.sleep(bekle)
-            r = requests.post(f"{API}/models/{m}:generateContent", headers={"x-goog-api-key": anahtar}, timeout=240, json={
-                "contents": [{"parts": [{"text": metin}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0}})
-            if r.ok:
-                try:
-                    return json.loads("".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"]))
-                except (KeyError, IndexError, ValueError):
-                    son = f"{m}: cevap okunamadı"
-                    break
-            son = f"{m}: HTTP {r.status_code}"
-            if r.status_code not in (429, 500, 503):
-                break
-    raise AnahtarHatasi(f"Gemini cevap vermedi ({son}). Ücretsiz günlük hak dolmuş olabilir.")
+def _hata_metni(r):
+    try:
+        return f"HTTP {r.status_code}, {r.json()['error']['message'][:300]}"
+    except (ValueError, KeyError, TypeError):
+        return f"HTTP {r.status_code}"
+
+
+def _sor(anahtar, metin, tur=4):
+    """Cevabı JSON olarak döner. Ücretsiz katmanda sunucular sık sık dolu: sıradaki modele geçer, hepsi doluysa bekleyip baştan dener."""
+    modeller, son, gun, bas = _modeller(anahtar)[:6], "", set(), time.time()
+    for n in range(tur):
+        if n:
+            yaz(f"  Gemini yoğun ({son[:120]}), {30 * 2 ** n} sn sonra yeniden denenecek")
+            time.sleep(30 * 2 ** n)
+        for m in [m for m in modeller if m not in gun]:
+            try:
+                r = requests.post(f"{API}/models/{m}:generateContent", headers={"x-goog-api-key": anahtar}, timeout=(20, 300), json={
+                    "contents": [{"parts": [{"text": metin}]}], "generationConfig": {"responseMimeType": "application/json"}})
+                if r.ok:
+                    parca = r.json()["candidates"][0]["content"]["parts"]
+                    ham = "".join(p.get("text", "") for p in parca if not p.get("thought"))
+                    return json.loads(re.sub(r"^\s*```(?:json)?|```\s*$", "", ham))
+                son = f"{m}: {_hata_metni(r)}"
+                if r.status_code not in (408, 429, 500, 502, 503, 504) or "PerDay" in r.text:
+                    gun.add(m)                  # günlük hakkı bitmiş ya da bu anahtara kapalı model yeniden denenmez
+            except requests.RequestException as e:
+                son = f"{m}: bağlantı sorunu ({type(e).__name__})"
+            except (KeyError, IndexError, TypeError, ValueError):
+                son = f"{m}: cevap okunamadı"
+        if len(gun) == len(modeller) or time.time() - bas > 1500:
+            break
+    raise AnahtarHatasi(f"Gemini cevap vermedi ({son or 'uygun model yok'}).")
 
 
 class KonuUygunDegil(RuntimeError):
@@ -55,7 +71,7 @@ class KonuUygunDegil(RuntimeError):
 
 
 KONU = """KONU (kanal sahibinin isteği): {konu}
-{not_}Bölümün tamamı bu konuyu anlatır. Konu genişse küçük çocuğa en uygun 3-5 somut bilgiyi seç; her şarkı bunlardan birini öğretsin.
+{not_}Bölümün tamamı bu konuyu anlatır. Konu genişse küçük çocuğa en uygun {bilgi} somut bilgiyi seç; bunları şarkılara paylaştır.
 Öğretilen her bilgi doğru olsun, emin olmadığını yazma. Başlıkta konunun adı geçsin.
 Konu marka, gerçek kişi ya da tanınmış çizgi film karakteriyse onun adını kullanma, genel karşılığını anlat (ör. "süper kahraman").
 Konu yetişkinlere özgü, şiddet içeren ya da küçük çocuğa hiç uygun değilse yalnızca {{"red": "kısa Türkçe neden"}} döndür.
@@ -63,16 +79,41 @@ Konu yetişkinlere özgü, şiddet içeren ya da küçük çocuğa hiç uygun de
 """
 
 
-def istem(eskiler, konu=None, not_=""):
+def _plan(hedef):
+    """Şarkı sayısı, süre ve hikâye düzeni. hedef yoksa 5-6 dakikalık olağan bölüm."""
+    n, sure, blok, son = 4, "335-370", 4, ""
+    if hedef:
+        orta = sum(hedef) / 2
+        n = min(6, max(1, round(orta / 90)))
+        blok = 3 if orta / n < 70 else 4 if orta / n < 105 else 6
+        gerek = n * (12 + blok * 4 * 8 * 60 / 125)          # 125 bpm'de sözlerin sığdığı süre
+        az = max(orta - 10, min(gerek, hedef[1] - 8))
+        cok = min(hedef[1] - 3, max(orta + 10, az + 12))
+        sure = f"{az:.0f}-{cok:.0f}"
+        son = (f" Bölümde tam {n} şarkı olsun, örnekteki sayıya uyma. Sözler süreye sığsın diye her şarkının \"bpm\" değeri "
+               f"en az {min(135, 5 * math.ceil(blok * 4 * 8 * 60 / (cok / n - 12) / 5))} olsun.")
+    if n == 1:
+        merak = 'ilk kıta "kanca"daki soruyu ortaya atar, cevap son kıtada bulunur.'
+    elif n == 2:
+        merak = 'ilk şarkının ilk kıtası "kanca"daki soruyu ortaya atar ve son kıtası ikinci şarkıya küçük bir merak bırakır, cevap ikinci şarkıda bulunur.'
+    else:
+        merak = (f'ilk şarkının ilk kıtası "kanca"daki soruyu ortaya atar, cevap {n - 1}. ya da {n}. şarkıda bulunur; '
+                 "sonuncu dışındaki şarkıların son kıtası bir sonraki sahneye küçük bir merak bırakır.")
+    return dict(n=n, sure=sure, duzen=", ".join((["kita", "nakarat"] * 3)[:blok]), merak=merak, ad="şarkının" if n == 1 else "en az 2 şarkının", bilgi="3-5" if n > 2 else "2-4",
+                sahne="Tek şarkı bu hikâyenin tamamını anlatır" if n == 1 else f"{n} şarkı bu hikâyenin sırayla sahneleridir", son=son)
+
+
+def istem(eskiler, konu=None, not_="", hedef=None):
+    p = _plan(hedef)
     hazir = [b for b in map(oku, sorted((KOK / "bolumler").glob("*.json"))) if not b.get("konu")]
     ornek = json.dumps(next((b for b in hazir if b.get("nesneler")), hazir[0]), ensure_ascii=False)     # bütün alanları gösteren bölüm
     kisi = "\n".join(f"- {k}: {KISILIK.get(k, '')}" for k in KARAKTERLER)
-    istek = KONU.format(konu=konu, not_=f"Sahibinin notu: {not_}\nNotta istenen başlık, karakter ya da ayrıntıya uy.\n" if not_ else "") if konu else ""
+    istek = KONU.format(konu=konu, bilgi=p["bilgi"], not_=f"Sahibinin notu: {not_}\nNotta istenen başlık, karakter ya da ayrıntıya uy.\n" if not_ else "") if konu else ""
     return f"""3-6 yaş çocuklar için Türkçe animasyonlu şarkı videosu bölümü yaz. Çıktı yalnızca JSON olacak, örnekle aynı alanlarda.
 
-{istek}Bölüm tek bir küçük hikâye anlatır: başlangıç, ortadaki küçük sorun, çözüm. 4 şarkı bu hikâyenin sırayla sahneleridir; toplam süre 335-370 saniye.
-Kahraman Luniş'tir: hikâye onun başından geçer, konuyu o merak eder ve öğrenir. İlk ve son şarkının "bas" karakteri lunis olur, aradaki şarkılarda ya "bas" ya "ekip" içindedir. "Luniş" adı en az 2 şarkının sözlerinde geçer ve hep satırın son kelimesidir, önünde başka kelime olur ("Gözünü açtı Luniş", "Zıplıyor tavşan Luniş"); satırın başında, ortasında ya da ek alınca ses motoru adı yutuyor.
-Merak sonuna kadar sürsün: ilk şarkının ilk kıtası "kanca"daki soruyu ortaya atar, cevap 3. ya da 4. şarkıda bulunur; ilk üç şarkının son kıtası bir sonraki sahneye küçük bir merak bırakır.
+{istek}Bölüm tek bir küçük hikâye anlatır: başlangıç, ortadaki küçük sorun, çözüm. {p["sahne"]}; "sure" değerlerinin toplamı {p["sure"]} saniye.{p["son"]}
+Kahraman Luniş'tir: hikâye onun başından geçer, konuyu o merak eder ve öğrenir. İlk ve son şarkının "bas" karakteri lunis olur, aradaki şarkılarda ya "bas" ya "ekip" içindedir. "Luniş" adı {p["ad"]} sözlerinde geçer ve hep satırın son kelimesidir, önünde başka kelime olur ("Gözünü açtı Luniş", "Zıplıyor tavşan Luniş"); satırın başında, ortasında ya da ek alınca ses motoru adı yutuyor.
+Merak sonuna kadar sürsün: {p["merak"]}
 Her bölüm çocuğa tek bir somut şey öğretir (sayı, renk, hayvan, alışkanlık, duygu, paylaşma, trafik, mevsim...).
 
 Karakterler (yalnızca bunlar; "bas" ve "ekip" alanlarına soldaki kodu, sözlere ve metinlere sağdaki adı yaz):
@@ -89,7 +130,7 @@ Görüntü:
 Söz kuralları:
 - Her satır 5-10 hece. Aynı kıtadaki satırların hece sayısı birbirine yakın, satır sonları kafiyeli.
 - Günlük, doğru Türkçe; küçük çocuğun bildiği kelimeler. Devrik ama anlaşılır cümle olabilir, anlamsız dolgu olmaz.
-- Şarkı düzeni: kita, nakarat, kita, nakarat; her biri 4 satır. İki nakarat aynı.
+- Şarkı düzeni: {p["duzen"]}; her biri 4 satır. Bir şarkının nakaratları aynı.
 - Tempo ve tarz şarkıdan şarkıya değişsin; "tarz" İngilizce müzik tarifi olsun ve "Turkish children's song" içersin.
 - "sure" en az 12 + satır sayısı x 8 x 60 / bpm saniye olsun, en fazla 150.
 - "say" alanı yalnızca sayı sayılan şarkıda bulunur; o şarkıda "bir" sözcüğü yalnızca sayı olarak geçer.
@@ -121,8 +162,33 @@ def _kahraman(b):
             q["ekip"] = [KAHRAMAN, *q["ekip"]][:4]
 
 
+def _ayarla(b, hedef):
+    """Aritmetiği ve küçük kusurları modele sordurmadan düzeltir: tempo, süre, çizilemeyen nesne, bilinmeyen karakter ve sahne."""
+    ek = b["nesneler"] = {k: v for k, v in (b.get("nesneler") or {}).items() if len(k.strip("= ")) > 1 and isinstance(v, str) and cizilir(v)}
+    b["kapak_nesneler"] = [n for n in b.get("kapak_nesneler") or [] if cizilir(ek.get(n, n))]
+    if b.get("kapak_sahne") not in SAHNELER:
+        b.pop("kapak_sahne", None)
+    for q in b["sarkilar"]:
+        q["ekip"] = [k for k in dict.fromkeys(q.get("ekip") or []) if k in KARAKTERLER and k != q["bas"]][:4]
+        if q.get("say") and not cizilir(ek.get(q["say"], q["say"])):
+            q.pop("say")
+        onceki = "cayir"
+        for x in q["bolumler"]:
+            onceki = x["sahne"] = x.get("sahne") if x.get("sahne") in SAHNELER else onceki
+        q["bpm"] = min(132, max(72, round(float(q["bpm"]))))
+    az, cok = hedef or (330, 9999)
+    # Sözler istenen süreye sığmıyorsa önce en yavaş şarkı hızlanır.
+    sure = lambda q: math.ceil(12 + sum(len(x["satirlar"]) for x in q["bolumler"]) * 480 / q["bpm"])
+    while sum(map(sure, b["sarkilar"])) > cok and any(q["bpm"] < 132 for q in b["sarkilar"]):
+        min(b["sarkilar"], key=lambda q: q["bpm"])["bpm"] += 1
+    gerek = [sure(q) for q in b["sarkilar"]]
+    fark = max(0, min(cok, az + (cok - az) // 2 if hedef else az) - sum(gerek))
+    for i, (q, g) in enumerate(zip(b["sarkilar"], gerek)):
+        q["sure"] = min(150, max(50, g + min(fark // len(gerek) + (i < fark % len(gerek)), round(g * 0.25))))
+
+
 def _metin_sorunlari(b):
-    """Başlık, kanca, açıklama ve etiketler YouTube'a uygun mu?"""
+    """Yayına engel olmayan kusurlar: başlık, kanca, açıklama, etiketler ve Luniş'in adı."""
     s = []
     if "luniş" not in kucuk(b["aciklama"]):
         s.append("aciklama: Luniş'in adı geçmeli")
@@ -135,8 +201,8 @@ def _metin_sorunlari(b):
     if len(b.get("etiketler") or []) < 6:
         s.append("etiketler: 8-12 arama ifadesi yaz")
     adli = [[x for y in q["bolumler"] for x in y["satirlar"] if "luniş" in kucuk(x)] for q in b["sarkilar"]]
-    if sum(map(bool, adli)) < 2:
-        s.append("Luniş'in adı en az 2 şarkının sözlerinde geçmeli")
+    if sum(map(bool, adli)) < min(2, len(adli)):
+        s.append(f"Luniş'in adı en az {min(2, len(adli))} şarkının sözlerinde geçmeli")
     for x in sum(adli, []):
         k = [yalin(w) for w in kelimeler(x)]
         if len(k) < 2 or k[-1] != yalin("Luniş") or k.count(yalin("Luniş")) > 1:
@@ -144,34 +210,37 @@ def _metin_sorunlari(b):
     return s
 
 
-def _sorunlar(b, eski_satirlar):
+def _sorunlar(b, eski_satirlar, hedef=None):
+    """(mutlaka düzelmesi gerekenler, düzelse iyi olacaklar)"""
     try:
+        b.pop("hedef", None)
+        if hedef:
+            b["hedef"] = hedef
+        _ayarla(b, hedef)
         _kahraman(b)
-        s = denetle(b) or _metin_sorunlari(b)
+        s = denetle(b)
         if s:
-            return s
+            return s, []
+        s = _metin_sorunlari(b)
         for i, q in enumerate(b["sarkilar"], 1):
             ek = b.get("nesneler")
             gorunen = {kelime_nesnesi(k, ek) for y in q["bolumler"] for x in y["satirlar"] for k in kelimeler(x)} - {None}
             if len(gorunen) < 2:
                 s.append(f"{i}. şarkı: sözlerde ekrana çizilebilen en az 3 farklı nesne geçmeli, şimdi {len(gorunen)}")
-        tum = [k for q in b["sarkilar"] for y in q["bolumler"] for x in y["satirlar"] for k in kelimeler(x)]
-        s += [f"nesneler: '{kok}' kökü sözlerdeki hiçbir kelimeyle eşleşmiyor" for kok in b.get("nesneler") or {}
-              if not any(ozel_nesne(k, {kok: "x"}) for k in tum)]
         yeni = [yalin(x) for q in b["sarkilar"] for y in q["bolumler"] for x in y["satirlar"]]
         tekrar = sum(x in eski_satirlar for x in yeni) / len(yeni)
         if tekrar > 0.15:
-            s.append(f"satırların %{tekrar * 100:.0f}'i eski bölümlerle aynı, yeni sözler yaz")
-        return s
-    except (KeyError, TypeError, AttributeError, ValueError) as e:
-        return [f"yapı bozuk: {e!r}"]
+            return [f"satırların %{tekrar * 100:.0f}'i eski bölümlerle aynı, yeni sözler yaz"], s
+        return [], s
+    except (KeyError, TypeError, AttributeError, ValueError, IndexError, ZeroDivisionError) as e:
+        return [f"yapı bozuk: {e!r}"], []
 
 
 def _tek(b):
     return b[0] if isinstance(b, list) and b else b
 
 
-def _gozden_gecir(anahtar, b, eski_satirlar, konu):
+def _gozden_gecir(anahtar, b, eski_satirlar, konu, hedef=None):
     """İkinci okuma: dil, kafiye ve bilgi hataları düzeltilir. Sonuç kurallara uymazsa ilk metin kalır."""
     try:
         y = _tek(_sor(anahtar, f"""Türkçe çocuk şarkısı editörüsün. Aşağıdaki bölüm JSON'unu gözden geçir ve düzeltilmiş hâlini aynı yapıda, yalnızca JSON olarak döndür.
@@ -179,15 +248,17 @@ def _gozden_gecir(anahtar, b, eski_satirlar, konu):
 - Bozuk, anlamsız ya da çevrilmiş gibi duran satırı doğal Türkçeyle yeniden yaz; hece sayısını koru (5-10).
 - Kafiyesi tutmayan satır sonlarını düzelt. Yanlış bilgi varsa doğrusunu yaz.
 - baslik ve kanca merak uyandırsın ama videoda olmayan bir şey vaat etmesin; "Luniş" adını koru.
-- Sorunsuz satırlara, alan adlarına, "sure", "bpm", "bas", "ekip", "sahne" ve "kimlik" değerlerine dokunma. İki nakarat aynı kalsın.
+- Sorunsuz satırlara, alan adlarına, "sure", "bpm", "bas", "ekip", "sahne" ve "kimlik" değerlerine dokunma. Nakaratlar aynı kalsın.
 - "nesneler" köklerinin geçtiği kelimeleri sözlerde bırak.
 
 {json.dumps(b, ensure_ascii=False)}"""))
-        s = _sorunlar(y, eski_satirlar)
+        kotu, kusur = _sorunlar(y, eski_satirlar, hedef)
+        if len(kusur) > len(_sorunlar(b, eski_satirlar, hedef)[1]):
+            kotu += kusur
     except RuntimeError as e:
-        s = [str(e)]
-    if s:
-        yaz(f"İkinci okuma kullanılmadı: {s[0]}")
+        kotu = [str(e)]
+    if kotu:
+        yaz(f"İkinci okuma kullanılmadı: {kotu[0]}")
         return b
     return y
 
@@ -196,16 +267,36 @@ def yeni_bolum(eskiler, eski_satirlar, konu=None, not_=""):
     anahtar = os.environ.get("GEMINI_API_KEY", "").strip()
     if not anahtar:
         raise AnahtarHatasi("Bölümü yazabilmem için GEMINI_API_KEY gizli anahtarı gerekiyor (KURULUM.md, 4. adım).")
-    temel = metin = istem(eskiler, konu, not_)
-    for d in range(5):
-        b = _tek(_sor(anahtar, metin))
+    hedef = None
+    if konu:
+        hedef, not_ = sure_hedefi(not_)
+        h, k = sure_hedefi(konu)
+        hedef, konu = h or hedef, k or konu
+        if hedef:
+            yaz(f"İstenen süre: şarkılar toplam {hedef[0]}-{hedef[1]} sn, {_plan(hedef)['n']} şarkı")
+    temel = metin = istem(eskiler, konu, not_, hedef)
+    aday, kalan, son = None, None, []
+    for d in range(6):
+        try:
+            b = _tek(_sor(anahtar, metin))
+        except AnahtarHatasi:
+            if aday:
+                break                           # elde yayınlanabilir taslak var, onunla sür
+            raise
         if konu and isinstance(b, dict) and b.get("red"):
             raise KonuUygunDegil(str(b["red"])[:300])
-        s = _sorunlar(b, eski_satirlar)
-        if not s:
-            b = _gozden_gecir(anahtar, b, eski_satirlar, konu)
-            b["kimlik"] = re.sub(r"[^a-z0-9-]+", "-", kucuk(str(b["kimlik"])).translate(str.maketrans("ığüşöç", "igusoc"))).strip("-")[:50] or "bolum"
-            return b
-        yaz(f"Taslak {d + 1} geri çevrildi: {'; '.join(s[:4])}")
-        metin = temel + "\n\nSon taslağın:\n" + json.dumps(b, ensure_ascii=False) + "\n\nDüzelt:\n- " + "\n- ".join(s[:25])
-    raise RuntimeError("Gemini 5 denemede kurallara uyan bölüm yazamadı.")
+        kotu, kusur = _sorunlar(b, eski_satirlar, hedef)
+        son = kotu + kusur
+        if not kotu and (aday is None or len(kusur) < len(kalan)):
+            aday, kalan = b, kusur
+        if aday and (not kalan or d >= 2):
+            break
+        yaz(f"Taslak {d + 1} geri çevrildi: {'; '.join(son[:4])}")
+        metin = temel + "\n\nSon taslağın:\n" + json.dumps(b, ensure_ascii=False) + "\n\nDüzelt:\n- " + "\n- ".join(son[:25])
+    if not aday:
+        raise RuntimeError(f"Gemini 6 denemede kurallara uyan bölüm yazamadı. Son sorun: {'; '.join(son[:3])}")
+    if kalan:
+        yaz(f"Küçük kusurla kabul edildi: {'; '.join(kalan[:4])}")
+    b = _gozden_gecir(anahtar, aday, eski_satirlar, konu, hedef)
+    b["kimlik"] = re.sub(r"[^a-z0-9-]+", "-", kucuk(str(b["kimlik"])).translate(str.maketrans("ığüşöç", "igusoc"))).strip("-")[:50] or "bolum"
+    return b
