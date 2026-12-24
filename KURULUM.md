@@ -66,15 +66,16 @@ Depoda **Actions > YouTube robotu > Run workflow**:
 - Başlık: `Trafik ışıkları`
 - Açıklama (istersen): `Kırmızıda dur, yeşilde geç. Karamel ile Vakvak olsun.`
 
-Robot hemen başlar. Kurallar:
+Konu sıraya girer; robot Issue'nun altına sırasını ve tahmini yayın gününü yazar. Video, saati gelince yapılıp yayınlanır. Kurallar:
 
 - **Süre:** Yazmazsan video 5-6 dakika olur. Kısa istersen başlığa yaz: `El yıkama, 2-3 dakikalık`. 1 ile 10 dakika arası olur.
-- **Günde 1 video.** Birden çok konu açarsan sıraya girer, her gün 15:23'te sıradaki yapılır. Pazar günü 7 konu yazıp haftayı doldurabilirsin.
+- **Günde 1 video.** Her video için ayrı konu aç, istediğin kadar aç. Her gün 07:23'te en eski konu yapılır, video 15-25 dakika sonra yayında olur (GitHub yoğunsa biraz gecikebilir). Pazar günü konuları yazıp haftayı doldurabilirsin.
+- **Yedek saat 15:23.** Sabah video çıkmadıysa (hata, atlanan çalışma ya da boş sıra) o gün 15:23'te yapılır. Sabah çıktıysa hiçbir şey yapmaz.
 - **Konu yoksa video yok.** O gün bir şey yayınlanmaz.
 - **Vazgeçmek:** Issue'yu robot başlamadan kapat. Başladıysa **Actions** sayfasında çalışmayı **Cancel** et ve Issue'yu kapat.
 - **Hazır bölüm:** Başlığa `hazır` yazarsan `bolumler` klasöründeki hazır bölümlerden sıradaki yayınlanır.
 - **Olmayan konu:** Çocuğa uygun olmayan konuyu nedenini yazıp kapatır. Marka ve çizgi film karakteri istenirse adını kullanmadan genel karşılığını anlatır.
-- **Sorun çıkarsa** nedenini Issue'nun altına yazar ve ertesi çalışmada yeniden dener. Sözler 3 gün üst üste anlaşılmazsa konuyu bırakır.
+- **Sorun çıkarsa** nedenini Issue'nun altına yazar ve sıradaki çalışmada yeniden dener. Sözler 3 denemede de anlaşılmazsa konuyu bırakır.
 
 Karakterler: Luniş (tavşan), Boncuk (kedi), Tonton (ayı), Vakvak (ördek), Karamel (köpek), Bulut (koyun), Minnoş (inek), Zıpzıp (kurbağa).
 
@@ -91,10 +92,10 @@ Kendi başlığını istersen Issue'nun açıklamasına yaz: `Başlık şu olsun
 
 ## Ayarlar
 
-- **Günlük sınır:** `ayarlar.json` içinde `gunde_en_fazla`.
+- **Günlük sınır:** `ayarlar.json` içinde `gunde_en_fazla` (her çalışma bir video yapar; 2'den fazlası için `robot.yml` içindeki `cron` saatlerine de ekle).
 - **Konu yoksa hazır bölüm yayınlansın:** `konu_yoksa` değerini `hazir` yap.
 - **Önce gizli yüklensin, ben bakıp açayım:** `gizlilik` değerini `private` yap.
-- **Sıradaki konunun saati:** `.github/workflows/robot.yml` içindeki `cron` satırı (UTC yazılır, Türkiye saatinden 3 saat geri).
+- **Yayın saati:** `.github/workflows/robot.yml` içindeki `cron` satırı (UTC yazılır, Türkiye saatinden 3 saat geri).
 - **Durdurmak:** Actions > YouTube robotu > **Disable workflow**.
 - **Yüklenenler:** `durum.json`.
 
