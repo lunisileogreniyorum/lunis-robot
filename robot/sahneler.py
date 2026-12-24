@@ -613,6 +613,23 @@ SAHNELER = {"cayir": Cayir, "oda": Oda, "banyo": Banyo, "bahce": Bahce, "gece": 
 _bellek = {}
 
 
+_bulanik = {}
+
+
+def bulanik(ad):
+    """Sahnenin yakın planlarda arkada duran, küçük ve bulanık hâli."""
+    if ad not in _bulanik:
+        s = skia.Surface((G + 2 * PX) // 4, (Y + 2 * PY) // 4)
+        c = s.getCanvas()
+        c.scale(0.25, 0.25)
+        c.translate(PX, PY)
+        sahne(ad).ciz(c, 0.0, 0.0)
+        net, s = s.makeImageSnapshot(), skia.Surface(s.width(), s.height())
+        s.getCanvas().drawImage(net, 0, 0, skia.SamplingOptions(), skia.Paint(ImageFilter=skia.ImageFilters.Blur(6, 6, skia.TileMode.kClamp)))
+        _bulanik[ad] = s.makeImageSnapshot()
+    return _bulanik[ad]
+
+
 def sahne(ad):
     if ad not in _bellek:
         if len(_bellek) >= 3:

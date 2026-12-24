@@ -6,7 +6,8 @@ import subprocess
 
 import skia
 
-from .cizim import Poz, dolgu, isik, karakter_ciz, nesne, oval, yazi, yazi_gen, kutu, koyu, NESNELER, SAYI_RENK
+from . import oyunlar
+from .cizim import Poz, cizilir, dolgu, isik, karakter_ciz, nesne, oval, yazi, yazi_gen, kutu, koyu, NESNELER, SAYI_RENK
 from .ortam import FFMPEG
 from .sahneler import G, Y, ZEMIN, sahne
 from .sozler import hece_agzi, hecele, kelime_hareketi, kelime_nesnesi, sayi_oku
@@ -211,9 +212,51 @@ class Klip:
         self.ilk_soz = satirlar[0]["bas"]
         # sözsüz yerlerde konunun nesneleri arkadan geçit yapar
         self.gecit, uc = [], [(0.0, satirlar[0]["bas"])] + [(a["son"], b["bas"]) for a, b in zip(satirlar, satirlar[1:])] + [(satirlar[-1]["son"], sure)]
-        for a, b in uc if self.konuklar else []:
+        for a, b in uc if self.konuklar and not sarki.get("ara") else []:
             if b - a > 3.5 and (not self.gecit or a - self.gecit[-1] > GECIT):
                 self.gecit.append(a + 0.4)
+        self.oyun = self._oyunlar(uc)
+
+    def _nesne_bul(self, k, soz=False):
+        """Sözdeki kelime (soz) ya da bölüm dosyasındaki ad -> çizilebilen nesne."""
+        ad = self.ek.get(k, k)
+        return ad if not soz and cizilir(ad) else kelime_nesnesi(k, self.ek)
+
+    def _oyunlar(self, araliklar):
+        """Zaman çizelgesi: hangi saniyede hangi oyun. Boş kalan yerlerde karakterler sahnede dans eder."""
+        sayilan = {i for i, s in enumerate(self.s) if any(q["satir"] is s for q in self.sayim)}
+        bas, es = self.oyuncular[0].ad, [o.ad for o in self.oyuncular[1:]]
+        p = oyunlar.plan(self.s, self.q["bolumler"], self._nesne_bul, self.konuklar, sayilan, bas, es)
+        cizelge = []
+        for i, (s, o) in enumerate(zip(self.s, p)):
+            if o:
+                sonra = self.s[i + 1]["bas"] - 0.2 if i + 1 < len(self.s) else self.sure
+                b = max(s["bas"] - 0.2, cizelge[-1][1] if cizelge else 0.0)
+                cizelge.append((b, sonra if sonra - s["son"] < 1.8 else s["son"] + 0.7, dict(o, bolum=s["bolum"])))
+        # Sözsüz yerler: bölümün "ara" oyunları, yoksa hep birlikte halka, yürüyüş...
+        ara = [oyunlar.coz(x, self._nesne_bul) for x in self.q.get("ara") or []]
+        ara = [x for x in ara if x[0]] or [(x, self.konuklar[:1] if x == "sevin" else []) for x in oyunlar.ARA]
+        n, hep, vurus = 0, [bas, *es], 60 / self.q["bpm"]
+        for a, b in araliklar:
+            a, b = a + 0.7 if a else min(2.6, max(0.0, self.s[0]["bas"] - 0.4)), b - 0.2 if b < self.sure else b
+            for g in self.gecit:
+                if a <= g + 0.5 < b:
+                    a = g + GECIT
+            if b - a < 2.2 or self.gece:
+                continue
+            adet = max(1, round((b - a) / (8 * vurus)))
+            for j in range(adet):
+                ad, ns = ara[n % len(ara)]
+                if ad != "dans":
+                    k = n // len(ara) % len(hep)
+                    x = a + (b - a) * j / adet
+                    cizelge.append((x, a + (b - a) * (j + 1) / adet,
+                                    dict(bolum=max(0, bisect.bisect_right(self.bolum, x) - 1), ad=ad, ns=ns, bas=hep[k], es=hep[:k] + hep[k + 1:], tek=n // len(ara))))
+                n += 1
+        return sorted(cizelge, key=lambda x: x[0])
+
+    def oyun_bul(self, t):
+        return next((x for x in self.oyun if x[0] <= t < x[1]), None)
 
     def _heceler(self):
         h = []
@@ -314,6 +357,13 @@ class Klip:
         tur, acik = self.agiz(t)
         # sayım varsa geniş plan; yoksa satırlara göre yakın/geniş plan
         say = next((s for s in self.sayim if s["bas"] - 0.05 <= t < s["son"]), None)
+        oyun = self.oyun_bul(t)
+        if oyun:                                         # söz canlandırılıyor: dans yok, sahne oyunundur
+            c.save()
+            oyunlar.ciz(oyun[2], c, t, t - oyun[0], oyun[1] - oyun[0], vn, v, tur, acik, self.q["bolumler"][oyun[2]["bolum"]]["sahne"])
+            c.restore()
+            self.yazilar(c, t, st)
+            return
         i = st[0] if st else 0
         hedef = [960, 540, 1.0]
         if not say and st and not nakarat and len(self.oyuncular) > 1:
@@ -350,7 +400,7 @@ class Klip:
             # arkadaşlar hareketi yarım vuruş arkadan taklit eder
             self.pozlar[o.i] = o.guncelle(t, vn - 0.06 * o.i, har if (o.i == 0 or nakarat or ht > 0.25) else None, ht, a, k, gece)
         gec = t - self.bolum[b]
-        if b and gec < 0.6 and self.q["bolumler"][b]["sahne"] != self.q["bolumler"][b - 1]["sahne"]:
+        if b and gec < 0.6 and not self.oyun_bul(self.bolum[b] - 0.05) and self.q["bolumler"][b]["sahne"] != self.q["bolumler"][b - 1]["sahne"]:
             cizdir(b - 1)
             p = skia.Path()
             p.addCircle(G / 2, 560, 1220 * yumusak(gec / 0.6))
@@ -364,7 +414,10 @@ class Klip:
             self.say_ciz(c, t, say)
         else:
             self.nesneler(c, t, vn)
-        # şarkı adı, sözler başlamadan
+        self.yazilar(c, t, st)
+
+    def yazilar(self, c, t, st):
+        """Sözler başlamadan şarkının adı, sonra sözler."""
         bitis = min(5.0, self.ilk_soz - 0.8)
         if bitis > 1.2 and t < bitis + 0.4:
             afis(c, self.q["ad"], 985, 92, self.renk, (t - 0.5) / 0.7 if t < bitis else (1 - (t - bitis) / 0.25) * 0.3)

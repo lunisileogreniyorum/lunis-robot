@@ -7,6 +7,8 @@ import time
 
 import requests
 
+from . import oyunlar
+from .canlandir import OYUNLAR
 from .cizim import KAHRAMAN, KARAKTERLER, NESNELER, cizilir
 from .ortam import KOK, yaz
 from .sahneler import SAHNELER
@@ -72,6 +74,8 @@ class KonuUygunDegil(RuntimeError):
 
 KONU = """KONU (kanal sahibinin isteği): {konu}
 {not_}Bölümün tamamı bu konuyu anlatır. Konu genişse küçük çocuğa en uygun {bilgi} somut bilgiyi seç; bunları şarkılara paylaştır.
+Konu yalnızca süs olmasın: her şarkının her kıtasında konuya ait en az bir somut bilgi, adım ya da iş geçsin; konuyla ilgisiz satır (yalnızca "zıpla, dön, el çırp" diyen) nakarat başına en fazla 1.
+Konu sayı, renk, şekil, harf, gün gibi bir diziyse dizinin tamamı şarkıların en az {cogu} tanesinde tek tek, sırayla söylensin. Sayı konusunda bu şarkıların hepsinde "say" alanı bulunsun ve her sayının ardından sayılan nesne gelsin ("Bir elma, iki elma").
 Öğretilen her bilgi doğru olsun, emin olmadığını yazma. Başlıkta konunun adı geçsin.
 Konu marka, gerçek kişi ya da tanınmış çizgi film karakteriyse onun adını kullanma, genel karşılığını anlat (ör. "süper kahraman").
 Konu yetişkinlere özgü, şiddet içeren ya da küçük çocuğa hiç uygun değilse yalnızca {{"red": "kısa Türkçe neden"}} döndür.
@@ -108,7 +112,8 @@ def istem(eskiler, konu=None, not_="", hedef=None):
     hazir = [b for b in map(oku, sorted((KOK / "bolumler").glob("*.json"))) if not b.get("konu")]
     ornek = json.dumps(next((b for b in hazir if b.get("nesneler")), hazir[0]), ensure_ascii=False)     # bütün alanları gösteren bölüm
     kisi = "\n".join(f"- {k}: {KISILIK.get(k, '')}" for k in KARAKTERLER)
-    istek = KONU.format(konu=konu, bilgi=p["bilgi"], not_=f"Sahibinin notu: {not_}\nNotta istenen başlık, karakter ya da ayrıntıya uy.\n" if not_ else "") if konu else ""
+    istek = KONU.format(konu=konu, bilgi=p["bilgi"], cogu=max(1, p["n"] - 1), not_=f"Sahibinin notu: {not_}\nNotta istenen başlık, karakter ya da ayrıntıya uy.\n" if not_ else "") if konu else ""
+    oyun_listesi = "\n".join(f"  {ad}: {o[1]}" for ad, o in OYUNLAR.items()) + "\n  dans: karakterler sahnede hep birlikte dans eder, sözdeki hareketi (zıpla, el çırp, dön, sallan) yapar"
     return f"""3-6 yaş çocuklar için Türkçe animasyonlu şarkı videosu bölümü yaz. Çıktı yalnızca JSON olacak, örnekle aynı alanlarda.
 
 {istek}Bölüm tek bir küçük hikâye anlatır: başlangıç, ortadaki küçük sorun, çözüm. {p["sahne"]}; "sure" değerlerinin toplamı {p["sure"]} saniye.{p["son"]}
@@ -125,7 +130,14 @@ Görüntü:
 - Bu listede olmayan ama sözlerde geçen her somut şey için "nesneler" alanını doldur: kelimenin ek alınca değişmeyen kökü -> tek emoji. Örnek: "nesneler": {{"dinozor": "🦕", "yumurta": "🥚", "yapra": "🌿"}}. Kök sözlerde geçtiği gibi olsun; bayrak, aile ve ten rengi emojileri kullanma. Emojisi olmayan şeyi sözlere koyma.
 - Her şarkının sözlerinde en az 3 farklı çizilebilir nesne geçsin.
 - "say" ve "kapak_nesneler" listedeki adlardan ya da "nesneler" köklerinden seçilir. kapak_nesneler konuyu gösteren 2 nesnedir.
-- Sözlerde yapılabilen hareketler geçsin (zıpla, kollarını kaldır, el çırp, sağa sola sallan, koş, dön); karakterler bunları yapar.
+- Her satır gözle görülen bir iş ya da olay anlatsın: karakter bir şey yapar, bulur, yer, taşır, onarır, denemeye girişir. Duygu ve öğüt satırı şarkı başına en fazla 2.
+- "oyunlar" alanı: her "bolumler" öğesinde, "satirlar" ile aynı sayıda. Satır söylenirken ekranda canlandırılacak küçük sahnedir: "oyun" ya da "oyun:nesne" ya da "oyun:nesne+nesne" (ör. "ye:elma", "dusun:yildiz+ay"). Nesne listedeki adlardan ya da "nesneler" köklerindendir.
+- Oyun, satırda söylenen işin aynısını göstersin. Konunun asıl işi (ör. diş fırçalama, araca binme, hayvan besleme) adım adım ve en az 3 satırda canlandırılsın.
+- Animasyon kendini tekrar etmesin: bir şarkıda en az 9 farklı oyun olsun, aynı oyun arka arkaya gelmesin, "dans" şarkı başına en fazla 2 satır. Sözleri aynı olan nakaratın oyunları ikincide farklı olsun ya da başka nesneyle oynansın.
+- "ara" alanı: her şarkıda 3 oyun; sözsüz yerlerde oynanır, konuyla ilgili olsun.
+- Sözlerde sayı sayılan satırda ekranda büyük rakam çıkar, o satırın oyununu "dans" yaz.
+Oyunlar (yalnızca bunlar):
+{oyun_listesi}
 
 Söz kuralları:
 - Her satır 5-10 hece. Aynı kıtadaki satırların hece sayısı birbirine yakın, satır sonları kafiyeli.
@@ -162,6 +174,13 @@ def _kahraman(b):
             q["ekip"] = [KAHRAMAN, *q["ekip"]][:4]
 
 
+def _oyun_temizle(o, ek, onceki=""):
+    """Tanınmayan ya da arka arkaya gelen oyunu boşaltır (robot sözden bulur), çizilemeyen nesneyi atar."""
+    ad, ns = oyunlar.coz(o if isinstance(o, str) else "", lambda n: n if cizilir(ek.get(n, n)) or kelime_nesnesi(n, ek) else None)
+    o = "" if ad is None else ad + (":" + "+".join(ns[:4]) if ns else "")
+    return "" if o == onceki else o
+
+
 def _ayarla(b, hedef):
     """Aritmetiği ve küçük kusurları modele sordurmadan düzeltir: tempo, süre, çizilemeyen nesne, bilinmeyen karakter ve sahne."""
     ek = b["nesneler"] = {k: v for k, v in (b.get("nesneler") or {}).items() if len(k.strip("= ")) > 1 and isinstance(v, str) and cizilir(v)}
@@ -175,6 +194,10 @@ def _ayarla(b, hedef):
         onceki = "cayir"
         for x in q["bolumler"]:
             onceki = x["sahne"] = x.get("sahne") if x.get("sahne") in SAHNELER else onceki
+            oy, x["oyunlar"] = x.get("oyunlar") if isinstance(x.get("oyunlar"), list) else [], []
+            for o in (oy + [""] * len(x["satirlar"]))[:len(x["satirlar"])]:
+                x["oyunlar"].append(_oyun_temizle(o, ek, x["oyunlar"][-1] if x["oyunlar"] else ""))
+        q["ara"] = [o for o in (_oyun_temizle(o, ek) for o in (q.get("ara") if isinstance(q.get("ara"), list) else [])) if o][:4]
         q["bpm"] = min(132, max(72, round(float(q["bpm"]))))
     az, cok = hedef or (330, 9999)
     # Sözler istenen süreye sığmıyorsa önce en yavaş şarkı hızlanır.
@@ -227,6 +250,9 @@ def _sorunlar(b, eski_satirlar, hedef=None):
             gorunen = {kelime_nesnesi(k, ek) for y in q["bolumler"] for x in y["satirlar"] for k in kelimeler(x)} - {None}
             if len(gorunen) < 2:
                 s.append(f"{i}. şarkı: sözlerde ekrana çizilebilen en az 3 farklı nesne geçmeli, şimdi {len(gorunen)}")
+            oy = [o.split(":")[0] for y in q["bolumler"] for o in y["oyunlar"] if o]
+            if not q.get("say") and (len(oy) < 0.6 * sum(len(y["satirlar"]) for y in q["bolumler"]) or len(set(oy)) < 6):
+                s.append(f"{i}. şarkı: \"oyunlar\" her satır için listeden bir oyun taşısın, en az 9'u birbirinden farklı olsun; şimdi {len(oy)} geçerli, {len(set(oy))} farklı")
         yeni = [yalin(x) for q in b["sarkilar"] for y in q["bolumler"] for x in y["satirlar"]]
         tekrar = sum(x in eski_satirlar for x in yeni) / len(yeni)
         if tekrar > 0.15:
@@ -246,10 +272,12 @@ def _gozden_gecir(anahtar, b, eski_satirlar, konu, hedef=None):
         y = _tek(_sor(anahtar, f"""Türkçe çocuk şarkısı editörüsün. Aşağıdaki bölüm JSON'unu gözden geçir ve düzeltilmiş hâlini aynı yapıda, yalnızca JSON olarak döndür.
 {f'Konu: {konu}' if konu else ''}
 - Bozuk, anlamsız ya da çevrilmiş gibi duran satırı doğal Türkçeyle yeniden yaz; hece sayısını koru (5-10).
+- Her satırı gözünde canlandır: olay mantıklı mı ("elma dala düştü" olmaz, "daldan düştü" olur), önceki satırla bağlı mı? Değilse yeniden yaz.
 - Kafiyesi tutmayan satır sonlarını düzelt. Yanlış bilgi varsa doğrusunu yaz.
 - baslik ve kanca merak uyandırsın ama videoda olmayan bir şey vaat etmesin; "Luniş" adını koru.
 - Sorunsuz satırlara, alan adlarına, "sure", "bpm", "bas", "ekip", "sahne" ve "kimlik" değerlerine dokunma. Nakaratlar aynı kalsın.
 - "nesneler" köklerinin geçtiği kelimeleri sözlerde bırak.
+- "oyunlar" ve "ara" ekranda canlandırılan sahnelerdir, sayıları ve yerleri aynı kalsın. Yalnızca satırı değiştirdiysen ve oyun artık uymuyorsa yerine bölümde geçen başka bir oyunu yaz.
 
 {json.dumps(b, ensure_ascii=False)}"""))
         kotu, kusur = _sorunlar(y, eski_satirlar, hedef)

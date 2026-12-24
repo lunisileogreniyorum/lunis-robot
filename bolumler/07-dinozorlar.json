@@ -9,7 +9,16 @@
   "yumurta"
  ],
  "aciklama": "Luniş dinozor kitabını açınca macera başlıyor! Uzun boyunlu dinozorla uzanıyor, otların arasındaki yumurtaları sayıyor ve yavruları annelerine kavuşturuyor. Çocuklar dinozorların yumurtadan çıktığını, kiminin ot yediğini, kiminin hızla koştuğunu öğreniyor.",
- "etiketler": ["dinozor şarkısı", "dinozorlar", "dinozor çizgi film", "dinozor yumurtası", "dinozorlar çocuk şarkısı", "dinozor videoları çocuk", "dinozorları öğreniyorum", "yavru dinozor"],
+ "etiketler": [
+  "dinozor şarkısı",
+  "dinozorlar",
+  "dinozor çizgi film",
+  "dinozor yumurtası",
+  "dinozorlar çocuk şarkısı",
+  "dinozor videoları çocuk",
+  "dinozorları öğreniyorum",
+  "yavru dinozor"
+ ],
  "nesneler": {
   "dino": "🦕",
   "yumurta": "🥚",
@@ -31,6 +40,11 @@
     "zipzip",
     "tonton"
    ],
+   "ara": [
+    "yuruyus",
+    "binek:dino",
+    "halka"
+   ],
    "bolumler": [
     {
      "tur": "kita",
@@ -40,6 +54,12 @@
       "Bir dinozor ona gülmüş",
       "Çok çok eski zamanlarda",
       "Dünya onlarla doluymuş"
+     ],
+     "oyunlar": [
+      "oku:dino+yildiz",
+      "gor:dino",
+      "uyu:dino",
+      "goster:dino+koşar"
      ]
     },
     {
@@ -50,6 +70,12 @@
       "Güm güm güm yürüyor",
       "Kuyruğunu sallıyor",
       "Bize selam veriyor"
+     ],
+     "oyunlar": [
+      "goster:dino",
+      "kos:dino",
+      "halka",
+      "selam"
      ]
     },
     {
@@ -60,6 +86,12 @@
       "Kimi küçük, tavuk kadar",
       "Kimi otlar, yaprak yer",
       "Kimi koşar, hızlı gider"
+     ],
+     "oyunlar": [
+      "dev:dino",
+      "minik:tavuk",
+      "besle:dino+yapra",
+      "kos:koşar"
      ]
     },
     {
@@ -70,6 +102,12 @@
       "Güm güm güm yürüyor",
       "Kuyruğunu sallıyor",
       "Bize selam veriyor"
+     ],
+     "oyunlar": [
+      "binek:dino",
+      "dev:dino",
+      "dans",
+      "yakin:dino"
      ]
     }
    ]
@@ -85,6 +123,11 @@
     "lunis",
     "vakvak"
    ],
+   "ara": [
+    "kos:dino",
+    "sevin:dino",
+    "halka"
+   ],
    "bolumler": [
     {
      "tur": "kita",
@@ -94,6 +137,12 @@
       "Ağaçlara yetişir",
       "Taze yeşil yaprakları",
       "Çıtır çıtır bitirir"
+     ],
+     "oyunlar": [
+      "incele:dino",
+      "uzan:yapra",
+      "besle:dino+yapra",
+      "ye:havuc"
      ]
     },
     {
@@ -104,6 +153,12 @@
       "Kaldır iki kolunu",
       "Uzan uzan yukarı",
       "Yakala bulutları"
+     ],
+     "oyunlar": [
+      "uzan:yildiz",
+      "dans",
+      "uzan:elma",
+      "uc:bulut"
      ]
     },
     {
@@ -114,6 +169,12 @@
       "Adım atar, yer sallanır",
       "Kimseyi incitmez ama",
       "Arkadaşça davranır"
+     ],
+     "oyunlar": [
+      "dev:dino",
+      "binek:dino",
+      "saril",
+      "selam"
      ]
     },
     {
@@ -124,6 +185,12 @@
       "Kaldır iki kolunu",
       "Uzan uzan yukarı",
       "Yakala bulutları"
+     ],
+     "oyunlar": [
+      "uzan:muz",
+      "dans",
+      "sevin:dino",
+      "uc:kus"
      ]
     }
    ]
@@ -140,6 +207,11 @@
     "karamel"
    ],
    "say": "yumurta",
+   "ara": [
+    "ara:yumurta",
+    "besle:dino+yapra",
+    "cal"
+   ],
    "bolumler": [
     {
      "tur": "kita",
@@ -149,6 +221,12 @@
       "İki yumurta, üç yumurta",
       "Tık tık tık, ses geliyor",
       "Kim var acaba burada"
+     ],
+     "oyunlar": [
+      "dans",
+      "dans",
+      "dusun:yumurta",
+      "incele:yumurta"
      ]
     },
     {
@@ -159,6 +237,12 @@
       "Çık dışarı, merhaba",
       "El çırpalım hep birlikte",
       "Hoş geldin aramıza"
+     ],
+     "oyunlar": [
+      "sevin:yumurta",
+      "selam",
+      "dans",
+      "saril"
      ]
     },
     {
@@ -169,6 +253,12 @@
       "Beş yavru oldu bak işte",
       "Kuyruklarını sallayıp",
       "Koştular annelerine"
+     ],
+     "oyunlar": [
+      "dans",
+      "dans",
+      "dans",
+      "kos:yavru"
      ]
     },
     {
@@ -179,6 +269,12 @@
       "Çık dışarı, merhaba",
       "El çırpalım hep birlikte",
       "Hoş geldin aramıza"
+     ],
+     "oyunlar": [
+      "goster:yumurta+yavru",
+      "yakin:yumurta",
+      "dans",
+      "halka"
      ]
     }
    ]
@@ -193,6 +289,7 @@
    "ekip": [
     "bulut"
    ],
+   "ara": [],
    "bolumler": [
     {
      "tur": "kita",
@@ -202,6 +299,12 @@
       "Yıldızlar göz kırptı",
       "Anne dino sessizce",
       "Yavrusuna sarıldı"
+     ],
+     "oyunlar": [
+      "uyu:gunes",
+      "uc:yildiz",
+      "saril",
+      "uyu:dino"
      ]
     },
     {
@@ -212,6 +315,12 @@
       "Ay dede seni izliyor",
       "Uyu uyu dinozor",
       "Rüyan seni bekliyor"
+     ],
+     "oyunlar": [
+      "uyu:dino",
+      "yakin:ay",
+      "binek:dino",
+      "oku:dino+ay"
      ]
     },
     {
@@ -222,6 +331,12 @@
       "Yastığına sokuldu",
       "Dinozorlar rüyasında",
       "Onunla oyun kurdu"
+     ],
+     "oyunlar": [
+      "oku:dino",
+      "uyu:yildiz",
+      "binek:dino",
+      "oyna:top"
      ]
     },
     {
@@ -232,6 +347,12 @@
       "Ay dede seni izliyor",
       "Uyu uyu dinozor",
       "Rüyan seni bekliyor"
+     ],
+     "oyunlar": [
+      "uyu:dino",
+      "yakin:ay",
+      "uyu:yavru",
+      "oku:ay+yildiz"
      ]
     }
    ]

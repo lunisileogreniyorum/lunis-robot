@@ -13,6 +13,7 @@ GitHub'daki çalışmanın adımları:
 import datetime
 import json
 import os
+import re
 import sys
 
 from . import konu
@@ -30,7 +31,7 @@ def _yeni_yaz(tum, konu=None, yapilan=()):
     satir = {yalin(s) for b in cikan for q in b["sarkilar"] for x in q["bolumler"] for s in x["satirlar"]}
     b = yeni_bolum(eski, satir, *((konu["konu"], konu.get("not", "")) if konu else ()))
     no = 1 + max((int(y.name.split("-")[0]) for y, _ in tum if y.name.split("-")[0].isdigit()), default=0)
-    b["kimlik"] = f"{no:02d}-{b['kimlik']}"
+    b["kimlik"] = f"{no:02d}-{re.sub(r'^[0-9][0-9]-', '', b['kimlik'])}"      # model örnekteki sıra numarasını da taklit edebiliyor
     if konu:
         b["konu"] = konu["konu"]
         if konu.get("no"):
@@ -56,7 +57,8 @@ def bolum_hazirla():
         tum = [(y, oku(y)) for y in sorted(BOLUM.glob("*.json"))]
         if i["tur"] == "konu":
             hedef = sure_hedefi(i["konu"])[0] or sure_hedefi(i.get("not") or "")[0]
-            y = next((y for y, b in tum if b["kimlik"] not in yapilan and b.get("konu") and b.get("hedef") == hedef and
+            # "oyunlar"ı olmayan yazılmış bölümler eski sürümden kalmadır, yeniden yazılır
+            y = next((y for y, b in tum if b["kimlik"] not in yapilan and b.get("konu") and b.get("hedef") == hedef and "oyunlar" in b["sarkilar"][0]["bolumler"][0] and
                       ((i.get("no") and b.get("konu_no") == i["no"]) or _ayni(b["konu"], i["konu"]))), None)
         else:
             y = next((y for y, b in tum if b["kimlik"] not in yapilan and not b.get("konu")), None)

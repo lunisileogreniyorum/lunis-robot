@@ -15,7 +15,7 @@ NESNE_KOK = [
     ("cilek", "çile"), ("havuc", "havu"), ("karpuz", "karpuz"), ("balon", "=balon =balonlar =balonum =balonu"),
     ("top", "=top =topu =topum =toplar"), ("araba", "araba"), ("otobus", "otobüs"), ("tren", "tren"), ("ucak", "uçak uçağ"),
     ("gemi", "gemi"), ("balik", "balı"), ("kus", "=kuş =kuşlar =kuşu =kuşum"), ("kelebek", "kelebe"), ("ari", "=arı =arılar =arıcık"),
-    ("sepet", "sepet"), ("disfircasi", "fırça"), ("macun", "macun"), ("kopuk", "köpü baloncu sabun"),
+    ("sepet", "sepet"), ("disfircasi", "fırça"), ("macun", "macun"), ("kopuk", "köpü baloncu"), ("sabun", "sabun"), ("havlu", "havlu"), ("mikrop", "mikro"), ("camur", "çamur"),
     ("damla", "=su =suyla =suyu =sular damla"), ("kitap", "kitap kitab"), ("pasta", "pasta"), ("yastik", "yastı"),
     ("gokkusagi", "gökkuşa"), ("kardanadam", "kardan"), ("kar", "=kar =karlar kartopu"), ("semsiye", "şemsiye yağmur"),
     ("agac", "ağa"), ("ev", "=ev =evim =evimiz =evde =eve"), ("sut", "=süt =sütü =sütüm =sütler"), ("davul", "davul"),
@@ -25,6 +25,13 @@ NESNE_KOK = [
     ("bas_inek", "=inek ineğ inekle"), ("bas_kurbaga", "kurbağa"),
     ("renk_kirmizi", "kırmızı"), ("renk_mavi", "mavi"), ("renk_sari", "=sarı =sarıdır"), ("renk_yesil", "yeşil"),
     ("renk_turuncu", "turuncu"), ("renk_mor", "=mor =mordur"), ("renk_pembe", "pembe"), ("renk_beyaz", "beyaz"),
+    ("🧣", "atkı"), ("🧤", "eldiven"), ("🧢", "şapka =bereni =beremi =bere"), ("🧥", "=mont =montu =montunu =montum ceket"), ("🧦", "çorap çorab"),
+    ("👟", "ayakkab"), ("👢", "çizmele çizmem"), ("🍞", "ekmek ekmeğ"), ("🧀", "peynir"), ("🍯", "=bal =balı =balım"), ("🍇", "üzüm"),
+    ("🍐", "armut armud"), ("🍑", "şeftali"), ("🍅", "domates"), ("🥒", "salatalı"), ("🥦", "brokoli"), ("🍋", "limon"), ("🥚", "yumurta"),
+    ("🍲", "çorba"), ("🥄", "kaşı"), ("🧸", "oyuncak oyuncağ"), ("🚲", "bisiklet"), ("🚀", "roket"), ("🚒", "itfaiye"), ("🚑", "ambulans"),
+    ("🐘", "=fil =filler"), ("🦁", "aslan"), ("🐒", "maymun"), ("🦒", "zürafa"), ("🐔", "tavuk tavuğ"), ("🐥", "civciv"), ("🦉", "baykuş"),
+    ("🐢", "kaplumba"), ("🐌", "salyangoz"), ("🐞", "=uğurböceği"), ("🦕", "dinozor"), ("🌿", "yapra"), ("🍄", "mantar"), ("🔔", "=zil =zili"),
+    ("⏰", "=saat =saati"), ("🔑", "anahtar"),
 ]
 HAREKET_KOK = [
     ("ufle", "üfle nefes"), ("burun", "burnu"),
@@ -33,6 +40,7 @@ HAREKET_KOK = [
     ("kos", "koş yürü"), ("uc", "uçu uçar uçal"), ("saril", "sarıl kucak paylaş"), ("elsalla", "günaydın merhaba hoşça selam görüş"),
     ("mutlu", "gül mutlu neşe"),
 ]
+KARAKTER_ADI = {"lunis": "Luniş", "boncuk": "Boncuk", "tonton": "Tonton", "vakvak": "Vakvak", "karamel": "Karamel", "bulut": "Bulut", "minnos": "Minnoş", "zipzip": "Zıpzıp"}
 YASAK = ("öldür ölüm ölü kan silah bıçak tabanca savaş döv vur kavga aptal salak gerizekalı çirkin şişko nefret intihar sigara "
          "alkol bira şarap kumar seks çıplak lanet cehennem şeytan korkunç canavar yakışıklı reklam satın abone").split()
 
@@ -162,6 +170,19 @@ def sure_hedefi(metin):
     return None, metin
 
 
+def _oyun_denetle(s, sarki, bolum, o):
+    """"ye:elma+muz": oyun adı tanınmalı, nesneler çizilebilmeli. Boş bırakılan satırın oyununu robot sözden bulur."""
+    from .canlandir import OYUNLAR
+    from .cizim import cizilir
+    from . import oyunlar  # noqa: F401  (oyunları kaydeder)
+    ad, _, ek = str(o or "").partition(":")
+    if ad and ad != "dans" and ad not in OYUNLAR:
+        s.append(f"{sarki}: bilinmeyen oyun '{ad}'")
+    for n in filter(None, (x.strip() for x in ek.replace(",", "+").split("+"))):
+        if not (cizilir(nesne_adi(bolum, n)) or kelime_nesnesi(n, bolum.get("nesneler"))):
+            s.append(f"{sarki}: '{o}' içindeki '{n}' çizilemiyor")
+
+
 def denetle(bolum):
     """Bölüm dosyasındaki sorunların listesi. Boşsa bölüm kullanılabilir."""
     from .cizim import KAHRAMAN, KARAKTERLER, cizilir
@@ -218,6 +239,11 @@ def denetle(bolum):
                 s.append(f"{ad}: bilinmeyen bölüm türü {b.get('tur')}")
             if b.get("sahne") not in SAHNELER:
                 s.append(f"{ad}: bilinmeyen sahne {b.get('sahne')}")
+            oy = b.get("oyunlar") or []
+            if oy and len(oy) != len(b.get("satirlar", [])):
+                s.append(f"{ad}: 'oyunlar' satır sayısıyla aynı olmalı ({len(b.get('satirlar', []))}), şimdi {len(oy)}")
+            for o in oy:
+                _oyun_denetle(s, ad, bolum, o)
             for satir in b.get("satirlar", []):
                 satirlar += 1
                 h = sum(len(hecele(k)) for k in kelimeler(satir))
@@ -227,6 +253,8 @@ def denetle(bolum):
                     d = re.sub(r"[^a-zçğıöşü]", "", kucuk(k))
                     if any(d == y or (len(y) > 4 and d.startswith(y)) for y in YASAK):
                         s.append(f"{ad}: uygunsuz kelime '{k}'")
+        for o in q.get("ara") or []:
+            _oyun_denetle(s, ad, bolum, o)
         if satirlar < 8:
             s.append(f"{ad}: en az 8 satır söz olmalı")
         # Şarkıya sığacak kadar süre var mı? Giriş 12 sn, satır başına kabaca 8 vuruş.

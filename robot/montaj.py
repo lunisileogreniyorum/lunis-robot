@@ -81,7 +81,7 @@ def kapak(bolum, yol):
         c.save()
         c.translate(x, 620 if cizim else 640)
         c.rotate([-10, 10][i])
-        c.scale(*[1.7 if cizim else 1.35] * 2)
+        c.scale(*[1.4 if cizim else 1.35] * 2)
         if cizim:
             oval(c, 0, 0, 170, 170, isik("#ffffff", "#ffffff", 0, 0, 170, 220, 0))
         nesne(c, ad, 0.4)
@@ -164,7 +164,7 @@ def video(bolum, klasor):
         sure = round(b["sure"] * FPS) / FPS
         yaz(f"Animasyon {i + 1}/{len(sarkilar)}: {q['ad']} ({sure:.0f} sn)")
         Klip(q, b["satirlar"], b["vurus"], sure, RENK[i % len(RENK)], bolum.get("nesneler"),
-             [nesne_adi(bolum, n) for n in bolum["kapak_nesneler"]] if bolum.get("nesneler") and bolum.get("kapak_nesneler") else ()).yaz(yol, lambda p: yaz(f"  %{p * 100:.0f}"))
+             konuklar).yaz(yol, lambda p: yaz(f"  %{p * 100:.0f}"))
         zaman.append((t if i else 0.0, q["ad"]))        # YouTube bölümleri 00:00 ile başlamalı ve 10 sn'den uzun olmalı
         ekle(yol, _wav(b["wav"]), sure)
     son_sahne = "gece" if bolum["sarkilar"][-1]["bolumler"][-1]["sahne"] == "gece" else "disko"

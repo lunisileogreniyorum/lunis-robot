@@ -147,6 +147,9 @@ class Poz:
     bak: tuple = (0.0, 0.0)
     kulak: float = 0.0       # kulak salınımı, derece
     el: str = ""             # elde tutulan nesne
+    yon: float = 0.0         # yüzün döndüğü yan, -1..1
+    tut: tuple = (None, None)  # ellerin gideceği yer (sol, sağ); karakterin kendi ölçüsünde, ayak ortası (0,0)
+    esya: object = None      # ellerin tuttuğu şeyi çizen işlev; kollardan hemen önce çağrılır
 
 
 KAHRAMAN = "lunis"         # kanalın yüzü: her bölümde, her şarkıda sahnededir
@@ -165,6 +168,12 @@ KARAKTERLER = {
 
 def _agiz(c, x, y, tur, a, s=1.0):
     """Ses biçimine göre ağız. a: açıklık 0..1"""
+    if tur == "uzgun":
+        p = skia.Path()
+        p.moveTo(x - 25 * s, y + 14 * s)
+        p.quadTo(x, y - 12 * s, x + 25 * s, y + 14 * s)
+        c.drawPath(p, cizgi("#5a2a3c", 7 * s))
+        return
     if tur == "kapali" or a < 0.12:
         p = skia.Path()
         p.moveTo(x - 27 * s, y - 4 * s)
@@ -193,8 +202,13 @@ def _agiz(c, x, y, tur, a, s=1.0):
 
 
 def _gozler(c, dx, y, poz, r=(23, 31), renk="#35264f"):
+    if poz.goz == "saskin":
+        r = (r[0] * 1.22, r[1] * 1.26)
     for s in (-1, 1):
         x = s * dx
+        if poz.goz in ("uzgun", "kizgin"):              # kaşlar
+            e = 13 if poz.goz == "uzgun" else -13
+            c.drawLine(x - s * 24, y - 48 - e, x + s * 24, y - 48 + e, cizgi(renk, 8))
         if poz.goz == "mutlu":
             p = skia.Path()
             p.moveTo(x - 25, y + 8)
@@ -332,8 +346,10 @@ def bas_ciz(c, k, poz):
             oval(c, x, y, 40, 38, dolgu("#f3f4fc"))
     by = yumru(0, -400, 158, 131, 0.66)
     _golgeli(c, by, ana if t != "koyun" else yuz, 0, -400, 158)
+    yan = 30 * max(-1.0, min(1.0, poz.yon))
     c.save()
     c.clipPath(by, True)
+    c.translate(yan, 0)
     if t == "kedi":
         oval(c, 0, -326, 92, 74, dolgu(yuz))
         for dx in (-34, 0, 34):
@@ -355,7 +371,15 @@ def bas_ciz(c, k, poz):
         oval(c, 0, -330, 78, 56, dolgu(yuz))
     c.restore()
     _bas_ustu(c, k, poz)
+    c.save()
+    c.translate(yan * (0.35 if t == "kurbaga" else 1.1), 0)
+    c.scale(1 - abs(yan) / 330, 1)
+    _yuz_ciz(c, k, poz)
+    c.restore()
 
+
+def _yuz_ciz(c, k, poz):
+    t, ana = k["tur"], k["ana"]
     for s in (-1, 1):
         oval(c, s * 108, -358, 29, 19, dolgu("#ff8fa3", 120))
     if t == "kurbaga":
@@ -421,6 +445,11 @@ def _kol(c, k, s, a, b, poz):
     uz = 1 + 0.5 * max(0, min(1, (a - 80) / 50))   # kalkan kol biraz uzar, yüzü kapatmaz
     x1, y1 = x0 + s * 66 * uz * math.sin(a1), y0 + 66 * uz * math.cos(a1)
     x2, y2 = x1 + s * 60 * uz * math.sin(a2), y1 + 60 * uz * math.cos(a2)
+    hedef = poz.tut[0 if s < 0 else 1]
+    if hedef:
+        x2, y2 = hedef
+        buk = max(0.0, 1 - math.hypot(x2 - x0, y2 - y0) / 190)
+        x1, y1 = (x0 + x2) / 2 + s * 62 * buk, (y0 + y2) / 2 + 56 * buk
     renk = k["ana"] if k["tur"] != "koyun" else "#f3f4fc"
     p = skia.Path()
     p.moveTo(x0, y0)
@@ -539,7 +568,7 @@ def karakter_ciz(c, ad, x, y, olcek, poz, golge=True):
         kutu(c, -20, 56, 42, 11, 0, dolgu("#ffffff", 190))
         c.restore()
     # kollar önde, baş en üstte; eller başa gelirse baştan sonra
-    onde = [poz.kol[0] + poz.kol[1] > 105, poz.kol[2] + poz.kol[3] > 105]
+    onde = [bool(poz.tut[0]) or poz.kol[0] + poz.kol[1] > 105, bool(poz.tut[1]) or poz.kol[2] + poz.kol[3] > 105]
     if not onde[0]:
         _kol(c, k, -1, poz.kol[0], poz.kol[1], poz)
     if not onde[1]:
@@ -554,10 +583,25 @@ def karakter_ciz(c, ad, x, y, olcek, poz, golge=True):
     c.translate(0, 300)
     bas_ciz(c, k, poz)
     c.restore()
+    if poz.esya:
+        poz.esya(c)
     if onde[0]:
         _kol(c, k, -1, poz.kol[0], poz.kol[1], poz)
     if onde[1]:
         _kol(c, k, 1, poz.kol[2], poz.kol[3], poz)
+    c.restore()
+
+
+def kollari_ciz(c, ad, x, y, olcek, poz):
+    """Yalnız kolları yeniden çizer: öne konan eşyanın (lavabo, masa) üstünden uzanan eller için."""
+    c.save()
+    c.translate(x, y)
+    c.scale(olcek, olcek)
+    c.translate(0, -poz.zipla)
+    c.scale(1 + 0.10 * poz.ezil, 1 - 0.10 * poz.ezil)
+    c.rotate(poz.yat)
+    for s in (-1, 1):
+        _kol(c, KARAKTERLER[ad], s, *poz.kol[1 + s: 3 + s], poz)
     c.restore()
 
 
@@ -1210,6 +1254,64 @@ def boya(renk):
     return f
 
 
+def mikrop(renk):
+    """Yaramaz suratlı mikrop."""
+    def f(c, t, korku=False):
+        for i in range(11):
+            a = math.radians(i * 360 / 11 + 5 * math.sin(t * 5 + i))
+            u = 96 + 7 * math.sin(t * 7 + i * 2)
+            c.drawLine(56 * math.cos(a), 50 * math.sin(a), u * math.cos(a), u * 0.92 * math.sin(a), cizgi(koyu(renk, 0.12), 13))
+            oval(c, u * math.cos(a), u * 0.92 * math.sin(a), 13, 13, dolgu(koyu(renk, 0.12)))
+        _golgeli(c, yumru(0, 0, 78, 70, 0.6), renk, 0, 0, 78)
+        for x, y, r in ((-46, 34, 9), (50, 30, 11), (30, -48, 8), (-34, -46, 10)):
+            oval(c, x, y, r, r * 0.9, dolgu(koyu(renk, 0.22), 120))
+        for s in (-1, 1):
+            oval(c, s * 25, -8, 20, 23, dolgu("#ffffff"))
+            oval(c, s * 25 + 4 * math.sin(t * 2.3), -4, 9, 12, dolgu("#35264f"))
+            e = -9 if not korku else 8
+            c.drawLine(s * 25 - s * 20, -36 - e * 0.8, s * 25 + s * 20, -36 + e, cizgi("#35264f", 8))
+        p = skia.Path()
+        if korku:
+            p.addOval(skia.Rect.MakeLTRB(-13, 24, 13, 48))
+            c.drawPath(p, dolgu("#5a2a3c"))
+        else:
+            p.moveTo(-25, 26)
+            p.quadTo(4, 48, 27, 20)
+            c.drawPath(p, cizgi("#35264f", 7))
+            c.drawPath(cokgen((6, 35), (20, 30), (15, 46)), dolgu("#ffffff"))
+    return f
+
+
+def _sabun(c, t):
+    c.save()
+    c.rotate(-12 + 3 * math.sin(t * 3))
+    kutu(c, -92, -50, 184, 116, 46, dolgu("#e8709f"))
+    kutu(c, -92, -62, 184, 112, 46, gecis("#ffb3d1", "#ff8fbb", -62, 50))
+    kutu(c, -56, -38, 112, 62, 28, cizgi("#ffd3e5", 7))
+    kutu(c, -66, -52, 66, 13, 6, dolgu("#ffffff", 200))
+    c.restore()
+    for x, y, r in ((74, -62, 30), (104, -24, 18), (-84, 52, 24), (44, -88, 16)):
+        oval(c, x, y, r, r, isik("#ffffff", "#bfeaff", x - r * 0.3, y - r * 0.3, r * 1.2, 120, 200))
+        oval(c, x, y, r, r, cizgi("#ffffff", 4))
+
+
+def _havlu(c, t):
+    kutu(c, -78, -92, 156, 184, 16, gecis("#7fd1ff", "#4aa8ff", -92, 92))
+    for y in (46, 66):
+        kutu(c, -78, y, 156, 11, 0, dolgu("#ffffff", 220))
+    for i in range(9):
+        c.drawLine(-70 + i * 17.5, 92, -70 + i * 17.5, 108, cizgi("#4aa8ff", 8))
+    c.drawPath(cokgen((-78, -92), (-20, -92), (-78, -20)), yuvarlat("#a9e0ff", 12))
+
+
+def _camur(c, t):
+    for x, y, r in ((0, 6, 66), (-56, 22, 38), (58, 16, 42), (-20, -40, 40), (34, -34, 36), (-6, 54, 34)):
+        oval(c, x, y, r, r * 0.86, dolgu("#8a5a36"))
+    for x, y in ((-92, -34), (92, -40), (84, 70), (-80, 74)):
+        oval(c, x, y, 13, 12, dolgu("#8a5a36"))
+    oval(c, -22, -26, 26, 12, dolgu("#b98a5e"))
+
+
 NESNELER = {
     "gunes": _gunes, "ay": _ay, "yildiz": _yildiz, "bulut": _bulutlu, "cicek": _cicek, "kalp": _kalp, "elma": _elma,
     "portakal": _portakal, "muz": _muz, "cilek": _cilek, "havuc": _havuc, "karpuz": _karpuz, "balon": _balon, "top": _top,
@@ -1217,7 +1319,7 @@ NESNELER = {
     "kelebek": _kelebek, "ari": _ari, "sepet": _sepet, "disfircasi": _fircasi, "macun": _macun, "kopuk": _kopuk,
     "damla": _damla, "kitap": _kitap, "pasta": _pasta, "yastik": _yastik, "gokkusagi": _gokkusagi, "kar": _kar,
     "kardanadam": _kardanadam, "semsiye": _semsiye, "agac": _agac, "ev": _ev, "sut": _sut, "davul": _davul,
-    "nota": _nota, "el": _el, "mum": _mum, "mum_sonuk": _mum_sonuk, "hediye": _hediye, "dilim": _dilim, "parmak": parmak(5),
+    "nota": _nota, "sabun": _sabun, "havlu": _havlu, "mikrop": mikrop("#6fd36b"), "camur": _camur, "el": _el, "mum": _mum, "mum_sonuk": _mum_sonuk, "hediye": _hediye, "dilim": _dilim, "parmak": parmak(5),
     **{f"parmak_{i}": parmak(i) for i in range(1, 6)},
     "bas_tavsan": _bas("lunis"), "bas_kedi": _bas("boncuk"), "bas_ayi": _bas("tonton"), "bas_ordek": _bas("vakvak"),
     "bas_kopek": _bas("karamel"), "bas_koyun": _bas("bulut"), "bas_inek": _bas("minnos"), "bas_kurbaga": _bas("zipzip"),

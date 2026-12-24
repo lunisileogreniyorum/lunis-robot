@@ -20,12 +20,6 @@
   "mikroplar çocuklar için",
   "el yıkamayı öğreniyorum"
  ],
- "nesneler": {
-  "mikrop": "🦠",
-  "çamur": "🐾",
-  "sabun": "🧼",
-  "musluğ": "🚰"
- },
  "sarkilar": [
   {
    "ad": "Yıka Yıka Ellerini",
@@ -38,6 +32,12 @@
     "boncuk",
     "zipzip"
    ],
+   "ara": [
+    "yuruyus",
+    "oyna:balon",
+    "kopukler",
+    "sevin:sabun"
+   ],
    "bolumler": [
     {
      "tur": "kita",
@@ -47,6 +47,12 @@
       "Elleri çamur olmuş",
       "Kırmızı elma görmüş",
       "Hemen yemeye koşmuş"
+     ],
+     "oyunlar": [
+      "oyna:top",
+      "kirli",
+      "gor:elma",
+      "kos:elma"
      ]
     },
     {
@@ -57,6 +63,12 @@
       "Bol köpüklü sabunla",
       "Yıka yıka ellerini",
       "Mikropları kovala"
+     ],
+     "oyunlar": [
+      "musluk",
+      "sabunla",
+      "avuc",
+      "kovala"
      ]
     },
     {
@@ -67,6 +79,12 @@
       "Bak mikrop var elinde",
       "Gözle görünmez ama",
       "Karnın ağrır yiyince"
+     ],
+     "oyunlar": [
+      "dur:elma",
+      "mikrop",
+      "incele:elma+mikrop",
+      "hasta:elma"
      ]
     },
     {
@@ -77,6 +95,12 @@
       "Bol köpüklü sabunla",
       "Yıka yıka ellerini",
       "Mikropları kovala"
+     ],
+     "oyunlar": [
+      "parmak",
+      "kopukler",
+      "durula",
+      "kovala"
      ]
     }
    ]
@@ -92,6 +116,12 @@
     "boncuk",
     "tonton"
    ],
+   "ara": [
+    "kopukler",
+    "halka",
+    "sevin:elma",
+    "yakin"
+   ],
    "bolumler": [
     {
      "tur": "kita",
@@ -101,6 +131,12 @@
       "Su aktı şırıl şırıl",
       "Sabunu aldı eline",
       "Köpükler pırıl pırıl"
+     ],
+     "oyunlar": [
+      "musluk",
+      "islat",
+      "sabunla",
+      "kopukler"
      ]
     },
     {
@@ -111,6 +147,12 @@
       "Parmak aralarını da",
       "Üstünü de ovala",
       "Tırnakları unutma"
+     ],
+     "oyunlar": [
+      "avuc",
+      "parmak",
+      "elustu",
+      "tirnak"
      ]
     },
     {
@@ -121,6 +163,12 @@
       "Sonra suyla durula",
       "Havluyla da kurula",
       "Elmayı ısırdı Luniş"
+     ],
+     "oyunlar": [
+      "saat",
+      "durula",
+      "kurula",
+      "ye:elma"
      ]
     },
     {
@@ -131,6 +179,12 @@
       "Parmak aralarını da",
       "Üstünü de ovala",
       "Tırnakları unutma"
+     ],
+     "oyunlar": [
+      "avuc",
+      "parmak",
+      "elustu",
+      "tirnak"
      ]
     }
    ]
