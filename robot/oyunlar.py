@@ -9,7 +9,7 @@ from . import oyun_gunluk, oyun_temizlik  # noqa: F401  (oyunları kaydeder)
 from .canlandir import OYUNLAR, An, etiket, yumusak
 from .cizim import RENK_HEX, SAYI_RENK, cizgi
 from .sahneler import G, Y
-from .sozler import KARAKTER_ADI, SAYILAR, _duz, kelime_hareketi, kelimeler, renkli_firca, satir_firca_rengi, yalin
+from .sozler import KARAKTER_ADI, SAYILAR, _duz, dis_baglam, firca_nesnesi, kelime_hareketi, kelimeler, renkli_firca, satir_firca_rengi, yalin
 
 ARAC = ("araba", "otobus", "tren", "ucak", "gemi", "🚀", "🚁", "🚂", "🚒", "🚓", "🚑", "🚲", "🛵", "🚜", "🚚", "⛵", "🚢", "🚤", "🎈", "🛸", "🛶")
 
@@ -19,7 +19,7 @@ HAYVAN = set("🐰🐇🐱🐈🐶🐕🐮🐄🐂🐑🐏🐐🐴🐎🐘🦒�
 KOK = [(ad, kok.split()) for ad, kok in (
     ("yuzsil", "sil"), ("macunsik", "macun"), ("aynabak", "ayna"), ("calkala", "çalkala"),
     ("fircala", "çalkala_ağz ağzını_çalkala"), ("musluk", "musluğ musluk"), ("durula", "durula çalkala"), ("islat", "şırıl ıslat"), ("kurula", "kurula havlu"), ("tirnak", "tırna"), ("parmak", "=aralarını =aralarına parmakların_ara"),
-    ("elustu", "=üstünü"), ("avuc", "avuçla ovala ovuştur"), ("kopukler", "baloncu köpükler"), ("saat", "saniye"), ("fircala", "fırça dişle dişi =diş"), ("yikan", "banyo duş küvet şampuan"),
+    ("elustu", "=üstünü"), ("avuc", "avuçla ovala ovuştur"), ("kopukler", "baloncu köpükler"), ("saat", "saniye"), ("fircala", "fırçala dişle dişi dişini =diş"), ("yikan", "banyo duş küvet şampuan"),
     ("trafik", "trafik ışıklarda =yaya kırmızıda yeşilde kırmızı_yan sarı_yan yeşil_yan kırmızı_dur yeşil_geç"), ("besle", "besle yemle"), ("binek", "sırtın"), ("kovala", "kovala"), ("hasta", "ağrı hasta öksür hapşı hapşu aksır"), ("mikrop", "mikro"), ("sabunla", "sabun yıka"), ("kirli", "kirli kirlen çamur"),
     ("ye", "ısır =ye =yer =yedi =yemiş =yiyor =yiyelim yiyip kemir afiyet"), ("ic", "=iç =içer =içti =içelim içiyor"),
     ("selam", "=amca =teyze =abla öğretmenim"), ("uyan", "uyan günaydın gerin esne gözünü_aç gözlerini_aç"), ("uyu", "uyu uyku uykus ninni rüya mışıl yastı"), ("oku", "kitab kitap masal"), ("cal", "davul gitar çalgı çalıyor =çalar piyano"),
@@ -75,7 +75,7 @@ def konu_tipi(konu):
     k = _duz(str(konu or ""))
     if "el yıkama" in k or "el yikama" in k:
         return "el"
-    if any(w in k for w in ("diş", "dis", "fırça", "firca", "macun")):
+    if any(w in k for w in ("diş", "dis", "macun")):   # "fırça" tek başına diş demek değildir: boya fırçası da fırçadır
         return "dis"
     if any(w in k for w in ("yatak", "yatağ", "yorgan", "çarşaf", "carsaf")):
         return "yatak"
@@ -147,6 +147,8 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
     ilgili sahneye taşınır; konu dişse el-yıkama sahneleri dişe özel sahnelere çevrilir. Varyant tohumu
     (bölüme özgü) aynı oyunun başka videoda başka türlü çizilmesini sağlar."""
     tip = konu_tipi(konu)
+    # Şarkının bütünü diş şarkısıysa (diş/macun/ağız geçen satır var) fırça o şarkıda diş fırçasıdır; boya şarkısında boya fırçası.
+    sarkida_dis = tip == "dis" or any(_duz(w[0]).startswith(("diş", "macun", "ağız")) for s in satirlar for w in s.get("k") or [])
     out, sira, gelis, bos, onceki, yedek = [], {}, {}, 0, None, 0
     hep = [bas, *es]
     for i, s in enumerate(satirlar):
@@ -181,6 +183,7 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
         # "pembe fırça" -> fırça pembe çizilir. Konu dişse el-yıkama sahneleri dişe özel sahnelere döner;
         # böylece bir videonun animasyonu öbür videonun aynısı olmaz.
         kel_duz = [_duz(w) for w in kelimeler(metin)]
+        dis_hatti = dis_baglam(kelimeler(metin)) or (sarkida_dis and any(w.startswith("fırça") for w in kel_duz))
         if any(w.startswith("sil") for w in kel_duz) and (any(w.startswith(("havlu", "yüz")) for w in kel_duz) or ad == "kurula"):
             ad = "yuzsil"
         if any(w.startswith("macun") for w in kel_duz) and any(w.startswith(("sık", "koy", "sür")) for w in kel_duz):
@@ -529,9 +532,12 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
             ad = EL_YEDEK[yedek % len(EL_YEDEK)]
             yedek += 1
         renk_nesne = satir_firca_rengi(kelimeler(metin))
-        if not renk_nesne and any(w.startswith(("havlu", "fırça")) for w in kel_duz):
+        if not renk_nesne and (any(w.startswith("havlu") for w in kel_duz)
+                               or (dis_hatti and any(w.startswith("fırça") for w in kel_duz))):
             renk_nesne = next((n for n in soz_ns if n.startswith("renk_")), None)
         renk = RENK_HEX.get(renk_nesne, "") if renk_nesne else ""
+        if not renk and tip != "dis" and not dis_hatti and any(w.startswith("fırça") for w in kel_duz):
+            renk = RENK_HEX.get(next((n for n in soz_ns if n.startswith("renk_")), ""), "")   # boya fırçasının rengi elde tutulan nesneye işlenir
         if bolumler[b].get("tur") in ("giris", "veda"):      # sesli anonslarda hep birlikte el sallanır; rastgele oyun kesimi yok
             ad, ns, renk = "selam", [], ""
         if ad == "dans":
@@ -545,6 +551,9 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
         if renk_nesne:                                          # sözdeki renk fırçaya işlenir, boya lekesi ayrıca çıkmaz
             ns = [renkli_firca(renk_nesne) if n == "disfircasi" else n for n in ns]
             ns = [n for n in ns if not n.startswith("renk_")]
+        if tip != "dis" and not dis_hatti and any(n.startswith("disfircasi") for n in ns):
+            bf = firca_nesnesi(kelimeler(metin))                # boya bağlamı: diş fırçası değil boya fırçası çizilir
+            ns = [bf if n.startswith("disfircasi") else n for n in ns]
         n = gelis[ad] = gelis.get(ad, 0) + 1
         kel = [k.strip(".,!?;:'’") for k in metin.split()]
         adli = [k for k in hep if any(w == KARAKTER_ADI[k] or w.startswith((KARAKTER_ADI[k] + "'", KARAKTER_ADI[k] + "’")) for w in kel)]

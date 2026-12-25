@@ -976,6 +976,29 @@ def _fircasi(c, t, renk="#35b6ff"):
     c.restore()
 
 
+def _boya_fircasi(c, t, renk="#ff5d8f"):
+    """Boya fırçası: tahta sap, metal bilezik, boya renkli kıl uç (diş fırçası DEĞİL)."""
+    c.save()
+    c.rotate(-30 + 6 * math.sin(t * 7))
+    c.scale(1.05, 1.05)
+    c.translate(44, 4)
+    kutu(c, -150, -9, 160, 18, 8, dolgu("#c98a55"))                 # tahta sap
+    kutu(c, -150, -9, 36, 18, 8, dolgu("#a5703f"))                 # sap sonu
+    kutu(c, 6, -13, 42, 26, 5, dolgu("#b8c4cc"))                   # metal bilezik
+    for i in range(3):
+        c.drawLine((18 + i * 11), -11, (18 + i * 11), 11, cizgi("#8fa3ad", 3))
+    p = skia.Path()                                                # boyalı kıl uç
+    p.moveTo(46, -12)
+    p.lineTo(86, -7)
+    p.lineTo(94, 0)
+    p.lineTo(86, 7)
+    p.lineTo(46, 12)
+    p.close()
+    c.drawPath(p, dolgu(renk))
+    c.drawPath(p, cizgi(koyu(renk, 0.25), 3))
+    c.restore()
+
+
 # Sözdeki renk neyse fırça o renkte çizilir: "pembe fırça" -> disfircasi_pembe (mavi değil).
 RENK_HEX = {"renk_kirmizi": "#ff4757", "renk_mavi": "#35b6ff", "renk_sari": "#ffb52e", "renk_yesil": "#2fbf71",
             "renk_turuncu": "#ff8a1f", "renk_mor": "#9457eb", "renk_pembe": "#ff6fa5", "renk_beyaz": "#dfe9f5"}
@@ -1607,7 +1630,7 @@ NESNELER = {
     "gunes": _gunes, "ay": _ay, "yildiz": _yildiz, "bulut": _bulutlu, "cicek": _cicek, "kalp": _kalp, "elma": _elma,
     "portakal": _portakal, "muz": _muz, "cilek": _cilek, "havuc": _havuc, "karpuz": _karpuz, "balon": _balon, "top": _top,
     "araba": _araba, "otobus": _otobus, "tren": _tren, "ucak": _ucak, "gemi": _gemi, "balik": _balik, "kus": _kus,
-    "kelebek": _kelebek, "ari": _ari, "sepet": _sepet, "disfircasi": _fircasi, "macun": _macun, "kopuk": _kopuk,
+    "kelebek": _kelebek, "ari": _ari, "sepet": _sepet, "disfircasi": _fircasi, "boya_fircasi": _boya_fircasi, "macun": _macun, "kopuk": _kopuk,
     "damla": _damla, "kitap": _kitap, "pasta": _pasta, "yastik": _yastik, "yatak": _yatak, "yorgan": _yorgan, "carsaf": _carsaf, "gokkusagi": _gokkusagi, "kar": _kar,
     "kardanadam": _kardanadam, "semsiye": _semsiye, "agac": _agac, "ev": _ev, "sut": _sut, "davul": _davul,
     "nota": _nota, "sabun": _sabun, "havlu": _havlu, "mikrop": mikrop("#6fd36b"), "camur": _camur, "el": _el, "mum": _mum, "mum_sonuk": _mum_sonuk, "hediye": _hediye, "dilim": _dilim, "parmak": parmak(5),
@@ -1620,6 +1643,7 @@ NESNELER = {
     "ucgen": _ucgen, "dikdortgen": _dikdortgen, "geridonusum": _geridonusum, "ordek": _ordek, "lazimlik": _lazimlik, "mendil": _mendil,
     "tabak": _tabak, "bardak": _bardak, "dondurma": _dondurma, "suluk": _suluk, "polis": _polis,
     **{f"disfircasi_{k[5:]}": (lambda renk: lambda c, t: _fircasi(c, t, renk))(v) for k, v in RENK_HEX.items()},
+    **{f"boya_fircasi_{k[5:]}": (lambda renk: lambda c, t: _boya_fircasi(c, t, renk))(v) for k, v in RENK_HEX.items()},
 }
 
 SAYI_RENK = ["#ff5d6c", "#ff9f1c", "#2fb36d", "#3d95f5", "#8b6bff", "#ff5da2", "#19b5c9", "#e0701c", "#5b7cff", "#d64fd0"]

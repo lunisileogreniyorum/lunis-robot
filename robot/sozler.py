@@ -9,6 +9,7 @@ from pathlib import Path
 UNLU = "aeıioöuüâîû"
 AGIZ = {"a": "a", "â": "a", "e": "e", "ı": "i", "i": "i", "î": "i", "o": "o", "ö": "o", "u": "u", "ü": "u", "û": "u"}
 SAYILAR = {"bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10}
+VARSAYILAN_SURE = [124, 174]   # konu süre yazmasa da video ~2-3 dakika: şarkıların "sure" toplamı aralığı (sn)
 
 # (nesne, kökler) -- "=" ile başlayan kök yalnızca tam kelimeyle eşleşir ("sarı" var, "sarıldı" yok).
 NESNE_KOK = [
@@ -40,7 +41,7 @@ NESNE_KOK = [
 ]
 HAREKET_KOK = [
     ("ufle", "üfle nefes"), ("burun", "burnu"),
-    ("fircala", "fırça"), ("zipla", "zıp hop"), ("kaldir", "kaldır yukarı uzan havaya"), ("sallan", "sağa sola salla"),
+    ("fircala", "fırçala dişle dişini"), ("zipla", "zıp hop"), ("kaldir", "kaldır yukarı uzan havaya"), ("sallan", "sağa sola salla"),
     ("alkis", "çırp alkış şap"), ("uyu", "uyu uyku yastı ninni rüya =gözünü"), ("yika", "yıka çalkala ovala durula sabunla sil"), ("don", "=dön döne döner dönü döndü"),
     ("kos", "koş yürü"), ("uc", "uçu uçar uçal"), ("saril", "sarıl kucak paylaş"), ("elsalla", "günaydın merhaba hoşça selam görüş"),
     ("mutlu", "gül mutlu neşe"),
@@ -150,11 +151,19 @@ def kelime_hareketi(kelime):
     return _bul(kelime, HAREKET_KOK)
 
 
+def dis_baglam(kelimeler_):
+    """Satırda diş fırçalama bağlamı var mı (diş/macun/ağız/köpük sözü)? Boya fırçasını diş fırçasından ayırır."""
+    return any(_duz(w).startswith(("diş", "macun", "ağız", "köpük", "köpür")) for w in kelimeler_)
+
+
 def satir_firca_rengi(kelimeler_):
     """Satırdaki fırçanın rengi: "pembe fırçayı" -> "renk_pembe", yoksa None.
 
     Renk sözü, fırça sözünden en çok 2 kelime önce geçerse fırçaya aittir sayılır.
+    Diş bağlamı yoksa fırça boya fırçası sayılır; rengi diş fırçasına işlenmez.
     """
+    if not dis_baglam(kelimeler_):
+        return None
     son = None
     for i, k in enumerate(kelimeler_):
         n = kelime_nesnesi(k)
@@ -170,6 +179,20 @@ def renkli_firca(renk_nesne):
     if renk_nesne and renk_nesne.startswith("renk_"):
         return "disfircasi_" + renk_nesne[5:]
     return "disfircasi"
+
+
+def firca_nesnesi(kelimeler_, dis_konu=False):
+    """Satırdaki fırçanın çizim nesnesi: diş bağlamında (ya da diş konusunda) diş fırçası, yoksa boya fırçası.
+
+    İki fırça da satırdaki renkle boyanır (disfircasi_pembe / boya_fircasi_kirmizi gibi).
+    """
+    if dis_konu or dis_baglam(kelimeler_):
+        return renkli_firca(satir_firca_rengi(kelimeler_))
+    for k in kelimeler_:
+        n = kelime_nesnesi(k)
+        if n and n.startswith("renk_"):
+            return "boya_fircasi_" + n[5:]
+    return "boya_fircasi"
 
 
 def ace_sozu(sarki, anons_ayri=False):
@@ -257,11 +280,7 @@ def giris_veda_ekle(bolum):
             continue
         if q.get("sure", 0) < gerek:
             q["sure"] = min(150, gerek)
-    hedef = bolum.get("hedef")
-    if hedef:
-        toplam = sum(q.get("sure", 0) for q in sarki)
-        if toplam > hedef[1]:
-            bolum["hedef"] = [hedef[0], toplam]
+    # Hedef genişletilmez: anons satırları süreye sığmazsa denetle bunu yakalar (video 2-3 dk sınırının dışına taşmaz).
     return json.dumps(bolum, ensure_ascii=False, sort_keys=True) != once
 
 
@@ -301,6 +320,67 @@ def _oyun_denetle(s, sarki, bolum, o):
             s.append(f"{sarki}: '{o}' içindeki '{n}' çizilemiyor")
 
 
+def plan_hatalari(bolum, q, ad):
+    """Üretimden önce sahne planını kuru çalıştırır: hangi satırda gerçekten hangi oyun/nesne/hareket çizilecek görür.
+
+    Yazılı "oyunlar" alanını değil, robotun sözden türettiği nihai planı denetler. Böylece boya konusunda
+    diş fırçalama sahnesi, diş fırçası nesnesi ya da dans pozu sızarsa video yapılmadan taslak geri çevrilir.
+    """
+    from . import oyunlar
+    from .cizim import NESNELER, cizilir
+
+    ek = bolum.get("nesneler") or {}
+
+    def bul(k, soz=False):
+        if not soz and k in NESNELER:
+            return k
+        a = ek.get(k, k)
+        if not soz and a in NESNELER:
+            return a
+        return a if not soz and cizilir(a) else kelime_nesnesi(k, ek)
+
+    etiket = f"{bolum.get('kimlik', '')} {bolum.get('baslik', '')} {bolum.get('konu', '')}"
+    tip = oyunlar.konu_tipi(etiket)
+    sahte = []
+    for bi, x in enumerate(q.get("bolumler") or []):
+        for satir in x.get("satirlar") or []:
+            sahte.append(dict(metin=satir, bolum=bi, bas=0.0, son=0.0,
+                              k=[[w, 0.0, 0.0] for w in kelimeler(satir)]))
+    if not sahte:
+        return []
+    varyant = int(hashlib.md5(f"{bolum.get('kimlik', '')}|{bolum.get('konu', '')}|{bolum.get('baslik', '')}".encode()).hexdigest()[:8], 16)
+    konuklar = [nesne_adi(bolum, n) for n in bolum.get("kapak_nesneler") or []]
+    es = [k for k in q.get("ekip") or [] if k != q.get("bas")]
+    plan = oyunlar.plan(sahte, q["bolumler"], bul, konuklar, set(), q.get("bas") or "lunis", es, etiket, varyant)
+    # Şarkının bütünü diş şarkısıysa (diş/macun/ağız geçen satır var ya da şarkı adı diş diyor) fırçalı satır da diş bağlamındadır.
+    guclu_dis = any(_duz(w).startswith(("diş", "macun", "ağız")) for s in sahte for w in kelimeler(s["metin"])) or \
+        any(_duz(w).startswith(("diş", "macun", "ağız")) for w in kelimeler(q.get("ad") or ""))
+    hatalar = []
+    for s, o in zip(sahte, plan):
+        satir, kel = s["metin"], kelimeler(s["metin"])
+        dis_satir = dis_baglam(kel) or (guclu_dis and any(_duz(w).startswith("fırça") for w in kel))
+        if o:
+            oyun, ns = o.get("ad"), o.get("ns") or []
+            if oyun in oyunlar.DIS_SAHNELERI and tip != "dis" and not dis_satir:
+                hatalar.append(f"{ad}: '{satir}' satırında '{oyun}' sahnesi oynuyor ama konu diş fırçalama değil")
+            if tip != "dis" and not dis_satir and any(str(n).startswith("disfircasi") for n in ns):
+                hatalar.append(f"{ad}: '{satir}' satırında diş fırçası çiziliyor; boya bağlamında boya fırçası olmalı")
+            if (tip == "dis" or dis_satir) and any(str(n).startswith("boya_fircasi") for n in ns):
+                hatalar.append(f"{ad}: '{satir}' satırında boya fırçası çiziliyor; diş bağlamında diş fırçası olmalı")
+            if oyun in oyunlar.EL_SAHNELERI and tip == "dis" and not any(_duz(w).startswith(("elin", "eller", "sabun", "avuç", "parmak", "tırnak")) for w in kel):
+                hatalar.append(f"{ad}: '{satir}' satırında el-yıkama yakın planı oynuyor ama satırda el/sabun yok")
+        elif tip != "dis" and not dis_satir and any(kelime_hareketi(w) == "fircala" for w in kel):
+            hatalar.append(f"{ad}: '{satir}' satırında dans pozu diş fırçalama oluyor ama konu diş değil")
+    for a in q.get("ara") or []:
+        ad_, _, ek_ = str(a).partition(":")
+        ns = [bul(x.strip()) for x in ek_.replace(",", "+").split("+") if x.strip()]
+        if yalin(ad_) in oyunlar.DIS_SAHNELERI and tip != "dis" and not guclu_dis:
+            hatalar.append(f"{ad}: sözsüz ara sahnede '{ad_}' oynuyor ama konu diş fırçalama değil")
+        if tip != "dis" and not guclu_dis and any(str(n).startswith("disfircasi") for n in ns):
+            hatalar.append(f"{ad}: sözsüz ara sahnede diş fırçası çiziliyor ama konu diş değil")
+    return list(dict.fromkeys(hatalar))[:8]
+
+
 def denetle(bolum):
     """Bölüm dosyasındaki sorunların listesi. Boşsa bölüm kullanılabilir."""
     from .cizim import KAHRAMAN, KARAKTERLER, cizilir
@@ -326,13 +406,30 @@ def denetle(bolum):
     for ad in bolum.get("kapak_nesneler") or []:
         if not cizilir(nesne_adi(bolum, ad)):
             s.append(f"kapak_nesneler: bilinmeyen nesne {ad}")
+    try:
+        from .oyunlar import konu_tipi as _ktip_f
+
+        _kapak_tipi = _ktip_f(f"{bolum.get('kimlik', '')} {bolum.get('baslik', '')} {bolum.get('konu', '')}")
+    except Exception:
+        _kapak_tipi = None
+    for ad in bolum.get("kapak_nesneler") or []:
+        _r = nesne_adi(bolum, ad)
+        if _kapak_tipi != "dis" and (str(_r).startswith("disfircasi") or _r == "🪥"):
+            s.append(f"kapak_nesneler: '{ad}' diş fırçası ama konu diş fırçalama değil")
+        elif _kapak_tipi == "dis" and str(_r).startswith("boya_fircasi"):
+            s.append(f"kapak_nesneler: '{ad}' boya fırçası ama konu diş fırçalama")
     hedef, toplam = bolum.get("hedef"), sum(q.get("sure", 0) for q in bolum["sarkilar"])
-    if not (1 if hedef else 3) <= len(bolum["sarkilar"]) <= 6:
-        s.append("en fazla 6 şarkı olmalı" if hedef else "3-6 şarkı olmalı")
-    if hedef and not hedef[0] <= toplam <= hedef[1]:
-        s.append(f"şarkıların \"sure\" toplamı {hedef[0]}-{hedef[1]} saniye olmalı, şimdi {toplam}: şarkı ya da kıta {'ekle' if toplam < hedef[0] else 'çıkar'}")
-    elif not hedef and toplam < 325:
-        s.append("şarkıların toplam süresi en az 325 saniye olmalı (video 5 dakikayı geçsin): şarkı ya da kıta ekle")
+    etkili = hedef or (VARSAYILAN_SURE if bolum.get("konu") else None)   # konusuz/hedefsiz eski hazır bölümler tarihsel uzun kuralda kalır
+    if etkili:
+        if not 1 <= len(bolum["sarkilar"]) <= 6:
+            s.append("en fazla 6 şarkı olmalı")
+        if not etkili[0] <= toplam <= etkili[1]:
+            s.append(f"şarkıların \"sure\" toplamı {etkili[0]}-{etkili[1]} saniye olmalı (video yaklaşık 2-3 dakika), şimdi {toplam}: şarkı ya da kıta {'ekle' if toplam < etkili[0] else 'çıkar'}")
+    else:
+        if not 3 <= len(bolum["sarkilar"]) <= 6:
+            s.append("3-6 şarkı olmalı")
+        elif toplam < 325:
+            s.append("şarkıların toplam süresi en az 325 saniye olmalı (video 5 dakikayı geçsin): şarkı ya da kıta ekle")
     if bolum.get("sarkilar"):
         ilk, sonq = bolum["sarkilar"][0], bolum["sarkilar"][-1]
         if not ilk.get("bolumler") or ilk["bolumler"][0].get("tur") != "giris":
@@ -383,6 +480,22 @@ def denetle(bolum):
                     d = re.sub(r"[^a-zçğıöşü]", "", kucuk(k))
                     if any(d == y or (len(y) > 4 and d.startswith(y)) for y in YASAK):
                         s.append(f"{ad}: uygunsuz kelime '{k}'")
+        # Diş sahneleri yalnızca diş konusunda olur: boya fırçalı bölümde diş fırçalama sahnesi çizilemez.
+        try:
+            from .oyunlar import DIS_SAHNELERI, konu_tipi
+
+            _tip = konu_tipi(f"{bolum.get('kimlik', '')} {bolum.get('baslik', '')} {bolum.get('konu', '')}")
+        except Exception:
+            _tip = None
+        if _tip != "dis":
+            _dis = sorted({o.split(":")[0] for x in q["bolumler"] for o in x.get("oyunlar") or []} & DIS_SAHNELERI)
+            if _dis:
+                s.append(f"{ad}: diş sahnesi var ({', '.join(_dis)}) ama konu diş fırçalama değil; boya fırçası için 'boya' oyununu kullan")
+        # Nihai sahne planı kuru çalıştırılır: sözden türeyen oyun/nesne/hareket konu dışıysa video hiç yapılmaz.
+        try:
+            s.extend(plan_hatalari(bolum, q, ad))
+        except Exception as _e:
+            s.append(f"{ad}: sahne ön denetimi yapılamadı ({type(_e).__name__})")
         for o in q.get("ara") or []:
             _oyun_denetle(s, ad, bolum, o)
         if satirlar < 8:

@@ -12,7 +12,7 @@ from .canlandir import OYUNLAR
 from .cizim import KAHRAMAN, KARAKTERLER, NESNELER, cizilir
 from .ortam import KOK, yaz
 from .sahneler import SAHNELER
-from .sozler import denetle, giris_veda_ekle, kelime_nesnesi, kelimeler, kucuk, oku, sure_hedefi, yalin
+from .sozler import VARSAYILAN_SURE, denetle, giris_veda_ekle, kelime_nesnesi, kelimeler, kucuk, oku, sure_hedefi, yalin
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 KISILIK = {"lunis": "Luniş, tavşan, meraklı ve neşeli", "boncuk": "Boncuk, kedi, titiz", "tonton": "Tonton, ayı, yumuşak kalpli",
@@ -84,7 +84,8 @@ Konu yetişkinlere özgü, şiddet içeren ya da küçük çocuğa hiç uygun de
 
 
 def _plan(hedef):
-    """Şarkı sayısı, süre ve hikâye düzeni. hedef yoksa 5-6 dakikalık olağan bölüm."""
+    """Şarkı sayısı, süre ve hikâye düzeni. Hedef yoksa varsayılan ~2-3 dakikalık bölüm."""
+    hedef = hedef or list(VARSAYILAN_SURE)
     n, sure, blok, son = 4, "335-370", 4, ""
     if hedef:
         orta = sum(hedef) / 2
@@ -113,18 +114,42 @@ def _ornek_bolum():
     return next((b for b in hazir if b.get("nesneler")), hazir[0]) if hazir else None
 
 
+KONU_ADIM = {"dis": "fircala/macunsik/aynabak", "el": "el_yikama", "yatak": "yatakyap", "banyo": "banyoyap",
+             "tuvalet": "tuvaletyap", "kemer": "kemertak", "renk": "renkkaristir", "sakin": "sakinles",
+             "golge": "golge", "balon": "balonkoruma", "giyin": "giyin", "tabak": "renklitabak",
+             "trafikisik": "trafikisik", "yaya": "yayagecidi", "duygu": "duygular", "sekil": "sekiller",
+             "oyuncak": "oyuncaktopla", "tohum": "tohum", "mevsim": "mevsimler", "suic": "suici",
+             "sihirli": "sihirlikelime", "evguven": "evguvenligi", "kule": "kuleyik", "hapsirma": "hapsir",
+             "sira": "sirabekle", "polis": "polisbul", "geridonusum": "geridonusumyap", "empati": "empati",
+             "zit": "zitlar", "aksam": "aksamrutini", "doktoroyun": "doktoroyna", "sayi": "sayilar"}   # konu_tipi -> adım oyunu ailesi
+
+
 def istem(eskiler, konu=None, not_="", hedef=None):
     p = _plan(hedef)
     ornek = json.dumps(_ornek_bolum(), ensure_ascii=False)     # bütün alanları gösteren bölüm
     kisi = "\n".join(f"- {k}: {KISILIK.get(k, '')}" for k in KARAKTERLER)
     istek = KONU.format(konu=konu, bilgi=p["bilgi"], cogu=max(1, p["n"] - 1), not_=f"Sahibinin notu: {not_}\nNotta istenen başlık, karakter ya da ayrıntıya uy.\n" if not_ else "") if konu else ""
     oyun_listesi = "\n".join(f"  {ad}: {o[1]}" for ad, o in OYUNLAR.items()) + "\n  dans: karakterler sahnede hep birlikte dans eder, sözdeki hareketi (zıpla, el çırp, dön, sallan) yapar"
+    tip = oyunlar.konu_tipi(f"{konu or ''} {not_ or ''}")
+    suzgec = [f"- Süre kesindir: şarkıların \"sure\" toplamı {p['sure']} saniye olacak şekilde {p['n']} şarkı yaz, toplam süreyi aşma (varsayılan video yaklaşık 2-3 dakikadır).",
+              "- Robot konuyu ve her satırı üretimden önce süzer: konu dışı sahne/nesne/hareket (ör. boya konusunda diş fırçası) taslağı geri çevirir. Sözü de oyunu da konunun işine bağla."]
+    if tip == "dis":
+        suzgec.append("- Bu konu diş fırçalama: \"fırça\" diş fırçasıdır (disfircasi, renkliyse disfircasi_<renk>). boya_fircasi kullanma. El-yıkama yakın planlarını (avuc/parmak/elustu/tirnak/sabunla/islat) yalnızca satırda el/sabun geçerse kullan.")
+    elif tip == "el":
+        suzgec.append("- Bu konu el yıkama: fırça, macun ve diş sahneleri yasaktır; sözlere \"fırça/macun/diş\" koyma (el köpüğü diş macunu değildir).")
+    elif tip == "renk" or any(w in kucuk(f"{konu or ''} {not_ or ''}") for w in ("boya", "resim", "çiz")):
+        suzgec.append("- Bu konu boya/resim: \"fırça\" boya fırçasıdır (boya_fircasi). disfircasi ve diş sahneleri (fircala/macunsik/aynabak) yasaktır; macun/diş sözü koyma.")
+    else:
+        suzgec.append("- Diş konusu değilse diş fırçası/macun sahnesi yazma. Boya/resim işi yoksa \"fırça\" kelimesini sözlere koyma; boya işi varsa fırçayı boya fırçası (boya_fircasi) olarak yaz.")
+    if tip in KONU_ADIM:
+        suzgec.append(f"- Konu tipi \"{tip}\": adım sahneleri için {KONU_ADIM[tip]} kullan; başka becerinin adım oyununu yazma.")
+    suzgec_metin = "\n".join(suzgec) + "\n"
     return f"""3-6 yaş çocuklar için Türkçe animasyonlu şarkı videosu bölümü yaz. Çıktı yalnızca JSON olacak, örnekle aynı alanlarda.
 
 {istek}Bölüm tek bir küçük hikâye anlatır: başlangıç, ortadaki küçük sorun, çözüm. {p["sahne"]}; "sure" değerlerinin toplamı {p["sure"]} saniye.{p["son"]}
 Kahraman Luniş'tir: hikâye onun başından geçer, konuyu o merak eder ve öğrenir. İlk ve son şarkının "bas" karakteri lunis olur, aradaki şarkılarda ya "bas" ya "ekip" içindedir. "Luniş" adı {p["ad"]} sözlerinde geçer ve hep satırın son kelimesidir, önünde başka kelime olur ("Gözünü açtı Luniş", "Zıplıyor tavşan Luniş"); satırın başında, ortasında ya da ek alınca ses motoru adı yutuyor.
 Merak sonuna kadar sürsün: {p["merak"]}
-Her bölüm çocuğa tek bir somut şey öğretir (sayı, renk, hayvan, alışkanlık, duygu, paylaşma, trafik, mevsim...).
+{suzgec_metin}Her bölüm çocuğa tek bir somut şey öğretir (sayı, renk, hayvan, alışkanlık, duygu, paylaşma, trafik, mevsim...).
 Videonun sesli giriş ve veda anonsunu robot ekler: ilk şarkının başına kanal adı ile konuyu söyleyen bir "giris" bölümü, son şarkının sonuna veda sözleri içeren bir "veda" bölümü girer. Bu bölümleri SEN YAZMA (örnekte varsa da koyma); ilk kıtan giriş anonsundan hemen sonra kancayı anlatsın.
 
 Karakterler (yalnızca bunlar; "bas" ve "ekip" alanlarına soldaki kodu, sözlere ve metinlere sağdaki adı yaz):
@@ -145,7 +170,7 @@ Görüntü:
 - Adım sahnelerinde ekranın üstünde adım etiketi çıkar (ör. "1 · Ellerini ıslat", "Kırmızı yandı: DUR!", "Sarı + Mavi = Yeşil!"); söz de aynı adımı aynen söylesin ki çocuk sesi kapatıp izlese bile sırayı ve sonucu görsün. Adımı söylemeyen genel satıra adım sahnesi bağlama.
 - Animasyon kendini tekrar etmesin: bir şarkıda en az 9 farklı oyun olsun, aynı oyun arka arkaya gelmesin, "dans" şarkı başına en fazla 2 satır. Sözleri aynı olan nakaratın oyunları ikincide farklı olsun ya da başka nesneyle oynansın.
 - Her video görsel olarak öncekinden ayrı olsun: başka bölümün oyun dizisini aynen taşıma; aşağıdaki örnek bölümün oyun sırasını da aynen kopyalama, oyunları konunun adımlarına ve sözlerin işine göre kendin seç. Konunun asıl işine özel oyunları kullan; diş konusunda el-yıkama yakın planlarını (avuc, parmak, elustu, tirnak, sabunla), el yıkamada fırça/macun sahnelerini kullanma. Dişe özel: macunsik, aynabak, fircala, yuzsil.
-- Sözdeki renk ve eylem çizimde aynen görünür: "pembe fırça" yazarsan fırça pembe çizilir ("gor:disfircasi_pembe", "fircala:disfircasi_pembe" yaz); "havluyla sil / yüzünü sil" yazarsan havlu yüzde gezsin ("yuzsil"); "macunu sık / üstüne macun koy" yazarsan tüp fırçaya macun sıksın ("macunsik"). Söylediğin işi ekranda oynatmayan oyun seçme.
+- Sözdeki renk ve eylem çizimde aynen görünür: "pembe fırça" yazarsan fırça pembe çizilir ("gor:disfircasi_pembe", "fircala:disfircasi_pembe" yaz); boyama/resim konusunda "fırça" boya fırçasıdır: "boya:boya_fircasi" gibi yaz, disfircasi kullanma; diş sahneleri (macunsik, fircala, aynabak) yalnızca diş konusunda olur; "havluyla sil / yüzünü sil" yazarsan havlu yüzde gezsin ("yuzsil"); "macunu sık / üstüne macun koy" yazarsan tüp fırçaya macun sıksın ("macunsik"). Söylediğin işi ekranda oynatmayan oyun seçme.
 - "ara" alanı: her şarkıda 3 oyun; sözsüz yerlerde oynanır, konuyla ilgili olsun.
 - Sözlerde sayı sayılan satırda ekranda büyük rakam çıkar, o satırın oyununu "dans" yaz.
 Oyunlar (yalnızca bunlar):
@@ -212,15 +237,13 @@ def _ayarla(b, hedef):
                 x["oyunlar"].append(_oyun_temizle(o, ek, x["oyunlar"][-1] if x["oyunlar"] else ""))
         q["ara"] = [o for o in (_oyun_temizle(o, ek) for o in (q.get("ara") if isinstance(q.get("ara"), list) else [])) if o][:4]
         q["bpm"] = min(132, max(72, round(float(q["bpm"]))))
-    az, cok = hedef or (330, 9999)
+    az, cok = hedef or VARSAYILAN_SURE
     # Sözler istenen süreye sığmıyorsa önce en yavaş şarkı hızlanır.
     sure = lambda q: math.ceil(12 + sum(len(x["satirlar"]) for x in q["bolumler"]) * 480 / q["bpm"])
     while sum(map(sure, b["sarkilar"])) > cok and any(q["bpm"] < 132 for q in b["sarkilar"]):
         min(b["sarkilar"], key=lambda q: q["bpm"])["bpm"] += 1
     gerek = [sure(q) for q in b["sarkilar"]]
-    if hedef and sum(gerek) > hedef[1]:     # giriş/veda anonsları hedefe sığmazsa üst sınır anonslara göre genişler
-        hedef = b["hedef"] = [hedef[0], sum(gerek)]
-        az, cok = hedef
+    # Üst sınır genişletilmez: sözler süreye sığmıyorsa tempo artırıldı; hâlâ sığmıyorsa denetle taslağı geri çevirir (video ~2-3 dk dışına taşmaz).
     fark = max(0, min(cok, az + (cok - az) // 2 if hedef else az) - sum(gerek))
     for i, (q, g) in enumerate(zip(b["sarkilar"], gerek)):
         q["sure"] = min(150, max(50, g + min(fark // len(gerek) + (i < fark % len(gerek)), round(g * 0.25))))
@@ -323,6 +346,8 @@ def _gozden_gecir(anahtar, b, eski_satirlar, konu, hedef=None, eski_oyunlar=()):
 - "oyunlar" ve "ara" ekranda canlandırılan sahnelerdir, sayıları ve yerleri aynı kalsın. Yalnızca satırı değiştirdiysen ve oyun artık uymuyorsa yerine bölümde geçen başka bir oyunu yaz.
 
 {json.dumps(b, ensure_ascii=False)}"""))
+        if konu and isinstance(y, dict):
+            y["konu"] = konu          # ikinci okuma da aynı konu süzgecinden geçsin
         kotu, kusur = _sorunlar(y, eski_satirlar, hedef, eski_oyunlar)
         if len(kusur) > len(_sorunlar(b, eski_satirlar, hedef, eski_oyunlar)[1]):
             kotu += kusur
@@ -343,8 +368,9 @@ def yeni_bolum(eskiler, eski_satirlar, konu=None, not_="", eski_oyunlar=()):
         hedef, not_ = sure_hedefi(not_)
         h, k = sure_hedefi(konu)
         hedef, konu = h or hedef, k or konu
-        if hedef:
-            yaz(f"İstenen süre: şarkılar toplam {hedef[0]}-{hedef[1]} sn, {_plan(hedef)['n']} şarkı")
+    if not hedef:                      # süre yazılmasa da standart: yaklaşık 2-3 dk
+        hedef = list(VARSAYILAN_SURE)
+    yaz(f"Süre hedefi: şarkılar toplam {hedef[0]}-{hedef[1]} sn, {_plan(hedef)['n']} şarkı (video yaklaşık 2-3 dakika)")
     temel = metin = istem(eskiler, konu, not_, hedef)
     aday, kalan, son = None, None, []
     for d in range(6):
@@ -356,6 +382,8 @@ def yeni_bolum(eskiler, eski_satirlar, konu=None, not_="", eski_oyunlar=()):
             raise
         if konu and isinstance(b, dict) and b.get("red"):
             raise KonuUygunDegil(str(b["red"])[:300])
+        if konu and isinstance(b, dict):
+            b["konu"] = konu          # denetle konu tipini doğru bulsun (diş/boya süzgeci)
         kotu, kusur = _sorunlar(b, eski_satirlar, hedef, eski_oyunlar)
         son = kotu + kusur
         if not kotu and (aday is None or len(kusur) < len(kalan)):

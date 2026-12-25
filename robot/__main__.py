@@ -19,7 +19,7 @@ from pathlib import Path
 
 from . import konu
 from .ortam import CALISMA, KOK, ayarlar, durum, durum_yaz, yaz
-from .sozler import denetle, giris_veda_ekle, oku, sure_hedefi, yalin
+from .sozler import VARSAYILAN_SURE, denetle, giris_veda_ekle, oku, sure_hedefi, yalin
 
 BOLUM = KOK / "bolumler"
 
@@ -52,6 +52,13 @@ def _ayni(a, b):
     return yalin(sure_hedefi(a)[1]) == yalin(sure_hedefi(b)[1])
 
 
+def _uretilebilir(b):
+    """Üretim öncesi son kontrol: giriş/veda eklenmiş hâli denetleden geçiyor mu? (süre + konu süzgeci dahil)"""
+    c = json.loads(json.dumps(b, ensure_ascii=False))
+    giris_veda_ekle(c)
+    return not denetle(c)
+
+
 def bolum_hazirla():
     """Seçilen işin bölüm dosyasını bulur ya da yazdırır. Uygunsuz konuyu kapatıp sıradakine geçer."""
     from .yazar import KonuUygunDegil
@@ -61,12 +68,19 @@ def bolum_hazirla():
         yapilan = {v["kimlik"] for v in durum()["yuklenen"]}
         tum = [(y, oku(y)) for y in sorted(BOLUM.glob("*.json"))]
         if i["tur"] == "konu":
-            hedef = sure_hedefi(i["konu"])[0] or sure_hedefi(i.get("not") or "")[0]
+            hedef = sure_hedefi(i["konu"])[0] or sure_hedefi(i.get("not") or "")[0] or list(VARSAYILAN_SURE)
+            try:
+                from .oyunlar import konu_tipi
+
+                yaz(f"Konu süzgeci: tip={konu_tipi(i['konu'] + ' ' + (i.get('not') or '')) or 'genel'}, şarkı süresi hedefi {hedef[0]}-{hedef[1]} sn")
+            except Exception:
+                pass
             # "oyunlar"ı olmayan yazılmış bölümler eski sürümden kalmadır, yeniden yazılır
             y = next((y for y, b in tum if b["kimlik"] not in yapilan and b.get("konu") and b.get("hedef") == hedef and "oyunlar" in b["sarkilar"][0]["bolumler"][0] and
-                      ((i.get("no") and b.get("konu_no") == i["no"]) or _ayni(b["konu"], i["konu"]))), None)
+                      ((i.get("no") and b.get("konu_no") == i["no"]) or _ayni(b["konu"], i["konu"])) and _uretilebilir(b)), None)
         else:
-            y = next((y for y, b in tum if b["kimlik"] not in yapilan and not b.get("konu")), None)
+            y = next((y for y, b in tum if b["kimlik"] not in yapilan and not b.get("konu")
+                      and sum(q.get("sure", 0) for q in b.get("sarkilar") or []) <= VARSAYILAN_SURE[1] and _uretilebilir(b)), None)
             if y is None and konu.siradaki_konu():
                 i = konu._konu_isinden(konu.siradaki_konu())   # hazır bölüm bitti: sıradaki planlı konu
         try:

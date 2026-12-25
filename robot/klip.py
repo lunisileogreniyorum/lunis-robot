@@ -10,7 +10,7 @@ from . import oyunlar
 from .cizim import RENK_HEX, Poz, cizilir, dolgu, isik, karakter_ciz, nesne, oval, yazi, yazi_gen, kutu, koyu, NESNELER, SAYI_RENK
 from .ortam import FFMPEG
 from .sahneler import G, Y, ZEMIN, sahne
-from .sozler import hece_agzi, hecele, kelime_hareketi, kelime_nesnesi, renkli_firca, satir_firca_rengi, sayi_oku
+from .sozler import _duz, dis_baglam, firca_nesnesi, hece_agzi, hecele, kelime_hareketi, kelime_nesnesi, renkli_firca, satir_firca_rengi, sayi_oku
 
 FPS = 25
 SAYI_AD = ["", "BİR", "İKİ", "ÜÇ", "DÖRT", "BEŞ", "ALTI", "YEDİ", "SEKİZ", "DOKUZ", "ON"]
@@ -197,6 +197,8 @@ SAHNEDE_VAR = {"gece": ("ay", "yildiz"), "cayir": ("gunes", "bulut"), "bahce": (
 class Klip:
     def __init__(self, sarki, satirlar, vuruslar, sure, renk, nesneler=None, konuklar=(), varyant=0, konu=""):
         self.varyant, self.konu = varyant, konu      # varyant: bölümden bölüme değişen çekim tohum; Luniş/ses aynı, animasyon başka
+        # Şarkının bütünü diş şarkısı mı? (karışık bölümlerde fırça bu şarkıda diş fırçası olur, boya şarkısında boya fırçası)
+        self.dis_sarki = oyunlar.konu_tipi(konu) == "dis" or any(_duz(w[0]).startswith(("diş", "macun", "ağız")) for s in satirlar for w in s.get("k") or [])
         self.ek = nesneler or {}
         self.konuklar = list(konuklar)
         self.q, self.s, self.v, self.sure, self.renk = sarki, satirlar, vuruslar, sure, renk
@@ -298,10 +300,13 @@ class Klip:
                 if sayim and sayim[-1]["geri"] and sayim[-1]["n"] == 1 and kelime_hareketi(k) == "ufle":
                     sayim.append(dict(sayim[-1], n=0, bas=a, son=s["son"] + 0.8, satir=s))      # hepsi söndü
                 ad = kelime_nesnesi(k, self.ek)
-                if ad == "disfircasi":                       # "pembe fırça" deniyorsa beliren fırça da pembe olur
-                    rn = satir_firca_rengi(kel[: j + 1])
-                    if rn:
-                        ad = renkli_firca(rn)
+                if ad == "disfircasi":                       # fırça: diş bağlamında (satır ya da şarkı bütünü) diş fırçası, yoksa boya fırçası
+                    if dis_baglam(kel) or self.dis_sarki:
+                        rn = satir_firca_rengi(kel[: j + 1])
+                        if rn:
+                            ad = renkli_firca(rn)
+                    else:
+                        ad = firca_nesnesi(kel[: j + 1])
                 sn = self.q["bolumler"][s["bolum"]]["sahne"]
                 if not ad or (say and ad == say) or ad in SAHNEDE_VAR.get(sn, ()):
                     continue
@@ -348,9 +353,12 @@ class Klip:
             bitis = self.s[i + 1]["bas"] - 0.25 if i + 1 < len(self.s) else s["son"] + 1.0
             bitis = min(bitis, s["son"] + 1.6)
             if s["bas"] - 0.15 <= t < bitis:
+                dis_satir = dis_baglam([w[0] for w in s["k"]]) or self.dis_sarki
                 son = None
                 for k, a, b in s["k"]:
                     h = kelime_hareketi(k)
+                    if h == "fircala" and not dis_satir:   # boya bağlamında dans pozu diş fırçası tutmaz
+                        continue
                     if h and (son is None or t >= a - 0.12):
                         son = (h, t - a)
                 return son or (None, 0)
