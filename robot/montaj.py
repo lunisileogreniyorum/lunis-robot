@@ -1,4 +1,5 @@
 """Bölümü tek videoda birleştirir: açılış + şarkılar + kapanış, kapak ve YouTube metinleri."""
+import hashlib
 import json
 import re
 import subprocess
@@ -12,7 +13,7 @@ from .klip import FPS, SOZ_RENK, Klip, acilis
 from .ortam import FFMPEG, ayarlar, yaz
 from .sahneler import G, Y, sahne
 from .sarki import yap
-from .sozler import kucuk, nesne_adi
+from .sozler import kelimeler, kucuk, nesne_adi, renkli_firca, satir_firca_rengi
 
 RENK = ["#ff5d8f", "#2f9bff", "#ff8a1f", "#7b5cff", "#18b38a", "#e0489b"]
 HZ = 48000
@@ -57,6 +58,23 @@ def _ekip(bolum):
     return ad[:5]
 
 
+def _kapak_nesneleri(bolum):
+    """Kapaktaki/açılıştaki nesneler; söz fırçayı renkli dediyse (pembe fırça) kapaktaki fırça da o renkte olur."""
+    adlar = list(bolum.get("kapak_nesneler") or [])
+    rn = None
+    for q in bolum["sarkilar"]:
+        for b in q["bolumler"]:
+            for satir in b["satirlar"]:
+                rn = satir_firca_rengi(kelimeler(satir))
+                if rn:
+                    break
+            if rn:
+                break
+        if rn:
+            break
+    return [renkli_firca(rn) if a == "disfircasi" else a for a in adlar] if rn else adlar
+
+
 def kapak(bolum, yol):
     s = skia.Surface(G, Y)
     c = s.getCanvas()
@@ -74,7 +92,7 @@ def kapak(bolum, yol):
     yer = [(480, 1130, 1.42), (1450, 1130, 1.36), (965, 1070, 1.0)][: max(1, len(e))]
     for i in sorted(range(len(yer[: len(e)])), key=lambda i: yer[i][2]):
         karakter_ciz(c, e[i], *yer[i], pz[i])
-    for i, ad in enumerate((bolum.get("kapak_nesneler") or [])[:2]):
+    for i, ad in enumerate(_kapak_nesneleri(bolum)[:2]):
         ad = nesne_adi(bolum, ad)
         cizim = ad in NESNELER
         x = ([150, 1770] if cizim else [185, 1738])[i]           # karakterlerin yüzünü kapatmasın
@@ -156,7 +174,11 @@ def video(bolum, klasor):
         yaz(f"Şarkı {i + 1}/{len(bolum['sarkilar'])}: {q['ad']}")
         sarkilar.append(yap(q, klasor, i + 1, ayar["sarki"]))
     yaz("Açılış çiziliyor")
-    konuklar = [nesne_adi(bolum, n) for n in bolum.get("kapak_nesneler") or []]
+    konuklar = [nesne_adi(bolum, n) for n in _kapak_nesneleri(bolum)]
+    # Bölüme özgü varyant tohumu: aynı oyun başka videoda başka türlü çizilir (ayna yön, renk, yer, çekim).
+    # Luniş, arkadaşlar ve ses aynı kalır; animasyon her videoda değişir (YouTube tekrarlı içerik cezası olmasın).
+    varyant = int(hashlib.md5(f"{bolum['kimlik']}|{bolum.get('konu', '')}|{bolum['baslik']}".encode()).hexdigest()[:8], 16)
+    konu_etiketi = f"{bolum['kimlik']} {bolum['baslik']} {bolum.get('konu', '')}"
     acilis(klasor / "k0.mp4", bolum.get("kanca") or bolum["baslik"], _ekip(bolum), ACILIS, ust=ayar["kanal_adi"], nesneler=konuklar)
     ekle(klasor / "k0.mp4", cingil(ACILIS), ACILIS)
     for i, (q, b) in enumerate(zip(bolum["sarkilar"], sarkilar)):
@@ -164,7 +186,7 @@ def video(bolum, klasor):
         sure = round(b["sure"] * FPS) / FPS
         yaz(f"Animasyon {i + 1}/{len(sarkilar)}: {q['ad']} ({sure:.0f} sn)")
         Klip(q, b["satirlar"], b["vurus"], sure, RENK[i % len(RENK)], bolum.get("nesneler"),
-             konuklar).yaz(yol, lambda p: yaz(f"  %{p * 100:.0f}"))
+             konuklar, varyant=varyant, konu=konu_etiketi).yaz(yol, lambda p: yaz(f"  %{p * 100:.0f}"))
         zaman.append((t if i else 0.0, q["ad"]))        # YouTube bölümleri 00:00 ile başlamalı ve 10 sn'den uzun olmalı
         ekle(yol, _wav(b["wav"]), sure)
     son_sahne = "gece" if bolum["sarkilar"][-1]["bolumler"][-1]["sahne"] == "gece" else "disko"

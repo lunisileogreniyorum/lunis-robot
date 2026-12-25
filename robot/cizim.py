@@ -147,6 +147,7 @@ class Poz:
     bak: tuple = (0.0, 0.0)
     kulak: float = 0.0       # kulak salınımı, derece
     el: str = ""             # elde tutulan nesne
+    el_renk: str = ""        # eldeki nesnenin rengi ("pembe fırça" -> pembe); boşsa nesnenin kendi rengi
     yon: float = 0.0         # yüzün döndüğü yan, -1..1
     tut: tuple = (None, None)  # ellerin gideceği yer (sol, sağ); karakterin kendi ölçüsünde, ayak ortası (0,0)
     esya: object = None      # ellerin tuttuğu şeyi çizen işlev; kollardan hemen önce çağrılır
@@ -463,19 +464,22 @@ def _kol(c, k, s, a, b, poz):
     if poz.el and s > 0:
         c.save()
         c.translate(x2, y2)
-        elde(c, poz.el, a + b)
+        elde(c, poz.el, a + b, poz.el_renk)
         c.restore()
     oval(c, x2, y2, 28, 28, isik(acik(renk, 0.3), koyu(renk, 0.05), x2 - 8, y2 - 10, 38))
 
 
-def elde(c, ad, aci):
+def elde(c, ad, aci, renk=""):
     if ad == "firca":
+        renk = renk or "#35b6ff"          # sözdeki renk (pembe/mavi/...) buraya taşınır; yoksa varsayılan mavi
         c.save()
         c.rotate(-6)
-        kutu(c, -118, -10, 170, 20, 10, dolgu("#35b6ff"))
+        kutu(c, -118, -10, 170, 20, 10, dolgu(renk))
+        for i in range(3):
+            c.drawLine((18 + i * 14), -8, (18 + i * 14), 8, cizgi(koyu(renk, 0.22), 5))
         kutu(c, -122, -30, 50, 24, 6, dolgu("#ffffff"))
         for i in range(4):
-            c.drawLine(-114 + i * 11.5, -28, -114 + i * 11.5, -12, cizgi("#bfe8ff", 3))
+            c.drawLine(-114 + i * 11.5, -28, -114 + i * 11.5, -12, cizgi(acik(renk, 0.35), 3))
         oval(c, -98, -34, 24, 9, dolgu("#7df0c8"))
         c.restore()
     else:
@@ -957,17 +961,24 @@ def _sepet(c, t):
     kutu(c, -108, -34, 216, 26, 13, dolgu("#b87436"))
 
 
-def _fircasi(c, t):
+def _fircasi(c, t, renk="#35b6ff"):
     c.save()
     c.rotate(-30 + 6 * math.sin(t * 9))
     c.scale(1.05, 1.05)
     c.translate(36, 6)
-    kutu(c, -118, -10, 180, 22, 11, dolgu("#35b6ff"))
+    kutu(c, -118, -10, 180, 22, 11, dolgu(renk))
+    for i in range(3):
+        c.drawLine((24 + i * 15), -8, (24 + i * 15), 9, cizgi(koyu(renk, 0.22), 6))
     kutu(c, -122, -34, 54, 28, 7, dolgu("#ffffff"))
     for i in range(4):
-        c.drawLine(-113 + i * 12, -31, -113 + i * 12, -12, cizgi("#bfe8ff", 4))
+        c.drawLine(-113 + i * 12, -31, -113 + i * 12, -12, cizgi(acik(renk, 0.35), 4))
     oval(c, -96, -38, 27, 11, dolgu("#7df0c8"))
     c.restore()
+
+
+# Sözdeki renk neyse fırça o renkte çizilir: "pembe fırça" -> disfircasi_pembe (mavi değil).
+RENK_HEX = {"renk_kirmizi": "#ff4757", "renk_mavi": "#35b6ff", "renk_sari": "#ffb52e", "renk_yesil": "#2fbf71",
+            "renk_turuncu": "#ff8a1f", "renk_mor": "#9457eb", "renk_pembe": "#ff6fa5", "renk_beyaz": "#dfe9f5"}
 
 
 def _macun(c, t):
@@ -1325,6 +1336,7 @@ NESNELER = {
     "bas_kopek": _bas("karamel"), "bas_koyun": _bas("bulut"), "bas_inek": _bas("minnos"), "bas_kurbaga": _bas("zipzip"),
     "renk_kirmizi": boya("#f5404e"), "renk_mavi": boya("#3d95f5"), "renk_sari": boya("#ffd22e"), "renk_yesil": boya("#3dbb5b"),
     "renk_turuncu": boya("#ff8a1f"), "renk_mor": boya("#9457eb"), "renk_pembe": boya("#ff7fb8"), "renk_beyaz": boya("#ffffff"),
+    **{f"disfircasi_{k[5:]}": (lambda renk: lambda c, t: _fircasi(c, t, renk))(v) for k, v in RENK_HEX.items()},
 }
 
 SAYI_RENK = ["#ff5d6c", "#ff9f1c", "#2fb36d", "#3d95f5", "#8b6bff", "#ff5da2", "#19b5c9", "#e0701c", "#5b7cff", "#d64fd0"]

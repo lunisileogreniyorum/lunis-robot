@@ -35,11 +35,13 @@ class An:
     """Oyunun o anki bilgileri. t: şarkı saati, y: oyun başlayalı geçen saniye, u: 0-1 ilerleme, vn: vuruş sayısı,
     v: vuruş şiddeti, bas: oynayan, es: arkadaşlar, n/ns: anlatılan nesneler, tek: bu oyun şarkıda kaçıncı kez geliyor."""
 
-    def __init__(self, c, t, y, sure, vn, v, agiz, acik, bas, es, sahne_adi, nesneler, tek):
+    def __init__(self, c, t, y, sure, vn, v, agiz, acik, bas, es, sahne_adi, nesneler, tek, renk="", varyant=0):
         self.c, self.t, self.y, self.sure, self.vn, self.v = c, t, y, sure, vn, v
         self.u = min(1.0, y / max(0.1, sure))
         self.agiz, self.acik, self.bas, self.es, self.sn = agiz, acik, bas, es, sahne_adi
         self.sh, self.ns, self.n, self.tek = sahne(sahne_adi), nesneler, nesneler[0] if nesneler else None, tek
+        self.renk = renk            # sözdeki renk (örn. "pembe fırça" -> #ff6fa5); fırça/havlu/macun ona göre çizilir
+        self.varyant = varyant      # bölümden gelen tohum: aynı oyun başka videoda başka türlü çizilir (ayna yön, renk, yer)
 
     def dost(self, i=0):
         return self.es[i % len(self.es)] if self.es else ("boncuk" if self.bas != "boncuk" else "tonton")
@@ -98,6 +100,11 @@ def kamera(a, x=960, y=540, z0=1.0, z1=1.06):
     x = max(G / 2 / z - PX, min(G + PX - G / 2 / z, G / 2 + (x - G / 2) * min(1, (z - 1) * 6)))
     y = max(Y / 2 / z - PY, min(Y + PY - Y / 2 / z, Y / 2 + (y - Y / 2) * min(1, (z - 1) * 6)))
     a.c.translate(-x, -y)
+
+
+def vsec(a, secenekler):
+    """Bölümün varyant tohumuna göre seçenek: aynı oyun her videoda aynen çizilmez, çekim/renk/yer değişir."""
+    return secenekler[a.varyant % len(secenekler)]
 
 
 def fon(a, ad=None, ton="#ffffff", o=60):

@@ -29,7 +29,10 @@ def _yeni_yaz(tum, konu=None, yapilan=()):
     cikan = [b for _, b in tum if b["kimlik"] in yapilan or not b.get("konu")]      # yayınlanmamış denemeler tekrar sayılmaz
     eski = [f"{b['baslik']}: {b['aciklama']}" for b in cikan]
     satir = {yalin(s) for b in cikan for q in b["sarkilar"] for x in q["bolumler"] for s in x["satirlar"]}
-    b = yeni_bolum(eski, satir, *((konu["konu"], konu.get("not", "")) if konu else ()))
+    from .yazar import _oyun_dizisi
+
+    diziler = [_oyun_dizisi(b) for b in cikan]      # yeni bölümün animasyonu eskilerle aynı olmasın (tekrarlı içerik cezası)
+    b = yeni_bolum(eski, satir, *((konu["konu"], konu.get("not", "")) if konu else ()), eski_oyunlar=diziler)
     no = 1 + max((int(y.name.split("-")[0]) for y, _ in tum if y.name.split("-")[0].isdigit()), default=0)
     b["kimlik"] = f"{no:02d}-{re.sub(r'^[0-9][0-9]-', '', b['kimlik'])}"      # model örnekteki sıra numarasını da taklit edebiliyor
     if konu:

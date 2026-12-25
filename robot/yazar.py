@@ -134,6 +134,8 @@ Görüntü:
 - "oyunlar" alanı: her "bolumler" öğesinde, "satirlar" ile aynı sayıda. Satır söylenirken ekranda canlandırılacak küçük sahnedir: "oyun" ya da "oyun:nesne" ya da "oyun:nesne+nesne" (ör. "ye:elma", "dusun:yildiz+ay"). Nesne listedeki adlardan ya da "nesneler" köklerindendir.
 - Oyun, satırda söylenen işin aynısını göstersin. Konunun asıl işi (ör. diş fırçalama, araca binme, hayvan besleme) adım adım ve en az 3 satırda canlandırılsın.
 - Animasyon kendini tekrar etmesin: bir şarkıda en az 9 farklı oyun olsun, aynı oyun arka arkaya gelmesin, "dans" şarkı başına en fazla 2 satır. Sözleri aynı olan nakaratın oyunları ikincide farklı olsun ya da başka nesneyle oynansın.
+- Her video görsel olarak öncekinden ayrı olsun: başka bölümün oyun dizisini aynen taşıma. Konunun asıl işine özel oyunları kullan; diş konusunda el-yıkama yakın planlarını (avuc, parmak, elustu, tirnak, sabunla), el yıkamada fırça/macun sahnelerini kullanma. Dişe özel: macunsik, aynabak, fircala, yuzsil.
+- Sözdeki renk ve eylem çizimde aynen görünür: "pembe fırça" yazarsan fırça pembe çizilir ("gor:disfircasi_pembe", "fircala:disfircasi_pembe" yaz); "havluyla sil / yüzünü sil" yazarsan havlu yüzde gezsin ("yuzsil"); "macunu sık / üstüne macun koy" yazarsan tüp fırçaya macun sıksın ("macunsik"). Söylediğin işi ekranda oynatmayan oyun seçme.
 - "ara" alanı: her şarkıda 3 oyun; sözsüz yerlerde oynanır, konuyla ilgili olsun.
 - Sözlerde sayı sayılan satırda ekranda büyük rakam çıkar, o satırın oyununu "dans" yaz.
 Oyunlar (yalnızca bunlar):
@@ -233,7 +235,17 @@ def _metin_sorunlari(b):
     return s
 
 
-def _sorunlar(b, eski_satirlar, hedef=None):
+def _oyun_dizisi(b):
+    """Bölümün oyunları sırayla (ara oyunlarla birlikte); dans hariç."""
+    dizi = []
+    for q in b.get("sarkilar") or []:
+        for x in q.get("bolumler") or []:
+            dizi += [o.split(":")[0] for o in x.get("oyunlar") or [] if o]
+        dizi += [o.split(":")[0] for o in q.get("ara") or [] if o]
+    return [s for s in dizi if s and s != "dans"]
+
+
+def _sorunlar(b, eski_satirlar, hedef=None, eski_oyunlar=()):
     """(mutlaka düzelmesi gerekenler, düzelse iyi olacaklar)"""
     try:
         b.pop("hedef", None)
@@ -257,6 +269,16 @@ def _sorunlar(b, eski_satirlar, hedef=None):
         tekrar = sum(x in eski_satirlar for x in yeni) / len(yeni)
         if tekrar > 0.15:
             return [f"satırların %{tekrar * 100:.0f}'i eski bölümlerle aynı, yeni sözler yaz"], s
+        # Animasyon tekrarı da denetlenir: sahne çiftlerinin çoğu eski bir bölümle aynıysa taslak baştan yazılır.
+        # (Aynı animasyonu farklı sesle koymak YouTube'da tekrarlı içerik sayılır, kanal ceza alır.)
+        yeni_dizi = _oyun_dizisi(b)
+        yeni_cift = set(zip(yeni_dizi, yeni_dizi[1:]))
+        for eski in eski_oyunlar:
+            eski_cift = set(zip(eski, eski[1:]))
+            if yeni_cift and eski_cift:
+                ortak = len(yeni_cift & eski_cift) / min(len(yeni_cift), len(eski_cift))
+                if ortak > 0.55:
+                    return [f"oyun dizisi eski bir bölüme çok benziyor (%{ortak * 100:.0f} aynı sahne çifti); konuya özel farklı oyunlar seç, aynı sahneleri arka arkaya aynı sırayla kullanma"], s
         return [], s
     except (KeyError, TypeError, AttributeError, ValueError, IndexError, ZeroDivisionError) as e:
         return [f"yapı bozuk: {e!r}"], []
@@ -266,7 +288,7 @@ def _tek(b):
     return b[0] if isinstance(b, list) and b else b
 
 
-def _gozden_gecir(anahtar, b, eski_satirlar, konu, hedef=None):
+def _gozden_gecir(anahtar, b, eski_satirlar, konu, hedef=None, eski_oyunlar=()):
     """İkinci okuma: dil, kafiye ve bilgi hataları düzeltilir. Sonuç kurallara uymazsa ilk metin kalır."""
     try:
         y = _tek(_sor(anahtar, f"""Türkçe çocuk şarkısı editörüsün. Aşağıdaki bölüm JSON'unu gözden geçir ve düzeltilmiş hâlini aynı yapıda, yalnızca JSON olarak döndür.
@@ -280,8 +302,8 @@ def _gozden_gecir(anahtar, b, eski_satirlar, konu, hedef=None):
 - "oyunlar" ve "ara" ekranda canlandırılan sahnelerdir, sayıları ve yerleri aynı kalsın. Yalnızca satırı değiştirdiysen ve oyun artık uymuyorsa yerine bölümde geçen başka bir oyunu yaz.
 
 {json.dumps(b, ensure_ascii=False)}"""))
-        kotu, kusur = _sorunlar(y, eski_satirlar, hedef)
-        if len(kusur) > len(_sorunlar(b, eski_satirlar, hedef)[1]):
+        kotu, kusur = _sorunlar(y, eski_satirlar, hedef, eski_oyunlar)
+        if len(kusur) > len(_sorunlar(b, eski_satirlar, hedef, eski_oyunlar)[1]):
             kotu += kusur
     except RuntimeError as e:
         kotu = [str(e)]
@@ -291,7 +313,7 @@ def _gozden_gecir(anahtar, b, eski_satirlar, konu, hedef=None):
     return y
 
 
-def yeni_bolum(eskiler, eski_satirlar, konu=None, not_=""):
+def yeni_bolum(eskiler, eski_satirlar, konu=None, not_="", eski_oyunlar=()):
     anahtar = os.environ.get("GEMINI_API_KEY", "").strip()
     if not anahtar:
         raise AnahtarHatasi("Bölümü yazabilmem için GEMINI_API_KEY gizli anahtarı gerekiyor (KURULUM.md, 4. adım).")
@@ -313,7 +335,7 @@ def yeni_bolum(eskiler, eski_satirlar, konu=None, not_=""):
             raise
         if konu and isinstance(b, dict) and b.get("red"):
             raise KonuUygunDegil(str(b["red"])[:300])
-        kotu, kusur = _sorunlar(b, eski_satirlar, hedef)
+        kotu, kusur = _sorunlar(b, eski_satirlar, hedef, eski_oyunlar)
         son = kotu + kusur
         if not kotu and (aday is None or len(kusur) < len(kalan)):
             aday, kalan = b, kusur
@@ -325,6 +347,6 @@ def yeni_bolum(eskiler, eski_satirlar, konu=None, not_=""):
         raise RuntimeError(f"Gemini 6 denemede kurallara uyan bölüm yazamadı. Son sorun: {'; '.join(son[:3])}")
     if kalan:
         yaz(f"Küçük kusurla kabul edildi: {'; '.join(kalan[:4])}")
-    b = _gozden_gecir(anahtar, aday, eski_satirlar, konu, hedef)
+    b = _gozden_gecir(anahtar, aday, eski_satirlar, konu, hedef, eski_oyunlar)
     b["kimlik"] = re.sub(r"[^a-z0-9-]+", "-", kucuk(str(b["kimlik"])).translate(str.maketrans("ığüşöç", "igusoc"))).strip("-")[:50] or "bolum"
     return b

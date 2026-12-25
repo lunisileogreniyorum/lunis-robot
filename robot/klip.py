@@ -7,10 +7,10 @@ import subprocess
 import skia
 
 from . import oyunlar
-from .cizim import Poz, cizilir, dolgu, isik, karakter_ciz, nesne, oval, yazi, yazi_gen, kutu, koyu, NESNELER, SAYI_RENK
+from .cizim import RENK_HEX, Poz, cizilir, dolgu, isik, karakter_ciz, nesne, oval, yazi, yazi_gen, kutu, koyu, NESNELER, SAYI_RENK
 from .ortam import FFMPEG
 from .sahneler import G, Y, ZEMIN, sahne
-from .sozler import hece_agzi, hecele, kelime_hareketi, kelime_nesnesi, sayi_oku
+from .sozler import hece_agzi, hecele, kelime_hareketi, kelime_nesnesi, renkli_firca, satir_firca_rengi, sayi_oku
 
 FPS = 25
 SAYI_AD = ["", "BİR", "İKİ", "ÜÇ", "DÖRT", "BEŞ", "ALTI", "YEDİ", "SEKİZ", "DOKUZ", "ON"]
@@ -195,7 +195,8 @@ SAHNEDE_VAR = {"gece": ("ay", "yildiz"), "cayir": ("gunes", "bulut"), "bahce": (
 
 
 class Klip:
-    def __init__(self, sarki, satirlar, vuruslar, sure, renk, nesneler=None, konuklar=()):
+    def __init__(self, sarki, satirlar, vuruslar, sure, renk, nesneler=None, konuklar=(), varyant=0, konu=""):
+        self.varyant, self.konu = varyant, konu      # varyant: bölümden bölüme değişen çekim tohum; Luniş/ses aynı, animasyon başka
         self.ek = nesneler or {}
         self.konuklar = list(konuklar)
         self.q, self.s, self.v, self.sure, self.renk = sarki, satirlar, vuruslar, sure, renk
@@ -226,7 +227,7 @@ class Klip:
         """Zaman çizelgesi: hangi saniyede hangi oyun. Boş kalan yerlerde karakterler sahnede dans eder."""
         sayilan = {i for i, s in enumerate(self.s) if any(q["satir"] is s for q in self.sayim)}
         bas, es = self.oyuncular[0].ad, [o.ad for o in self.oyuncular[1:]]
-        p = oyunlar.plan(self.s, self.q["bolumler"], self._nesne_bul, self.konuklar, sayilan, bas, es)
+        p = oyunlar.plan(self.s, self.q["bolumler"], self._nesne_bul, self.konuklar, sayilan, bas, es, self.konu, self.varyant)
         cizelge = []
         for i, (s, o) in enumerate(zip(self.s, p)):
             if o:
@@ -236,6 +237,10 @@ class Klip:
         # Sözsüz yerler: bölümün "ara" oyunları, yoksa hep birlikte halka, yürüyüş...
         ara = [oyunlar.coz(x, self._nesne_bul) for x in self.q.get("ara") or []]
         ara = [x for x in ara if x[0]] or [(x, self.konuklar[:1] if x == "sevin" else []) for x in oyunlar.ARA]
+        tip = oyunlar.konu_tipi(self.konu)          # sözsüz aralar da konuya özel olsun: diş videosunda el-yıkama yakın planı yok
+        ara = [(oyunlar.DIS_YEDEK[i % len(oyunlar.DIS_YEDEK)] if tip == "dis" and ad in oyunlar.EL_SAHNELERI else
+                oyunlar.EL_YEDEK[i % len(oyunlar.EL_YEDEK)] if tip == "el" and ad in oyunlar.DIS_SAHNELERI else ad, ns)
+               for i, (ad, ns) in enumerate(ara)]
         n, hep, vurus = 0, [bas, *es], 60 / self.q["bpm"]
         for a, b in araliklar:
             a, b = a + 0.7 if a else min(2.6, max(0.0, self.s[0]["bas"] - 0.4)), b - 0.2 if b < self.sure else b
@@ -251,7 +256,7 @@ class Klip:
                     k = n // len(ara) % len(hep)
                     x = a + (b - a) * j / adet
                     cizelge.append((x, a + (b - a) * (j + 1) / adet,
-                                    dict(bolum=max(0, bisect.bisect_right(self.bolum, x) - 1), ad=ad, ns=ns, bas=hep[k], es=hep[:k] + hep[k + 1:], tek=n // len(ara))))
+                                    dict(bolum=max(0, bisect.bisect_right(self.bolum, x) - 1), ad=ad, ns=ns, bas=hep[k], es=hep[:k] + hep[k + 1:], tek=n // len(ara), renk="", varyant=self.varyant)))
                 n += 1
         return sorted(cizelge, key=lambda x: x[0])
 
@@ -289,6 +294,10 @@ class Klip:
                 if sayim and sayim[-1]["geri"] and sayim[-1]["n"] == 1 and kelime_hareketi(k) == "ufle":
                     sayim.append(dict(sayim[-1], n=0, bas=a, son=s["son"] + 0.8, satir=s))      # hepsi söndü
                 ad = kelime_nesnesi(k, self.ek)
+                if ad == "disfircasi":                       # "pembe fırça" deniyorsa beliren fırça da pembe olur
+                    rn = satir_firca_rengi(kel[: j + 1])
+                    if rn:
+                        ad = renkli_firca(rn)
                 sn = self.q["bolumler"][s["bolum"]]["sahne"]
                 if not ad or (say and ad == say) or ad in SAHNEDE_VAR.get(sn, ()):
                     continue
@@ -399,6 +408,12 @@ class Klip:
                 a, k = "kapali", 0.0
             # arkadaşlar hareketi yarım vuruş arkadan taklit eder
             self.pozlar[o.i] = o.guncelle(t, vn - 0.06 * o.i, har if (o.i == 0 or nakarat or ht > 0.25) else None, ht, a, k, gece)
+        if st:                                            # dans anında elde fırça: rengi sözden ("pembe fırça" -> pembe)
+            rn = satir_firca_rengi([w[0] for w in st[1]["k"]])
+            if rn:
+                for pz in self.pozlar.values():
+                    if pz.el == "firca":
+                        pz.el_renk = RENK_HEX.get(rn, "")
         gec = t - self.bolum[b]
         if b and gec < 0.6 and not self.oyun_bul(self.bolum[b] - 0.05) and self.q["bolumler"][b]["sahne"] != self.q["bolumler"][b - 1]["sahne"]:
             cizdir(b - 1)

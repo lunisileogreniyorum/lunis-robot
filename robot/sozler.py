@@ -36,7 +36,7 @@ NESNE_KOK = [
 HAREKET_KOK = [
     ("ufle", "üfle nefes"), ("burun", "burnu"),
     ("fircala", "fırça"), ("zipla", "zıp hop"), ("kaldir", "kaldır yukarı uzan havaya"), ("sallan", "sağa sola salla"),
-    ("alkis", "çırp alkış şap"), ("uyu", "uyu uyku yastı ninni rüya =gözünü"), ("yika", "yıka çalkala ovala durula sabunla"), ("don", "=dön döne döner dönü döndü"),
+    ("alkis", "çırp alkış şap"), ("uyu", "uyu uyku yastı ninni rüya =gözünü"), ("yika", "yıka çalkala ovala durula sabunla sil"), ("don", "=dön döne döner dönü döndü"),
     ("kos", "koş yürü"), ("uc", "uçu uçar uçal"), ("saril", "sarıl kucak paylaş"), ("elsalla", "günaydın merhaba hoşça selam görüş"),
     ("mutlu", "gül mutlu neşe"),
 ]
@@ -133,6 +133,28 @@ def nesne_adi(bolum, ad):
 
 def kelime_hareketi(kelime):
     return _bul(kelime, HAREKET_KOK)
+
+
+def satir_firca_rengi(kelimeler_):
+    """Satırdaki fırçanın rengi: "pembe fırçayı" -> "renk_pembe", yoksa None.
+
+    Renk sözü, fırça sözünden en çok 2 kelime önce geçerse fırçaya aittir sayılır.
+    """
+    son = None
+    for i, k in enumerate(kelimeler_):
+        n = kelime_nesnesi(k)
+        if n and n.startswith("renk_"):
+            son = (i, n)
+        elif n == "disfircasi" and son and i - son[0] <= 2:
+            return son[1]
+    return None
+
+
+def renkli_firca(renk_nesne):
+    """"renk_pembe" -> "disfircasi_pembe"; renk yoksa/eslenmiyorsa düz "disfircasi"."""
+    if renk_nesne and renk_nesne.startswith("renk_"):
+        return "disfircasi_" + renk_nesne[5:]
+    return "disfircasi"
 
 
 def ace_sozu(sarki):

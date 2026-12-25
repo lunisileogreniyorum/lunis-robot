@@ -7,9 +7,9 @@ import skia
 
 from . import oyun_gunluk, oyun_temizlik  # noqa: F401  (oyunları kaydeder)
 from .canlandir import OYUNLAR, An, yumusak
-from .cizim import cizgi
+from .cizim import RENK_HEX, cizgi
 from .sahneler import G, Y
-from .sozler import KARAKTER_ADI, _duz, kelime_hareketi, kelimeler, yalin
+from .sozler import KARAKTER_ADI, _duz, kelime_hareketi, kelimeler, renkli_firca, satir_firca_rengi, yalin
 
 ARAC = ("araba", "otobus", "tren", "ucak", "gemi", "🚀", "🚁", "🚂", "🚒", "🚓", "🚑", "🚲", "🛵", "🚜", "🚚", "⛵", "🚢", "🚤", "🎈", "🛸", "🛶")
 
@@ -17,6 +17,7 @@ HAYVAN = set("🐰🐇🐱🐈🐶🐕🐮🐄🐂🐑🐏🐐🐴🐎🐘🦒�
 
 # Üstteki önce denenir. "=" tam kelime demektir; ötekiler kelimenin başıyla eşleşir. "_" art arda gelen kelimeleri bağlar.
 KOK = [(ad, kok.split()) for ad, kok in (
+    ("yuzsil", "sil"), ("macunsik", "macun"), ("aynabak", "ayna"), ("calkala", "çalkala"),
     ("fircala", "çalkala_ağz ağzını_çalkala"), ("musluk", "musluğ musluk"), ("durula", "durula çalkala"), ("islat", "şırıl ıslat"), ("kurula", "kurula havlu"), ("tirnak", "tırna"), ("parmak", "=aralarını =aralarına parmakların_ara"),
     ("elustu", "=üstünü"), ("avuc", "avuçla ovala ovuştur"), ("kopukler", "baloncu köpükler"), ("saat", "saniye"), ("fircala", "fırça dişle dişi =diş"), ("yikan", "banyo duş küvet şampuan"),
     ("trafik", "trafik ışıklarda =yaya kırmızıda yeşilde kırmızı_yan sarı_yan yeşil_yan kırmızı_dur yeşil_geç"), ("besle", "besle yemle"), ("binek", "sırtın"), ("kovala", "kovala"), ("hasta", "ağrı hasta öksür hapşı"), ("mikrop", "mikro"), ("sabunla", "sabun yıka"), ("kirli", "kirli kirlen çamur"),
@@ -63,9 +64,30 @@ def sozden(metin, nesneler, konu_nesneleri=()):
     return "goster" if nesneler else None
 
 
-def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es):
-    """Her satır için dict(ad, ns, bas, es, tek) ya da None (sahnede dans). nesne_bul(yazı, soz): nesne adı ya da None."""
-    out, sira, gelis, bos, onceki = [], {}, {}, 0, None
+EL_SAHNELERI = {"avuc", "parmak", "elustu", "tirnak", "sabunla", "islat"}       # el-yıkamaya özel yakın planlar
+DIS_SAHNELERI = {"fircala", "macunsik", "aynabak"}                                # diş fırçalamaya özel sahneler
+DIS_YEDEK = ("aynabak", "macunsik", "fircala")
+EL_YEDEK = ("avuc", "sabunla", "durula")
+
+
+def konu_tipi(konu):
+    """"dis" (diş fırçalama), "el" (el yıkama) ya da None. Konu başlığı+kimlik üstünden kestirilir."""
+    k = _duz(str(konu or ""))
+    if "el yıkama" in k or "el yikama" in k:
+        return "el"
+    if any(w in k for w in ("diş", "dis", "fırça", "firca", "macun")):
+        return "dis"
+    return None
+
+
+def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="", varyant=0):
+    """Her satır için dict(ad, ns, bas, es, tek, renk, varyant) ya da None (sahnede dans). nesne_bul(yazı, soz): nesne adı ya da None.
+
+    Söz-çizim uyumu burada zorlanır: satırdaki renk (pembe fırça) fırçaya, eylem (havluyla sil, macun sık)
+    ilgili sahneye taşınır; konu dişse el-yıkama sahneleri dişe özel sahnelere çevrilir. Varyant tohumu
+    (bölüme özgü) aynı oyunun başka videoda başka türlü çizilmesini sağlar."""
+    tip = konu_tipi(konu)
+    out, sira, gelis, bos, onceki, yedek = [], {}, {}, 0, None, 0
     hep = [bas, *es]
     for i, s in enumerate(satirlar):
         b = s["bolum"]
@@ -94,6 +116,27 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es):
                 b_ = GECE_BOS if bolumler[b]["sahne"] == "gece" else BOS
                 ad = b_[bos % len(b_)] or "dans"
                 bos += 1
+        # --- Söz-çizim uyumu: yazılı oyun sözün dediğini tutmuyorsa söz kazanır.
+        # "Havluyla sil sen yüzünü" -> yüz silme sahnesi; "nohut kadar macun sıkalım" -> macun sıkma;
+        # "pembe fırça" -> fırça pembe çizilir. Konu dişse el-yıkama sahneleri dişe özel sahnelere döner;
+        # böylece bir videonun animasyonu öbür videonun aynısı olmaz.
+        kel_duz = [_duz(w) for w in kelimeler(metin)]
+        if any(w.startswith("sil") for w in kel_duz) and (any(w.startswith(("havlu", "yüz")) for w in kel_duz) or ad == "kurula"):
+            ad = "yuzsil"
+        if any(w.startswith("macun") for w in kel_duz) and any(w.startswith(("sık", "koy", "sür")) for w in kel_duz):
+            ad = "macunsik"
+        if any(w.startswith("çalkala") for w in kel_duz) and any(w.startswith(("ağz", "su")) for w in kel_duz):
+            ad = "calkala"                                  # ağız çalkalama, el durulama değildir
+        if tip == "dis" and ad in EL_SAHNELERI and not any(w.startswith(("elin", "eller", "sabun", "avuç", "parmak", "tırnak")) for w in kel_duz):
+            ad = DIS_YEDEK[yedek % len(DIS_YEDEK)]
+            yedek += 1
+        if tip == "el" and ad in DIS_SAHNELERI:
+            ad = EL_YEDEK[yedek % len(EL_YEDEK)]
+            yedek += 1
+        renk_nesne = satir_firca_rengi(kelimeler(metin))
+        if not renk_nesne and any(w.startswith(("havlu", "fırça")) for w in kel_duz):
+            renk_nesne = next((n for n in soz_ns if n.startswith("renk_")), None)
+        renk = RENK_HEX.get(renk_nesne, "") if renk_nesne else ""
         if ad == "dans":
             out.append(None)
             onceki = "dans"
@@ -102,6 +145,9 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es):
             ns = soz_ns or (list(konu_nesneleri) if ad in NESNESIZ_OLMAZ | {"dusun", "oku"} else [])
         if ad == "bin":
             ns = [n for n in ns if n in ARAC] or ["araba"]
+        if renk_nesne:                                          # sözdeki renk fırçaya işlenir, boya lekesi ayrıca çıkmaz
+            ns = [renkli_firca(renk_nesne) if n == "disfircasi" else n for n in ns]
+            ns = [n for n in ns if not n.startswith("renk_")]
         n = gelis[ad] = gelis.get(ad, 0) + 1
         kel = [k.strip(".,!?;:'’") for k in metin.split()]
         adli = [k for k in hep if any(w == KARAKTER_ADI[k] or w.startswith((KARAKTER_ADI[k] + "'", KARAKTER_ADI[k] + "’")) for w in kel)]
@@ -111,7 +157,7 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es):
         else:
             oy = adli[0] if adli else hep[(n - 1) % len(hep)]
             dost = [k for k in hep if k != oy]
-        out.append(dict(ad=ad, ns=ns, bas=oy, es=dost, tek=n - 1))
+        out.append(dict(ad=ad, ns=ns, bas=oy, es=dost, tek=n - 1, renk=renk, varyant=varyant))
         onceki = ad
     return out
 
@@ -140,5 +186,5 @@ def ciz(o, c, t, y, sure, vn, v, agiz, acik, sahne_adi):
     c.translate(G / 2, Y / 2)
     c.scale(q, q)
     c.translate(-G / 2, -Y / 2)
-    OYUNLAR[o["ad"]][0](An(c, t, y, sure, vn, v, agiz, acik, o["bas"], o["es"], sahne_adi, o["ns"], o["tek"]))
+    OYUNLAR[o["ad"]][0](An(c, t, y, sure, vn, v, agiz, acik, o["bas"], o["es"], sahne_adi, o["ns"], o["tek"], o.get("renk", ""), o.get("varyant", 0)))
     c.restore()
