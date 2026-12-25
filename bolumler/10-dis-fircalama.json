@@ -28,7 +28,7 @@
       "ad": "Elma Yedi Luniş",
       "bpm": 120,
       "ton": "C major",
-      "sure": 76,
+      "sure": 84,
       "tarz": "Turkish children's song, energetic playful march, xylophone, claps, light drums, clear vocals, simple catchy melody",
       "bas": "lunis",
       "ekip": [
@@ -41,6 +41,18 @@
         "kovala"
       ],
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "banyo",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün diş fırçalama!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "banyo",
@@ -111,7 +123,7 @@
       "ad": "Fırçala Fırçala Dişini",
       "bpm": 120,
       "ton": "G major",
-      "sure": 76,
+      "sure": 88,
       "tarz": "Turkish children's song, upbeat cheerful dance tune, acoustic guitar, shaker, brass, clear vocals, simple catchy melody",
       "bas": "lunis",
       "ekip": [
@@ -187,13 +199,27 @@
             "durula",
             "halka"
           ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "banyo",
+          "satirlar": [
+            "Hoşça kal tatlı arkadaşım!",
+            "Seni kocaman seviyorum!",
+            "Yeni videoda görüşmek üzere!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
+          ]
         }
       ]
     }
   ],
   "hedef": [
     119,
-    169
+    172
   ],
   "konu": "diş fırçalama 2/3 dk lık bol animasyonlu eğitici video"
 }

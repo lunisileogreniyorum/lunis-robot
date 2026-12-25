@@ -21,7 +21,7 @@
       "ad": "Çiftlikte Sabah",
       "bpm": 116,
       "ton": "G major",
-      "sure": 82,
+      "sure": 87,
       "tarz": "Turkish children's song, cheerful country nursery rhyme, banjo, fiddle, acoustic guitar, light drums, simple catchy melody",
       "bas": "lunis",
       "ekip": [
@@ -30,6 +30,18 @@
         "vakvak"
       ],
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "ciftlik",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün çiftlikte kim uyuyor!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "ciftlik",
@@ -188,7 +200,7 @@
       "ad": "Bulut Uyandı",
       "bpm": 112,
       "ton": "D major",
-      "sure": 84,
+      "sure": 94,
       "tarz": "Turkish children's song, upbeat stretching and dancing song, funky bass, ukulele, brass, hand claps, happy, simple catchy melody",
       "bas": "bulut",
       "ekip": [
@@ -236,6 +248,20 @@
             "Ellerini çırp, haydi",
             "Dön bir kere, sonra otur",
             "Güzel bir gün başladı şimdi"
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "disko",
+          "satirlar": [
+            "Görüşmek üzere canım arkadaşım!",
+            "Seni çok çok seviyorum!",
+            "Bir sonraki videoda görüşelim!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
           ]
         }
       ]

@@ -30,7 +30,7 @@
       "ad": "Dağınık Yatak",
       "bpm": 120,
       "ton": "C major",
-      "sure": 76,
+      "sure": 84,
       "tarz": "Turkish children's song, energetic morning march, playful acoustic guitar, glockenspiel, upbeat drums, clear vocals",
       "bas": "lunis",
       "ekip": [
@@ -43,6 +43,18 @@
         "halka"
       ],
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "oda",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün yatak toplama!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "oda",
@@ -113,7 +125,7 @@
       "ad": "Mis Gibi Yatağım",
       "bpm": 120,
       "ton": "G major",
-      "sure": 76,
+      "sure": 88,
       "tarz": "Turkish children's song, happy pop synth, ukulele, clapping rhythm, bright cheerful vocals",
       "bas": "lunis",
       "ekip": [
@@ -189,13 +201,27 @@
             "dans",
             "selam"
           ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "oda",
+          "satirlar": [
+            "Görüşmek üzere canım arkadaşım!",
+            "Seni çok çok seviyorum!",
+            "Bir sonraki videoda görüşelim!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
+          ]
         }
       ]
     }
   ],
   "hedef": [
     119,
-    169
+    172
   ],
   "konu": "yatağını toplamayla ilgili eğitici 2/3 dk lık bol animasyonlu video"
 }

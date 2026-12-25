@@ -18,7 +18,7 @@ import sys
 
 from . import konu
 from .ortam import CALISMA, KOK, ayarlar, durum, durum_yaz, yaz
-from .sozler import denetle, oku, sure_hedefi, yalin
+from .sozler import denetle, giris_veda_ekle, oku, sure_hedefi, yalin
 
 BOLUM = KOK / "bolumler"
 
@@ -65,6 +65,8 @@ def bolum_hazirla():
                       ((i.get("no") and b.get("konu_no") == i["no"]) or _ayni(b["konu"], i["konu"]))), None)
         else:
             y = next((y for y, b in tum if b["kimlik"] not in yapilan and not b.get("konu")), None)
+            if y is None and konu.siradaki_konu():
+                i = konu._konu_isinden(konu.siradaki_konu())   # hazır bölüm bitti: sıradaki planlı konu
         try:
             y = y or _yeni_yaz(tum, i if i["tur"] == "konu" else None, yapilan)
         except KonuUygunDegil as e:
@@ -85,6 +87,8 @@ def uret(yol=None):
     if not y:
         return None
     b = oku(y)
+    if giris_veda_ekle(b):     # eski bölüm dosyalarına da sesli giriş/vedayı ekle (dosya güncellenir)
+        Path(y).write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     s = denetle(b)
     if s:
         sys.exit("Bölüm dosyasında sorun var:\n- " + "\n- ".join(s))
@@ -123,6 +127,7 @@ def yukle():
         d.get("deneme", {}).pop(str(bilgi["konu_no"]), None)
     d["yuklenen"].append(kayit)
     durum_yaz(d)
+    konu.konuyu_tamamla(konu.is_oku().get("konu_id"))
     yaz(f"Yüklendi: {adres} ({ayar['gizlilik']})")
     h = youtube.kapak_koy(vid, bilgi["kapak"], tok)
     not_ = f"Kapak konamadı: {h}. Kanalı youtube.com/verify adresinde telefonla doğrulayın." if h else ""

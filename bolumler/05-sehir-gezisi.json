@@ -21,7 +21,7 @@
       "ad": "Otobüs Geldi",
       "bpm": 122,
       "ton": "C major",
-      "sure": 80,
+      "sure": 83,
       "tarz": "Turkish children's song, cheerful travel sing-along, ukulele, trumpet, claps, bouncy bass, light drums, simple catchy melody",
       "bas": "lunis",
       "ekip": [
@@ -29,6 +29,18 @@
         "boncuk"
       ],
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "sehir",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün şehir gezisi!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "sehir",
@@ -184,7 +196,7 @@
       "ad": "Hoşça Kal Şehir",
       "bpm": 92,
       "ton": "F major",
-      "sure": 102,
+      "sure": 112,
       "tarz": "Turkish children's song, warm gentle evening song, soft acoustic guitar, music box, light percussion, cozy, simple catchy melody",
       "bas": "karamel",
       "ekip": [
@@ -231,6 +243,20 @@
             "El ele gezdik biz",
             "Hoşça kal şehir, hoşça kal",
             "Yarın yine geliriz"
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "cayir",
+          "satirlar": [
+            "Şimdilik hoşça kal arkadaşım!",
+            "Kalbim seninle her zaman!",
+            "Bir sonraki macerada görüşürüz!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
           ]
         }
       ]

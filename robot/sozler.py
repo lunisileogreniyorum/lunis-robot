@@ -1,5 +1,7 @@
 """Şarkı sözleri: okuma, doğrulama, heceleme ve söz -> görsel/hareket eşlemesi."""
+import hashlib
 import json
+import math
 import re
 import unicodedata
 from pathlib import Path
@@ -17,6 +19,9 @@ NESNE_KOK = [
     ("gemi", "gemi"), ("balik", "balı"), ("kus", "=kuş =kuşlar =kuşu =kuşum"), ("kelebek", "kelebe"), ("ari", "=arı =arılar =arıcık"),
     ("sepet", "sepet"), ("disfircasi", "fırça"), ("macun", "macun"), ("kopuk", "köpü baloncu"), ("sabun", "sabun"), ("havlu", "havlu"), ("mikrop", "mikro"), ("camur", "çamur"),
     ("damla", "=su =suyla =suyu =sular damla"), ("kitap", "kitap kitab"), ("pasta", "pasta"), ("yastik", "yastı"), ("yatak", "yatak"), ("yorgan", "yorgan"), ("carsaf", "çarşa"),
+    ("corap", "çorap çorab"), ("ayakkabi", "ayakkab"), ("priz", "priz"), ("stetoskop", "stetoskop"), ("fener", "fener"), ("daire", "daire"),
+    ("kare", "=kare =kareyi =karede =kareden kareler"), ("ucgen", "üçgen"), ("dikdortgen", "dikdörtgen"), ("geridonusum", "dönüşüm"),
+    ("lazimlik", "lazımlık lazımlığ"), ("mendil", "mendil"), ("tabak", "tabak tabağ"), ("bardak", "bardak bardağ"), ("dondurma", "dondurma"), ("suluk", "sulama suluk suluğ"),
     ("gokkusagi", "gökkuşa"), ("kardanadam", "kardan"), ("kar", "=kar =karlar kartopu"), ("semsiye", "şemsiye yağmur"),
     ("agac", "ağa"), ("ev", "=ev =evim =evimiz =evde =eve"), ("sut", "=süt =sütü =sütüm =sütler"), ("davul", "davul"),
     ("nota", "şarkı müzi melodi"), ("el", "=el =elini =elleri =ellerini =ellerimi =elim =elinde alkış avuc avuç"),
@@ -168,15 +173,88 @@ def renkli_firca(renk_nesne):
 
 
 def ace_sozu(sarki):
-    """ACE-Step'in beklediği köşeli parantezli söz biçimi."""
+    """ACE-Step'in beklediği köşeli parantezli söz biçimi. "giris" bölümü [Intro], "veda" bölümü [Outro] olur."""
     ad = {"kita": "Verse", "nakarat": "Chorus", "kopru": "Bridge"}
-    n, parca = 0, ["[Intro]"]
+    n, parca, girisli, vedali = 0, [], False, False
     for b in sarki["bolumler"]:
         n += b["tur"] == "kita"
-        etiket = f"[Verse {n}]" if b["tur"] == "kita" else f"[{ad[b['tur']]}]"
+        girisli |= b["tur"] == "giris"
+        vedali |= b["tur"] == "veda"
+        etiket = "[Intro]" if b["tur"] == "giris" else "[Outro]" if b["tur"] == "veda" else f"[Verse {n}]" if b["tur"] == "kita" else f"[{ad[b['tur']]}]"
         parca.append(etiket + "\n" + "\n".join(b["satirlar"]))
-    parca.append("[Outro]")
+    if not girisli:
+        parca.insert(0, "[Intro]")
+    if not vedali:
+        parca.append("[Outro]")
     return "\n\n".join(parca)
+
+
+GIRIS_SATIR = "Luniş ile Öğreniyorum!"     # videonun başında kanal adını söyleyen anons satırı
+VEDA_SATIRLARI = [                         # videonun sonundaki veda: sevgi + bir sonraki videoya çağırma
+    ["Görüşmek üzere canım arkadaşım!", "Seni çok çok seviyorum!", "Bir sonraki videoda görüşelim!"],
+    ["Hoşça kal tatlı arkadaşım!", "Seni kocaman seviyorum!", "Yeni videoda görüşmek üzere!"],
+    ["Şimdilik hoşça kal arkadaşım!", "Kalbim seninle her zaman!", "Bir sonraki macerada görüşürüz!"],
+]
+
+
+def _hece_say(satir):
+    return sum(len(hecele(k)) for k in kelimeler(satir))
+
+
+def _konu_satiri(bolum):
+    """Girişin ikinci satırı: konuyu söyleyen kısa cümle ("Bugün diş fırçalama!")."""
+    adaylar = [sure_hedefi(bolum.get("konu") or "")[1]]
+    baslik = kucuk((bolum.get("baslik") or "").split(":")[0].strip())
+    baslik = re.sub(r"^\S+['’](nın|nin|nun|nün|ın|in|un|ün)\s*", "", baslik)
+    baslik = re.sub(r"^luniş\s+(ile|ve)\s+", "", baslik)
+    baslik = re.sub(r"\s+şarkısı$", "", baslik).strip()
+    adaylar.append(baslik)
+    if bolum.get("sarkilar"):
+        adaylar.append(bolum["sarkilar"][0].get("ad") or "")
+    for x in adaylar:
+        x = re.sub(r"\s+", " ", kucuk(x or "")).strip(" .!?,")
+        x = re.sub(r"^luniş\s+(ile|ve)\s+", "", x)
+        if not x or "luniş" in x or any(c.isdigit() for c in x) or x.startswith("bir ") or len(x) > 34 or len(x.split()) > 5:
+            continue
+        satir = f"Bugün {x}!"
+        if 3 <= _hece_say(satir) <= 12:
+            return satir
+    return "Bugün çok eğleneceğiz!"
+
+
+def giris_veda_ekle(bolum):
+    """Videoya sesli açılış ve kapanış anonsunu ekler: ilk şarkının başına kanal adı + konuyu söyleyen
+    "giris" bölümü, son şarkının sonuna bir sonraki videoya çağıran "veda" bölümü. Varsa eskisi yenilenir.
+    Eklenen satırlar süreye ve hedefe işlenir (sure_hedefi hesabındaki açılış/kapanış payı aynı kalır).
+    Bölüm değiştiyse True döner."""
+    once = json.dumps(bolum, ensure_ascii=False, sort_keys=True)
+    sarki = bolum.get("sarkilar") or []
+    if not sarki:
+        return False
+    for q in sarki:
+        q["bolumler"] = [x for x in q.get("bolumler") or [] if x.get("tur") not in ("giris", "veda")]
+    if not sarki[0]["bolumler"] or not sarki[-1]["bolumler"]:
+        return False
+    sec = int(hashlib.md5(str(bolum.get("kimlik", "")).encode()).hexdigest()[:8], 16)
+    giris = dict(tur="giris", sahne=sarki[0]["bolumler"][0].get("sahne") or "cayir",
+                 satirlar=[GIRIS_SATIR, _konu_satiri(bolum)], oyunlar=["", ""])
+    veda = dict(tur="veda", sahne=sarki[-1]["bolumler"][-1].get("sahne") or "cayir",
+                satirlar=list(VEDA_SATIRLARI[sec % len(VEDA_SATIRLARI)]), oyunlar=["", "", ""])
+    sarki[0]["bolumler"].insert(0, giris)
+    sarki[-1]["bolumler"].append(veda)
+    for q in (sarki[0], sarki[-1]):
+        try:
+            gerek = math.ceil(12 + sum(len(x["satirlar"]) for x in q["bolumler"]) * 480 / q["bpm"])
+        except (KeyError, TypeError, ZeroDivisionError):
+            continue
+        if q.get("sure", 0) < gerek:
+            q["sure"] = min(150, gerek)
+    hedef = bolum.get("hedef")
+    if hedef:
+        toplam = sum(q.get("sure", 0) for q in sarki)
+        if toplam > hedef[1]:
+            bolum["hedef"] = [hedef[0], toplam]
+    return json.dumps(bolum, ensure_ascii=False, sort_keys=True) != once
 
 
 _SAYI = "|".join(["bir buçuk", "iki buçuk", "üç buçuk", *list(SAYILAR)[:10]])
@@ -247,6 +325,14 @@ def denetle(bolum):
         s.append(f"şarkıların \"sure\" toplamı {hedef[0]}-{hedef[1]} saniye olmalı, şimdi {toplam}: şarkı ya da kıta {'ekle' if toplam < hedef[0] else 'çıkar'}")
     elif not hedef and toplam < 325:
         s.append("şarkıların toplam süresi en az 325 saniye olmalı (video 5 dakikayı geçsin): şarkı ya da kıta ekle")
+    if bolum.get("sarkilar"):
+        ilk, sonq = bolum["sarkilar"][0], bolum["sarkilar"][-1]
+        if not ilk.get("bolumler") or ilk["bolumler"][0].get("tur") != "giris":
+            s.append("ilk şarkının başında sesli giriş anonsu (giris) eksik")
+        elif yalin((ilk["bolumler"][0].get("satirlar") or [""])[0]) != yalin("Luniş ile Öğreniyorum"):
+            s.append(f"girişin ilk satırı kanal adını söylemeli: '{GIRIS_SATIR}'")
+        if not sonq.get("bolumler") or sonq["bolumler"][-1].get("tur") != "veda":
+            s.append("son şarkının sonunda veda sözleri (veda) eksik")
     for i, q in enumerate(bolum["sarkilar"], 1):
         ad = f"{i}. şarkı"
         for alan in ("ad", "bpm", "ton", "sure", "tarz", "bas", "ekip", "bolumler"):
@@ -266,9 +352,13 @@ def denetle(bolum):
         if q.get("say") and not cizilir(nesne_adi(bolum, q["say"])):
             s.append(f"{ad}: bilinmeyen sayma nesnesi {q['say']}")
         satirlar = 0
-        for b in q["bolumler"]:
-            if b.get("tur") not in ("kita", "nakarat", "kopru"):
+        for bi, b in enumerate(q["bolumler"]):
+            if b.get("tur") not in ("kita", "nakarat", "kopru", "giris", "veda"):
                 s.append(f"{ad}: bilinmeyen bölüm türü {b.get('tur')}")
+            if b.get("tur") == "giris" and (i > 1 or bi > 0):
+                s.append(f"{ad}: giriş yalnızca ilk şarkının en başında olur")
+            if b.get("tur") == "veda" and not (i == len(bolum["sarkilar"]) and bi == len(q["bolumler"]) - 1):
+                s.append(f"{ad}: veda yalnızca son şarkının en sonunda olur")
             if b.get("sahne") not in SAHNELER:
                 s.append(f"{ad}: bilinmeyen sahne {b.get('sahne')}")
             oy = b.get("oyunlar") or []

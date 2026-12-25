@@ -23,7 +23,7 @@
       "ad": "Bir Pasta İki Balon",
       "bpm": 108,
       "ton": "F major",
-      "sure": 84,
+      "sure": 92,
       "tarz": "Turkish children's song, happy counting sing-along, accordion, acoustic guitar, glockenspiel, claps, light drums, clear vocals, simple catchy melody",
       "bas": "lunis",
       "ekip": [
@@ -32,6 +32,18 @@
       ],
       "say": "mum",
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "oda",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün sayılar!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "oda",
@@ -189,7 +201,7 @@
       "ad": "Beş Mum",
       "bpm": 104,
       "ton": "C major",
-      "sure": 88,
+      "sure": 100,
       "tarz": "Turkish children's song, joyful birthday party song, ukulele, brass, glockenspiel, claps, light drums, warm, clear vocals, simple catchy melody",
       "bas": "boncuk",
       "ekip": [
@@ -237,6 +249,20 @@
             "Üfle üfle, söndü mumlar",
             "Beş, dört, üç, iki, bir",
             "İyi ki doğdun, alkışlar"
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "disko",
+          "satirlar": [
+            "Hoşça kal tatlı arkadaşım!",
+            "Seni kocaman seviyorum!",
+            "Yeni videoda görüşmek üzere!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
           ]
         }
       ]

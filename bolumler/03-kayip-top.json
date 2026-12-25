@@ -21,7 +21,7 @@
       "ad": "Topum Nerede",
       "bpm": 118,
       "ton": "D major",
-      "sure": 82,
+      "sure": 86,
       "tarz": "Turkish children's song, curious playful nursery rhyme, pizzicato strings, ukulele, clarinet, finger snaps, light drums, simple catchy melody",
       "bas": "zipzip",
       "ekip": [
@@ -29,6 +29,18 @@
         "karamel"
       ],
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "cayir",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün kayıp topu!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "cayir",
@@ -184,7 +196,7 @@
       "ad": "Buldum Buldum",
       "bpm": 112,
       "ton": "C major",
-      "sure": 84,
+      "sure": 94,
       "tarz": "Turkish children's song, joyful celebration, brass, ukulele, claps, light drums, happy group vocals, simple catchy melody",
       "bas": "zipzip",
       "ekip": [
@@ -231,6 +243,20 @@
             "Arkadaşlar sayesinde",
             "Buldum buldum, ne güzel",
             "Oynayalım hep birlikte"
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "disko",
+          "satirlar": [
+            "Hoşça kal tatlı arkadaşım!",
+            "Seni kocaman seviyorum!",
+            "Yeni videoda görüşmek üzere!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
           ]
         }
       ]

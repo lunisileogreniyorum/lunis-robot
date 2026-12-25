@@ -26,7 +26,7 @@
       "ad": "Aynadaki Lekeler",
       "bpm": 120,
       "ton": "C major",
-      "sure": 76,
+      "sure": 84,
       "tarz": "Turkish children's song, energetic pop play, xylophone, catchy synth, clear vocals, simple melody",
       "bas": "lunis",
       "ekip": [
@@ -39,6 +39,18 @@
         "dusun:macun"
       ],
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "banyo",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün diş fırçalama!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "banyo",
@@ -109,7 +121,7 @@
       "ad": "Fırçala ve Parlat",
       "bpm": 120,
       "ton": "G major",
-      "sure": 76,
+      "sure": 88,
       "tarz": "Turkish children's song, cheerful upbeat march, acoustic guitar, happy piano, clear vocals, simple melody",
       "bas": "lunis",
       "ekip": [
@@ -185,13 +197,27 @@
             "yuzsil",
             "dans"
           ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "banyo",
+          "satirlar": [
+            "Şimdilik hoşça kal arkadaşım!",
+            "Kalbim seninle her zaman!",
+            "Bir sonraki macerada görüşürüz!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
+          ]
         }
       ]
     }
   ],
   "hedef": [
     119,
-    169
+    172
   ],
   "konu": "diş fırçalama",
   "konu_no": 2

@@ -19,7 +19,7 @@
     "gizlilik": "public",
     "cocuklara_ozel": true,
     "yapay_zeka_bildirimi": true,
-    "kategori": "24"
+    "kategori": "27"
   },
   "sarki": {
     "lm": "acestep-5Hz-lm-0.6B-Q8_0.gguf",

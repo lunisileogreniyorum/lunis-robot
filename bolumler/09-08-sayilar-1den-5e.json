@@ -26,7 +26,7 @@
       "ad": "Piknik Sepeti",
       "bpm": 110,
       "ton": "C major",
-      "sure": 82,
+      "sure": 91,
       "tarz": "Turkish children's song, playful acoustic folk pop, ukulele, glockenspiel, upbeat clapping, bright accordion, clear vocals, simple catchy melody",
       "bas": "lunis",
       "ekip": [
@@ -34,6 +34,18 @@
         "karamel"
       ],
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "bahce",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün sayılar!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "bahce",
@@ -189,7 +201,7 @@
       "ad": "Beş Arkadaş Çayırda",
       "bpm": 100,
       "ton": "D major",
-      "sure": 89,
+      "sure": 104,
       "tarz": "Turkish children's song, joyful celebratory acoustic pop, acoustic guitar, soft tambourine, playful piano, smiling warm vocals, sing-along chorus",
       "bas": "lunis",
       "ekip": [
@@ -237,6 +249,20 @@
             "Çok mutlu kalbimiz",
             "Birden beşe öğrendik",
             "Birlikte eğlendik"
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "cayir",
+          "satirlar": [
+            "Hoşça kal tatlı arkadaşım!",
+            "Seni kocaman seviyorum!",
+            "Yeni videoda görüşmek üzere!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
           ]
         }
       ]

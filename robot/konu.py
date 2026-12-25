@@ -15,6 +15,7 @@ IS = CALISMA / "is.json"
 HATA = CALISMA / "hata.json"
 SAAT = ZoneInfo("Europe/Istanbul")
 AKIS = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "robot.yml"
+KONULAR = Path(__file__).resolve().parent.parent / "konular.json"   # 30 günlük planlı konu listesi (repo kökünde)
 AYLAR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 GUNLER = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
 YETKILI = ("OWNER", "MEMBER", "COLLABORATOR")
@@ -88,6 +89,38 @@ def _isle(k):
     return dict(k, tur="hazir" if hazir else "konu", gun=bugun())
 
 
+def konular():
+    """Repo kökündeki konular.json (30 günlük plan). Yoksa/bozuksa boş liste."""
+    try:
+        return json.loads(KONULAR.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+
+
+def siradaki_konu():
+    """konular.json'da durum="bekliyor" olan ilk kayıt."""
+    return next((k for k in konular() if k.get("durum") == "bekliyor"), None)
+
+
+def _konu_isinden(k):
+    """konular.json kaydı -> iş sözlüğü (Issue'den gelenle aynı biçim)."""
+    not_ = f"{k.get('kazanim', '')} | Şarkı 1: {k.get('sarki_1', '')} | Şarkı 2: {k.get('sarki_2', '')} | Ana obje: {k.get('ana_obje', '')}"
+    return _isle({"konu": k["baslik"], "not": not_, "konu_id": k.get("konu_id")})
+
+
+def konuyu_tamamla(konu_id):
+    """Video yüklenince konular.json'da o konuyu "tamamlandi" işaretler."""
+    if not konu_id:
+        return
+    ks, degisti = konular(), False
+    for k in ks:
+        if k.get("konu_id") == konu_id and k.get("durum") != "tamamlandi":
+            k["durum"] = "tamamlandi"
+            degisti = True
+    if degisti:
+        KONULAR.write_text(json.dumps(ks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def _saatler():
     """Sıraya bakılan saatler (Türkiye), robot.yml içindeki cron satırından okunur."""
     try:
@@ -148,6 +181,10 @@ def sec(elle=False):
     secilen = None if dolu or not sira else _isle(sira[0])
     if not sira and not dolu and (elle or a["konu_yoksa"] == "hazir"):
         secilen = dict(tur="hazir", gun=bugun())
+    if not secilen and not dolu:
+        k = siradaki_konu()                      # açık konu yoksa 30 günlük plandan sıradaki
+        if k:
+            secilen = _konu_isinden(k)
     if secilen:
         is_yaz(secilen)
         yaz(f"Seçilen iş: {secilen.get('konu') or 'hazır bölüm'}")

@@ -25,7 +25,7 @@
       "ad": "Mikroplar Kaçıyor",
       "bpm": 120,
       "ton": "C major",
-      "sure": 76,
+      "sure": 84,
       "tarz": "Turkish children's song, energetic pop march, bright xylophone, playful claps, bouncy bassline, clear vocals, catchy simple melody",
       "bas": "lunis",
       "ekip": [
@@ -38,6 +38,18 @@
         "incele:disfircasi"
       ],
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "oda",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün diş fırçalama!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "oda",
@@ -108,7 +120,7 @@
       "ad": "Pırıl Pırıl Dişler",
       "bpm": 122,
       "ton": "G major",
-      "sure": 75,
+      "sure": 87,
       "tarz": "Turkish children's song, cheerful upbeat pop, playful ukulele, light percussion, accordion, clear happy vocals",
       "bas": "lunis",
       "ekip": [
@@ -184,13 +196,27 @@
             "calkala",
             "dans"
           ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "banyo",
+          "satirlar": [
+            "Görüşmek üzere canım arkadaşım!",
+            "Seni çok çok seviyorum!",
+            "Bir sonraki videoda görüşelim!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
+          ]
         }
       ]
     }
   ],
   "hedef": [
     119,
-    169
+    171
   ],
   "konu": "diş fırçalama ile ilgili bol animasyonlu eğitici 2/3 dk lık video"
 }

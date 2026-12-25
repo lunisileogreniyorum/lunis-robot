@@ -12,7 +12,7 @@ from .canlandir import OYUNLAR
 from .cizim import KAHRAMAN, KARAKTERLER, NESNELER, cizilir
 from .ortam import KOK, yaz
 from .sahneler import SAHNELER
-from .sozler import denetle, kelime_nesnesi, kelimeler, kucuk, oku, sure_hedefi, yalin
+from .sozler import denetle, giris_veda_ekle, kelime_nesnesi, kelimeler, kucuk, oku, sure_hedefi, yalin
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 KISILIK = {"lunis": "Luniş, tavşan, meraklı ve neşeli", "boncuk": "Boncuk, kedi, titiz", "tonton": "Tonton, ayı, yumuşak kalpli",
@@ -120,6 +120,7 @@ def istem(eskiler, konu=None, not_="", hedef=None):
 Kahraman Luniş'tir: hikâye onun başından geçer, konuyu o merak eder ve öğrenir. İlk ve son şarkının "bas" karakteri lunis olur, aradaki şarkılarda ya "bas" ya "ekip" içindedir. "Luniş" adı {p["ad"]} sözlerinde geçer ve hep satırın son kelimesidir, önünde başka kelime olur ("Gözünü açtı Luniş", "Zıplıyor tavşan Luniş"); satırın başında, ortasında ya da ek alınca ses motoru adı yutuyor.
 Merak sonuna kadar sürsün: {p["merak"]}
 Her bölüm çocuğa tek bir somut şey öğretir (sayı, renk, hayvan, alışkanlık, duygu, paylaşma, trafik, mevsim...).
+Videonun sesli giriş ve veda anonsunu robot ekler: ilk şarkının başına kanal adı ile konuyu söyleyen bir "giris" bölümü, son şarkının sonuna veda sözleri içeren bir "veda" bölümü girer. Bu bölümleri SEN YAZMA (örnekte varsa da koyma); ilk kıtan giriş anonsundan hemen sonra kancayı anlatsın.
 
 Karakterler (yalnızca bunlar; "bas" ve "ekip" alanlarına soldaki kodu, sözlere ve metinlere sağdaki adı yaz):
 {kisi}
@@ -135,6 +136,7 @@ Görüntü:
 - "oyunlar" alanı: her "bolumler" öğesinde, "satirlar" ile aynı sayıda. Satır söylenirken ekranda canlandırılacak küçük sahnedir: "oyun" ya da "oyun:nesne" ya da "oyun:nesne+nesne" (ör. "ye:elma", "dusun:yildiz+ay"). Nesne listedeki adlardan ya da "nesneler" köklerindendir.
 - Oyun, satırda söylenen işin aynısını göstersin. Konunun asıl işi (ör. diş fırçalama, araca binme, hayvan besleme) adım adım ve en az 3 satırda canlandırılsın.
 - Konu adım adım bir beceriyse (yatak toplama, diş fırçalama, el yıkama, oyuncak toplama gibi) her adımın sözünü o işi gerçekten gösteren oyuna bağla. Yatakta: "çarşafı düzelt" -> yatakyap:carsaf, "yorganı ört/çek" -> yatakyap:yorgan, "yastığı koy" -> yatakyap:yastik, son düzen -> yatakyap:yatak. Adım sözüne alakasız oyun yazma: çarşaflı satırda blok kulesi (yap), yastıklı satırda sepete toplama (topla) olmaz; çocuk adımı ekranda görerek öğrenir.
+- Konu şu becerilerden biriyse adım sahneleri zorunludur, adım sözüne genel oyun (blok/sepet/dans) yazma: banyo -> banyoyap (su/kopuk/durula/kurula), tuvalet -> tuvaletyap (otur/sifon/yika), emniyet kemeri -> kemertak (otur/tak/klik), renk karıştırma -> renkkaristir (yesil=sarı+mavi, turuncu=kırmızı+sarı, mor=kırmızı+mavi), sakinleşme -> sakinles (cicek=çiçeği kokla, mum=mumu üfle), karanlık korkusu -> golge (golge/isik), bedenim/balon -> balonkoruma (balon/dur/kalp), giyinme -> giyin (corap/ayakkabi/fermuar). Yeni konular: duygu -> duygular (mutlu/uzgun/kizgin/saskin/korkmus), şekil -> sekiller (daire/kare/ucgen/dikdortgen), yaya geçidi -> yayagecidi (bak/tut/gec), trafik ışıkları -> trafikisik (kirmizi/sari/yesil), oyuncak toplama -> oyuncaktopla (bul/koy/diz), tohum/bitki -> tohum (tohum/filiz/cicek), mevsimler -> mevsimler (ilkbahar/yaz/sonbahar/kis), su içme -> suici (solgun/ic/cicek), sihirli kelimeler -> sihirlikelime (lutfen/tesekkur/ozur/gunaydin), evde güvenlik -> evguvenligi (priz/tencere/ilac/kaygan), kule yıkılması/hata -> kuleyik (kur/yikil/tekrar), hapşırma -> hapsir (hapsu/dirsek/mendil/yika), sıra bekleme -> sirabekle (bekle/kay/on), kaybolma/polis -> polisbul (dur/polis/sor), geri dönüşüm -> geridonusumyap (kagit/plastik/cam), empati -> empati (uzgun/yaninda/paylas), zıt kavramlar -> zitlar (buyuk/kucuk/hizli/yavas/sicak/soguk), tabaktaki gökkuşağı/yemek -> renklitabak (ekle/ye/guc), uyku akşam rutini -> aksamrutini (pijama/isik/yat).
 - Animasyon kendini tekrar etmesin: bir şarkıda en az 9 farklı oyun olsun, aynı oyun arka arkaya gelmesin, "dans" şarkı başına en fazla 2 satır. Sözleri aynı olan nakaratın oyunları ikincide farklı olsun ya da başka nesneyle oynansın.
 - Her video görsel olarak öncekinden ayrı olsun: başka bölümün oyun dizisini aynen taşıma. Konunun asıl işine özel oyunları kullan; diş konusunda el-yıkama yakın planlarını (avuc, parmak, elustu, tirnak, sabunla), el yıkamada fırça/macun sahnelerini kullanma. Dişe özel: macunsik, aynabak, fircala, yuzsil.
 - Sözdeki renk ve eylem çizimde aynen görünür: "pembe fırça" yazarsan fırça pembe çizilir ("gor:disfircasi_pembe", "fircala:disfircasi_pembe" yaz); "havluyla sil / yüzünü sil" yazarsan havlu yüzde gezsin ("yuzsil"); "macunu sık / üstüne macun koy" yazarsan tüp fırçaya macun sıksın ("macunsik"). Söylediğin işi ekranda oynatmayan oyun seçme.
@@ -191,6 +193,7 @@ def _ayarla(b, hedef):
     b["kapak_nesneler"] = [n for n in b.get("kapak_nesneler") or [] if cizilir(ek.get(n, n))]
     if b.get("kapak_sahne") not in SAHNELER:
         b.pop("kapak_sahne", None)
+    giris_veda_ekle(b)     # sesli açılış ("Luniş ile Öğreniyorum" + konu) ve veda anonsu robotun işi: modelin yazdığını yeniler
     for q in b["sarkilar"]:
         q["ekip"] = [k for k in dict.fromkeys(q.get("ekip") or []) if k in KARAKTERLER and k != q["bas"]][:4]
         if q.get("say") and not cizilir(ek.get(q["say"], q["say"])):
@@ -209,6 +212,9 @@ def _ayarla(b, hedef):
     while sum(map(sure, b["sarkilar"])) > cok and any(q["bpm"] < 132 for q in b["sarkilar"]):
         min(b["sarkilar"], key=lambda q: q["bpm"])["bpm"] += 1
     gerek = [sure(q) for q in b["sarkilar"]]
+    if hedef and sum(gerek) > hedef[1]:     # giriş/veda anonsları hedefe sığmazsa üst sınır anonslara göre genişler
+        hedef = b["hedef"] = [hedef[0], sum(gerek)]
+        az, cok = hedef
     fark = max(0, min(cok, az + (cok - az) // 2 if hedef else az) - sum(gerek))
     for i, (q, g) in enumerate(zip(b["sarkilar"], gerek)):
         q["sure"] = min(150, max(50, g + min(fark // len(gerek) + (i < fark % len(gerek)), round(g * 0.25))))
@@ -227,7 +233,7 @@ def _metin_sorunlari(b):
         s.append("kanca başlığı tekrarlıyor, başka bir merak cümlesi yaz")
     if len(b.get("etiketler") or []) < 6:
         s.append("etiketler: 8-12 arama ifadesi yaz")
-    adli = [[x for y in q["bolumler"] for x in y["satirlar"] if "luniş" in kucuk(x)] for q in b["sarkilar"]]
+    adli = [[x for y in q["bolumler"] if y.get("tur") not in ("giris", "veda") for x in y["satirlar"] if "luniş" in kucuk(x)] for q in b["sarkilar"]]
     if sum(map(bool, adli)) < min(2, len(adli)):
         s.append(f"Luniş'in adı en az {min(2, len(adli))} şarkının sözlerinde geçmeli")
     for x in sum(adli, []):
@@ -301,6 +307,7 @@ def _gozden_gecir(anahtar, b, eski_satirlar, konu, hedef=None, eski_oyunlar=()):
 - baslik ve kanca merak uyandırsın ama videoda olmayan bir şey vaat etmesin; "Luniş" adını koru.
 - Sorunsuz satırlara, alan adlarına, "sure", "bpm", "bas", "ekip", "sahne" ve "kimlik" değerlerine dokunma. Nakaratlar aynı kalsın.
 - "nesneler" köklerinin geçtiği kelimeleri sözlerde bırak.
+- "giris" ve "veda" bölümlerine (sesli açılış/veda anonsu) dokunma; onları robot yazar.
 - "oyunlar" ve "ara" ekranda canlandırılan sahnelerdir, sayıları ve yerleri aynı kalsın. Yalnızca satırı değiştirdiysen ve oyun artık uymuyorsa yerine bölümde geçen başka bir oyunu yaz.
 
 {json.dumps(b, ensure_ascii=False)}"""))

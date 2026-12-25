@@ -21,7 +21,7 @@
       "ad": "Günaydın Güneş",
       "bpm": 112,
       "ton": "C major",
-      "sure": 82,
+      "sure": 90,
       "tarz": "cheerful Turkish children's song, nursery rhyme, playful sing-along, ukulele, glockenspiel, hand claps, soft bass, light drums, happy, simple catchy melody",
       "bas": "lunis",
       "ekip": [
@@ -29,6 +29,18 @@
         "tonton"
       ],
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "oda",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün günaydın güneş!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "oda",
@@ -185,7 +197,7 @@
       "ad": "İyi Geceler Ay Dede",
       "bpm": 76,
       "ton": "C major",
-      "sure": 124,
+      "sure": 132,
       "tarz": "gentle Turkish lullaby for children, soft warm female vocal, music box, soft piano, acoustic guitar, light strings, slow, calm, tender, soothing",
       "bas": "lunis",
       "ekip": [
@@ -231,6 +243,20 @@
             "Tatlı rüyalar hepimize",
             "Kapat gözünü, uyu sen de",
             "Güneş doğar yine bize"
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "gece",
+          "satirlar": [
+            "Hoşça kal tatlı arkadaşım!",
+            "Seni kocaman seviyorum!",
+            "Yeni videoda görüşmek üzere!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
           ]
         }
       ]

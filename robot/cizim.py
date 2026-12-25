@@ -1082,6 +1082,235 @@ def _carsaf(c, t):
         c.drawLine(-128 + xx + 14, yy + 38, 128 + xx - 14, yy + 38, cizgi(kenar, 5, 170))
 
 
+def _corap(c, t):
+    kutu(c, -40, -100, 80, 132, 26, dolgu("#ff8fb2"))
+    kutu(c, -40, 0, 142, 68, 28, dolgu("#ff8fb2"))
+    oval(c, -24, 38, 26, 26, dolgu("#f2709c"))
+    oval(c, 84, 34, 30, 31, dolgu("#ffffff"))
+    for yy in (-68, -36):
+        kutu(c, -40, yy, 80, 17, 8, dolgu("#ffffff"))
+
+
+def _ayakkabi(c, t):
+    p = skia.Path()
+    p.moveTo(-108, 42)
+    p.lineTo(-102, -8)
+    p.cubicTo(-62, -36, -4, -42, 36, -26)
+    p.cubicTo(68, -14, 98, 10, 108, 26)
+    p.lineTo(108, 42)
+    p.close()
+    c.drawPath(p, dolgu("#ff5d6c"))
+    oval(c, 76, 22, 35, 20, dolgu("#ffffff"))
+    kutu(c, -114, 38, 228, 28, 13, dolgu("#ffffff"))
+    for i, yy in enumerate((-18, 0)):
+        c.drawLine(-50 + i * 7, yy, 4 + i * 7, yy - 11, cizgi("#ffffff", 9))
+    kutu(c, -106, -40, 46, 28, 11, dolgu("#e5485a"))
+
+
+def _priz(c, t):
+    kutu(c, -64, -64, 128, 128, 24, dolgu("#f6f8fd"))
+    kutu(c, -64, -64, 128, 128, 24, cizgi("#b9c6dd", 7))
+    for x in (-27, 13):
+        kutu(c, x, -34, 14, 46, 7, dolgu("#39415e"))
+    oval(c, 0, 32, 9, 9, dolgu("#39415e"))
+
+
+def _stetoskop(c, t):
+    p = skia.Path()
+    p.moveTo(-72, -62)
+    p.cubicTo(-80, 30, -32, 76, 26, 66)
+    p.lineTo(48, 56)
+    c.drawPath(p, cizgi("#5b7a99", 15))
+    for x in (-74, -44):
+        oval(c, x, -68, 13, 13, dolgu("#8fb6d9"))
+    oval(c, 66, 42, 34, 34, dolgu("#d7e6f5"))
+    oval(c, 66, 42, 34, 34, cizgi("#7ea6c9", 8))
+    oval(c, 66, 42, 16, 16, dolgu("#5b7a99"))
+
+
+def _fener(c, t):
+    p = skia.Path()
+    p.moveTo(-78, -20)
+    p.lineTo(28, -20)
+    p.lineTo(44, -6)
+    p.lineTo(44, 6)
+    p.lineTo(28, 20)
+    p.lineTo(-78, 20)
+    p.close()
+    c.drawPath(p, dolgu("#ff9f1c"))
+    p2 = skia.Path()
+    p2.moveTo(42, -26)
+    p2.lineTo(104, -40)
+    p2.lineTo(104, 40)
+    p2.lineTo(42, 26)
+    p2.close()
+    c.drawPath(p2, dolgu("#ffd22e"))
+    oval(c, 104, 0, 12, 34, dolgu("#fff3b0"))
+    kutu(c, -88, -26, 18, 52, 8, dolgu("#e07f0e"))
+
+
+def _daire(c, t):
+    oval(c, 0, 0, 80, 80, dolgu("#7cc7ff"))
+    oval(c, 0, 0, 62, 62, cizgi("#ffffff", 8, 210))
+    oval(c, 0, 0, 34, 34, cizgi("#ffffff", 7, 170))
+
+
+def _kare(c, t):
+    kutu(c, -74, -74, 148, 148, 18, dolgu("#ff9fb2"))
+    kutu(c, -46, -46, 92, 92, 12, cizgi("#ffffff", 8, 200))
+
+
+def _ucgen(c, t):
+    p = skia.Path()
+    p.moveTo(0, -84)
+    p.lineTo(90, 72)
+    p.lineTo(-90, 72)
+    p.close()
+    c.drawPath(p, dolgu("#ffd166"))
+    c.drawPath(p, cizgi("#ffffff", 8, 200))
+
+
+def _dikdortgen(c, t):
+    kutu(c, -108, -60, 216, 120, 18, dolgu("#7ed491"))
+    kutu(c, -78, -34, 156, 68, 10, cizgi("#ffffff", 8, 200))
+
+
+def _geridonusum(c, t):
+    for x, renk, sekil in ((-98, "#3d95f5", 0), (0, "#ffd22e", 1), (98, "#3dbb5b", 2)):
+        kutu(c, x - 40, -34, 80, 122, 14, dolgu(renk))
+        kutu(c, x - 47, -56, 94, 24, 11, dolgu(koyu(renk, 0.18)))
+        if sekil == 0:
+            kutu(c, x - 17, 6, 34, 44, 4, dolgu("#ffffff"))
+        elif sekil == 1:
+            kutu(c, x - 8, -14, 16, 16, 4, dolgu("#ffffff"))
+            kutu(c, x - 14, 2, 28, 52, 9, dolgu("#ffffff"))
+        else:
+            kutu(c, x - 15, 0, 30, 54, 8, dolgu("#ffffff"))
+            kutu(c, x - 10, -12, 20, 13, 4, dolgu("#ffffff"))
+
+
+def _ordek(c, t):
+    p = skia.Path()
+    p.moveTo(-60, -2)
+    p.lineTo(-100, -36)
+    p.lineTo(-50, 26)
+    p.close()
+    c.drawPath(p, dolgu("#f5c542"))
+    oval(c, 0, 16, 82, 54, dolgu("#ffd94a"))
+    oval(c, 50, -30, 36, 36, dolgu("#ffd94a"))
+    oval(c, 86, -24, 21, 12, dolgu("#ff9f1c"))
+    oval(c, 58, -38, 5, 6, dolgu("#2b2140"))
+    oval(c, -6, 22, 34, 22, dolgu("#f2c93e"))
+
+
+def _lazimlik(c, t):
+    kutu(c, -62, -98, 124, 80, 26, dolgu("#8fd0ff"))
+    p = skia.Path()
+    p.moveTo(-86, -8)
+    p.lineTo(86, -8)
+    p.lineTo(62, 80)
+    p.lineTo(-62, 80)
+    p.close()
+    c.drawPath(p, dolgu("#8fd0ff"))
+    oval(c, 0, -14, 92, 30, dolgu("#dff2ff"))
+    oval(c, 0, -14, 92, 30, cizgi("#5da9e3", 8))
+    oval(c, 0, -14, 56, 16, dolgu("#b7ddf7"))
+
+
+def _mendil(c, t):
+    p = skia.Path()
+    p.moveTo(-40, -16)
+    p.cubicTo(-28, -70, -6, -76, 0, -92)
+    p.cubicTo(8, -70, 30, -68, 40, -16)
+    p.close()
+    c.drawPath(p, dolgu("#ffffff"))
+    c.drawPath(p, cizgi("#c9d9ee", 5))
+    kutu(c, -82, -20, 164, 92, 16, dolgu("#8ec9ff"))
+    oval(c, 0, -14, 30, 13, dolgu("#5da9e3"))
+
+
+def _tabak(c, t):
+    oval(c, 0, 16, 108, 34, dolgu("#ffffff"))
+    oval(c, 0, 16, 108, 34, cizgi("#c9d9ee", 7))
+    oval(c, 0, 10, 78, 22, dolgu("#f2f6fc"))
+    for x, y, r, renk in ((-44, -2, 17, "#ff5d6c"), (0, -12, 20, "#7ed491"), (44, -2, 17, "#ff9f1c"), (-14, 6, 13, "#ffd166"), (22, 8, 12, "#ff8fb2")):
+        oval(c, x, y, r, r * 0.85, dolgu(renk))
+
+
+def _bardak(c, t):
+    p = skia.Path()
+    p.moveTo(-44, -72)
+    p.lineTo(44, -72)
+    p.lineTo(35, 74)
+    p.lineTo(-35, 74)
+    p.close()
+    c.drawPath(p, dolgu("#dff3ff", 175))
+    p2 = skia.Path()
+    p2.moveTo(-38, -14)
+    p2.cubicTo(-16, -26, 16, -4, 38, -14)
+    p2.lineTo(34, 70)
+    p2.lineTo(-34, 70)
+    p2.close()
+    c.drawPath(p2, dolgu("#63b8ff", 230))
+    c.drawLine(-20, -58, -26, 40, cizgi("#ffffff", 9, 200))
+
+
+def _dondurma(c, t):
+    p = skia.Path()
+    p.moveTo(-44, 4)
+    p.lineTo(44, 4)
+    p.lineTo(0, 98)
+    p.close()
+    c.drawPath(p, dolgu("#e8b06a"))
+    for yy in (22, 46, 68):
+        c.drawLine(-36 + yy * 0.3, yy, 36 - yy * 0.3, yy + 15, cizgi("#c98d4a", 5, 170))
+    oval(c, -25, -16, 36, 34, dolgu("#ffd3e6"))
+    oval(c, 25, -16, 36, 34, dolgu("#fff3f8"))
+    oval(c, 0, -40, 34, 30, dolgu("#ff8fb2"))
+    oval(c, 7, -68, 11, 11, dolgu("#f5404e"))
+
+
+def _suluk(c, t):
+    kutu(c, -30, -44, 112, 106, 26, dolgu("#63c7d8"))
+    p = skia.Path()
+    p.moveTo(-22, 4)
+    p.lineTo(-106, 32)
+    p.lineTo(-94, 56)
+    p.lineTo(-18, 42)
+    p.close()
+    c.drawPath(p, dolgu("#4db3c7"))
+    oval(c, -104, 40, 17, 15, dolgu("#8fd8e8"))
+    p2 = skia.Path()
+    p2.moveTo(40, -36)
+    p2.cubicTo(90, -46, 92, 28, 64, 52)
+    c.drawPath(p2, cizgi("#4db3c7", 13))
+    for dx, dy in ((-118, 68), (-130, 86), (-112, 90)):
+        oval(c, dx, dy, 7, 10, dolgu("#63b8ff", 200))
+
+
+def _polis(c, t):
+    oval(c, -64, 32, 17, 46, dolgu("#2f4d8f"))
+    oval(c, 64, 32, 17, 46, dolgu("#2f4d8f"))
+    kutu(c, -52, 4, 104, 110, 30, dolgu("#2f4d8f"))
+    kutu(c, -52, 50, 104, 20, 8, dolgu("#223a6e"))
+    kutu(c, -4, 16, 17, 60, 6, dolgu("#f5404e"))
+    oval(c, 0, -40, 40, 42, dolgu("#ffd9b3"))
+    oval(c, -14, -44, 5, 6, dolgu("#2b2140"))
+    oval(c, 14, -44, 5, 6, dolgu("#2b2140"))
+    p = skia.Path()
+    p.moveTo(-34, -92)
+    p.lineTo(34, -92)
+    p.lineTo(42, -60)
+    p.lineTo(-42, -60)
+    p.close()
+    c.drawPath(p, dolgu("#2f4d8f"))
+    kutu(c, -50, -70, 100, 16, 8, dolgu("#223a6e"))
+    c.save()
+    c.translate(0, -79)
+    c.drawPath(yildiz_yolu(11), dolgu("#ffd22e"))
+    c.restore()
+
+
 def _yastik(c, t):
     c.drawPath(yumru(0, 0, 112, 68, 0.82), gecis("#ffffff", "#d6e3ff", -60, 70))
     c.drawPath(yumru(0, 0, 112, 68, 0.82), cizgi("#a9c2ff", 7))
@@ -1387,6 +1616,9 @@ NESNELER = {
     "bas_kopek": _bas("karamel"), "bas_koyun": _bas("bulut"), "bas_inek": _bas("minnos"), "bas_kurbaga": _bas("zipzip"),
     "renk_kirmizi": boya("#f5404e"), "renk_mavi": boya("#3d95f5"), "renk_sari": boya("#ffd22e"), "renk_yesil": boya("#3dbb5b"),
     "renk_turuncu": boya("#ff8a1f"), "renk_mor": boya("#9457eb"), "renk_pembe": boya("#ff7fb8"), "renk_beyaz": boya("#ffffff"),
+    "corap": _corap, "ayakkabi": _ayakkabi, "priz": _priz, "stetoskop": _stetoskop, "fener": _fener, "daire": _daire, "kare": _kare,
+    "ucgen": _ucgen, "dikdortgen": _dikdortgen, "geridonusum": _geridonusum, "ordek": _ordek, "lazimlik": _lazimlik, "mendil": _mendil,
+    "tabak": _tabak, "bardak": _bardak, "dondurma": _dondurma, "suluk": _suluk, "polis": _polis,
     **{f"disfircasi_{k[5:]}": (lambda renk: lambda c, t: _fircasi(c, t, renk))(v) for k, v in RENK_HEX.items()},
 }
 
