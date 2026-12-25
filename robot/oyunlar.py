@@ -77,6 +77,8 @@ def konu_tipi(konu):
         return "el"
     if any(w in k for w in ("diş", "dis", "fırça", "firca", "macun")):
         return "dis"
+    if any(w in k for w in ("yatak", "yatağ", "yorgan", "çarşaf", "carsaf")):
+        return "yatak"
     return None
 
 
@@ -130,6 +132,19 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
         if tip == "dis" and ad == "durula" and any(w.startswith(("su", "köpük", "ağız", "dök")) for w in kel_duz) \
                 and not any(w.startswith(("eller", "elin", "eline", "elini", "sabun")) for w in kel_duz):
             ad = "calkala"                                  # "Dök köpüklü suları": ağızdaki köpüklü su, el durulama değildir
+        if tip == "yatak" or any(w.startswith(("çarşaf", "yorgan", "yastık", "yastığ", "yatak", "yatağ")) for w in kel_duz):
+            # Yatak toplama adımı ekranda gösterilir (çarşafı düzelt / yorganı ört / yastığı koy);
+            # genel oyunlar (blok kulesi "yap", sepete atma "topla") adımı öğretmez.
+            if any(w.startswith(("çarşaf", "kırışık")) for w in kel_duz):
+                ad, ns = "yatakyap", ["carsaf"]
+            elif any(w.startswith("yorgan") for w in kel_duz):
+                ad, ns = "yatakyap", ["yorgan"]
+            elif any(w.startswith(("yastık", "yastığ")) for w in kel_duz):
+                ad = "yatakyap"
+                ns = ["yatak"] if any(w.startswith(("ayıcık", "ayı")) for w in kel_duz) else ["yastik"]
+            elif any(w.startswith(("yatak", "yatağ")) for w in kel_duz) or \
+                    (tip == "yatak" and any(w.startswith(("düzelt", "katla", "ört", "çek", "koy", "topla", "yerine")) for w in kel_duz)):
+                ad, ns = "yatakyap", ["yatak"]
         if tip == "dis" and ad in EL_SAHNELERI and not any(w.startswith(("elin", "eller", "sabun", "avuç", "parmak", "tırnak")) for w in kel_duz):
             ad = DIS_YEDEK[yedek % len(DIS_YEDEK)]
             yedek += 1

@@ -220,7 +220,11 @@ class Klip:
 
     def _nesne_bul(self, k, soz=False):
         """Sözdeki kelime (soz) ya da bölüm dosyasındaki ad -> çizilebilen nesne."""
+        if not soz and k in NESNELER:      # robotun çizdiği nesne, bölümdeki emojiden önce gelir
+            return k
         ad = self.ek.get(k, k)
+        if not soz and ad in NESNELER:
+            return ad
         return ad if not soz and cizilir(ad) else kelime_nesnesi(k, self.ek)
 
     def _oyunlar(self, araliklar):

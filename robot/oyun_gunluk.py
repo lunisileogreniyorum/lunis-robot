@@ -327,6 +327,151 @@ def yap(a):
     c.restore()
 
 
+
+def _yastik_koy(c, x, y, aci, ez=1.0):
+    """Kocaman yastık; ez: yere konarken basılma oranı."""
+    c.save()
+    c.translate(x, y)
+    c.rotate(aci)
+    c.scale(1 + 0.06 * (1 - ez), ez)
+    c.drawPath(yumru(0, 0, 155, 76, 0.85), gecis("#ffffff", "#d6e3ff", -70, 70))
+    c.drawPath(yumru(0, 0, 118, 46, 0.85), cizgi("#c3d4f5", 5, 170))
+    c.drawPath(yumru(0, 0, 155, 76, 0.85), cizgi("#a9c2ff", 7))
+    for sx, sy, r, renk in ((-58, -8, 23, "#ffd84a"), (52, 14, 18, "#ffb3c4")):
+        c.save()
+        c.translate(sx, sy)
+        c.drawPath(yildiz_yolu(r), dolgu(renk))
+        c.restore()
+    c.restore()
+
+
+def _yatak_sahnesi(c, a, adim, renkler):
+    """Büyük yatak (yan görünüm), bulanık oda fonunun önünde. Adıma göre yatak durumu değişir."""
+    zemin_golge(c, 960, 898, 580)
+    kutu(c, 330, 470, 80, 330, 30, dolgu("#a86f43"))
+    oval(c, 370, 452, 54, 46, dolgu("#c98d5a"))
+    for i in range(3):
+        c.drawLine(352 + i * 22, 522, 352 + i * 22, 758, cizgi("#8a5a34", 8, 150))
+    kutu(c, 1520, 590, 76, 230, 28, dolgu("#a86f43"))
+    oval(c, 1558, 576, 50, 42, dolgu("#c98d5a"))
+    kutu(c, 380, 730, 1180, 70, 22, dolgu("#c98d5a"))
+    for lx in (470, 1420):
+        kutu(c, lx, 790, 54, 98, 16, dolgu("#a86f43"))
+    kutu(c, 400, 645, 1140, 95, 34, gecis("#ffffff", "#dfe9f7", 645, 740))
+    # çarşaf: dalgalı kenar; carsaf adımında karakter süpürdükçe kırışıklar düzleşir
+    q = a.u if adim == "carsaf" else 1.0
+    p = skia.Path()
+    p.moveTo(405, 662)
+    for i in range(15):
+        p.lineTo(405 + i * 80, 654 + 12 * (1 - q) * sn(i * 1.55 - a.t * 4.5) + 3 * sn(i * 2.6 + a.t * 2))
+    p.lineTo(1540, 662)
+    p.lineTo(1540, 706)
+    p.lineTo(405, 706)
+    p.close()
+    c.drawPath(p, dolgu("#c9f2dd", 240))
+    if q < 0.92:
+        for i in range(5):
+            x = 560 + i * 210
+            c.drawLine(x, 664 + 8 * sn(a.t * 3 + i), x + 72, 680 + 8 * cs(a.t * 3 + i), cizgi("#8fb8a2", 6, int(190 * (1 - q))))
+    # yorgan: carsaf adımında ayak ucunda toplanmış, yorgan adımında yayılır, sonra örtülü
+    if adim == "carsaf":
+        x0 = 1400
+    elif adim == "yorgan":
+        x0 = 1560 - (200 + 600 * yumusak(a.u))
+    else:
+        x0 = 800
+    boya_ = gecis(renkler[0], renkler[1], 610, 760)
+    kutu(c, x0, 610, 1560 - x0, 150, 44, boya_)
+    for sx in range(int(x0 + 30), 1545, 58):
+        oval(c, sx, 760, 25, 22, dolgu(renkler[1]))
+    for yy in (662, 708):
+        c.drawLine(x0 + 26, yy, 1536, yy, cizgi("#ffffff", 10, 135))
+    for sx, sy in ((900, 662), (1085, 702), (1265, 656), (1425, 696)):
+        if sx > x0 + 46:
+            c.save()
+            c.translate(sx, sy)
+            c.drawPath(yildiz_yolu(17), dolgu("#ffd84a"))
+            c.restore()
+    oval(c, x0 + 16, 688, 25, 64, dolgu(koyu(renkler[1], 0.16)))
+    if adim in ("carsaf", "yorgan") and a.u < 0.45:      # ayak ucunda toplanmış yorgan yumrusu
+        ku = a.u if adim == "yorgan" else 0.0
+        buyu = 1 - 0.55 * (ku / 0.45)
+        c.save()
+        c.translate(1478, 608)
+        c.rotate(-7)
+        c.scale(buyu, buyu)
+        for dx, dy, r in ((-52, 16, 58), (22, -8, 66), (84, 22, 50)):
+            c.drawPath(yumru(dx, dy, r, r * 0.72, 0.8), dolgu(renkler[0]))
+            c.drawPath(yumru(dx, dy, r, r * 0.72, 0.8), cizgi(koyu(renkler[1], 0.2), 5, 170))
+        c.restore()
+    # yastık: yastik adımında yerden kaldırılıp başlığa konur, ötekilerde yerinde
+    if adim == "yastik":
+        u = yumusak(a.u)
+        px, py = 1280 - 680 * u, 840 - 238 * u - 30 * sn(pi * min(1.0, a.u))
+        # yastık burada çizilmez: karakter onu önünden taşır, yatakyap karakterden sonra çizer
+    else:
+        px, py = 640, 602
+        _yastik_koy(c, px, py, -5, 1.0)
+    if adim == "yatak" and a.u > 0.3:                   # son adım: ayıcık yastığın üstünde
+        s = esnek((a.u - 0.3) / 0.45)
+        if s > 0.03:
+            c.save()
+            c.translate(782, 592 - 14 * abs(sn(pi * a.vn)))
+            c.rotate(4 * sn(a.t * 3))
+            c.scale(s, s)
+            oval(c, -31, -54, 17, 17, dolgu("#a86f43"))
+            oval(c, 31, -54, 17, 17, dolgu("#a86f43"))
+            oval(c, 0, 28, 37, 43, dolgu("#b0793f"))
+            oval(c, 0, -22, 39, 36, dolgu("#b0793f"))
+            oval(c, 0, 34, 21, 27, dolgu("#ecca9e"))
+            oval(c, 0, -12, 19, 14, dolgu("#ecca9e"))
+            oval(c, -40, 16, 13, 25, dolgu("#a86f43"))
+            oval(c, 40, 16, 13, 25, dolgu("#a86f43"))
+            oval(c, -13, -28, 4.5, 5.5, dolgu("#2b2140"))
+            oval(c, 13, -28, 4.5, 5.5, dolgu("#2b2140"))
+            oval(c, 0, -17, 7, 5, dolgu("#7a4a2b"))
+            c.restore()
+    return px, py
+
+
+@oyun("yatakyap", "karakter yatağı toplar: adıma göre çarşafı düzeltir, yorganı üstüne çeker, yastığı başına koyar; nesne adım olur: carsaf/yorgan/yastik/yatak")
+def yatakyap(a):
+    c = a.c
+    kamera(a, 960, 560, 1.0, 1.07)
+    fon(a, "oda", o=115)
+    adim = a.n if a.n in ("carsaf", "yorgan", "yastik", "yatak") else ("carsaf", "yorgan", "yastik", "yatak")[a.tek % 4]
+    renkler = (("#8fd8ff", "#4aa8ff"), ("#ffc2dd", "#ff6fa5"), ("#b5f2cf", "#2fbf71"), ("#ffe29a", "#ff9f1c"))[a.varyant % 4]
+    px, py = _yatak_sahnesi(c, a, adim, renkler)
+    w = a.t * 6
+    if a.es and adim == "yatak":
+        aktor(a, a.dost(a.tek), 268, 1022, 0.98, soyle=False, yon=0.7, goz="mutlu", zipla=18 * abs(sn(pi * a.vn + 0.5)), kol=[118, 14, 118, 14])
+    elif a.es:
+        aktor(a, a.dost(a.tek), 262, 1022, 0.95, soyle=False, yon=0.7, goz="mutlu")
+    if adim == "carsaf":
+        sag = a.tek % 2 == 0
+        hx = 1490 - 600 * a.u if sag else 470 + 600 * a.u
+        cx = hx + (205 if sag else -205)
+        eller = [(hx, 646 + 9 * sn(w)), (hx + (-150 if sag else 150), 668 - 9 * sn(w))]
+        kosan(a, a.bas, cx, 1015, 1.16, 1.3, yon=-0.65 if sag else 0.65, goz="acik", tut=yerel(cx, 1015, 1.16, *eller))
+    elif adim == "yorgan":
+        x0 = 1560 - (200 + 600 * yumusak(a.u))
+        cx = min(1560, x0 + 215)
+        eller = [(x0 + 18, 638 + 10 * sn(w)), (x0 + 175, 656 - 10 * sn(w))]
+        kosan(a, a.bas, cx, 1015, 1.14, 1.3, yon=-0.6, goz="acik", tut=yerel(cx, 1015, 1.14, *eller))
+    elif adim == "yastik":
+        cx = 1120 - 340 * a.u
+        eller = [(px - 168, py + 58 + 6 * sn(w)), (px + 168, py + 58 - 6 * sn(w))]
+        kosan(a, a.bas, cx, 1018, 1.15, 1.1, yon=-0.35, goz="acik", tut=yerel(cx, 1018, 1.15, *eller))
+        u2 = yumusak(a.u)
+        ez = 1 - 0.16 * esnek((a.u - 0.78) / 0.22) if a.u > 0.78 else 1.0
+        _yastik_koy(c, px, py, -14 * (1 - u2) - 4, ez)   # kocaman yastık önde taşınır: karakterin arkasında kaybolmasın
+    else:
+        aktor(a, a.bas, 1495, 1015, 1.12, yon=-0.4, goz="mutlu", zipla=30 * abs(sn(pi * a.vn)), **ALKIS(a))
+        if a.u > 0.45:
+            isiltilar(c, a.t, 960, 600, 560, 130, 7, 47, 52)
+    c.restore()
+
+
 @oyun("cal", "karakterler çalgı çalar: davul, gitar, zil; notalar uçuşur")
 def cal(a):
     c = a.c

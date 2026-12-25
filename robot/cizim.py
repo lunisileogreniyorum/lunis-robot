@@ -1031,6 +1031,57 @@ def _pasta(c, t):
         oval(c, x, -88, 8, 14 + 2 * math.sin(t * 12 + i), dolgu("#ffa21f"))
 
 
+def _yatak(c, t):
+    """Yatak (yan görünüm): başlık, döşek, yıldızlı yorgan, yastık."""
+    kutu(c, -150, 84, 26, 46, 8, dolgu("#a86f43"))
+    kutu(c, 124, 84, 26, 46, 8, dolgu("#a86f43"))
+    kutu(c, -178, -126, 52, 228, 22, dolgu("#a86f43"))
+    oval(c, -152, -134, 32, 28, dolgu("#c98d5a"))
+    for i in range(3):
+        c.drawLine(-166 + i * 15, -104, -166 + i * 15, 84, cizgi("#8a5a34", 6, 150))
+    kutu(c, 126, -56, 54, 158, 22, dolgu("#a86f43"))
+    oval(c, 153, -64, 30, 26, dolgu("#c98d5a"))
+    kutu(c, -140, 40, 300, 50, 16, dolgu("#c98d5a"))
+    kutu(c, -150, 0, 300, 48, 20, gecis("#ffffff", "#dfe9f7", -6, 54))
+    c.drawPath(yumru(-112, -10, 54, 30, 0.85), dolgu("#ffffff"))
+    c.drawPath(yumru(-112, -10, 54, 30, 0.85), cizgi("#a9c2ff", 5))
+    kutu(c, -34, -8, 188, 62, 22, gecis("#7f9bff", "#6a84f0", -8, 54))
+    for sx, sy in ((-6, 16), (58, 34), (118, 14)):
+        c.save()
+        c.translate(sx, sy)
+        c.rotate(10 * math.sin(t * 2 + sx))
+        c.drawPath(yildiz_yolu(13), dolgu("#ffd84a"))
+        c.restore()
+
+
+def _yorgan(c, t):
+    """Yorgan: renkli, yıldızlı, eteği dalgalı battaniye."""
+    boya_ = gecis("#7f9bff", "#5f7fe8", -105, 105)
+    kutu(c, -168, -102, 336, 196, 44, boya_)
+    for i in range(6):
+        oval(c, -140 + i * 56, 96, 27, 24, dolgu("#5f7fe8"))
+    c.save()
+    c.clipRect(skia.Rect.MakeLTRB(-168, -102, 168, 96))
+    for i, yy in enumerate((-52, 2, 56)):
+        c.drawLine(-168, yy + 5 * math.sin(t * 1.5 + i), 168, yy - 5 * math.sin(t * 1.5 + i), cizgi("#ffffff", 9, 150))
+    for sx, sy in ((-98, -66), (6, -24), (96, -70), (-52, 34), (64, 26)):
+        c.save()
+        c.translate(sx, sy + 4 * math.sin(t * 2 + sx * 0.05))
+        c.drawPath(yildiz_yolu(17), dolgu("#ffd84a"))
+        c.restore()
+    c.restore()
+    kutu(c, -168, -102, 336, 196, 44, cizgi("#4a63c8", 6))
+    kutu(c, -168, -102, 336, 34, 16, dolgu("#a9c2ff", 200))
+
+
+def _carsaf(c, t):
+    """Katlanmış çarşaflar: üst üste üç katman."""
+    for (yy, xx, renk, kenar) in ((52, 6, "#bfeeda", "#8fb8a2"), (4, -12, "#ffffff", "#b9c9dc"), (-46, 10, "#ffe0ef", "#e8a9c8")):
+        kutu(c, -128 + xx, yy, 256, 52, 20, dolgu(renk))
+        kutu(c, -128 + xx, yy, 256, 52, 20, cizgi(kenar, 6))
+        c.drawLine(-128 + xx + 14, yy + 38, 128 + xx - 14, yy + 38, cizgi(kenar, 5, 170))
+
+
 def _yastik(c, t):
     c.drawPath(yumru(0, 0, 112, 68, 0.82), gecis("#ffffff", "#d6e3ff", -60, 70))
     c.drawPath(yumru(0, 0, 112, 68, 0.82), cizgi("#a9c2ff", 7))
@@ -1328,7 +1379,7 @@ NESNELER = {
     "portakal": _portakal, "muz": _muz, "cilek": _cilek, "havuc": _havuc, "karpuz": _karpuz, "balon": _balon, "top": _top,
     "araba": _araba, "otobus": _otobus, "tren": _tren, "ucak": _ucak, "gemi": _gemi, "balik": _balik, "kus": _kus,
     "kelebek": _kelebek, "ari": _ari, "sepet": _sepet, "disfircasi": _fircasi, "macun": _macun, "kopuk": _kopuk,
-    "damla": _damla, "kitap": _kitap, "pasta": _pasta, "yastik": _yastik, "gokkusagi": _gokkusagi, "kar": _kar,
+    "damla": _damla, "kitap": _kitap, "pasta": _pasta, "yastik": _yastik, "yatak": _yatak, "yorgan": _yorgan, "carsaf": _carsaf, "gokkusagi": _gokkusagi, "kar": _kar,
     "kardanadam": _kardanadam, "semsiye": _semsiye, "agac": _agac, "ev": _ev, "sut": _sut, "davul": _davul,
     "nota": _nota, "sabun": _sabun, "havlu": _havlu, "mikrop": mikrop("#6fd36b"), "camur": _camur, "el": _el, "mum": _mum, "mum_sonuk": _mum_sonuk, "hediye": _hediye, "dilim": _dilim, "parmak": parmak(5),
     **{f"parmak_{i}": parmak(i) for i in range(1, 6)},

@@ -16,7 +16,7 @@ NESNE_KOK = [
     ("top", "=top =topu =topum =toplar"), ("araba", "araba"), ("otobus", "otobüs"), ("tren", "tren"), ("ucak", "uçak uçağ"),
     ("gemi", "gemi"), ("balik", "balı"), ("kus", "=kuş =kuşlar =kuşu =kuşum"), ("kelebek", "kelebe"), ("ari", "=arı =arılar =arıcık"),
     ("sepet", "sepet"), ("disfircasi", "fırça"), ("macun", "macun"), ("kopuk", "köpü baloncu"), ("sabun", "sabun"), ("havlu", "havlu"), ("mikrop", "mikro"), ("camur", "çamur"),
-    ("damla", "=su =suyla =suyu =sular damla"), ("kitap", "kitap kitab"), ("pasta", "pasta"), ("yastik", "yastı"),
+    ("damla", "=su =suyla =suyu =sular damla"), ("kitap", "kitap kitab"), ("pasta", "pasta"), ("yastik", "yastı"), ("yatak", "yatak"), ("yorgan", "yorgan"), ("carsaf", "çarşa"),
     ("gokkusagi", "gökkuşa"), ("kardanadam", "kardan"), ("kar", "=kar =karlar kartopu"), ("semsiye", "şemsiye yağmur"),
     ("agac", "ağa"), ("ev", "=ev =evim =evimiz =evde =eve"), ("sut", "=süt =sütü =sütüm =sütler"), ("davul", "davul"),
     ("nota", "şarkı müzi melodi"), ("el", "=el =elini =elleri =ellerini =ellerimi =elim =elinde alkış avuc avuç"),
@@ -123,11 +123,21 @@ def sayi_oku(kel, j, ek=None):
 
 
 def kelime_nesnesi(kelime, ek=None):
-    return ozel_nesne(kelime, ek) or _bul(kelime, NESNE_KOK)
+    from .cizim import NESNELER
+    yerlesik = _bul(kelime, NESNE_KOK)
+    if yerlesik in NESNELER:      # robotun kendi çizimi var: bölümün emoji tablosu onu ezmesin (yorgan, uyuyan insan değildir)
+        return yerlesik
+    return ozel_nesne(kelime, ek) or yerlesik
 
 
 def nesne_adi(bolum, ad):
     """"say" ve "kapak_nesneler" içindeki ad: robotun kendi çizimi, bölüm tablosundaki kök ya da doğrudan emoji."""
+    from .cizim import NESNELER
+    if ad in NESNELER:            # kapakta/saymada da çizim önce: "yorgan" emojiye dönmesin
+        return ad
+    yerlesik = _bul(ad, NESNE_KOK)
+    if yerlesik in NESNELER:
+        return yerlesik
     return (bolum.get("nesneler") or {}).get(ad, ad)
 
 
