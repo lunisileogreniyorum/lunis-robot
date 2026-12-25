@@ -80,7 +80,7 @@
             "Üstüne ne koymak gerekirmiş"
           ],
           "oyunlar": [
-            "gor:disfircasi",
+            "gor:disfircasi_pembe",
             "fircala",
             "dur:disfircasi",
             "incele:macun"
@@ -131,7 +131,7 @@
             "Mutlu mutlu güldü Luniş"
           ],
           "oyunlar": [
-            "goster:macun",
+            "macunsik",
             "musluk",
             "kopukler",
             "sevin:disfircasi"
@@ -149,7 +149,7 @@
           "oyunlar": [
             "fircala",
             "incele:disfircasi",
-            "durula",
+            "calkala",
             "yakin"
           ]
         },
@@ -166,7 +166,7 @@
             "saat",
             "fircala",
             "kovala",
-            "kurula"
+            "yuzsil"
           ]
         },
         {
@@ -181,7 +181,7 @@
           "oyunlar": [
             "fircala",
             "halka",
-            "durula",
+            "calkala",
             "dans"
           ]
         }
