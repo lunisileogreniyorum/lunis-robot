@@ -274,8 +274,9 @@ def _sorunlar(b, eski_satirlar, hedef=None, eski_oyunlar=()):
             oy = [o.split(":")[0] for y in q["bolumler"] for o in y["oyunlar"] if o]
             if not q.get("say") and (len(oy) < 0.6 * sum(len(y["satirlar"]) for y in q["bolumler"]) or len(set(oy)) < 6):
                 s.append(f"{i}. şarkı: \"oyunlar\" her satır için listeden bir oyun taşısın, en az 9'u birbirinden farklı olsun; şimdi {len(oy)} geçerli, {len(set(oy))} farklı")
-        yeni = [yalin(x) for q in b["sarkilar"] for y in q["bolumler"] for x in y["satirlar"]]
-        tekrar = sum(x in eski_satirlar for x in yeni) / len(yeni)
+        # Giriş/veda satırları her bölümde bilerek aynıdır (kanal adı, selamlama, "Hoşça kal!"); tekrar sayılmazlar.
+        yeni = [yalin(x) for q in b["sarkilar"] for y in q["bolumler"] if y["tur"] not in ("giris", "veda") for x in y["satirlar"]]
+        tekrar = sum(x in eski_satirlar for x in yeni) / len(yeni) if yeni else 0
         if tekrar > 0.15:
             return [f"satırların %{tekrar * 100:.0f}'i eski bölümlerle aynı, yeni sözler yaz"], s
         # Animasyon tekrarı da denetlenir: sahne çiftlerinin çoğu eski bir bölümle aynıysa taslak baştan yazılır.

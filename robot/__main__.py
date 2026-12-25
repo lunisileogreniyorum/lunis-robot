@@ -29,7 +29,7 @@ def _yeni_yaz(tum, konu=None, yapilan=()):
 
     cikan = [b for _, b in tum if b["kimlik"] in yapilan or not b.get("konu")]      # yayınlanmamış denemeler tekrar sayılmaz
     eski = [f"{b['baslik']}: {b['aciklama']}" for b in cikan]
-    satir = {yalin(s) for b in cikan for q in b["sarkilar"] for x in q["bolumler"] for s in x["satirlar"]}
+    satir = {yalin(s) for b in cikan for q in b["sarkilar"] for x in q["bolumler"] if x.get("tur") not in ("giris", "veda") for s in x["satirlar"]}   # giriş/veda her bölümde aynı, tekrar sayılmaz
     from .yazar import _oyun_dizisi
 
     diziler = [_oyun_dizisi(b) for b in cikan]      # yeni bölümün animasyonu eskilerle aynı olmasın (tekrarlı içerik cezası)
