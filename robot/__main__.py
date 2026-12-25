@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 from . import konu
 from .ortam import CALISMA, KOK, ayarlar, durum, durum_yaz, yaz
