@@ -172,29 +172,33 @@ def renkli_firca(renk_nesne):
     return "disfircasi"
 
 
-def ace_sozu(sarki):
-    """ACE-Step'in beklediği köşeli parantezli söz biçimi. "giris" bölümü [Intro], "veda" bölümü [Outro] olur."""
+def ace_sozu(sarki, anons_ayri=False):
+    """ACE-Step'in beklediği köşeli parantezli söz biçimi. "giris" bölümü [Intro], "veda" bölümü [Outro] olur.
+
+    anons_ayri: giriş/veda anonslarını klon ses (kendi sesin) söyleyecekse o bölümler şarkıya hiç girmez.
+    """
     ad = {"kita": "Verse", "nakarat": "Chorus", "kopru": "Bridge"}
     n, parca, girisli, vedali = 0, [], False, False
     for b in sarki["bolumler"]:
+        if anons_ayri and b["tur"] in ("giris", "veda"):
+            continue
         n += b["tur"] == "kita"
         girisli |= b["tur"] == "giris"
         vedali |= b["tur"] == "veda"
         etiket = "[Intro]" if b["tur"] == "giris" else "[Outro]" if b["tur"] == "veda" else f"[Verse {n}]" if b["tur"] == "kita" else f"[{ad[b['tur']]}]"
         parca.append(etiket + "\n" + "\n".join(b["satirlar"]))
-    if not girisli:
+    if not girisli and not anons_ayri:
         parca.insert(0, "[Intro]")
-    if not vedali:
+    if not vedali and not anons_ayri:
         parca.append("[Outro]")
     return "\n\n".join(parca)
 
 
 GIRIS_SATIR = "Luniş ile Öğreniyorum!"     # marka satırı: giriş bölümünün ikinci satırı (selamlama ile konu arasinda)
-GIRIS_CAGRI = ["Hazır mısın, başlıyoruz!", "Hadi bakalım, eğlenelim!", "Dinle beni, çok eğleneceğiz!"]
-VEDA_SATIRLARI = [                         # videonun sonundaki veda: el sallama + sevgi + bir sonraki videoya çağırma; son satır hep aynı güçlü kapanış
-    ["Görüşmek üzere canım arkadaşım!", "Seni çok çok seviyorum!", "Bir sonraki videoda görüşelim!", "Hoşça kal, görüşürüz!"],
-    ["Hoşça kal tatlı arkadaşım!", "Seni kocaman seviyorum!", "Yeni videoda buluşalım!", "Hoşça kal, görüşürüz!"],
-    ["Şimdilik hoşça kal arkadaşım!", "Kalbim seninle her zaman!", "Bir sonraki macerada görüşürüz!", "Hoşça kal, görüşürüz!"],
+VEDA_SATIRLARI = [                         # videonun sonundaki veda: kısa ve net söylenen satırlar; son satır hep aynı tek kapanış
+    ["Görüşmek üzere canım arkadaşım!", "Bir sonraki videoda görüşelim!", "Hoşça kal!"],
+    ["Kendine iyi bak tatlı arkadaşım!", "Yeni videoda buluşalım!", "Hoşça kal!"],
+    ["Seni özleyeceğim arkadaşım!", "Bir sonraki macerada görüşürüz!", "Hoşça kal!"],
 ]
 
 
@@ -238,11 +242,12 @@ def giris_veda_ekle(bolum):
     if not sarki[0]["bolumler"] or not sarki[-1]["bolumler"]:
         return False
     sec = int(hashlib.md5(str(bolum.get("kimlik", "")).encode()).hexdigest()[:8], 16)
+    giris_satirlar = ["Merhaba canım arkadaşım!", GIRIS_SATIR, _konu_satiri(bolum)]
+    veda_satirlar = list(VEDA_SATIRLARI[sec % len(VEDA_SATIRLARI)])
     giris = dict(tur="giris", sahne=sarki[0]["bolumler"][0].get("sahne") or "cayir",
-                 satirlar=["Merhaba canım arkadaşım!", GIRIS_SATIR, _konu_satiri(bolum),
-                           GIRIS_CAGRI[(sec // 3) % len(GIRIS_CAGRI)]], oyunlar=["selam"] * 4)
+                 satirlar=giris_satirlar, oyunlar=["selam"] * len(giris_satirlar))
     veda = dict(tur="veda", sahne=sarki[-1]["bolumler"][-1].get("sahne") or "cayir",
-                satirlar=list(VEDA_SATIRLARI[sec % len(VEDA_SATIRLARI)]), oyunlar=["selam"] * 4)
+                satirlar=veda_satirlar, oyunlar=["selam"] * len(veda_satirlar))
     sarki[0]["bolumler"].insert(0, giris)
     sarki[-1]["bolumler"].append(veda)
     for q in (sarki[0], sarki[-1]):
@@ -277,9 +282,9 @@ def sure_hedefi(metin):
         dk = [float(x.replace(",", ".")) if x[0].isdigit() else SAYILAR[x.split()[0]] + (0.5 if "buçuk" in x else 0) for x in (m["a"], m["b"]) if x]
         dk = sorted(min(10.0, max(1.0, d)) for d in dk)
         az, cok = (dk[0], dk[-1]) if dk[-1] - dk[0] >= 0.5 else (dk[0] - 0.4, dk[0] + 0.4)
-        # Açılış (2 sn) ve kapanış (6 sn) kartları 9,8 sn tutar; şarkının boş kuyruğu kesilince süre %8'e kadar kısalır.
-        en_az = max(50, round((az * 60 - 9.8) / 0.92))
-        return [en_az, max(en_az + 15, int(cok * 60 - 9.8))], re.sub(r"\(\s*\)|\s+", " ", metin[:m.start()] + metin[m.end():]).strip(" ,;-")
+        # Açılış (2 sn) ve kapanış (4 sn) kartları 6 sn tutar; şarkının boş kuyruğu kesilince süre %8'e kadar kısalır.
+        en_az = max(50, round((az * 60 - 6.0) / 0.92))
+        return [en_az, max(en_az + 15, int(cok * 60 - 6.0))], re.sub(r"\(\s*\)|\s+", " ", metin[:m.start()] + metin[m.end():]).strip(" ,;-")
     return None, metin
 
 

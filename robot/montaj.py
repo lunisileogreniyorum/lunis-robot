@@ -13,11 +13,11 @@ from .klip import FPS, SOZ_RENK, Klip, acilis
 from .ortam import FFMPEG, ayarlar, yaz
 from .sahneler import G, Y, sahne
 from .sarki import yap
-from .sozler import kelimeler, kucuk, nesne_adi, renkli_firca, satir_firca_rengi
+from .sozler import hecele, kelimeler, kucuk, nesne_adi, renkli_firca, satir_firca_rengi
 
 RENK = ["#ff5d8f", "#2f9bff", "#ff8a1f", "#7b5cff", "#18b38a", "#e0489b"]
 HZ = 48000
-ACILIS, KAPANIS = 2.0, 6.0   # açılış kısa: şarkı (sesli giriş anonsu) ilk saniyelerde girsin, izleyici başında ayrılmasın
+ACILIS, KAPANIS = 2.0, 4.0   # açılış ve kapanış kısa: veda söylendikten sonra kartta müzik uzamasın, video net bitsin
 
 
 def cingil(sure, kapanis=False):
@@ -155,6 +155,34 @@ def metinler(bolum, zaman, ayar):
     return dict(title=baslik, description=ac, tags=et)
 
 
+def _sahte_hizala(satirlar, sure):
+    """Klon anons için uydurma hizalama: satır süreleri hece sayısıyla orantılı bölünür."""
+    agir = [max(1, sum(len(hecele(k)) for k in kelimeler(s))) for s in satirlar]
+    bos, toplam, t = 0.35, sum(agir), 0.35
+    kullan = max(0.5, sure - 2 * bos)
+    cikan = []
+    for satir, w in zip(satirlar, agir):
+        d = kullan * w / toplam
+        kel = kelimeler(satir)
+        kw = [max(1, len(hecele(k))) for k in kel]
+        kt, ktop, klist = t, sum(kw), []
+        for k, w2 in zip(kel, kw):
+            kd = d * w2 / ktop
+            klist.append([k, round(kt, 3), round(kt + kd, 3)])
+            kt += kd
+        cikan.append(dict(metin=satir, bolum=0, bas=round(t, 3), son=round(t + d, 3), k=klist))
+        t += d
+    return cikan
+
+
+def _anons_klip(yol, bolum, sarki, kesim, sure, renk, konuklar, varyant, konu):
+    """Klon anonsun üstüne selam sahnesi çizer (kesim = şarkının giris ya da veda bölümü)."""
+    q2 = dict(sarki, bolumler=[kesim])
+    vurus = [i * 0.55 for i in range(int(sure / 0.55) + 2)]
+    Klip(q2, _sahte_hizala(kesim["satirlar"], sure), vurus, sure, renk, bolum.get("nesneler"),
+         konuklar, varyant=varyant, konu=konu).yaz(yol)
+
+
 def video(bolum, klasor):
     """Bölümün tamamını üretir, bilgilerini döner."""
     ayar = ayarlar()
@@ -170,10 +198,16 @@ def video(bolum, klasor):
         sesler.append(ses)
         t += n / HZ
 
+    from . import sesklon
+
+    anons = sesklon.hazirla(bolum, klasor)   # giriş/veda kendi sesinle; olmazsa şarkılar anonsları da söyler
+    ayri = anons is not None
+    if ayri:
+        yaz("Giriş/veda anonsları kendi sesinle geliyor; şarkılar kadın sesiyle kalıyor.")
     sarkilar = []
     for i, q in enumerate(bolum["sarkilar"]):
         yaz(f"Şarkı {i + 1}/{len(bolum['sarkilar'])}: {q['ad']}")
-        sarkilar.append(yap(q, klasor, i + 1, ayar["sarki"]))
+        sarkilar.append(yap(q, klasor, i + 1, ayar["sarki"], anons_ayri=ayri))
     yaz("Açılış çiziliyor")
     konuklar = [nesne_adi(bolum, n) for n in _kapak_nesneleri(bolum)]
     # Bölüme özgü varyant tohumu: aynı oyun başka videoda başka türlü çizilir (ayna yön, renk, yer, çekim).
@@ -182,6 +216,12 @@ def video(bolum, klasor):
     konu_etiketi = f"{bolum['kimlik']} {bolum['baslik']} {bolum.get('konu', '')}"
     acilis(klasor / "k0.mp4", bolum.get("kanca") or bolum["baslik"], _ekip(bolum), ACILIS, ust=ayar["kanal_adi"], nesneler=konuklar)
     ekle(klasor / "k0.mp4", cingil(ACILIS), ACILIS)
+    if ayri:
+        giris_yol, veda_yol, giris_b, veda_b = anons
+        sure_g = round(len(_wav(giris_yol)) / HZ * FPS) / FPS
+        yaz(f"Klon giriş anonsu çiziliyor ({sure_g:.0f} sn)")
+        _anons_klip(klasor / "kg0.mp4", bolum, bolum["sarkilar"][0], giris_b, sure_g, RENK[0], konuklar, varyant, konu_etiketi)
+        ekle(klasor / "kg0.mp4", _wav(giris_yol), sure_g)
     for i, (q, b) in enumerate(zip(bolum["sarkilar"], sarkilar)):
         yol = klasor / f"k{i + 1}.mp4"
         sure = round(b["sure"] * FPS) / FPS
@@ -190,6 +230,11 @@ def video(bolum, klasor):
              konuklar, varyant=varyant, konu=konu_etiketi).yaz(yol, lambda p: yaz(f"  %{p * 100:.0f}"))
         zaman.append((t if i else 0.0, q["ad"]))        # YouTube bölümleri 00:00 ile başlamalı ve 10 sn'den uzun olmalı
         ekle(yol, _wav(b["wav"]), sure)
+    if ayri:
+        sure_v = round(len(_wav(veda_yol)) / HZ * FPS) / FPS
+        yaz(f"Klon veda anonsu çiziliyor ({sure_v:.0f} sn)")
+        _anons_klip(klasor / "kg9.mp4", bolum, bolum["sarkilar"][-1], veda_b, sure_v, RENK[len(sarkilar) % len(RENK)], konuklar, varyant, konu_etiketi)
+        ekle(klasor / "kg9.mp4", _wav(veda_yol), sure_v)
     son_sahne = "gece" if bolum["sarkilar"][-1]["bolumler"][-1]["sahne"] == "gece" else "disko"
     acilis(klasor / "k9.mp4", ayar["kapanis_yazi"], _ekip(bolum), KAPANIS, son_sahne, ust=ayar["kanal_adi"])
     ekle(klasor / "k9.mp4", cingil(KAPANIS, True), KAPANIS)

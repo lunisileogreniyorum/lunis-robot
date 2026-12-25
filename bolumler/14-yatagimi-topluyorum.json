@@ -1,223 +1,225 @@
 {
-  "kimlik": "14-yatagimi-topluyorum",
-  "baslik": "Luniş ile Yatak Toplama: Dağınık Yatak Nasıl Toplanır?",
-  "kanca": "Luniş dağınık yatağını tek başına nasıl topladı dersin?",
-  "kapak_yazi": "YATAK TOPLAMA",
-  "kapak_sahne": "oda",
-  "kapak_nesneler": [
-    "yatak",
-    "carsaf"
-  ],
-  "aciklama": "Sabah uyanan Luniş dağınık yatağını nasıl toplayacağını merak ediyor. Arkadaşı Boncuk ile çarşafı düzeltmeyi, yorganı örtmeyi ve yastığı yerleştirmeyi adım adım öğreniyor. Çocuklar bu neşeli şarkıyla kendi yataklarını kolayca toplamayı keşfediyor.",
-  "etiketler": [
-    "yatak toplama şarkısı",
-    "yatak toplama",
-    "odamı topluyorum",
-    "çocuk şarkıları",
-    "eğitici çocuk şarkısı",
-    "luniş şarkıları",
-    "düzenli oda",
-    "yatak yapma",
-    "günlük alışkanlıklar"
-  ],
-  "nesneler": {},
-  "sarkilar": [
+ "kimlik": "14-yatagimi-topluyorum",
+ "baslik": "Luniş ile Yatak Toplama: Dağınık Yatak Nasıl Toplanır?",
+ "kanca": "Luniş dağınık yatağını tek başına nasıl topladı dersin?",
+ "kapak_yazi": "YATAK TOPLAMA",
+ "kapak_sahne": "oda",
+ "kapak_nesneler": [
+  "yatak",
+  "carsaf"
+ ],
+ "aciklama": "Sabah uyanan Luniş dağınık yatağını nasıl toplayacağını merak ediyor. Arkadaşı Boncuk ile çarşafı düzeltmeyi, yorganı örtmeyi ve yastığı yerleştirmeyi adım adım öğreniyor. Çocuklar bu neşeli şarkıyla kendi yataklarını kolayca toplamayı keşfediyor.",
+ "etiketler": [
+  "yatak toplama şarkısı",
+  "yatak toplama",
+  "odamı topluyorum",
+  "çocuk şarkıları",
+  "eğitici çocuk şarkısı",
+  "luniş şarkıları",
+  "düzenli oda",
+  "yatak yapma",
+  "günlük alışkanlıklar"
+ ],
+ "nesneler": {},
+ "sarkilar": [
+  {
+   "ad": "Çarşafı Düzeltelim",
+   "bpm": 120,
+   "ton": "C major",
+   "sure": 88,
+   "tarz": "Turkish children's song, bright cheerful morning tune, piano, xylophone, claps, clear vocals, simple catchy melody",
+   "bas": "lunis",
+   "ekip": [
+    "boncuk",
+    "karamel"
+   ],
+   "ara": [
+    "kos:yatak",
+    "topla:carsaf",
+    "halka"
+   ],
+   "bolumler": [
     {
-      "ad": "Çarşafı Düzeltelim",
-      "bpm": 120,
-      "ton": "C major",
-      "sure": 84,
-      "tarz": "Turkish children's song, bright cheerful morning tune, piano, xylophone, claps, clear vocals, simple catchy melody",
-      "bas": "lunis",
-      "ekip": [
-        "boncuk",
-        "karamel"
-      ],
-      "ara": [
-        "kos:yatak",
-        "topla:carsaf",
-        "halka"
-      ],
-      "bolumler": [
-        {
-          "tur": "giris",
-          "sahne": "oda",
-          "satirlar": [
-            "Luniş ile Öğreniyorum!",
-            "Bugün yatak toplama!"
-          ],
-          "oyunlar": [
-            "",
-            ""
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "oda",
-          "satirlar": [
-            "Odaya doğdu parlak güneş",
-            "Gözünü açtı tatlı Luniş",
-            "Yatağı gördü çok dağınık",
-            "Hemen başladı tatlı telaş"
-          ],
-          "oyunlar": [
-            "gor:gunes",
-            "uyan",
-            "incele:yatak",
-            "dusun:yatak"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "oda",
-          "satirlar": [
-            "Uzanıp iki elle tutmalı",
-            "Çarşafı güzelce germeli",
-            "Köşeleri çekip düzeltmeli",
-            "Düzenli odayı çok sevmeli"
-          ],
-          "oyunlar": [
-            "uzan:carsaf",
-            "yatakyap:carsaf",
-            "gor:carsaf",
-            "sevin:yatak"
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "oda",
-          "satirlar": [
-            "Çarşafı gerdi bizim Luniş",
-            "Köşeleri bir bir yerleştirdi",
-            "Peki ya yorgan yastık nerede",
-            "Onlar da bekler baş köşede"
-          ],
-          "oyunlar": [
-            "yatakyap:carsaf",
-            "yatakyap:yatak",
-            "ara:yorgan",
-            "dusun:yastik"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "oda",
-          "satirlar": [
-            "Uzanıp iki elle tutmalı",
-            "Çarşafı güzelce germeli",
-            "Köşeleri çekip düzeltmeli",
-            "Düzenli odayı çok sevmeli"
-          ],
-          "oyunlar": [
-            "goster:el",
-            "yatakyap:carsaf",
-            "yakin:carsaf",
-            "dans"
-          ]
-        }
-      ]
+     "tur": "giris",
+     "sahne": "oda",
+     "satirlar": [
+      "Merhaba canım arkadaşım!",
+      "Luniş ile Öğreniyorum!",
+      "Yatak toplama zamanı!"
+     ],
+     "oyunlar": [
+      "selam",
+      "selam",
+      "selam"
+     ]
     },
     {
-      "ad": "Yorganı Ört Yastığı Koy",
-      "bpm": 122,
-      "ton": "G major",
-      "sure": 87,
-      "tarz": "Turkish children's song, upbeat playful rhythm, acoustic guitar, shaker, cheerful brass, clear vocals, simple catchy melody",
-      "bas": "lunis",
-      "ekip": [
-        "boncuk",
-        "karamel"
-      ],
-      "ara": [
-        "cal",
-        "halka",
-        "sevin:yatak"
-      ],
-      "bolumler": [
-        {
-          "tur": "kita",
-          "sahne": "oda",
-          "satirlar": [
-            "Yorganı tuttu neşeli Luniş",
-            "Yatağın üstüne seriverdi",
-            "Köşeden tutup yaydı düzgünce",
-            "Kırışık kalmadı bak görünce"
-          ],
-          "oyunlar": [
-            "uzan:yorgan",
-            "yatakyap:yorgan",
-            "goster:yorgan",
-            "incele:yorgan"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "oda",
-          "satirlar": [
-            "Yorganı çekip üstüne ört",
-            "Yastığı başın ucuna koy",
-            "Odan pırıl pırıl parıldasın",
-            "Aferin sana çalışkan Luniş"
-          ],
-          "oyunlar": [
-            "yatakyap:yorgan",
-            "yatakyap:yastik",
-            "gor:yatak",
-            "sevin:yatak"
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "oda",
-          "satirlar": [
-            "Yumuşak yastığı aldı Luniş",
-            "Yatağın başına koydu hemen",
-            "Tertemiz oldu artık yatak",
-            "Neşeyle doldu oda yeniden"
-          ],
-          "oyunlar": [
-            "topla:yastik",
-            "yatakyap:yastik",
-            "yatakyap:yatak",
-            "saril"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "oda",
-          "satirlar": [
-            "Yorganı çekip üstüne ört",
-            "Yastığı başın ucuna koy",
-            "Odan pırıl pırıl parıldasın",
-            "Aferin sana çalışkan Luniş"
-          ],
-          "oyunlar": [
-            "goster:yorgan",
-            "minik:yastik",
-            "yakin:yatak",
-            "selam"
-          ]
-        },
-        {
-          "tur": "veda",
-          "sahne": "oda",
-          "satirlar": [
-            "Hoşça kal tatlı arkadaşım!",
-            "Seni kocaman seviyorum!",
-            "Yeni videoda görüşmek üzere!"
-          ],
-          "oyunlar": [
-            "",
-            "",
-            ""
-          ]
-        }
-      ]
+     "tur": "kita",
+     "sahne": "oda",
+     "satirlar": [
+      "Odaya doğdu parlak güneş",
+      "Gözünü açtı tatlı Luniş",
+      "Yatağı gördü çok dağınık",
+      "Hemen başladı tatlı telaş"
+     ],
+     "oyunlar": [
+      "gor:gunes",
+      "uyan",
+      "incele:yatak",
+      "dusun:yatak"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "oda",
+     "satirlar": [
+      "Uzanıp iki elle tutmalı",
+      "Çarşafı güzelce germeli",
+      "Köşeleri çekip düzeltmeli",
+      "Düzenli odayı çok sevmeli"
+     ],
+     "oyunlar": [
+      "uzan:carsaf",
+      "yatakyap:carsaf",
+      "gor:carsaf",
+      "sevin:yatak"
+     ]
+    },
+    {
+     "tur": "kita",
+     "sahne": "oda",
+     "satirlar": [
+      "Çarşafı gerdi bizim Luniş",
+      "Köşeleri bir bir yerleştirdi",
+      "Peki ya yorgan yastık nerede",
+      "Onlar da bekler baş köşede"
+     ],
+     "oyunlar": [
+      "yatakyap:carsaf",
+      "yatakyap:yatak",
+      "ara:yorgan",
+      "dusun:yastik"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "oda",
+     "satirlar": [
+      "Uzanıp iki elle tutmalı",
+      "Çarşafı güzelce germeli",
+      "Köşeleri çekip düzeltmeli",
+      "Düzenli odayı çok sevmeli"
+     ],
+     "oyunlar": [
+      "goster:el",
+      "yatakyap:carsaf",
+      "yakin:carsaf",
+      "dans"
+     ]
     }
-  ],
-  "hedef": [
-    119,
-    171
-  ],
-  "konu": "yatağını toplamayla ilgili eğitici 2/3 dk lık bol animasyonlu video"
+   ]
+  },
+  {
+   "ad": "Yorganı Ört Yastığı Koy",
+   "bpm": 122,
+   "ton": "G major",
+   "sure": 91,
+   "tarz": "Turkish children's song, upbeat playful rhythm, acoustic guitar, shaker, cheerful brass, clear vocals, simple catchy melody",
+   "bas": "lunis",
+   "ekip": [
+    "boncuk",
+    "karamel"
+   ],
+   "ara": [
+    "cal",
+    "halka",
+    "sevin:yatak"
+   ],
+   "bolumler": [
+    {
+     "tur": "kita",
+     "sahne": "oda",
+     "satirlar": [
+      "Yorganı tuttu neşeli Luniş",
+      "Yatağın üstüne seriverdi",
+      "Köşeden tutup yaydı düzgünce",
+      "Kırışık kalmadı bak görünce"
+     ],
+     "oyunlar": [
+      "uzan:yorgan",
+      "yatakyap:yorgan",
+      "goster:yorgan",
+      "incele:yorgan"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "oda",
+     "satirlar": [
+      "Yorganı çekip üstüne ört",
+      "Yastığı başın ucuna koy",
+      "Odan pırıl pırıl parıldasın",
+      "Aferin sana çalışkan Luniş"
+     ],
+     "oyunlar": [
+      "yatakyap:yorgan",
+      "yatakyap:yastik",
+      "gor:yatak",
+      "sevin:yatak"
+     ]
+    },
+    {
+     "tur": "kita",
+     "sahne": "oda",
+     "satirlar": [
+      "Yumuşak yastığı aldı Luniş",
+      "Yatağın başına koydu hemen",
+      "Tertemiz oldu artık yatak",
+      "Neşeyle doldu oda yeniden"
+     ],
+     "oyunlar": [
+      "topla:yastik",
+      "yatakyap:yastik",
+      "yatakyap:yatak",
+      "saril"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "oda",
+     "satirlar": [
+      "Yorganı çekip üstüne ört",
+      "Yastığı başın ucuna koy",
+      "Odan pırıl pırıl parıldasın",
+      "Aferin sana çalışkan Luniş"
+     ],
+     "oyunlar": [
+      "goster:yorgan",
+      "minik:yastik",
+      "yakin:yatak",
+      "selam"
+     ]
+    },
+    {
+     "tur": "veda",
+     "sahne": "oda",
+     "satirlar": [
+      "Kendine iyi bak tatlı arkadaşım!",
+      "Yeni videoda buluşalım!",
+      "Hoşça kal!"
+     ],
+     "oyunlar": [
+      "selam",
+      "selam",
+      "selam"
+     ]
+    }
+   ]
+  }
+ ],
+ "hedef": [
+  119,
+  179
+ ],
+ "konu": "yatağını toplamayla ilgili eğitici 2/3 dk lık bol animasyonlu video"
 }

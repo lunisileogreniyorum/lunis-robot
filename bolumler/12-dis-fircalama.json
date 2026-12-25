@@ -1,224 +1,226 @@
 {
-  "kimlik": "12-dis-fircalama",
-  "baslik": "Diş Fırçalama Şarkısı: Mikroplar Kaçtı mı?",
-  "kanca": "Aynadaki küçük lekeler nereye gitti?",
-  "kapak_yazi": "DİŞ FIRÇALAMA",
-  "kapak_sahne": "banyo",
-  "kapak_nesneler": [
-    "disfircasi_mavi",
-    "macun"
-  ],
-  "aciklama": "Luniş elmasını yedikten sonra dişlerinde küçük lekeler görüyor. Arkadaşı Boncuk ile birlikte fırça ve macun kullanmayı öğreniyor. Bu neşeli bölümde çocuklar diş fırçalamanın adımlarını ve diş sağlığını öğreniyor.",
-  "etiketler": [
-    "diş fırçalama şarkısı",
-    "diş fırçalama",
-    "çocuk şarkıları",
-    "diş sağlığı",
-    "diş fırçalama çizgi film",
-    "luniş",
-    "eğitici çocuk şarkıları",
-    "temizlik şarkısı",
-    "çocuk diş bakımı"
-  ],
-  "nesneler": {},
-  "sarkilar": [
+ "kimlik": "12-dis-fircalama",
+ "baslik": "Diş Fırçalama Şarkısı: Mikroplar Kaçtı mı?",
+ "kanca": "Aynadaki küçük lekeler nereye gitti?",
+ "kapak_yazi": "DİŞ FIRÇALAMA",
+ "kapak_sahne": "banyo",
+ "kapak_nesneler": [
+  "disfircasi_mavi",
+  "macun"
+ ],
+ "aciklama": "Luniş elmasını yedikten sonra dişlerinde küçük lekeler görüyor. Arkadaşı Boncuk ile birlikte fırça ve macun kullanmayı öğreniyor. Bu neşeli bölümde çocuklar diş fırçalamanın adımlarını ve diş sağlığını öğreniyor.",
+ "etiketler": [
+  "diş fırçalama şarkısı",
+  "diş fırçalama",
+  "çocuk şarkıları",
+  "diş sağlığı",
+  "diş fırçalama çizgi film",
+  "luniş",
+  "eğitici çocuk şarkıları",
+  "temizlik şarkısı",
+  "çocuk diş bakımı"
+ ],
+ "nesneler": {},
+ "sarkilar": [
+  {
+   "ad": "Aynadaki Lekeler",
+   "bpm": 120,
+   "ton": "C major",
+   "sure": 92,
+   "tarz": "Turkish children's song, energetic pop play, xylophone, catchy synth, clear vocals, simple melody",
+   "bas": "lunis",
+   "ekip": [
+    "boncuk",
+    "karamel"
+   ],
+   "ara": [
+    "aynabak",
+    "gor:mikrop",
+    "dusun:macun"
+   ],
+   "bolumler": [
     {
-      "ad": "Aynadaki Lekeler",
-      "bpm": 120,
-      "ton": "C major",
-      "sure": 84,
-      "tarz": "Turkish children's song, energetic pop play, xylophone, catchy synth, clear vocals, simple melody",
-      "bas": "lunis",
-      "ekip": [
-        "boncuk",
-        "karamel"
-      ],
-      "ara": [
-        "aynabak",
-        "gor:mikrop",
-        "dusun:macun"
-      ],
-      "bolumler": [
-        {
-          "tur": "giris",
-          "sahne": "banyo",
-          "satirlar": [
-            "Luniş ile Öğreniyorum!",
-            "Bugün diş fırçalama!"
-          ],
-          "oyunlar": [
-            "",
-            ""
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "banyo",
-          "satirlar": [
-            "Elmasını yedi Luniş",
-            "Aynaya baktı Luniş",
-            "Dişte küçük leke var",
-            "Mikroplar orada yaşar"
-          ],
-          "oyunlar": [
-            "ye:elma",
-            "aynabak",
-            "gor:mikrop",
-            "incele:mikrop"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Fırçala fırçala dişleri",
-            "Gitsin yaramaz lekeler",
-            "Parıldasın gülüşler",
-            "Tertemiz olsun dişler"
-          ],
-          "oyunlar": [
-            "fircala:disfircasi_mavi",
-            "kovala:mikrop",
-            "aynabak",
-            "sevin"
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "banyo",
-          "satirlar": [
-            "Gece gündüz fırçala",
-            "Mikroplara hiç acıma",
-            "Macun nereden gelir",
-            "Sırrı kim bize verir"
-          ],
-          "oyunlar": [
-            "gor:ay",
-            "kovala:mikrop",
-            "dusun:macun",
-            "goster:disfircasi_mavi+macun"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Fırçala fırçala dişleri",
-            "Gitsin yaramaz lekeler",
-            "Parıldasın gülüşler",
-            "Tertemiz olsun dişler"
-          ],
-          "oyunlar": [
-            "dans",
-            "kovala:mikrop",
-            "yakin:bas_tavsan",
-            "selam"
-          ]
-        }
-      ]
+     "tur": "giris",
+     "sahne": "banyo",
+     "satirlar": [
+      "Merhaba canım arkadaşım!",
+      "Luniş ile Öğreniyorum!",
+      "Diş fırçalama zamanı!"
+     ],
+     "oyunlar": [
+      "selam",
+      "selam",
+      "selam"
+     ]
     },
     {
-      "ad": "Fırçala ve Parlat",
-      "bpm": 120,
-      "ton": "G major",
-      "sure": 88,
-      "tarz": "Turkish children's song, cheerful upbeat march, acoustic guitar, happy piano, clear vocals, simple melody",
-      "bas": "lunis",
-      "ekip": [
-        "boncuk",
-        "tonton"
-      ],
-      "ara": [
-        "macunsik",
-        "fircala:disfircasi_mavi",
-        "calkala"
-      ],
-      "bolumler": [
-        {
-          "tur": "kita",
-          "sahne": "banyo",
-          "satirlar": [
-            "Fırçaya sık az macun",
-            "Nohut kadar olsun",
-            "Aşağı yukarı fırçala",
-            "Mutlu oldu Luniş"
-          ],
-          "oyunlar": [
-            "macunsik",
-            "incele:macun",
-            "fircala:disfircasi_mavi",
-            "sevin"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Suyla çalkala ağzını",
-            "Dök köpüklü suları",
-            "Havluyla sil yüzünü",
-            "Parlat güzel gülüşü"
-          ],
-          "oyunlar": [
-            "calkala",
-            "durula",
-            "yuzsil",
-            "aynabak"
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "banyo",
-          "satirlar": [
-            "Günde iki kez fırçala",
-            "Sabah ve akşam unutma",
-            "Sağlıklı olsun dişler",
-            "Bize katıldı Luniş"
-          ],
-          "oyunlar": [
-            "gor:gunes",
-            "gor:ay",
-            "saril",
-            "halka"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Suyla çalkala ağzını",
-            "Dök köpüklü suları",
-            "Havluyla sil yüzünü",
-            "Parlat güzel gülüşü"
-          ],
-          "oyunlar": [
-            "calkala",
-            "kopukler",
-            "yuzsil",
-            "dans"
-          ]
-        },
-        {
-          "tur": "veda",
-          "sahne": "banyo",
-          "satirlar": [
-            "Şimdilik hoşça kal arkadaşım!",
-            "Kalbim seninle her zaman!",
-            "Bir sonraki macerada görüşürüz!"
-          ],
-          "oyunlar": [
-            "",
-            "",
-            ""
-          ]
-        }
-      ]
+     "tur": "kita",
+     "sahne": "banyo",
+     "satirlar": [
+      "Elmasını yedi Luniş",
+      "Aynaya baktı Luniş",
+      "Dişte küçük leke var",
+      "Mikroplar orada yaşar"
+     ],
+     "oyunlar": [
+      "ye:elma",
+      "aynabak",
+      "gor:mikrop",
+      "incele:mikrop"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Fırçala fırçala dişleri",
+      "Gitsin yaramaz lekeler",
+      "Parıldasın gülüşler",
+      "Tertemiz olsun dişler"
+     ],
+     "oyunlar": [
+      "fircala:disfircasi_mavi",
+      "kovala:mikrop",
+      "aynabak",
+      "sevin"
+     ]
+    },
+    {
+     "tur": "kita",
+     "sahne": "banyo",
+     "satirlar": [
+      "Gece gündüz fırçala",
+      "Mikroplara hiç acıma",
+      "Macun nereden gelir",
+      "Sırrı kim bize verir"
+     ],
+     "oyunlar": [
+      "gor:ay",
+      "kovala:mikrop",
+      "dusun:macun",
+      "goster:disfircasi_mavi+macun"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Fırçala fırçala dişleri",
+      "Gitsin yaramaz lekeler",
+      "Parıldasın gülüşler",
+      "Tertemiz olsun dişler"
+     ],
+     "oyunlar": [
+      "dans",
+      "kovala:mikrop",
+      "yakin:bas_tavsan",
+      "selam"
+     ]
     }
-  ],
-  "hedef": [
-    119,
-    172
-  ],
-  "konu": "diş fırçalama",
-  "konu_no": 2
+   ]
+  },
+  {
+   "ad": "Fırçala ve Parlat",
+   "bpm": 120,
+   "ton": "G major",
+   "sure": 92,
+   "tarz": "Turkish children's song, cheerful upbeat march, acoustic guitar, happy piano, clear vocals, simple melody",
+   "bas": "lunis",
+   "ekip": [
+    "boncuk",
+    "tonton"
+   ],
+   "ara": [
+    "macunsik",
+    "fircala:disfircasi_mavi",
+    "calkala"
+   ],
+   "bolumler": [
+    {
+     "tur": "kita",
+     "sahne": "banyo",
+     "satirlar": [
+      "Fırçaya sık az macun",
+      "Nohut kadar olsun",
+      "Aşağı yukarı fırçala",
+      "Mutlu oldu Luniş"
+     ],
+     "oyunlar": [
+      "macunsik",
+      "incele:macun",
+      "fircala:disfircasi_mavi",
+      "sevin"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Suyla çalkala ağzını",
+      "Dök köpüklü suları",
+      "Havluyla sil yüzünü",
+      "Parlat güzel gülüşü"
+     ],
+     "oyunlar": [
+      "calkala",
+      "durula",
+      "yuzsil",
+      "aynabak"
+     ]
+    },
+    {
+     "tur": "kita",
+     "sahne": "banyo",
+     "satirlar": [
+      "Günde iki kez fırçala",
+      "Sabah ve akşam unutma",
+      "Sağlıklı olsun dişler",
+      "Bize katıldı Luniş"
+     ],
+     "oyunlar": [
+      "gor:gunes",
+      "gor:ay",
+      "saril",
+      "halka"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Suyla çalkala ağzını",
+      "Dök köpüklü suları",
+      "Havluyla sil yüzünü",
+      "Parlat güzel gülüşü"
+     ],
+     "oyunlar": [
+      "calkala",
+      "kopukler",
+      "yuzsil",
+      "dans"
+     ]
+    },
+    {
+     "tur": "veda",
+     "sahne": "banyo",
+     "satirlar": [
+      "Seni özleyeceğim arkadaşım!",
+      "Bir sonraki macerada görüşürüz!",
+      "Hoşça kal!"
+     ],
+     "oyunlar": [
+      "selam",
+      "selam",
+      "selam"
+     ]
+    }
+   ]
+  }
+ ],
+ "hedef": [
+  119,
+  184
+ ],
+ "konu": "diş fırçalama",
+ "konu_no": 2
 }

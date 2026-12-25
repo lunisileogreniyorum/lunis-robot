@@ -1,225 +1,227 @@
 {
-  "kimlik": "10-dis-fircalama",
-  "baslik": "Luniş ile Diş Fırçalama: Mikroplar Kaçıyor!",
-  "kanca": "Luniş dişlerini nasıl pırıl pırıl yapıyor?",
-  "kapak_yazi": "DİŞ FIRÇALAMA",
-  "kapak_sahne": "banyo",
-  "kapak_nesneler": [
-    "disfircasi",
-    "macun"
-  ],
-  "aciklama": "Luniş lezzetli bir elma yedikten sonra dişlerinde mikroplar birikiyor. Bu neşeli bölümde çocuklar Luniş ile birlikte diş fırçalamayı, nohut kadar macun sürmeyi ve dairesel hareketlerle diş temizliğini öğreniyor.",
-  "etiketler": [
-    "diş fırçalama şarkısı",
-    "diş fırçalama",
-    "çocuk diş fırçalama",
-    "diş fırçalama eğitimi",
-    "eğitici çocuk şarkıları",
-    "luniş",
-    "temizlik şarkısı",
-    "özbakım becerileri",
-    "çocuk şarkıları"
-  ],
-  "nesneler": {
-    "dis": "🦷"
-  },
-  "sarkilar": [
+ "kimlik": "10-dis-fircalama",
+ "baslik": "Luniş ile Diş Fırçalama: Mikroplar Kaçıyor!",
+ "kanca": "Luniş dişlerini nasıl pırıl pırıl yapıyor?",
+ "kapak_yazi": "DİŞ FIRÇALAMA",
+ "kapak_sahne": "banyo",
+ "kapak_nesneler": [
+  "disfircasi",
+  "macun"
+ ],
+ "aciklama": "Luniş lezzetli bir elma yedikten sonra dişlerinde mikroplar birikiyor. Bu neşeli bölümde çocuklar Luniş ile birlikte diş fırçalamayı, nohut kadar macun sürmeyi ve dairesel hareketlerle diş temizliğini öğreniyor.",
+ "etiketler": [
+  "diş fırçalama şarkısı",
+  "diş fırçalama",
+  "çocuk diş fırçalama",
+  "diş fırçalama eğitimi",
+  "eğitici çocuk şarkıları",
+  "luniş",
+  "temizlik şarkısı",
+  "özbakım becerileri",
+  "çocuk şarkıları"
+ ],
+ "nesneler": {
+  "dis": "🦷"
+ },
+ "sarkilar": [
+  {
+   "ad": "Elma Yedi Luniş",
+   "bpm": 120,
+   "ton": "C major",
+   "sure": 92,
+   "tarz": "Turkish children's song, energetic playful march, xylophone, claps, light drums, clear vocals, simple catchy melody",
+   "bas": "lunis",
+   "ekip": [
+    "boncuk",
+    "tonton"
+   ],
+   "ara": [
+    "gor:disfircasi",
+    "goster:macun",
+    "kovala"
+   ],
+   "bolumler": [
     {
-      "ad": "Elma Yedi Luniş",
-      "bpm": 120,
-      "ton": "C major",
-      "sure": 84,
-      "tarz": "Turkish children's song, energetic playful march, xylophone, claps, light drums, clear vocals, simple catchy melody",
-      "bas": "lunis",
-      "ekip": [
-        "boncuk",
-        "tonton"
-      ],
-      "ara": [
-        "gor:disfircasi",
-        "goster:macun",
-        "kovala"
-      ],
-      "bolumler": [
-        {
-          "tur": "giris",
-          "sahne": "banyo",
-          "satirlar": [
-            "Luniş ile Öğreniyorum!",
-            "Bugün diş fırçalama!"
-          ],
-          "oyunlar": [
-            "",
-            ""
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "banyo",
-          "satirlar": [
-            "Kırmızı elma yedi Luniş",
-            "Aynada dişine baktı",
-            "Küçük mikroplar saklanmış",
-            "Dişine hemen yapışmış"
-          ],
-          "oyunlar": [
-            "ye:elma",
-            "incele:dis",
-            "mikrop",
-            "kirli"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Fırçamı alıp gelirim",
-            "Macunu azcık sürerim",
-            "Mikropları ben kovalarım",
-            "Dişimi temiz ederim"
-          ],
-          "oyunlar": [
-            "gor:disfircasi",
-            "goster:macun",
-            "kovala",
-            "fircala"
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "banyo",
-          "satirlar": [
-            "Yemekten sonra unutma",
-            "Ağzında mikrop tutma",
-            "Fırçan macunun hazırsa",
-            "Haydi fırçala doya doya"
-          ],
-          "oyunlar": [
-            "dusun:disfircasi",
-            "dur",
-            "ara:mikrop",
-            "sevin:disfircasi"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Fırçamı alıp gelirim",
-            "Macunu azcık sürerim",
-            "Mikropları ben kovalarım",
-            "Dişimi temiz ederim"
-          ],
-          "oyunlar": [
-            "goster:disfircasi",
-            "goster:macun",
-            "kovala",
-            "yakin:dis"
-          ]
-        }
-      ]
+     "tur": "giris",
+     "sahne": "banyo",
+     "satirlar": [
+      "Merhaba canım arkadaşım!",
+      "Luniş ile Öğreniyorum!",
+      "Diş fırçalama zamanı!"
+     ],
+     "oyunlar": [
+      "selam",
+      "selam",
+      "selam"
+     ]
     },
     {
-      "ad": "Fırçala Fırçala Dişini",
-      "bpm": 120,
-      "ton": "G major",
-      "sure": 88,
-      "tarz": "Turkish children's song, upbeat cheerful dance tune, acoustic guitar, shaker, brass, clear vocals, simple catchy melody",
-      "bas": "lunis",
-      "ekip": [
-        "vakvak",
-        "karamel"
-      ],
-      "ara": [
-        "fircala",
-        "durula",
-        "sevin:dis"
-      ],
-      "bolumler": [
-        {
-          "tur": "kita",
-          "sahne": "banyo",
-          "satirlar": [
-            "Dairesel dön fırçam dön",
-            "Temizlensin bütün dişler",
-            "Süpür süpür mikrobu",
-            "Işıl ışıl parlar dişler"
-          ],
-          "oyunlar": [
-            "fircala",
-            "incele:dis",
-            "kovala",
-            "sevin:dis"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Fırçala fırçala dişini",
-            "Gece gündüz yap işini",
-            "Suyla çalkala ağzını",
-            "Göster pırıl gülüşünü"
-          ],
-          "oyunlar": [
-            "fircala",
-            "saat",
-            "musluk",
-            "yakin:dis"
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "banyo",
-          "satirlar": [
-            "Musluğu açtı Luniş",
-            "Suyla ağzını çalkalar",
-            "Köpükleri akıtınca",
-            "Bembeyaz dişler parlar"
-          ],
-          "oyunlar": [
-            "musluk",
-            "durula",
-            "kopukler",
-            "sevin:dis"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Fırçala fırçala dişini",
-            "Gece gündüz yap işini",
-            "Suyla çalkala ağzını",
-            "Göster pırıl gülüşünü"
-          ],
-          "oyunlar": [
-            "fircala",
-            "saat",
-            "durula",
-            "halka"
-          ]
-        },
-        {
-          "tur": "veda",
-          "sahne": "banyo",
-          "satirlar": [
-            "Hoşça kal tatlı arkadaşım!",
-            "Seni kocaman seviyorum!",
-            "Yeni videoda görüşmek üzere!"
-          ],
-          "oyunlar": [
-            "",
-            "",
-            ""
-          ]
-        }
-      ]
+     "tur": "kita",
+     "sahne": "banyo",
+     "satirlar": [
+      "Kırmızı elma yedi Luniş",
+      "Aynada dişine baktı",
+      "Küçük mikroplar saklanmış",
+      "Dişine hemen yapışmış"
+     ],
+     "oyunlar": [
+      "ye:elma",
+      "incele:dis",
+      "mikrop",
+      "kirli"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Fırçamı alıp gelirim",
+      "Macunu azcık sürerim",
+      "Mikropları ben kovalarım",
+      "Dişimi temiz ederim"
+     ],
+     "oyunlar": [
+      "gor:disfircasi",
+      "goster:macun",
+      "kovala",
+      "fircala"
+     ]
+    },
+    {
+     "tur": "kita",
+     "sahne": "banyo",
+     "satirlar": [
+      "Yemekten sonra unutma",
+      "Ağzında mikrop tutma",
+      "Fırçan macunun hazırsa",
+      "Haydi fırçala doya doya"
+     ],
+     "oyunlar": [
+      "dusun:disfircasi",
+      "dur",
+      "ara:mikrop",
+      "sevin:disfircasi"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Fırçamı alıp gelirim",
+      "Macunu azcık sürerim",
+      "Mikropları ben kovalarım",
+      "Dişimi temiz ederim"
+     ],
+     "oyunlar": [
+      "goster:disfircasi",
+      "goster:macun",
+      "kovala",
+      "yakin:dis"
+     ]
     }
-  ],
-  "hedef": [
-    119,
-    172
-  ],
-  "konu": "diş fırçalama 2/3 dk lık bol animasyonlu eğitici video"
+   ]
+  },
+  {
+   "ad": "Fırçala Fırçala Dişini",
+   "bpm": 120,
+   "ton": "G major",
+   "sure": 92,
+   "tarz": "Turkish children's song, upbeat cheerful dance tune, acoustic guitar, shaker, brass, clear vocals, simple catchy melody",
+   "bas": "lunis",
+   "ekip": [
+    "vakvak",
+    "karamel"
+   ],
+   "ara": [
+    "fircala",
+    "durula",
+    "sevin:dis"
+   ],
+   "bolumler": [
+    {
+     "tur": "kita",
+     "sahne": "banyo",
+     "satirlar": [
+      "Dairesel dön fırçam dön",
+      "Temizlensin bütün dişler",
+      "Süpür süpür mikrobu",
+      "Işıl ışıl parlar dişler"
+     ],
+     "oyunlar": [
+      "fircala",
+      "incele:dis",
+      "kovala",
+      "sevin:dis"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Fırçala fırçala dişini",
+      "Gece gündüz yap işini",
+      "Suyla çalkala ağzını",
+      "Göster pırıl gülüşünü"
+     ],
+     "oyunlar": [
+      "fircala",
+      "saat",
+      "musluk",
+      "yakin:dis"
+     ]
+    },
+    {
+     "tur": "kita",
+     "sahne": "banyo",
+     "satirlar": [
+      "Musluğu açtı Luniş",
+      "Suyla ağzını çalkalar",
+      "Köpükleri akıtınca",
+      "Bembeyaz dişler parlar"
+     ],
+     "oyunlar": [
+      "musluk",
+      "durula",
+      "kopukler",
+      "sevin:dis"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Fırçala fırçala dişini",
+      "Gece gündüz yap işini",
+      "Suyla çalkala ağzını",
+      "Göster pırıl gülüşünü"
+     ],
+     "oyunlar": [
+      "fircala",
+      "saat",
+      "durula",
+      "halka"
+     ]
+    },
+    {
+     "tur": "veda",
+     "sahne": "banyo",
+     "satirlar": [
+      "Kendine iyi bak tatlı arkadaşım!",
+      "Yeni videoda buluşalım!",
+      "Hoşça kal!"
+     ],
+     "oyunlar": [
+      "selam",
+      "selam",
+      "selam"
+     ]
+    }
+   ]
+  }
+ ],
+ "hedef": [
+  119,
+  184
+ ],
+ "konu": "diş fırçalama 2/3 dk lık bol animasyonlu eğitici video"
 }

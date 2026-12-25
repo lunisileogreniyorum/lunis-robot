@@ -1,223 +1,225 @@
 {
-  "kimlik": "08-el-yikama",
-  "baslik": "El Yıkama Şarkısı: Mikroplar Nasıl Gider?",
-  "konu": "El yıkama",
-  "kanca": "Dur! Elmayı yemeden önce ne yapmalı?",
-  "kapak_yazi": "EL YIKAMA",
-  "kapak_sahne": "banyo",
-  "kapak_nesneler": [
-    "sabun",
-    "mikrop"
-  ],
-  "aciklama": "Luniş bahçede oynadı, elleri çamur oldu ve tam elmasını yiyecekken Boncuk onu durdurdu. Bu şarkıda çocuklar yemekten önce neden el yıkandığını ve ellerin sırayla nasıl yıkandığını öğreniyor: su, sabun, parmak araları, tırnaklar, durulama ve kurulama.",
-  "etiketler": [
-    "el yıkama şarkısı",
-    "el yıkama",
-    "ellerimizi yıkayalım",
-    "el yıkama çizgi film",
-    "hijyen çocuk şarkısı",
-    "temizlik şarkısı çocuk",
-    "mikroplar çocuklar için",
-    "el yıkamayı öğreniyorum"
-  ],
-  "sarkilar": [
+ "kimlik": "08-el-yikama",
+ "baslik": "El Yıkama Şarkısı: Mikroplar Nasıl Gider?",
+ "konu": "El yıkama",
+ "kanca": "Dur! Elmayı yemeden önce ne yapmalı?",
+ "kapak_yazi": "EL YIKAMA",
+ "kapak_sahne": "banyo",
+ "kapak_nesneler": [
+  "sabun",
+  "mikrop"
+ ],
+ "aciklama": "Luniş bahçede oynadı, elleri çamur oldu ve tam elmasını yiyecekken Boncuk onu durdurdu. Bu şarkıda çocuklar yemekten önce neden el yıkandığını ve ellerin sırayla nasıl yıkandığını öğreniyor: su, sabun, parmak araları, tırnaklar, durulama ve kurulama.",
+ "etiketler": [
+  "el yıkama şarkısı",
+  "el yıkama",
+  "ellerimizi yıkayalım",
+  "el yıkama çizgi film",
+  "hijyen çocuk şarkısı",
+  "temizlik şarkısı çocuk",
+  "mikroplar çocuklar için",
+  "el yıkamayı öğreniyorum"
+ ],
+ "sarkilar": [
+  {
+   "ad": "Yıka Yıka Ellerini",
+   "bpm": 118,
+   "ton": "C major",
+   "sure": 94,
+   "tarz": "Turkish children's song, bouncy playful pop, ukulele, claps, xylophone, light drums, clear vocals, simple catchy melody",
+   "bas": "lunis",
+   "ekip": [
+    "boncuk",
+    "zipzip"
+   ],
+   "ara": [
+    "yuruyus",
+    "oyna:balon",
+    "kopukler",
+    "sevin:sabun"
+   ],
+   "bolumler": [
     {
-      "ad": "Yıka Yıka Ellerini",
-      "bpm": 118,
-      "ton": "C major",
-      "sure": 86,
-      "tarz": "Turkish children's song, bouncy playful pop, ukulele, claps, xylophone, light drums, clear vocals, simple catchy melody",
-      "bas": "lunis",
-      "ekip": [
-        "boncuk",
-        "zipzip"
-      ],
-      "ara": [
-        "yuruyus",
-        "oyna:balon",
-        "kopukler",
-        "sevin:sabun"
-      ],
-      "bolumler": [
-        {
-          "tur": "giris",
-          "sahne": "bahce",
-          "satirlar": [
-            "Luniş ile Öğreniyorum!",
-            "Bugün el yıkama!"
-          ],
-          "oyunlar": [
-            "",
-            ""
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "bahce",
-          "satirlar": [
-            "Bahçede oynadı Luniş",
-            "Elleri çamur olmuş",
-            "Kırmızı elma görmüş",
-            "Hemen yemeye koşmuş"
-          ],
-          "oyunlar": [
-            "oyna:top",
-            "kirli",
-            "gor:elma",
-            "kos:elma"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Yıka yıka ellerini",
-            "Bol köpüklü sabunla",
-            "Yıka yıka ellerini",
-            "Mikropları kovala"
-          ],
-          "oyunlar": [
-            "musluk",
-            "sabunla",
-            "avuc",
-            "kovala"
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "bahce",
-          "satirlar": [
-            "Dur dedi Boncuk ona",
-            "Bak mikrop var elinde",
-            "Gözle görünmez ama",
-            "Karnın ağrır yiyince"
-          ],
-          "oyunlar": [
-            "dur:elma",
-            "mikrop",
-            "incele:elma+mikrop",
-            "hasta:elma"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Yıka yıka ellerini",
-            "Bol köpüklü sabunla",
-            "Yıka yıka ellerini",
-            "Mikropları kovala"
-          ],
-          "oyunlar": [
-            "parmak",
-            "kopukler",
-            "durula",
-            "kovala"
-          ]
-        }
-      ]
+     "tur": "giris",
+     "sahne": "bahce",
+     "satirlar": [
+      "Merhaba canım arkadaşım!",
+      "Luniş ile Öğreniyorum!",
+      "El yıkama zamanı!"
+     ],
+     "oyunlar": [
+      "selam",
+      "selam",
+      "selam"
+     ]
     },
     {
-      "ad": "Köpük Köpük Ovala",
-      "bpm": 124,
-      "ton": "G major",
-      "sure": 86,
-      "tarz": "Turkish children's song, cheerful bubbly dance pop, marimba, hand claps, bass, light drums, clear vocals, simple catchy melody",
-      "bas": "lunis",
-      "ekip": [
-        "boncuk",
-        "tonton"
-      ],
-      "ara": [
-        "kopukler",
-        "halka",
-        "sevin:elma",
-        "yakin"
-      ],
-      "bolumler": [
-        {
-          "tur": "kita",
-          "sahne": "banyo",
-          "satirlar": [
-            "Musluğu açtı Luniş",
-            "Su aktı şırıl şırıl",
-            "Sabunu aldı eline",
-            "Köpükler pırıl pırıl"
-          ],
-          "oyunlar": [
-            "musluk",
-            "islat",
-            "sabunla",
-            "kopukler"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Avuçları ovala",
-            "Parmak aralarını da",
-            "Üstünü de ovala",
-            "Tırnakları unutma"
-          ],
-          "oyunlar": [
-            "avuc",
-            "parmak",
-            "elustu",
-            "tirnak"
-          ]
-        },
-        {
-          "tur": "kita",
-          "sahne": "banyo",
-          "satirlar": [
-            "Yirmi saniye yıka",
-            "Sonra suyla durula",
-            "Havluyla da kurula",
-            "Elmayı ısırdı Luniş"
-          ],
-          "oyunlar": [
-            "saat",
-            "durula",
-            "kurula",
-            "ye:elma"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "banyo",
-          "satirlar": [
-            "Avuçları ovala",
-            "Parmak aralarını da",
-            "Üstünü de ovala",
-            "Tırnakları unutma"
-          ],
-          "oyunlar": [
-            "avuc",
-            "parmak",
-            "elustu",
-            "tirnak"
-          ]
-        },
-        {
-          "tur": "veda",
-          "sahne": "banyo",
-          "satirlar": [
-            "Görüşmek üzere canım arkadaşım!",
-            "Seni çok çok seviyorum!",
-            "Bir sonraki videoda görüşelim!"
-          ],
-          "oyunlar": [
-            "",
-            "",
-            ""
-          ]
-        }
-      ]
+     "tur": "kita",
+     "sahne": "bahce",
+     "satirlar": [
+      "Bahçede oynadı Luniş",
+      "Elleri çamur olmuş",
+      "Kırmızı elma görmüş",
+      "Hemen yemeye koşmuş"
+     ],
+     "oyunlar": [
+      "oyna:top",
+      "kirli",
+      "gor:elma",
+      "kos:elma"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Yıka yıka ellerini",
+      "Bol köpüklü sabunla",
+      "Yıka yıka ellerini",
+      "Mikropları kovala"
+     ],
+     "oyunlar": [
+      "musluk",
+      "sabunla",
+      "avuc",
+      "kovala"
+     ]
+    },
+    {
+     "tur": "kita",
+     "sahne": "bahce",
+     "satirlar": [
+      "Dur dedi Boncuk ona",
+      "Bak mikrop var elinde",
+      "Gözle görünmez ama",
+      "Karnın ağrır yiyince"
+     ],
+     "oyunlar": [
+      "dur:elma",
+      "mikrop",
+      "incele:elma+mikrop",
+      "hasta:elma"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Yıka yıka ellerini",
+      "Bol köpüklü sabunla",
+      "Yıka yıka ellerini",
+      "Mikropları kovala"
+     ],
+     "oyunlar": [
+      "parmak",
+      "kopukler",
+      "durula",
+      "kovala"
+     ]
     }
-  ],
-  "hedef": [
-    119,
-    172
-  ]
+   ]
+  },
+  {
+   "ad": "Köpük Köpük Ovala",
+   "bpm": 124,
+   "ton": "G major",
+   "sure": 90,
+   "tarz": "Turkish children's song, cheerful bubbly dance pop, marimba, hand claps, bass, light drums, clear vocals, simple catchy melody",
+   "bas": "lunis",
+   "ekip": [
+    "boncuk",
+    "tonton"
+   ],
+   "ara": [
+    "kopukler",
+    "halka",
+    "sevin:elma",
+    "yakin"
+   ],
+   "bolumler": [
+    {
+     "tur": "kita",
+     "sahne": "banyo",
+     "satirlar": [
+      "Musluğu açtı Luniş",
+      "Su aktı şırıl şırıl",
+      "Sabunu aldı eline",
+      "Köpükler pırıl pırıl"
+     ],
+     "oyunlar": [
+      "musluk",
+      "islat",
+      "sabunla",
+      "kopukler"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Avuçları ovala",
+      "Parmak aralarını da",
+      "Üstünü de ovala",
+      "Tırnakları unutma"
+     ],
+     "oyunlar": [
+      "avuc",
+      "parmak",
+      "elustu",
+      "tirnak"
+     ]
+    },
+    {
+     "tur": "kita",
+     "sahne": "banyo",
+     "satirlar": [
+      "Yirmi saniye yıka",
+      "Sonra suyla durula",
+      "Havluyla da kurula",
+      "Elmayı ısırdı Luniş"
+     ],
+     "oyunlar": [
+      "saat",
+      "durula",
+      "kurula",
+      "ye:elma"
+     ]
+    },
+    {
+     "tur": "nakarat",
+     "sahne": "banyo",
+     "satirlar": [
+      "Avuçları ovala",
+      "Parmak aralarını da",
+      "Üstünü de ovala",
+      "Tırnakları unutma"
+     ],
+     "oyunlar": [
+      "avuc",
+      "parmak",
+      "elustu",
+      "tirnak"
+     ]
+    },
+    {
+     "tur": "veda",
+     "sahne": "banyo",
+     "satirlar": [
+      "Görüşmek üzere canım arkadaşım!",
+      "Bir sonraki videoda görüşelim!",
+      "Hoşça kal!"
+     ],
+     "oyunlar": [
+      "selam",
+      "selam",
+      "selam"
+     ]
+    }
+   ]
+  }
+ ],
+ "hedef": [
+  119,
+  184
+ ]
 }

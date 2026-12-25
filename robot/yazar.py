@@ -150,7 +150,7 @@ Söz kuralları:
 - Her satır 5-10 hece. Aynı kıtadaki satırların hece sayısı birbirine yakın, satır sonları kafiyeli.
 - Günlük, doğru Türkçe; küçük çocuğun bildiği kelimeler. Devrik ama anlaşılır cümle olabilir, anlamsız dolgu olmaz.
 - Şarkı düzeni: {p["duzen"]}; her biri 4 satır. Bir şarkının nakaratları aynı.
-- Tempo ve tarz şarkıdan şarkıya değişsin; "tarz" İngilizce müzik tarifi olsun ve "Turkish children's song" içersin.
+- Tempo ve tarz şarkıdan şarkıya değişsin; "tarz" İngilizce müzik tarifi olsun, "Turkish children's song" içersin ve sesi mutlaka "sweet gentle young female singing voice, soft innocent tone" diye tarif etsin (tatlı, naif bir kadın sesi).
 - "sure" en az 12 + satır sayısı x 8 x 60 / bpm saniye olsun, en fazla 150.
 - "say" alanı yalnızca sayı sayılan şarkıda bulunur; o şarkıda "bir" sözcüğü yalnızca sayı olarak geçer.
 - Korku, tehlikeli davranış, marka, ünlü çizgi film karakteri, bilinen şarkılardan alıntı, "abone ol" çağrısı yok.
