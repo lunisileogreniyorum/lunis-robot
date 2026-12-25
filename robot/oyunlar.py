@@ -127,6 +127,9 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
             ad = "macunsik"
         if any(w.startswith("çalkala") for w in kel_duz) and any(w.startswith(("ağz", "su")) for w in kel_duz):
             ad = "calkala"                                  # ağız çalkalama, el durulama değildir
+        if tip == "dis" and ad == "durula" and any(w.startswith(("su", "köpük", "ağız", "dök")) for w in kel_duz) \
+                and not any(w.startswith(("eller", "elin", "eline", "elini", "sabun")) for w in kel_duz):
+            ad = "calkala"                                  # "Dök köpüklü suları": ağızdaki köpüklü su, el durulama değildir
         if tip == "dis" and ad in EL_SAHNELERI and not any(w.startswith(("elin", "eller", "sabun", "avuç", "parmak", "tırnak")) for w in kel_duz):
             ad = DIS_YEDEK[yedek % len(DIS_YEDEK)]
             yedek += 1

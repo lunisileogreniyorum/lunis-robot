@@ -247,7 +247,7 @@ class Klip:
             for g in self.gecit:
                 if a <= g + 0.5 < b:
                     a = g + GECIT
-            if b - a < 2.2 or self.gece:
+            if b - a < 1.4 or self.gece:   # kısa sözsüz boşluklar da ara sahnesiz kalmasın (geçiş tutması)
                 continue
             adet = max(1, round((b - a) / (8 * vurus)))
             for j in range(adet):
@@ -433,7 +433,7 @@ class Klip:
 
     def yazilar(self, c, t, st):
         """Sözler başlamadan şarkının adı, sonra sözler."""
-        bitis = min(5.0, self.ilk_soz - 0.8)
+        bitis = min(3.2, self.ilk_soz - 0.8)   # şarkı adı kartı uzun durmasın; ilk söz erken ekranda olsun
         if bitis > 1.2 and t < bitis + 0.4:
             afis(c, self.q["ad"], 985, 92, self.renk, (t - 0.5) / 0.7 if t < bitis else (1 - (t - bitis) / 0.25) * 0.3)
         elif st:
