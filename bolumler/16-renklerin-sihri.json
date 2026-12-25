@@ -1,0 +1,393 @@
+{
+  "kimlik": "16-renklerin-sihri",
+  "baslik": "Renklerin Sihri: Sarı ve Mavi Ne Renk Oldu?",
+  "kanca": "Sarı ile mavi karışınca ne renk çıkar?",
+  "kapak_yazi": "RENKLERİN SİHRİ",
+  "kapak_sahne": "oda",
+  "kapak_nesneler": [
+    "boya",
+    "firca"
+  ],
+  "aciklama": "Luniş boya kavanozlarıyla eğlenceli bir renk macerasına atılıyor! Sarı ve mavi renkleri karıştırarak yeşil rengi keşfediyor. Çocuklar ana renkleri karıştırıp ara renkleri bulmayı neşeyle öğreniyor.",
+  "etiketler": [
+    "renkler şarkısı",
+    "renkleri öğreniyorum",
+    "sarı ve mavi",
+    "ana renkler ara renkler",
+    "çocuklar için renkler",
+    "renk karıştırma",
+    "luniş çizgi film",
+    "okul öncesi renkler",
+    "eğitici çocuk şarkıları"
+  ],
+  "nesneler": {
+    "firca": "🖌️",
+    "boya": "🎨",
+    "kase": "🥣",
+    "tuval": "🖼️"
+  },
+  "sarkilar": [
+    {
+      "ad": "Boya Kavanozlarının Gizli Dansı",
+      "bpm": 110,
+      "ton": "C major",
+      "sure": 95,
+      "tarz": "Turkish children's song, playful rhythmic march, sweet gentle young female singing voice, soft innocent tone, xylophone, acoustic guitar, claps, clear vocals, simple catchy melody",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk",
+        "tonton"
+      ],
+      "ara": [
+        "yuruyus",
+        "boya:tuval",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "oda",
+          "satirlar": [
+            "Merhaba canım arkadaşım!",
+            "Luniş ile Öğreniyorum!",
+            "Renklerin sihri zamanı!"
+          ],
+          "oyunlar": [
+            "selam",
+            "selam",
+            "selam"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "oda",
+          "satirlar": [
+            "Üç kavanoz boya gördü",
+            "Kırmızı sarı ve mavi",
+            "Fırçayı eline aldı",
+            "Merakla baktı Luniş"
+          ],
+          "oyunlar": [
+            "gor:boya",
+            "goster:renk_kirmizi",
+            "gor:firca",
+            "dusun:boya"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "oda",
+          "satirlar": [
+            "Boya fırçayı boya",
+            "Renkler başlasın dansa",
+            "Kavanozlar parıldar",
+            "Sihir var bu kutuda"
+          ],
+          "oyunlar": [
+            "boya:firca",
+            "dans",
+            "goster:renk_sari",
+            "incele:renk_mavi"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "oda",
+          "satirlar": [
+            "Fırça boyaya dokundu",
+            "Kâğıda bir çizgi çizdi",
+            "Sarı maviye sarıldı",
+            "Gözlerini açtı Luniş"
+          ],
+          "oyunlar": [
+            "incele:firca",
+            "boya:tuval",
+            "renkkaristir",
+            "duygular"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "oda",
+          "satirlar": [
+            "Boya fırçayı boya",
+            "Renkler başlasın dansa",
+            "Kavanozlar parıldar",
+            "Sihir var bu kutuda"
+          ],
+          "oyunlar": [
+            "boya:boya",
+            "halka",
+            "sevin:boya",
+            "yakin:renk_sari"
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Sarı ve Mavi: Karıştır, Keşfet!",
+      "bpm": 105,
+      "ton": "G major",
+      "sure": 86,
+      "tarz": "Turkish children's song, bouncy acoustic pop, sweet gentle young female singing voice, soft innocent tone, bright acoustic guitar, playful synth, clear vocals, simple melody",
+      "bas": "boncuk",
+      "ekip": [
+        "lunis",
+        "tonton"
+      ],
+      "ara": [
+        "kos:kelebek",
+        "sevin:renk_yesil",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Sarı boyadan biraz al",
+            "Mavi boyayı dök kâseye",
+            "Fırçayla iyice karıştır",
+            "Heyecanla bekler Luniş"
+          ],
+          "oyunlar": [
+            "goster:renk_sari",
+            "incele:kase",
+            "boya:firca",
+            "dusun:renk_yesil"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Sarı mavi karışır",
+            "Yepyeni bir renk doğar",
+            "Bak çimenler ne güzel",
+            "Yeşil renk bize güler"
+          ],
+          "oyunlar": [
+            "renkkaristir",
+            "sevin:renk_yesil",
+            "gor:cicek",
+            "goster:renk_yesil"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Yeşil oldu boyamız",
+            "Yapraklar yeşil açtı",
+            "Ağaçlar neşeyle doldu",
+            "Kelebekler boyandı"
+          ],
+          "oyunlar": [
+            "incele:renk_yesil",
+            "buyu:agac",
+            "gor:agac",
+            "gor:kelebek"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Sarı mavi karışır",
+            "Yepyeni bir renk doğar",
+            "Bak çimenler ne güzel",
+            "Yeşil renk bize güler"
+          ],
+          "oyunlar": [
+            "renkkaristir",
+            "dans",
+            "uc:kelebek",
+            "yakin:renk_yesil"
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Kırmızı Geldi, Renkler Çoğaldı!",
+      "bpm": 108,
+      "ton": "F major",
+      "sure": 84,
+      "tarz": "Turkish children's song, cheerful marching tempo, sweet gentle young female singing voice, soft innocent tone, xylophone, ukulele, light percussion, clear vocals, simple melody",
+      "bas": "tonton",
+      "ekip": [
+        "lunis",
+        "vakvak"
+      ],
+      "ara": [
+        "ara:boya",
+        "cal",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "cayir",
+          "satirlar": [
+            "Kırmızı boyayı getirdi",
+            "Sarı ile karıştırdı",
+            "Bak turuncu oldu renk",
+            "Portakal boyadı Luniş"
+          ],
+          "oyunlar": [
+            "goster:renk_kirmizi",
+            "incele:renk_sari",
+            "renkkaristir:turuncu",
+            "boya:portakal"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "cayir",
+          "satirlar": [
+            "Kırmızı ve sarı bak",
+            "Turuncu oldu hemen",
+            "Kırmızı ve mavi bak",
+            "Mor oldu neşeyle bak"
+          ],
+          "oyunlar": [
+            "goster:renk_turuncu",
+            "sevin:portakal",
+            "incele:renk_mavi",
+            "renkkaristir:mor"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "cayir",
+          "satirlar": [
+            "Mavi ile kırmızıyı",
+            "Karıştırdı kâsede",
+            "Koyu güzel bir mor çıktı",
+            "Çiçekler gülümsedi"
+          ],
+          "oyunlar": [
+            "dusun:renk_kirmizi",
+            "incele:kase",
+            "sevin:renk_mor",
+            "gor:cicek"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "cayir",
+          "satirlar": [
+            "Kırmızı ve sarı bak",
+            "Turuncu oldu hemen",
+            "Kırmızı ve mavi bak",
+            "Mor oldu neşeyle bak"
+          ],
+          "oyunlar": [
+            "renkkaristir:turuncu",
+            "dans",
+            "halka",
+            "yakin:renk_mor"
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Gökkuşağı Tuvali",
+      "bpm": 100,
+      "ton": "D major",
+      "sure": 104,
+      "tarz": "Turkish children's song, uplifting celebratory finale, sweet gentle young female singing voice, soft innocent tone, piano, acoustic guitar, gentle chimes, clear vocals, simple catchy melody",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk",
+        "karamel",
+        "tonton"
+      ],
+      "ara": [
+        "kos:gokkusagi",
+        "sevin:tuval",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "disko",
+          "satirlar": [
+            "Bütün renkler yan yana",
+            "Tuvalde buluştular",
+            "Kırmızı, sarı, yeşil",
+            "Birlikte parladılar"
+          ],
+          "oyunlar": [
+            "goster:tuval",
+            "boya:tuval",
+            "goster:gokkusagi",
+            "sevin:gokkusagi"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "disko",
+          "satirlar": [
+            "Gökkuşağı çizelim",
+            "Renkleri karıştıralım",
+            "El çırpıp neşeyle biz",
+            "Dostça kucaklaşalım"
+          ],
+          "oyunlar": [
+            "boya:gokkusagi",
+            "renkkaristir",
+            "dans",
+            "saril"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "disko",
+          "satirlar": [
+            "Mor ve turuncu güler",
+            "Mavi gökyüzü oldu",
+            "Rengârenk oldu dünya",
+            "Çok mutlu oldu Luniş"
+          ],
+          "oyunlar": [
+            "goster:renk_mor",
+            "uc:bulut",
+            "sevin:tuval",
+            "duygular"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "disko",
+          "satirlar": [
+            "Gökkuşağı çizelim",
+            "Renkleri karıştıralım",
+            "El çırpıp neşeyle biz",
+            "Dostça kucaklaşalım"
+          ],
+          "oyunlar": [
+            "boya:gokkusagi",
+            "renkkaristir:turuncu",
+            "halka",
+            "yakin:gokkusagi"
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "disko",
+          "satirlar": [
+            "Seni özleyeceğim arkadaşım!",
+            "Bir sonraki macerada görüşürüz!",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "selam",
+            "selam"
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "Renklerin Sihri: Sarı ile Mavi Ne Renk Oldu?"
+}
