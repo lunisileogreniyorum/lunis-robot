@@ -107,10 +107,15 @@ def _plan(hedef):
                 sahne="Tek şarkı bu hikâyenin tamamını anlatır" if n == 1 else f"{n} şarkı bu hikâyenin sırayla sahneleridir", son=son)
 
 
+def _ornek_bolum():
+    """Prompt'ta örnek gösterilen bölüm: "nesneler" alanı olan ilk hazır bölüm (yoksa listedeki ilk)."""
+    hazir = [b for b in map(oku, sorted((KOK / "bolumler").glob("*.json"))) if not b.get("konu")]
+    return next((b for b in hazir if b.get("nesneler")), hazir[0]) if hazir else None
+
+
 def istem(eskiler, konu=None, not_="", hedef=None):
     p = _plan(hedef)
-    hazir = [b for b in map(oku, sorted((KOK / "bolumler").glob("*.json"))) if not b.get("konu")]
-    ornek = json.dumps(next((b for b in hazir if b.get("nesneler")), hazir[0]), ensure_ascii=False)     # bütün alanları gösteren bölüm
+    ornek = json.dumps(_ornek_bolum(), ensure_ascii=False)     # bütün alanları gösteren bölüm
     kisi = "\n".join(f"- {k}: {KISILIK.get(k, '')}" for k in KARAKTERLER)
     istek = KONU.format(konu=konu, bilgi=p["bilgi"], cogu=max(1, p["n"] - 1), not_=f"Sahibinin notu: {not_}\nNotta istenen başlık, karakter ya da ayrıntıya uy.\n" if not_ else "") if konu else ""
     oyun_listesi = "\n".join(f"  {ad}: {o[1]}" for ad, o in OYUNLAR.items()) + "\n  dans: karakterler sahnede hep birlikte dans eder, sözdeki hareketi (zıpla, el çırp, dön, sallan) yapar"
@@ -139,7 +144,7 @@ Görüntü:
 - Konu şu becerilerden biriyse adım sahneleri zorunludur, adım sözüne genel oyun (blok/sepet/dans) yazma: banyo -> banyoyap (su/kopuk/goz/durula/kurula), tuvalet -> tuvaletyap (sinyal/otur/sifon/yika), emniyet kemeri -> kemertak (otur/tak/klik), renk karıştırma -> renkkaristir (yesil=sarı+mavi, turuncu=kırmızı+sarı, mor=kırmızı+mavi), sakinleşme -> sakinles (cicek=çiçeği kokla, nefes=derin nefes al 1-2-3 say, mum=mumu üfle), karanlık korkusu -> golge (golge/nasil/isik), bedenim/balon -> balonkoruma (balon/dur/kalp), giyinme -> giyin (corap/ayakkabi/fermuar/dugme). Yeni konular: duygu -> duygular (mutlu/uzgun/kizgin/saskin/korkmus), şekil -> sekiller (daire/kare/ucgen/dikdortgen), yaya geçidi -> yayagecidi (bak/tut/gec), trafik ışıkları -> trafikisik (kirmizi/sari/yesil), oyuncak toplama -> oyuncaktopla (bul/koy/diz), tohum/bitki -> tohum (tohum/filiz/cicek), mevsimler -> mevsimler (ilkbahar/yaz/sonbahar/kis), su içme -> suici (solgun/ic/cicek), sihirli kelimeler -> sihirlikelime (lutfen/tesekkur/ozur/gunaydin), evde güvenlik -> evguvenligi (priz/tencere/ilac/kaygan), kule yıkılması/hata -> kuleyik (kur/yikil/tekrar), hapşırma -> hapsir (hapsu/dirsek/mendil/yika), sıra bekleme -> sirabekle (bekle/kay/on), kaybolma/polis -> polisbul (dur/polis/sor), geri dönüşüm -> geridonusumyap (kagit/plastik/cam), empati -> empati (uzgun/yaninda/paylas), zıt kavramlar -> zitlar (buyuk/kucuk/hizli/yavas/sicak/soguk/agir/hafif), tabaktaki gökkuşağı/yemek -> renklitabak (ekle/ye/guc), uyku akşam rutini -> aksamrutini (pijama/isik/yat), el yıkama -> el_yikama (kirli/islat/sabun/kopurt/durula/kurula), sayılar -> sayilar (nesne adım yerine 1..10 çilek sayısı ya da eksik/fazla), doktor/stetoskop -> doktoroyna (dinle/bant/iyilesti).
 - Adım sahnelerinde ekranın üstünde adım etiketi çıkar (ör. "1 · Ellerini ıslat", "Kırmızı yandı: DUR!", "Sarı + Mavi = Yeşil!"); söz de aynı adımı aynen söylesin ki çocuk sesi kapatıp izlese bile sırayı ve sonucu görsün. Adımı söylemeyen genel satıra adım sahnesi bağlama.
 - Animasyon kendini tekrar etmesin: bir şarkıda en az 9 farklı oyun olsun, aynı oyun arka arkaya gelmesin, "dans" şarkı başına en fazla 2 satır. Sözleri aynı olan nakaratın oyunları ikincide farklı olsun ya da başka nesneyle oynansın.
-- Her video görsel olarak öncekinden ayrı olsun: başka bölümün oyun dizisini aynen taşıma. Konunun asıl işine özel oyunları kullan; diş konusunda el-yıkama yakın planlarını (avuc, parmak, elustu, tirnak, sabunla), el yıkamada fırça/macun sahnelerini kullanma. Dişe özel: macunsik, aynabak, fircala, yuzsil.
+- Her video görsel olarak öncekinden ayrı olsun: başka bölümün oyun dizisini aynen taşıma; aşağıdaki örnek bölümün oyun sırasını da aynen kopyalama, oyunları konunun adımlarına ve sözlerin işine göre kendin seç. Konunun asıl işine özel oyunları kullan; diş konusunda el-yıkama yakın planlarını (avuc, parmak, elustu, tirnak, sabunla), el yıkamada fırça/macun sahnelerini kullanma. Dişe özel: macunsik, aynabak, fircala, yuzsil.
 - Sözdeki renk ve eylem çizimde aynen görünür: "pembe fırça" yazarsan fırça pembe çizilir ("gor:disfircasi_pembe", "fircala:disfircasi_pembe" yaz); "havluyla sil / yüzünü sil" yazarsan havlu yüzde gezsin ("yuzsil"); "macunu sık / üstüne macun koy" yazarsan tüp fırçaya macun sıksın ("macunsik"). Söylediğin işi ekranda oynatmayan oyun seçme.
 - "ara" alanı: her şarkıda 3 oyun; sözsüz yerlerde oynanır, konuyla ilgili olsun.
 - Sözlerde sayı sayılan satırda ekranda büyük rakam çıkar, o satırın oyununu "dans" yaz.
@@ -281,13 +286,18 @@ def _sorunlar(b, eski_satirlar, hedef=None, eski_oyunlar=()):
             return [f"satırların %{tekrar * 100:.0f}'i eski bölümlerle aynı, yeni sözler yaz"], s
         # Animasyon tekrarı da denetlenir: sahne çiftlerinin çoğu eski bir bölümle aynıysa taslak baştan yazılır.
         # (Aynı animasyonu farklı sesle koymak YouTube'da tekrarlı içerik sayılır, kanal ceza alır.)
+        # Payda büyük küme: kısa bölümün yaygın sahne çiftleri uzun bir bölümde geçiyor diye %100 sayılmaz.
         yeni_dizi = _oyun_dizisi(b)
         yeni_cift = set(zip(yeni_dizi, yeni_dizi[1:]))
+        _ob = _ornek_bolum()
+        ornek_dizi = _oyun_dizisi(_ob) if _ob else []   # prompt'taki örnek bölüm: oyun sırası ondan öğrenilir, kopya sayılmaz
         for eski in eski_oyunlar:
+            if eski == ornek_dizi:
+                continue
             eski_cift = set(zip(eski, eski[1:]))
             if yeni_cift and eski_cift:
-                ortak = len(yeni_cift & eski_cift) / min(len(yeni_cift), len(eski_cift))
-                if ortak > 0.55:
+                ortak = len(yeni_cift & eski_cift) / max(len(yeni_cift), len(eski_cift))
+                if ortak > 0.70:   # %70 üstü ancak birebir/neredeyse birebir kopyada çıkar; doğal benzerlik %5-30 aralığındadır
                     return [f"oyun dizisi eski bir bölüme çok benziyor (%{ortak * 100:.0f} aynı sahne çifti); konuya özel farklı oyunlar seç, aynı sahneleri arka arkaya aynı sırayla kullanma"], s
         return [], s
     except (KeyError, TypeError, AttributeError, ValueError, IndexError, ZeroDivisionError) as e:
