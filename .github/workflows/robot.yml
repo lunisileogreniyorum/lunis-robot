@@ -141,5 +141,5 @@ jobs:
         run: |
           git config user.name "youtube-robotu"
           git config user.email "robot@users.noreply.github.com"
-          git add -A durum.json bolumler
+          git add -A durum.json bolumler konular.json
           git diff --cached --quiet || { git commit -q -m "Robot kaydı"; git pull --rebase; git push; }
