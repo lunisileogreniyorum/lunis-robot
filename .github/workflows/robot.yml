@@ -5,9 +5,9 @@ on:
   issues:
     types: [opened, reopened]
   schedule:
-    # Türkiye saatiyle 07:23. 15:23 yedektir: sabah video çıkmadıysa (hata, atlanan çalışma ya da boş sıra) o zaman yapılır.
+    # TEST SAATİ (geçici): Türkiye saatiyle 11:20 — otomatik başlama denemesi. Deneme sonrası eski saate dönülecek (07:23 TSİ, yani UTC dakika 23, saatler 4 ve 12). 15:20 yedektir: sabah video çıkmadıysa (hata, atlanan çalışma ya da boş sıra) o zaman yapılır.
     # Günlük sınır: ayarlar.json, gunde_en_fazla. Robot saatleri bu satırdan okur, biçimini bozma (UTC = Türkiye - 3).
-    - cron: "23 4,12 * * *"
+    - cron: "20 8,12 * * *"
   workflow_dispatch:
     inputs:
       ne:
