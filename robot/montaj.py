@@ -17,7 +17,7 @@ from .sozler import kelimeler, kucuk, nesne_adi, renkli_firca, satir_firca_rengi
 
 RENK = ["#ff5d8f", "#2f9bff", "#ff8a1f", "#7b5cff", "#18b38a", "#e0489b"]
 HZ = 48000
-ACILIS, KAPANIS = 2.8, 6.0   # açılış kısa: şarkı ilk saniyelerde girsin, izleyici başında ayrılmasın
+ACILIS, KAPANIS = 2.0, 6.0   # açılış kısa: şarkı (sesli giriş anonsu) ilk saniyelerde girsin, izleyici başında ayrılmasın
 
 
 def cingil(sure, kapanis=False):

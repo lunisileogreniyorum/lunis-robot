@@ -179,12 +179,12 @@ def sec(elle=False):
         return None
     dolu = not elle and not kalan
     secilen = None if dolu or not sira else _isle(sira[0])
-    if not sira and not dolu and (elle or a["konu_yoksa"] == "hazir"):
-        secilen = dict(tur="hazir", gun=bugun())
     if not secilen and not dolu:
         k = siradaki_konu()                      # açık konu yoksa 30 günlük plandan sıradaki
         if k:
             secilen = _konu_isinden(k)
+    if not secilen and not dolu and (elle or a["konu_yoksa"] == "hazir"):
+        secilen = dict(tur="hazir", gun=bugun())
     if secilen:
         is_yaz(secilen)
         yaz(f"Seçilen iş: {secilen.get('konu') or 'hazır bölüm'}")

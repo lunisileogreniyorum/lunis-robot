@@ -7,7 +7,7 @@ import random
 
 import skia
 
-from .cizim import (KARAKTERLER, Poz, cizgi, dolgu, gecis, isik, kalp_yolu, karakter_ciz, koyu, kutu, nesne, oval, yildiz_yolu, yumru)
+from .cizim import (KARAKTERLER, Poz, cizgi, dolgu, gecis, isik, kalp_yolu, karakter_ciz, koyu, kutu, nesne, oval, yazi, yazi_gen, yildiz_yolu, yumru)
 from .sahneler import G, PX, PY, Y, bulanik, sahne
 
 sn, cs, pi = math.sin, math.cos, math.pi
@@ -223,6 +223,23 @@ def buyutec(c, x, y, r, icini_ciz, aci=40):
     oval(c, x, y, r, r, cizgi("#8a5a2a", 34))
     oval(c, x, y, r, r, cizgi("#ffcf7a", 22))
     c.drawArc(skia.Rect.MakeLTRB(x - r * 0.78, y - r * 0.78, x + r * 0.78, y + r * 0.78), 200, 50, False, cizgi("#ffffff", 16, 190))
+
+
+def etiket(c, metin, no=None, renk="#ff5d8f", x=960, y=72):
+    """Adım etiketi: ekranın üstünde numaralı hap; çocuk sesi kapatsa bile hangi adımda olduğunu görür."""
+    boy = 42
+    gen = yazi_gen(metin, boy) + (98 if no is not None else 52)
+    yuk = 76
+    x0, y0 = x - gen / 2, y - yuk / 2
+    kutu(c, x0 + 4, y0 + 8, gen, yuk, 38, dolgu("#2b2140", 65))
+    kutu(c, x0, y0, gen, yuk, 38, dolgu("#ffffff", 244))
+    kutu(c, x0, y0, gen, yuk, 38, cizgi(renk, 6))
+    if no is not None:
+        oval(c, x0 + 46, y, 31, 31, dolgu(renk))
+        yazi(c, str(no), x0 + 46, y + 14, 40, "#ffffff", golge=False)
+        yazi(c, metin, x0 + 94, y + 15, boy, "#2b2140", orta=False, golge=False)
+    else:
+        yazi(c, metin, x, y + 15, boy, "#2b2140", golge=False)
 
 
 # ---------------------------------------------------------------- su, köpük, el

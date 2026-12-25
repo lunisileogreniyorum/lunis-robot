@@ -270,6 +270,59 @@ def _sahne_rengi(a):
     return "#35b6ff"
 
 
+@oyun("el_yikama", "el yıkamanın bütün zinciri adım adım, nesne adım olur: kirli (mikroplu kirli eller), islat (eller musluk suyunda ıslanır), sabun (sabun alınır), kopurt (20 saniye halkası sayarken köpürtülür), durula (köpük suyla akar), kurula (havluyla kurulanır)")
+def el_yikama(a):
+    c = a.c
+    kamera(a, 960, 560, 1.0, 1.08)
+    adim = a.n if a.n in ("kirli", "islat", "sabun", "kopurt", "durula", "kurula") else ("kirli", "islat", "sabun", "kopurt", "durula", "kurula")[a.tek % 6]
+    u, w = a.u, a.t * 8.5
+    if adim == "kirli":
+        sol, sag = (905 + 8 * sn(w), 745), (1015 - 8 * sn(w), 745)
+    elif adim == "sabun":
+        sol, sag = (925, 735), (995, 735)
+    elif adim == "kopurt":
+        sol, sag = (912 + 22 * sn(w), 716 + 10 * cs(w)), (1008 - 22 * sn(w), 716 - 10 * cs(w))
+    elif adim == "kurula":
+        sol, sag = (905, 760), (1015, 760)
+    else:
+        sol, sag = (910, 762), (1010, 762)
+    dolu = 0.75 if adim in ("islat", "durula") else 0.25
+    p, yer = _lavabo_plani(a, sol, sag, dolu, goz="mutlu" if adim in ("kopurt", "kurula") else "acik")
+    if adim in ("islat", "durula"):
+        musluk_ciz(c, 1000, 600, 1.0, a.varyant % 2 == 1)
+        su(c, 1000, 604, 770, 48, a.t)
+    else:
+        musluk_ciz(c, 1130, 590, 0.0, a.varyant % 2 == 1)
+    kollari_ciz(c, a.bas, *yer, p)
+    if adim == "kirli":
+        lekeler(c, 912, 742, 44, 0.9, 5)
+        lekeler(c, 1008, 742, 44, 0.9, 9)
+        mikrop_koy(c, 878, 698, 0.8, a.t, 0)
+        mikrop_koy(c, 1048, 702, 0.9, a.t, 2)
+        mikrop_koy(c, 963, 664, 0.7, a.t, 4)
+    elif adim == "sabun":
+        al = yumusak(a.y / 0.45)
+        koy(c, "sabun", 960, 740, 0.62 * al, a.t, 10 * sn(w), False)
+        kopuk(c, 960, 748, 40 + 42 * u, a.t, 0.3 + 0.4 * u, 3)
+    elif adim == "kopurt":
+        kopuk(c, 960, 732, 92 + 68 * yumusak(u), a.t, 1.0, 4, 20)
+        ucusan(c, a.t, 960, 720, 200, 520, int(6 + 14 * u), 6)
+        c.drawArc(skia.Rect.MakeLTRB(788, 544, 1132, 888), -90, 360 * u, False, cizgi("#ff5d6c", 16))
+        oval(c, 1585, 300, 108, 108, dolgu("#ffffff", 242))
+        oval(c, 1585, 300, 108, 108, cizgi("#ff5d6c", 8))
+        yazi(c, "20", 1585, 322, 118, "#ff5d6c", "#ffffff", 8)
+        yazi(c, "sn", 1585, 378, 46, "#2b2140", golge=False)
+    elif adim == "durula":
+        kopuk(c, 960, 752, 88 * (1 - 0.75 * u), a.t, 1.0, 7, 14)
+        if u > 0.7:
+            isiltilar(c, a.t, 960, 700, 260, 160, 5, 17, 44)
+    elif adim == "kurula":
+        _havlu(c, 960, w)
+        if u > 0.6:
+            isiltilar(c, a.t, 960, 720, 300, 180, 6, 19, 48)
+    c.restore()
+
+
 @oyun("yuzsil", "karakter havluyla YÜZÜNÜ siler: havlu yüzünde sağa sola gezer, su damlaları kurur, sonunda yüzü pırıl pırıl parlar")
 def yuzsil(a):
     c = a.c

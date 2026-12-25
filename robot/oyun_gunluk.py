@@ -1698,7 +1698,7 @@ def empati(a):
     c.restore()
 
 
-@oyun("zitlar", "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk")
+@oyun("zitlar", "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)")
 def zitlar(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.06)
@@ -1708,7 +1708,7 @@ def zitlar(a):
         cx11 = bx11 + 26 * sn(a.t * 0.22 + bx11)
         oval(c, cx11, by11, br11, br11 * 0.6, dolgu("#ffffff", 235))
         oval(c, cx11 + br11 * 0.66, by11 + 10, br11 * 0.6, br11 * 0.48, dolgu("#ffffff", 235))
-    adim = a.n if a.n in ("buyuk", "kucuk", "hizli", "yavas", "sicak", "soguk") else ("buyuk", "kucuk", "hizli", "yavas", "sicak", "soguk")[a.tek % 6]
+    adim = a.n if a.n in ("buyuk", "kucuk", "hizli", "yavas", "sicak", "soguk", "agir", "hafif") else ("buyuk", "kucuk", "hizli", "yavas", "sicak", "soguk", "agir", "hafif")[a.tek % 8]
     u = a.u
     def karinca(x, y, s):
         for dx, dy, r in ((-26, 2, 15), (0, 0, 12), (24, -3, 10)):
@@ -1790,7 +1790,7 @@ def zitlar(a):
         for sx11 in (700, 724):
             q11 = (a.t * 1.3 + sx11 * 0.01) % 1
             oval(c, sx11 + 30 * q11, 600 + 44 * q11, 10, 15, dolgu("#7cc7ff", int(220 * (1 - q11))))
-    else:
+    elif adim == "soguk":
         for i in range(20):
             q = (a.t * 0.8 + i * 0.11) % 1
             oval(c, 60 + (i * 173) % 1800, 30 + 800 * q, 7, 7, dolgu("#ffffff", 220))
@@ -1823,10 +1823,87 @@ def zitlar(a):
             p.moveTo(fx - 118, 612)
             p.cubicTo(fx - 40, 552, fx + 40, 552, fx + 118, 612)
             c.drawPath(p, cizgi("#e56b95", 9))
+    elif adim == "agir":
+        kx = 1380
+        kaldir = 26 * yumusak(u) - 12 * yumusak(max(0.0, (u - 0.75) / 0.25))
+        zemin_golge(c, kx, 1018, 300)
+        oval(c, kx, 905 - kaldir, 230, 150, dolgu("#9aa7b8"))
+        oval(c, kx - 60, 835 - kaldir, 120, 70, dolgu("#aebacd"))
+        c.drawLine(kx - 120, 880 - kaldir, kx - 30, 940 - kaldir, cizgi("#6e7c8e", 7))
+        c.drawLine(kx + 90, 850 - kaldir, kx + 20, 920 - kaldir, cizgi("#6e7c8e", 7))
+        cx = 880
+        aktor(a, a.bas, cx, 1022, 1.18, yon=0.65, goz="kapali", yat=-9, ezil=0.35,
+              tut=yerel(cx, 1022, 1.18, (1090, 905 - kaldir), (1200, 950 - kaldir)))
+        for k in range(3):
+            q = (a.t * 1.5 + k / 3) % 1
+            oval(c, cx + 120, 560 + 90 * q, 13, 19, dolgu("#7cc7ff", int(220 * (1 - q))))
+        if a.es:
+            aktor(a, a.dost(), 420, 1022, 0.98, soyle=False, yon=0.7, goz="acik", bak=(0.7, -0.2))
+    elif adim == "hafif":
+        yuksel = 120 * yumusak(u)
+        for k in range(5):
+            q = (a.t * 0.45 + k * 0.21) % 1
+            oval(c, 1350 + 120 * sn(a.t * 2 + k), 820 - 520 * q, 34, 20, dolgu("#ffffff", int(230 * (1 - q * 0.4))))
+        koy(c, "balon", 1185, 548 - yuksel, 1.55, a.t, 5 * sn(a.t * 2), False)
+        cx = 880
+        aktor(a, a.bas, cx, 1015 - 0.25 * yuksel, 1.12, yon=0.5, goz="mutlu",
+              zipla=0.25 * yuksel, tut=yerel(cx, 1015 - 0.25 * yuksel, 1.12, (1095, 672 - yuksel), (cx - 170, 830)))
+        if a.es:
+            aktor(a, a.dost(), 420, 1022, 0.98, soyle=False, yon=0.7, goz="mutlu", **ALKIS(a))
     c.restore()
 
 
-@oyun("renklitabak", "renkli tabak hazırlanır, yenir, güç olunur; nesne adım olur: ekle (tabağa renkli yiyecekler ekler), ye (yemeğini yer), guc (sağlıklı yiyince güçlenir)")
+@oyun("sayilar", "sepetteki çilekler tek tek sayılır; nesne adım olur: 1..10 (o kadar çilek sepetin üstünde sırayla belirir, parmak elleri ve büyük sayı balonu gösterilir), eksik (boş yuvalar soru işaretli kalır), fazla (sepetin yanında taşan çilekler)")
+def sayilar(a):
+    c = a.c
+    kamera(a, 960, 600, 1.0, 1.06)
+    fon(a, "bahce", o=18)
+    if a.n in ("eksik", "fazla"):
+        adim = a.n
+        adet = 7 if a.n == "eksik" else 10
+    elif a.n and str(a.n).isdigit() and 1 <= int(a.n) <= 10:
+        adim, adet = "say", int(a.n)
+    else:
+        adim, adet = "say", a.tek % 10 + 1
+    u = a.u
+    zemin_golge(c, 960, 1020, 380)
+    zemin_golge(c, 1620, 860, 240)
+    koy(c, "sepet", 960, 862, 2.3, a.t, 0, False)
+    yuva = []
+    for i in range(10):
+        r_, s_ = divmod(i, 5)
+        yuva.append((720 + s_ * 120, 688 + r_ * 88))
+    for i, (yx, yy) in enumerate(yuva):
+        if i < adet:
+            q = min(1.0, max(0.0, u * 1.7 - i * (0.7 / max(1, adet))))
+            if q > 0.02:
+                koy(c, "cilek", yx, yy, 1.02 * esnek(q), a.t, 0, False)
+        elif adim == "eksik":
+            oval(c, yx, yy, 54, 54, cizgi("#b0b8c8", 5, 210))
+            yazi(c, "?", yx, yy + 32, 84, "#8b6bff", golge=False)
+    if adim == "fazla":
+        koy(c, "sepet", 1614, 800, 1.15, a.t, 0, False)
+        for i, (yx, yy) in enumerate(((1560, 700), (1668, 700), (1560, 802), (1668, 802))):
+            q = min(1.0, max(0.0, u * 1.5 - i * 0.12))
+            if q > 0.02:
+                koy(c, "cilek", yx, yy, 1.02 * esnek(q), a.t, 0, False)
+        yazi(c, "+", 1614, 648, 110, "#f5404e", golge=False)
+    koy(c, "parmak_%d" % min(adet, 5), 470, 792, 1.7, a.t, 0, False)
+    if adet > 5:
+        koy(c, "parmak_%d" % (adet - 5), 628, 792, 1.7, a.t, 0, False)
+    bx, by = 1555, 330
+    oval(c, bx, by, 106, 106, dolgu("#ffffff", 242))
+    oval(c, bx, by, 106, 106, cizgi("#ff5d8f", 8))
+    yazi(c, str(adet), bx, by + 58, 154, "#ff5d8f", "#ffffff", 10)
+    cx = 330
+    aktor(a, a.bas, cx, 1020, 1.12, yon=0.6, goz="acik", bak=(0.6, -0.3),
+          tut=yerel(cx, 1020, 1.12, (560, 790), (420, 880)))
+    if a.es:
+        aktor(a, a.dost(), 1740, 1020, 0.95, soyle=False, yon=-0.7, goz="mutlu", **ALKIS(a))
+    c.restore()
+
+
+@oyun("renklitabak", "renkli tabak hazırlanır, yenir, güç olunur; nesne adım olur: ekle (tabağa renkli yiyecekler ekler), ye (yemeğini yer), guc (sağlıklı yiyince güçlenir; havuç için göz, çilek için kalp, elma için yıldız simgesi belirir)")
 def renklitabak(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
@@ -1868,6 +1945,17 @@ def renklitabak(a):
         for i, (ad, dx, dy) in enumerate(yemekler):
             if i < 2:
                 koy(c, ad, px + dx, py + dy + 30, 0.6, a.t, 0, False)
+        for bx_, by_ in ((790, 432), (960, 402), (1130, 432)):
+            c.drawLine(bx_, by_ + 58, bx_, 636, cizgi("#9fb3ca", 5, 170))
+            oval(c, bx_, by_, 63, 63, dolgu("#ffffff", 238))
+            oval(c, bx_, by_, 63, 63, cizgi("#ffb3c4", 6))
+        oval(c, 790, 432, 41, 27, dolgu("#ffffff"))
+        oval(c, 790, 432, 41, 27, cizgi("#2b2140", 5))
+        oval(c, 790, 432, 18, 18, dolgu("#3d95f5"))
+        oval(c, 790, 432, 8, 8, dolgu("#2b2140"))
+        oval(c, 784, 424, 5, 5, dolgu("#ffffff"))
+        koy(c, "kalp", 960, 402, 1.25, a.t, 0, False)
+        koy(c, "yildiz", 1130, 432, 1.35, a.t, 12 * sn(a.t * 2), False)
     koy(c, "tabak", px, py, 2.6, a.t, 0, False)
     # yukarıda çizilen yemekler tabağın altında kalmasın diye ye/ekle'de tekrar (tabak çizgisi ince, kabul)
     cx = 470
@@ -2104,12 +2192,12 @@ def trafikisik(a):
     c.restore()
 
 
-@oyun("banyoyap", "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)")
+@oyun("banyoyap", "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)")
 def banyoyap(a):
     c = a.c
     kamera(a, 960, 560, 1.0, 1.08)
     fon(a, "banyo", o=30)
-    adim = a.n if a.n in ("su", "kopuk", "durula", "kurula") else ("su", "kopuk", "durula", "kurula")[a.tek % 4]
+    adim = a.n if a.n in ("su", "kopuk", "goz", "durula", "kurula") else ("su", "kopuk", "goz", "durula", "kurula")[a.tek % 5]
     u, w = a.u, a.t * 7
     x, y, s = (1290, 1075, 1.22) if adim == "kurula" else (800, 1075, 1.22)
     if adim in ("su", "durula"):
@@ -2118,13 +2206,13 @@ def banyoyap(a):
             dx = 610 + (i * 67) % 340
             c.drawLine(dx, 110 + 560 * q, dx, 146 + 560 * q, cizgi("#8fd6fb", 7, 210))
     kutu(c, 560, 60, 420, 40, 20, gecis("#dfe8f2", "#9fb3ca", 60, 100))
-    eller = [(x - 190, 700 + 12 * sn(w)), (x + 190, 700 - 12 * sn(w))]
-    aktor(a, a.bas, x, y, s, yon=-0.3 if adim != "kurula" else 0.3, goz="mutlu" if adim in ("kurula", "kopuk") else "acik",
+    eller = [(x - 170, 705 + 10 * sn(w)), (x + 80, 548 + 8 * sn(w))] if adim == "goz" else [(x - 190, 700 + 12 * sn(w)), (x + 190, 700 - 12 * sn(w))]
+    aktor(a, a.bas, x, y, s, yon=-0.3 if adim != "kurula" else 0.3, bas=-14 if adim == "goz" else 0, goz="kapali" if adim == "goz" else ("mutlu" if adim in ("kurula", "kopuk") else "acik"),
           zipla=18 * abs(sn(pi * a.vn)) if adim == "kurula" else 0, tut=yerel(x, y, s, *eller))
     su_y = 798
     ry = {"su": 22 + 44 * yumusak(u), "durula": 66 - 26 * yumusak(u)}.get(adim, 62)
     oval(c, 880, su_y, 470, ry, dolgu("#a8dcf5", 220))
-    if adim == "kopuk":
+    if adim in ("kopuk", "goz"):
         buyu = 0.35 + 0.75 * yumusak(u)
         for i, (dx, dy, r) in enumerate(((-300, -8, 66), (-150, -26, 88), (20, -34, 100), (190, -22, 84), (330, -6, 62))):
             kopuk(c, 880 + dx, su_y + dy, r * buyu, a.t, 1, 300 + i * 7, 9)
@@ -2136,7 +2224,7 @@ def banyoyap(a):
     koy(c, "ordek", 1220, su_y - 6 + 10 * sn(a.t * 2.4), 0.85, a.t, 7 * sn(a.t * 2), False)
     kutu(c, 330, 812, 1260, 400, 130, gecis("#ffffff", "#cfe3f1", 812, 1080))
     kutu(c, 290, 790, 1340, 66, 33, dolgu("#ffffff"))
-    if adim == "kopuk":
+    if adim in ("kopuk", "goz"):
         kutu(c, 1560, 700, 54, 110, 16, dolgu("#ffb3c4"))
         kutu(c, 1572, 668, 30, 36, 9, dolgu("#ff6fa5"))
     if adim == "kurula":
@@ -2148,12 +2236,12 @@ def banyoyap(a):
     c.restore()
 
 
-@oyun("tuvaletyap", "karakter adım adım tuvalet rutinini yapar; nesne adım olur: otur (klozete oturur), sifon (sifonu çeker), yika (lavaboda ellerini yıkar)")
+@oyun("tuvaletyap", "karakter adım adım tuvalet rutinini yapar; nesne adım olur: sinyal (vücudunun sinyalini fark eder: tuvaletim geldi, karnını tutar hızlıca tuvalete yönelir), otur (klozete oturur), sifon (sifonu çeker), yika (lavaboda ellerini yıkar)")
 def tuvaletyap(a):
     c = a.c
     kamera(a, 960, 560, 1.0, 1.08)
     fon(a, "banyo", o=30)
-    adim = a.n if a.n in ("otur", "sifon", "yika") else ("otur", "sifon", "yika")[a.tek % 3]
+    adim = a.n if a.n in ("sinyal", "otur", "sifon", "yika") else ("sinyal", "otur", "sifon", "yika")[a.tek % 4]
     u, w = a.u, a.t * 6
     lx = 720
     cx = lx + 610 * yumusak(u) if adim == "yika" else lx
@@ -2163,6 +2251,16 @@ def tuvaletyap(a):
     if adim == "yika":
         aktor(a, a.bas, cx, 1030, 1.18, yon=0.45, goz="mutlu" if u > 0.6 else "acik",
               tut=yerel(cx, 1030, 1.18, (cx + 30, 730 + 10 * sn(w)), (cx + 210, 730 - 10 * sn(w))))
+    elif adim == "sinyal":
+        sx_ = lx + 460
+        aktor(a, a.bas, sx_, 1030, 1.18, yon=0.45, goz="acik", bak=(0.6, 0.2), yat=7, bas=10,
+              zipla=12 * abs(sn(pi * a.vn * 2)), tut=yerel(sx_, 1030, 1.18, (sx_ + 40, 832), (sx_ + 195, 852)))
+        for k in range(3):
+            q = (a.t * 1.6 + k / 3) % 1
+            oval(c, sx_ + 125, 838, 30 + 58 * q, 24 + 44 * q, cizgi("#ff9f5a", 6, int(185 * (1 - q))))
+        dusunce(c, 1445, 300, 132, sx_ + 130, 600, yumusak(u))
+        if u > 0.45:
+            koy(c, "lazimlik", 1445, 306, 1.05, a.t, 0, False)
     elif adim == "sifon":
         aktor(a, a.bas, cx, 1030, 1.18, yon=0.3, goz="acik", tut=yerel(cx, 1030, 1.18, (lx + 150, dugme_y + 36), (cx - 180, 720)))
     else:
@@ -2312,12 +2410,12 @@ def renkkaristir(a):
     c.restore()
 
 
-@oyun("sakinles", "karakter nefes egzersizi yapar; nesne adım olur: cicek (çiçeği koklar), mum (mumu üfler)")
+@oyun("sakinles", "karakter nefes egzersizi yapar; nesne adım olur: cicek (çiçeği koklar), nefes (gözleri kapalı derin nefes alır, nefes halkası büyür, 1-2-3 sayılır), mum (mumu üfler)")
 def sakinles(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
     fon(a, "oda", o=25)
-    adim = a.n if a.n in ("cicek", "mum") else ("cicek", "mum")[a.tek % 2]
+    adim = a.n if a.n in ("cicek", "nefes", "mum") else ("cicek", "nefes", "mum")[a.tek % 3]
     u = a.u
     zemin_golge(c, 960, 930, 560)
     kutu(c, 480, 860, 960, 52, 20, dolgu("#c98d5a"))
@@ -2328,8 +2426,17 @@ def sakinles(a):
     koy(c, "mum_sonuk" if sondu else "mum", 1355, 812, 1.7, a.t, 0, False)
     cx = 960 + (150 if adim == "mum" else -120) * yumusak(u)
     nefes = 1 + 0.018 * sn(a.t * 1.6)
-    aktor(a, a.bas, cx, 1012, 1.16 * nefes, yon=0.5 if adim == "mum" else -0.5, goz="mutlu",
+    aktor(a, a.bas, cx, 1012, 1.16 * nefes, yon=0.5 if adim == "mum" else -0.5, goz="kapali" if adim == "nefes" else "mutlu",
           bak=((0.6 if adim == "mum" else -0.6), 0))
+    if adim == "nefes":
+        oval(c, cx, 675, 235 + 155 * yumusak(u), 255 + 150 * yumusak(u), cizgi("#ffffff", 8, int(175 - 60 * u)))
+        for i in range(3):
+            dx = cx - 95 + i * 95
+            if u * 3 > i:
+                oval(c, dx, 300, 34, 34, dolgu("#ffd22e"))
+                oval(c, dx, 300, 34, 34, cizgi("#c98a12", 5))
+            else:
+                oval(c, dx, 300, 34, 34, cizgi("#ffffff", 6, 190))
     if adim == "cicek" and u > 0.3:
         kalpler(c, a.t, 660, 630, 4, gen=210, bos=150)
     if sondu:
@@ -2357,7 +2464,7 @@ def balonkoruma(a):
         aktor(a, a.bas, cx, cy, s, yon=0.15, goz="acik", bak=(0.7 * sn(a.t * 3.2), 0),
               tut=yerel(cx, cy, s, (cx - 310, 545), (cx + 150, 760)))
     elif adim == "kalp":
-        aktor(a, a.bas, cx, cy, s, yon=0, goz="mutlu", zipla=16 * abs(sn(pi * a.vn)), **ALKIS(a))
+        aktor(a, a.bas, cx, cy, s, yon=-0.55, goz="mutlu", bak=(-0.7, 0), zipla=16 * abs(sn(pi * a.vn)), **ALKIS(a))
     else:
         aktor(a, a.bas, cx, cy, s, yon=0.2, goz="acik", tut=yerel(cx, cy, s, (cx - 160, 640), (cx + 160, 640)))
     oval(c, cx, merkez_y, r, r * 1.05, dolgu("#bfe6ff", 55))
@@ -2370,13 +2477,13 @@ def balonkoruma(a):
     c.restore()
 
 
-@oyun("golge", "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), isik (fener ışığı odayı aydınlatır, gölge küçülür)")
+@oyun("golge", "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)")
 def golge(a):
     c = a.c
     kamera(a, 960, 580, 1.0, 1.06)
-    adim = a.n if a.n in ("golge", "isik") else ("golge", "isik")[a.tek % 2]
+    adim = a.n if a.n in ("golge", "nasil", "isik") else ("golge", "nasil", "isik")[a.tek % 3]
     u = a.u
-    aydin = yumusak(u) if adim == "isik" else 0.1
+    aydin = yumusak(u) if adim == "isik" else (0.55 if adim == "nasil" else 0.1)
     c.drawRect(skia.Rect.MakeXYWH(0, 0, 1920, 1080), gecis(karistir("#232c4e", "#b9d6f2", aydin), karistir("#161d36", "#e8f2fc", aydin), 0, 1080))
     c.drawRect(skia.Rect.MakeXYWH(0, 880, 1920, 200), dolgu(karistir("#2c3757", "#d7e7f7", aydin)))
     gx, gy = 1280, 400
@@ -2384,11 +2491,31 @@ def golge(a):
     fx, fy = cx + 235, 715
     p = skia.Path()
     p.moveTo(fx + 90, fy)
-    p.lineTo(gx - 160, gy - 150)
-    p.lineTo(gx + 190, gy + 120)
+    if adim == "nasil":
+        p.lineTo(982, 628)
+        p.lineTo(982, 872)
+    else:
+        p.lineTo(gx - 160, gy - 150)
+        p.lineTo(gx + 190, gy + 120)
     p.close()
     c.drawPath(p, dolgu("#ffe9a8", int(50 + 70 * aydin)))
-    buyu = 1.3 - 0.45 * aydin
+    if adim == "nasil":
+        kutu(c, 982, 752, 118, 118, 14, dolgu("#e8843c"))
+        kutu(c, 998, 662, 86, 92, 12, dolgu("#f5404e"))
+        tp = skia.Path()
+        tp.moveTo(986, 664)
+        tp.lineTo(1096, 664)
+        tp.lineTo(1041, 586)
+        tp.close()
+        c.drawPath(tp, dolgu("#3d95f5"))
+        kutu(c, gx - 165, gy + 96, 330, 250, 18, dolgu("#10162b", 205))
+        tp2 = skia.Path()
+        tp2.moveTo(gx - 175, gy + 98)
+        tp2.lineTo(gx + 175, gy + 98)
+        tp2.lineTo(gx, gy - 95)
+        tp2.close()
+        c.drawPath(tp2, dolgu("#10162b", 205))
+    buyu = 1.75 if adim == "nasil" else 1.3 - 0.45 * aydin
     sal = (6 * sn(a.t * 1.8) if adim == "golge" else 4 * sn(a.t * 1.8))
     c.save()
     c.translate(gx, gy)
@@ -2410,12 +2537,12 @@ def golge(a):
     c.restore()
 
 
-@oyun("giyin", "karakter adım adım giyinir; nesne adım olur: corap (çorabı giyer), ayakkabi (ayakkabısını giyer, bağcıklarını bağlar), fermuar (ceketin fermuarını çeker)")
+@oyun("giyin", "karakter adım adım giyinir; nesne adım olur: corap (çorap çiftinin sağını ve solunu ayağına giyer), ayakkabi (ayakkabısını giyer, bağcıklarını bağlar), fermuar (ceketin fermuarını çeker), dugme (gömleğin düğmelerini tek tek ilikler)")
 def giyin(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.08)
     fon(a, "oda", o=20)
-    adim = a.n if a.n in ("corap", "ayakkabi", "fermuar") else ("corap", "ayakkabi", "fermuar")[a.tek % 3]
+    adim = a.n if a.n in ("corap", "ayakkabi", "fermuar", "dugme") else ("corap", "ayakkabi", "fermuar", "dugme")[a.tek % 4]
     u, w = a.u, a.t * 6
     zemin_golge(c, 960, 990, 420)
     x, y, s = 960, 1030, 1.28
@@ -2444,6 +2571,39 @@ def giyin(a):
                 c.drawLine(x - 14, yy, x + 14, yy, cizgi("#d7f2f7", 6))
         kutu(c, x - 17, zy - 8, 34, 42, 10, dolgu("#ffd22e"))
         oval(c, x, zy - 24, 11, 17, cizgi("#ffd22e", 8))
+    elif adim == "dugme":
+        dugmeler = (575, 655, 735, 815)
+        el_y = 575 + 240 * yumusak(u)
+        aktor(a, a.bas, x, y, s, goz="acik", tut=yerel(x, y, s, (x - 210, 760), (x + 30, el_y)))
+        jp = skia.Path()
+        jp.moveTo(x - 175, 505)
+        jp.cubicTo(x - 120, 462, x + 120, 462, x + 175, 505)
+        jp.cubicTo(x + 205, 640, x + 195, 780, x + 170, 895)
+        jp.lineTo(x - 170, 895)
+        jp.cubicTo(x - 195, 780, x - 205, 640, x - 175, 505)
+        jp.close()
+        c.drawPath(jp, gecis("#ffb37a", "#f0904a", 462, 895))
+        yp = skia.Path()
+        yp.moveTo(x - 54, 472)
+        yp.lineTo(x + 54, 472)
+        yp.lineTo(x, 545)
+        yp.close()
+        c.drawPath(yp, dolgu("#ffffff"))
+        c.drawLine(x, 545, x, 895, cizgi("#c46a28", 7))
+        dugmeler = (575, 655, 735, 815)
+        el_y = 575 + 240 * yumusak(u)
+        for i, byy in enumerate(dugmeler):
+            if i == 0 and u < 0.85:
+                oval(c, x, el_y, 21, 21, dolgu("#ffd22e"))
+                oval(c, x, el_y, 21, 21, cizgi("#c98a12", 5))
+                oval(c, x, byy, 8, 8, dolgu("#7a4a26"))
+            else:
+                oval(c, x, byy, 21, 21, dolgu("#ffd22e"))
+                oval(c, x, byy, 21, 21, cizgi("#c98a12", 5))
+                for dx, dy in ((-7, -7), (7, -7), (-7, 7), (7, 7)):
+                    oval(c, x + dx, byy + dy, 3.5, 3.5, dolgu("#7a4a26"))
+        if u > 0.85:
+            isiltilar(c, a.t, x, 560, 240, 200, 6, 43, 46)
     else:
         if adim == "corap":
             eller = [(x - 230, 640 + 14 * sn(w)), (x + 230, 640 - 14 * sn(w))]
@@ -2452,6 +2612,9 @@ def giyin(a):
         aktor(a, a.bas, x, y, s, goz="acik", tut=yerel(x, y, s, *eller))
         if adim == "corap":
             koy(c, "corap", x, 640 + 16 * sn(w), 2.3, a.t, 6 * sn(w), False)
+            koy(c, "corap", x + 345, 905, 1.7, a.t, -8, False)
+            if u > 0.6:
+                isiltilar(c, a.t, x + 300, 820, 170, 110, 5, 47, 44)
         else:
             koy(c, "ayakkabi", x, 835, 2.5, a.t, 0, False)
             for i in range(3):

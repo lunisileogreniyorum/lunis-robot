@@ -189,11 +189,12 @@ def ace_sozu(sarki):
     return "\n\n".join(parca)
 
 
-GIRIS_SATIR = "Luniş ile Öğreniyorum!"     # videonun başında kanal adını söyleyen anons satırı
-VEDA_SATIRLARI = [                         # videonun sonundaki veda: sevgi + bir sonraki videoya çağırma
-    ["Görüşmek üzere canım arkadaşım!", "Seni çok çok seviyorum!", "Bir sonraki videoda görüşelim!"],
-    ["Hoşça kal tatlı arkadaşım!", "Seni kocaman seviyorum!", "Yeni videoda görüşmek üzere!"],
-    ["Şimdilik hoşça kal arkadaşım!", "Kalbim seninle her zaman!", "Bir sonraki macerada görüşürüz!"],
+GIRIS_SATIR = "Luniş ile Öğreniyorum!"     # marka satırı: giriş bölümünün ikinci satırı (selamlama ile konu arasinda)
+GIRIS_CAGRI = ["Hazır mısın, başlıyoruz!", "Hadi bakalım, eğlenelim!", "Dinle beni, çok eğleneceğiz!"]
+VEDA_SATIRLARI = [                         # videonun sonundaki veda: el sallama + sevgi + bir sonraki videoya çağırma; son satır hep aynı güçlü kapanış
+    ["Görüşmek üzere canım arkadaşım!", "Seni çok çok seviyorum!", "Bir sonraki videoda görüşelim!", "Hoşça kal, görüşürüz!"],
+    ["Hoşça kal tatlı arkadaşım!", "Seni kocaman seviyorum!", "Yeni videoda buluşalım!", "Hoşça kal, görüşürüz!"],
+    ["Şimdilik hoşça kal arkadaşım!", "Kalbim seninle her zaman!", "Bir sonraki macerada görüşürüz!", "Hoşça kal, görüşürüz!"],
 ]
 
 
@@ -214,11 +215,12 @@ def _konu_satiri(bolum):
     for x in adaylar:
         x = re.sub(r"\s+", " ", kucuk(x or "")).strip(" .!?,")
         x = re.sub(r"^luniş\s+(ile|ve)\s+", "", x)
-        if not x or "luniş" in x or any(c.isdigit() for c in x) or x.startswith("bir ") or len(x) > 34 or len(x.split()) > 5:
+        if not x or "luniş" in x or x.startswith("günaydın") or any(c.isdigit() for c in x) or x.startswith("bir ") or len(x) > 34 or len(x.split()) > 5:
             continue
-        satir = f"Bugün {x}!"
-        if 3 <= _hece_say(satir) <= 12:
-            return satir
+        sarki = [f"{x} zamanı!", f"Bugün {x}!"] if len(x.split()) < 3 else [f"Bugün {x}!", f"{x} zamanı!"]
+        for satir in sarki:
+            if 3 <= _hece_say(satir) <= 12:
+                return {"i": "İ", "ı": "I"}.get(satir[0], satir[0].upper()) + satir[1:]
     return "Bugün çok eğleneceğiz!"
 
 
@@ -237,9 +239,10 @@ def giris_veda_ekle(bolum):
         return False
     sec = int(hashlib.md5(str(bolum.get("kimlik", "")).encode()).hexdigest()[:8], 16)
     giris = dict(tur="giris", sahne=sarki[0]["bolumler"][0].get("sahne") or "cayir",
-                 satirlar=[GIRIS_SATIR, _konu_satiri(bolum)], oyunlar=["", ""])
+                 satirlar=["Merhaba canım arkadaşım!", GIRIS_SATIR, _konu_satiri(bolum),
+                           GIRIS_CAGRI[(sec // 3) % len(GIRIS_CAGRI)]], oyunlar=["selam"] * 4)
     veda = dict(tur="veda", sahne=sarki[-1]["bolumler"][-1].get("sahne") or "cayir",
-                satirlar=list(VEDA_SATIRLARI[sec % len(VEDA_SATIRLARI)]), oyunlar=["", "", ""])
+                satirlar=list(VEDA_SATIRLARI[sec % len(VEDA_SATIRLARI)]), oyunlar=["selam"] * 4)
     sarki[0]["bolumler"].insert(0, giris)
     sarki[-1]["bolumler"].append(veda)
     for q in (sarki[0], sarki[-1]):
@@ -274,9 +277,9 @@ def sure_hedefi(metin):
         dk = [float(x.replace(",", ".")) if x[0].isdigit() else SAYILAR[x.split()[0]] + (0.5 if "buçuk" in x else 0) for x in (m["a"], m["b"]) if x]
         dk = sorted(min(10.0, max(1.0, d)) for d in dk)
         az, cok = (dk[0], dk[-1]) if dk[-1] - dk[0] >= 0.5 else (dk[0] - 0.4, dk[0] + 0.4)
-        # Açılış ve kapanış 10,6 sn tutar; şarkının boş kuyruğu kesilince süre %8'e kadar kısalır.
-        en_az = max(50, round((az * 60 - 10.6) / 0.92))
-        return [en_az, max(en_az + 15, int(cok * 60 - 10.6))], re.sub(r"\(\s*\)|\s+", " ", metin[:m.start()] + metin[m.end():]).strip(" ,;-")
+        # Açılış (2 sn) ve kapanış (6 sn) kartları 9,8 sn tutar; şarkının boş kuyruğu kesilince süre %8'e kadar kısalır.
+        en_az = max(50, round((az * 60 - 9.8) / 0.92))
+        return [en_az, max(en_az + 15, int(cok * 60 - 9.8))], re.sub(r"\(\s*\)|\s+", " ", metin[:m.start()] + metin[m.end():]).strip(" ,;-")
     return None, metin
 
 
@@ -329,8 +332,8 @@ def denetle(bolum):
         ilk, sonq = bolum["sarkilar"][0], bolum["sarkilar"][-1]
         if not ilk.get("bolumler") or ilk["bolumler"][0].get("tur") != "giris":
             s.append("ilk şarkının başında sesli giriş anonsu (giris) eksik")
-        elif yalin((ilk["bolumler"][0].get("satirlar") or [""])[0]) != yalin("Luniş ile Öğreniyorum"):
-            s.append(f"girişin ilk satırı kanal adını söylemeli: '{GIRIS_SATIR}'")
+        elif yalin(GIRIS_SATIR) not in [yalin(x) for x in ilk["bolumler"][0].get("satirlar") or []]:
+            s.append(f"girişte kanal adını söyleyen satır olmalı: '{GIRIS_SATIR}'")
         if not sonq.get("bolumler") or sonq["bolumler"][-1].get("tur") != "veda":
             s.append("son şarkının sonunda veda sözleri (veda) eksik")
     for i, q in enumerate(bolum["sarkilar"], 1):
