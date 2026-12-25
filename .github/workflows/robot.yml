@@ -5,9 +5,9 @@ on:
   issues:
     types: [opened, reopened]
   schedule:
-    # TEST SAATİ (geçici): Türkiye saatiyle 11:20 — otomatik başlama denemesi. Deneme sonrası eski saate dönülecek (07:23 TSİ, yani UTC dakika 23, saatler 4 ve 12). 15:20 yedektir: sabah video çıkmadıysa (hata, atlanan çalışma ya da boş sıra) o zaman yapılır.
+    # Türkiye saatiyle 07:23. 15:23 yedektir: sabah video çıkmadıysa (hata, atlanan çalışma ya da boş sıra) o zaman yapılır.
     # Günlük sınır: ayarlar.json, gunde_en_fazla. Robot saatleri bu satırdan okur, biçimini bozma (UTC = Türkiye - 3).
-    - cron: "20 8,12 * * *"
+    - cron: "23 4,12 * * *"
   workflow_dispatch:
     inputs:
       ne:
@@ -102,6 +102,12 @@ jobs:
       - name: Şarkı motoru
         if: steps.bolum.outputs.var == '1'
         run: bash kurulum/motor.sh
+
+      # Ses klonu (kendi sesinle anons): kurulamazsa üretim sürer, anonsları şarkı sesi söyler.
+      - name: Ses klonu
+        if: steps.bolum.outputs.var == '1'
+        continue-on-error: true
+        run: pip install -q "chatterbox-tts==0.1.7"
 
       - name: Videoyu üret
         if: steps.bolum.outputs.var == '1'
