@@ -143,7 +143,8 @@ def metinler(bolum, zaman, ayar):
         k = "#" + re.sub(r"[^a-z0-9çğıöşüâîû]", "", kucuk(e))
         if len(k) > 2 and k not in kare:
             kare.append(k)
-    son = "\n".join([ayar["aciklama_sonu"], "", " ".join(kare)])
+    kapanis = ayar.get("aciklama_sonu", "").strip()
+    son = "\n\n".join(x for x in (kapanis, " ".join(kare)) if x)
     govde = "\n".join(sat).replace("<", "").replace(">", "").encode()[:4900 - len(son.encode())].decode(errors="ignore")   # sınır bayt cinsinden
     ac = govde.rstrip() + "\n\n" + son
     et, top = [], 0
