@@ -26,7 +26,7 @@
       "ad": "Çarşafı Düzeltelim",
       "bpm": 120,
       "ton": "C major",
-      "sure": 76,
+      "sure": 84,
       "tarz": "Turkish children's song, bright cheerful morning tune, piano, xylophone, claps, clear vocals, simple catchy melody",
       "bas": "lunis",
       "ekip": [
@@ -39,6 +39,18 @@
         "halka"
       ],
       "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "oda",
+          "satirlar": [
+            "Luniş ile Öğreniyorum!",
+            "Bugün yatak toplama!"
+          ],
+          "oyunlar": [
+            "",
+            ""
+          ]
+        },
         {
           "tur": "kita",
           "sahne": "oda",
@@ -109,7 +121,7 @@
       "ad": "Yorganı Ört Yastığı Koy",
       "bpm": 122,
       "ton": "G major",
-      "sure": 75,
+      "sure": 87,
       "tarz": "Turkish children's song, upbeat playful rhythm, acoustic guitar, shaker, cheerful brass, clear vocals, simple catchy melody",
       "bas": "lunis",
       "ekip": [
@@ -185,13 +197,27 @@
             "yakin:yatak",
             "selam"
           ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "oda",
+          "satirlar": [
+            "Hoşça kal tatlı arkadaşım!",
+            "Seni kocaman seviyorum!",
+            "Yeni videoda görüşmek üzere!"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            ""
+          ]
         }
       ]
     }
   ],
   "hedef": [
     119,
-    169
+    171
   ],
   "konu": "yatağını toplamayla ilgili eğitici 2/3 dk lık bol animasyonlu video"
 }
