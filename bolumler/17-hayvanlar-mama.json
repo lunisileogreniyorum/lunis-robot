@@ -8,7 +8,7 @@
     "sut",
     "kemik"
   ],
-  "aciklama": "Luniş çiftlikte acıkan sevimli dostlarının sesini duyuyor. Karamel, Boncuk, eşek ve tavuğa en sevdikleri mamaları vererek onları besliyor. Çocuklar hayvan seslerini ve onların ne yediğini neşeyle öğreniyor.",
+  "aciklama": "Luniş çiftlikte acıkan sevimli dostlarının sesini duyuyor. Karamel, Boncuk, Minnoş ineğe ve tavuğa en sevdikleri mamaları vererek onları besliyor. Çocuklar hayvan seslerini ve onların ne yediğini neşeyle öğreniyor.",
   "etiketler": [
     "hayvan şarkısı",
     "hayvan sesleri",
@@ -20,7 +20,6 @@
     "hayvanları öğreniyorum"
   ],
   "nesneler": {
-    "esek": "🫏",
     "tavuk": "🐔",
     "kemik": "🦴",
     "bugday": "🌾",
@@ -41,16 +40,16 @@
       "ara": [
         "yuruyus",
         "halka",
-        "sevin:tabak"
+        "kos"
       ],
       "bolumler": [
         {
           "tur": "giris",
           "sahne": "ciftlik",
           "satirlar": [
-            "Merhaba canım arkadaşım!",
-            "Luniş ile Öğreniyorum!",
-            "Çiftlik zamanı!"
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Çiftlik zamanı."
           ],
           "oyunlar": [
             "selam",
@@ -62,47 +61,47 @@
           "tur": "kita",
           "sahne": "ciftlik",
           "satirlar": [
-            "Hav hav duydu sevimli Luniş,",
-            "Köpek kardeş acıkmış meğer.",
-            "Karamel'e lezzetli kemik,",
-            "Verince bak neşeyle güler."
+            "Hav hav hav! Karamel acıktı.",
+            "Kuyruk sallıyor mama bekler.",
+            "Lezzetli kemiği verdim ona.",
+            "Karamel yedi, neşeyle güldü."
           ],
           "oyunlar": [
             "yakin:bas_kopek",
             "ara:bas_kopek",
-            "gor:kemik",
-            "besle:bas_kopek+kemik"
+            "besle:bas_kopek+kemik",
+            "ye:kemik"
           ]
         },
         {
           "tur": "nakarat",
           "sahne": "ciftlik",
           "satirlar": [
-            "Hadi gel sana mama vereyim",
-            "Lezzetli kabını sereyim",
-            "Besleyip seni seveyim",
-            "Neşeyle gülümseyeyim Luniş"
+            "Hadi gel, sana mama vereyim.",
+            "Kabına kemiğini koyayım.",
+            "Afiyet olsun dostum sana.",
+            "Birlikte oynayalım neşeyle."
           ],
           "oyunlar": [
             "ver:tabak",
             "goster:tabak",
             "besle:bas_kopek+kemik",
-            "sevin:tabak"
+            "halka"
           ]
         },
         {
           "tur": "kita",
           "sahne": "bahce",
           "satirlar": [
-            "Karamel kemiği kapıp yedi,",
-            "Boncuk tatlı sütünü sevdi.",
-            "Sepet dolu lezzetli mama,",
-            "Koştu oynadı neşeyle Luniş."
+            "Miyav miyav! Boncuk da geldi.",
+            "Boncuk süt içti mırıldayarak.",
+            "Sepette dolu lezzetler var.",
+            "Boncukla oynadık neşeyle."
           ],
           "oyunlar": [
-            "ye:kemik",
+            "gor:bas_kedi",
             "ic:sut",
-            "topla:sepet",
+            "gor:sepet",
             "kos"
           ]
         },
@@ -110,14 +109,14 @@
           "tur": "nakarat",
           "sahne": "ciftlik",
           "satirlar": [
-            "Hadi gel sana mama vereyim",
-            "Lezzetli kabını sereyim",
-            "Besleyip seni seveyim",
-            "Neşeyle gülümseyeyim Luniş"
+            "Hadi gel, sana mama vereyim.",
+            "Kabına kemiğini koyayım.",
+            "Afiyet olsun dostum sana.",
+            "Birlikte oynayalım neşeyle."
           ],
           "oyunlar": [
             "ver:sut",
-            "yakin:tabak",
+            "goster:tabak",
             "besle:bas_kedi+sut",
             "halka"
           ]
@@ -132,11 +131,10 @@
       "tarz": "Turkish children's song, sweet gentle young female singing voice, soft innocent tone, upbeat ukulele, bright xylophone, happy claps, catchy rhythm",
       "bas": "lunis",
       "ekip": [
-        "bulut",
         "minnos"
       ],
       "ara": [
-        "kos:esek",
+        "kos:bas_inek",
         "halka",
         "yuruyus"
       ],
@@ -145,72 +143,72 @@
           "tur": "kita",
           "sahne": "ciftlik",
           "satirlar": [
-            "A-i dedi sevimli eşek,",
-            "Taze otu neşeyle yedi.",
-            "Gıdak duydu bak bizim Luniş,",
-            "Tavuk da buğdayını sevdi."
+            "Möö möö! Minnoş sesleniyor.",
+            "Taze otları yedi neşeyle.",
+            "Gıdak gıdak! Tavuk da geldi.",
+            "Sarı buğdayını sevdi çok."
           ],
           "oyunlar": [
-            "gor:esek",
-            "besle:esek+ot",
-            "goster:sepet",
-            "ye:bugday"
+            "gor:bas_inek",
+            "besle:bas_inek+ot",
+            "gor:tavuk",
+            "besle:tavuk+bugday"
           ]
         },
         {
           "tur": "nakarat",
           "sahne": "ciftlik",
           "satirlar": [
-            "Hadi gel sana mama vereyim",
-            "Lezzetli kabını sereyim",
-            "Besleyip seni seveyim",
-            "Neşeyle gülümseyeyim Luniş"
+            "Hadi gel, sana mama vereyim.",
+            "Kabına lezzetli yem koyayım.",
+            "Afiyet olsun dostum sana.",
+            "Birlikte gülelim neşeyle."
           ],
           "oyunlar": [
             "ver:ot",
-            "goster:sepet",
-            "besle:esek+ot",
-            "dans"
+            "goster:ot",
+            "besle:bas_inek+ot",
+            "halka"
           ]
         },
         {
           "tur": "kita",
           "sahne": "bahce",
           "satirlar": [
-            "Sarı buğday dolu sepette,",
-            "Tavuk gıdaklar bak bahçede.",
-            "Her hayvanın doydu karnı,",
-            "Şarkı söyler neşeyle Luniş."
+            "Sarı buğday doldu sepete.",
+            "Tavuk gıdaklıyor bahçede.",
+            "Herkesin karnı doydu bugün.",
+            "Şarkımız bitti gülümseyerek."
           ],
           "oyunlar": [
             "topla:bugday",
             "besle:tavuk+bugday",
             "halka",
-            "cal"
+            "selam"
           ]
         },
         {
           "tur": "nakarat",
           "sahne": "ciftlik",
           "satirlar": [
-            "Hadi gel sana mama vereyim",
-            "Lezzetli kabını sereyim",
-            "Besleyip seni seveyim",
-            "Neşeyle gülümseyeyim Luniş"
+            "Hadi gel, sana mama vereyim.",
+            "Kabına lezzetli yem koyayım.",
+            "Afiyet olsun dostum sana.",
+            "Birlikte gülelim neşeyle."
           ],
           "oyunlar": [
             "ver:bugday",
             "goster:tabak",
             "besle:tavuk+bugday",
-            "selam"
+            "halka"
           ]
         },
         {
           "tur": "veda",
           "sahne": "ciftlik",
           "satirlar": [
-            "Görüşmek üzere canım arkadaşım!",
-            "Bir sonraki videoda görüşelim!",
+            "Görüşmek üzere canım arkadaşım.",
+            "Bir sonraki videoda görüşelim.",
             "Hoşça kal!"
           ],
           "oyunlar": [
@@ -222,9 +220,10 @@
       ]
     }
   ],
-  "konu": "Köpek, kedi, eşek ve tavukla geçen; her hayvanın sesini duyup onu çağırarak sevdiği mamayı verdiğimiz neşeli özgün çocuk şarkısı. Nakaratı “hadi gel, sana mama vereyim” tarzında olsun ama sözler tamam",
+  "konu": "Çiftlik Şarkısı: Hayvanlar Ne Yer?",
   "hedef": [
     124,
     174
-  ]
+  ],
+  "konu_no": 31
 }
