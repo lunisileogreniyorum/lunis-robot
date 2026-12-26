@@ -4,6 +4,7 @@ name: YouTube robotu
 # Onaylı yükleme: "tam" koşularında video önce otomatik denetimden geçer (süre, plan kapıları, şarkı puanları,
 # donuk/sessiz kare). Denetim tam geçerse zamanlanmış koşu beklemeden yükler; elle koşulan her video ve denetimde
 # kalan video, depodaki "onay" ortamının onaylayıcısını (Settings > Environments > onay > Required reviewers) bekler.
+# Denetim kalırsa robot onar ile sorunu düzeltip en çok 3 kez yeniden dener (üretim/denetim döngüsü).
 on:
   issues:
     types: [opened, reopened]
@@ -123,15 +124,31 @@ jobs:
         continue-on-error: true
         run: pip install -q "chatterbox-tts==0.1.7"
 
-      - name: Videoyu üret
-        if: steps.bolum.outputs.var == '1'
-        run: python -m robot uret
-
-      # Otomatik denetim: sonucu adım özetinde görünür; qa_ok=false ise yükleme onay işine gider.
-      - name: Otomatik denetim
+      # Üret -> otomatik denetim -> kalırsa "onar" düzeltir -> yeniden dener (en çok 3 deneme).
+      # Denetim her seferinde adım özetine yazılır; geçerse qa_ok=true, son denemede de geçemezse
+      # qa_ok=false olur ve yükleme onay işinde bekler.
+      - name: Üret, denetle, gerekirse düzelt
         id: kalite
         if: steps.bolum.outputs.var == '1'
-        run: python -m robot denetlevideo
+        run: |
+          qa=false
+          uretildi=false
+          for d in 1 2 3; do
+            echo "--- Deneme $d/3 ---"
+            if [ "$d" != "1" ]; then python -m robot yazdir || true; fi
+            if python -m robot uret; then
+              uretildi=true
+              rm -f kalite.txt
+              GITHUB_OUTPUT="$PWD/kalite.txt" python -m robot denetlevideo || true
+              if grep -qx "qa_ok=true" kalite.txt; then qa=true; break; fi
+              echo "Denetim kaldı; robot sorunu düzeltiyor..."
+            else
+              echo "Üretim kaldı; robot sorunu düzeltiyor..."
+            fi
+            python -m robot onar || true
+          done
+          if [ "$qa" != "true" ] && [ "$NE" = "tam" ] && [ "$uretildi" != "true" ]; then python -m robot bozuldu || true; fi
+          echo "qa_ok=$qa" >> "$GITHUB_OUTPUT"
 
       - name: Sorunu bildir
         if: (failure() || cancelled()) && env.NE == 'tam' && steps.is.outputs.var == '1'
