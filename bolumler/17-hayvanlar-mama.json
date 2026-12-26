@@ -5,10 +5,10 @@
   "kapak_yazi": "HAYVAN MAMA",
   "kapak_sahne": "ciftlik",
   "kapak_nesneler": [
-    "sut",
-    "kemik"
+    "ekmek",
+    "ot"
   ],
-  "aciklama": "Luniş çiftlikte acıkan sevimli dostlarının sesini duyuyor. Karamel, Boncuk, Minnoş ineğe ve tavuğa en sevdikleri mamaları vererek onları besliyor. Çocuklar hayvan seslerini ve onların ne yediğini neşeyle öğreniyor.",
+  "aciklama": "Luniş bahçede acıkan sevimli dostlarının sesini duyuyor. Ördek Vakvak'a, koyun Bulut'a ve sincaba en sevdikleri mamaları vererek onları besliyor. Çocuklar hayvan seslerini ve onların ne yediğini neşeyle öğreniyor.",
   "etiketler": [
     "hayvan şarkısı",
     "hayvan sesleri",
@@ -19,12 +19,7 @@
     "okul öncesi şarkılar",
     "hayvanları öğreniyorum"
   ],
-  "nesneler": {
-    "tavuk": "🐔",
-    "kemik": "🦴",
-    "bugday": "🌾",
-    "ot": "🌿"
-  },
+  "nesneler": {},
   "sarkilar": [
     {
       "ad": "Acıkan Dostlar",
@@ -34,8 +29,8 @@
       "tarz": "Turkish children's song, sweet gentle young female singing voice, soft innocent tone, playful cheerful acoustic guitar, light percussion, simple catchy melody",
       "bas": "lunis",
       "ekip": [
-        "karamel",
-        "boncuk"
+        "vakvak",
+        "bulut"
       ],
       "ara": [
         "yuruyus",
@@ -49,7 +44,7 @@
           "satirlar": [
             "Merhaba canım arkadaşım.",
             "Luniş ile Öğreniyorum.",
-            "Bugün çiftlik şarkısı: hayvanlar ne yer."
+            "Çiftlik zamanı."
           ],
           "oyunlar": [
             "selam",
@@ -61,16 +56,16 @@
           "tur": "kita",
           "sahne": "ciftlik",
           "satirlar": [
-            "Hav hav hav! Karamel acıktı.",
-            "Kuyruk sallıyor mama bekler.",
-            "Lezzetli kemiği verdim ona.",
-            "Karamel yedi, neşeyle güldü."
+            "Vak vak vak! Ördek Vakvak acıktı.",
+            "Kanat çırpıyor, mama bekliyor.",
+            "Taze ekmeği verdim ona.",
+            "Vakvak yedi, neşeyle güldü."
           ],
           "oyunlar": [
-            "yakin:bas_kopek",
-            "ara:bas_kopek",
-            "besle:bas_kopek+kemik",
-            "ye:kemik"
+            "yakin:bas_ordek",
+            "ara:bas_ordek",
+            "besle:bas_ordek+ekmek",
+            "ye:ekmek"
           ]
         },
         {
@@ -78,14 +73,14 @@
           "sahne": "ciftlik",
           "satirlar": [
             "Hadi gel, sana mama vereyim.",
-            "Kabına kemiğini koyayım.",
+            "Kabına lezzetli yem koyayım.",
             "Afiyet olsun dostum sana.",
-            "Birlikte oynayalım neşeyle."
+            "Birlikte gülelim neşeyle."
           ],
           "oyunlar": [
-            "ver:tabak",
+            "ver:ekmek",
             "goster:tabak",
-            "besle:bas_kopek+kemik",
+            "besle:bas_ordek+ekmek",
             "halka"
           ]
         },
@@ -93,66 +88,16 @@
           "tur": "kita",
           "sahne": "bahce",
           "satirlar": [
-            "Miyav miyav! Boncuk da geldi.",
-            "Boncuk süt içti mırıldayarak.",
-            "Sepette dolu lezzetler var.",
-            "Boncukla oynadık neşeyle."
+            "Mee mee! Koyun Bulut da geldi.",
+            "Taze otları yedi neşeyle.",
+            "Bahçede dolu yeşillikler var.",
+            "Bulutla oynadık neşeyle."
           ],
           "oyunlar": [
-            "gor:bas_kedi",
-            "ic:sut",
+            "gor:bas_koyun",
+            "besle:bas_koyun+ot",
             "gor:sepet",
             "kos"
-          ]
-        },
-        {
-          "tur": "nakarat",
-          "sahne": "ciftlik",
-          "satirlar": [
-            "Hadi gel, sana mama vereyim.",
-            "Kabına kemiğini koyayım.",
-            "Afiyet olsun dostum sana.",
-            "Birlikte oynayalım neşeyle."
-          ],
-          "oyunlar": [
-            "ver:sut",
-            "goster:tabak",
-            "besle:bas_kedi+sut",
-            "halka"
-          ]
-        }
-      ]
-    },
-    {
-      "ad": "Çiftlikte Afiyet Olsun",
-      "bpm": 122,
-      "ton": "G major",
-      "sure": 87,
-      "tarz": "Turkish children's song, sweet gentle young female singing voice, soft innocent tone, upbeat ukulele, bright xylophone, happy claps, catchy rhythm",
-      "bas": "lunis",
-      "ekip": [
-        "minnos"
-      ],
-      "ara": [
-        "kos:bas_inek",
-        "halka",
-        "yuruyus"
-      ],
-      "bolumler": [
-        {
-          "tur": "kita",
-          "sahne": "ciftlik",
-          "satirlar": [
-            "Möö möö! Minnoş sesleniyor.",
-            "Taze otları yedi neşeyle.",
-            "Gıdak gıdak! Tavuk da geldi.",
-            "Sarı buğdayını sevdi çok."
-          ],
-          "oyunlar": [
-            "gor:bas_inek",
-            "besle:bas_inek+ot",
-            "gor:tavuk",
-            "besle:tavuk+bugday"
           ]
         },
         {
@@ -166,30 +111,48 @@
           ],
           "oyunlar": [
             "ver:ot",
-            "goster:ot",
-            "besle:bas_inek+ot",
+            "goster:tabak",
+            "besle:bas_koyun+ot",
             "halka"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "ad": "Bahçede Afiyet Olsun",
+      "bpm": 122,
+      "ton": "G major",
+      "sure": 87,
+      "tarz": "Turkish children's song, sweet gentle young female singing voice, soft innocent tone, upbeat ukulele, bright xylophone, happy claps, catchy rhythm",
+      "bas": "lunis",
+      "ekip": [
+        "sincap"
+      ],
+      "ara": [
+        "kos:bas_sincap",
+        "halka",
+        "yuruyus"
+      ],
+      "bolumler": [
         {
           "tur": "kita",
           "sahne": "bahce",
           "satirlar": [
-            "Sarı buğday doldu sepete.",
-            "Tavuk gıdaklıyor bahçede.",
-            "Herkesin karnı doydu bugün.",
-            "Şarkımız bitti gülümseyerek."
+            "Cır cır! Sincap fındık arıyor.",
+            "Fındıkları kabına koydum.",
+            "Sincap fındığını kemiriyor.",
+            "Yanakları doldu fındıklarla."
           ],
           "oyunlar": [
-            "topla:bugday",
-            "besle:tavuk+bugday",
-            "halka",
-            "selam"
+            "gor:bas_sincap",
+            "besle:bas_sincap+findik",
+            "ye:findik",
+            "goster:bas_sincap"
           ]
         },
         {
           "tur": "nakarat",
-          "sahne": "ciftlik",
+          "sahne": "bahce",
           "satirlar": [
             "Hadi gel, sana mama vereyim.",
             "Kabına lezzetli yem koyayım.",
@@ -197,15 +160,47 @@
             "Birlikte gülelim neşeyle."
           ],
           "oyunlar": [
-            "ver:bugday",
+            "ver:findik",
             "goster:tabak",
-            "besle:tavuk+bugday",
+            "besle:bas_sincap+findik",
+            "halka"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Vakvak gölde neşeyle yüzüyor.",
+            "Bulut koyun otları yiyor.",
+            "Sincap da fındığını yiyor.",
+            "Üç dost da gülüyor neşeyle."
+          ],
+          "oyunlar": [
+            "gor:bas_ordek",
+            "besle:bas_koyun+ot",
+            "besle:bas_sincap+findik",
+            "halka"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Hadi gel, sana mama vereyim.",
+            "Kabına lezzetli yem koyayım.",
+            "Afiyet olsun dostum sana.",
+            "Birlikte gülelim neşeyle."
+          ],
+          "oyunlar": [
+            "ver:tabak",
+            "goster:findik",
+            "besle:bas_sincap+findik",
             "halka"
           ]
         },
         {
           "tur": "veda",
-          "sahne": "ciftlik",
+          "sahne": "bahce",
           "satirlar": [
             "Görüşmek üzere canım arkadaşım.",
             "Bir sonraki videoda görüşelim.",
