@@ -21,7 +21,8 @@ class SarkiHatasi(RuntimeError):
 def istek(q, tohum, ayar, anons_ayri=False):
     caption = q["tarz"] + ", sweet gentle young female singing voice, soft innocent tone"
     if not anons_ayri and any(x.get("tur") in ("giris", "veda") for x in q["bolumler"]):
-        caption += ", with a clear slow spoken greeting intro and farewell outro in the same female voice"
+        caption += (", with a clear slow sweet smiling spoken greeting intro and farewell outro in the same sweet gentle young female voice, "
+                    "warm friendly narrator tone like a Turkish children's channel host, soft pauses between sentences and gentle emphasis on each sentence")
     return {
         "lm_model": ayar["lm"], "synth_model": ayar["dit"], "caption": caption, "lyrics": ace_sozu(q, anons_ayri),
         "duration": q["sure"], "bpm": q["bpm"], "keyscale": q["ton"], "timesignature": "4", "vocal_language": "tr",
