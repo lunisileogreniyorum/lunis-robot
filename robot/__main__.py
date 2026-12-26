@@ -4,6 +4,7 @@
   python -m robot yukle               üretilen videoyu YouTube'a yükler
   python -m robot tam                 üret + yükle
   python -m robot denetle             bütün bölüm dosyalarını kontrol eder
+  python -m robot denetlevideo        üretilen videoyu otomatik denetle (qa_ok çıktısı yazar)
   python -m robot kontrol             gizli anahtarları dener, hiçbir şey yüklemez
 GitHub'daki çalışmanın adımları:
   python -m robot sec [elle]          sırası gelen konuyu seçer
@@ -77,7 +78,7 @@ def bolum_hazirla():
                 pass
             # "oyunlar"ı olmayan yazılmış bölümler eski sürümden kalmadır, yeniden yazılır
             y = next((y for y, b in tum if b["kimlik"] not in yapilan and b.get("konu") and b.get("hedef") == hedef and "oyunlar" in b["sarkilar"][0]["bolumler"][0] and
-                      ((i.get("no") and b.get("konu_no") == i["no"]) or _ayni(b["konu"], i["konu"])) and _uretilebilir(b)), None)
+                      ((i.get("no") and b.get("konu_no") == i["no"]) or (i.get("konu_id") and b.get("konu_no") == i["konu_id"]) or _ayni(b["konu"], i["konu"])) and _uretilebilir(b)), None)
         else:
             y = next((y for y, b in tum if b["kimlik"] not in yapilan and not b.get("konu")
                       and sum(q.get("sure", 0) for q in b.get("sarkilar") or []) <= VARSAYILAN_SURE[1] and _uretilebilir(b)), None)
@@ -118,7 +119,7 @@ def uret(yol=None):
         if b.get("konu"):
             os.unlink(y)                    # sonraki denemede sözler yeniden yazılsın
         raise
-    bilgi["konu_no"] = konu.is_oku().get("no")
+    bilgi["konu_no"] = konu.is_oku().get("no") or konu.is_oku().get("konu_id")
     (CALISMA / "son.json").write_text(json.dumps(bilgi, ensure_ascii=False, indent=2), encoding="utf-8")
     return bilgi
 
@@ -238,6 +239,9 @@ def ana(a):
         konu.bozuldu()
     elif a == ["denetle"]:
         denetle_hepsi()
+    elif a == ["denetlevideo"]:
+        from .denetle_video import calistir
+        calistir()
     else:
         sys.exit(__doc__)
 

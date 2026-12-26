@@ -147,7 +147,7 @@ def istem(eskiler, konu=None, not_="", hedef=None):
     return f"""3-6 yaş çocuklar için Türkçe animasyonlu şarkı videosu bölümü yaz. Çıktı yalnızca JSON olacak, örnekle aynı alanlarda.
 
 {istek}Bölüm tek bir küçük hikâye anlatır: başlangıç, ortadaki küçük sorun, çözüm. {p["sahne"]}; "sure" değerlerinin toplamı {p["sure"]} saniye.{p["son"]}
-Kahraman Luniş'tir: hikâye onun başından geçer, konuyu o merak eder ve öğrenir. İlk ve son şarkının "bas" karakteri lunis olur, aradaki şarkılarda ya "bas" ya "ekip" içindedir. "Luniş" adı {p["ad"]} sözlerinde geçer ve hep satırın son kelimesidir, önünde başka kelime olur ("Gözünü açtı Luniş", "Zıplıyor tavşan Luniş"); satırın başında, ortasında ya da ek alınca ses motoru adı yutuyor.
+Kahraman Luniş'tir: hikâye onun başından geçer, konuyu o merak eder ve öğrenir. İlk ve son şarkının "bas" karakteri lunis olur, aradaki şarkılarda ya "bas" ya "ekip" içindedir. "Luniş" adı sözlerinizde ara ara geçsin; satırın sonuna yalnızca Luniş gerçekten özne ise doğal gelsin ("Gözünü açtı Luniş"). Cümleyi bozacak zorlama yapmayın: her satırı "Luniş" ile bitirmeyin, bir şarkıda en fazla 2 satır onun adıyla bitsin. Adı satırın başına ya da ortasına koymayın, ek aldırarak söyletmeyin; ses motoru o zaman adı yutuyor.
 Merak sonuna kadar sürsün: {p["merak"]}
 {suzgec_metin}Her bölüm çocuğa tek bir somut şey öğretir (sayı, renk, hayvan, alışkanlık, duygu, paylaşma, trafik, mevsim...).
 Videonun sesli giriş ve veda anonsunu robot ekler: ilk şarkının başına kanal adı ile konuyu söyleyen bir "giris" bölümü, son şarkının sonuna veda sözleri içeren bir "veda" bölümü girer. Bu bölümleri SEN YAZMA (örnekte varsa da koyma); ilk kıtan giriş anonsundan hemen sonra kancayı anlatsın.
@@ -158,6 +158,7 @@ Sahneler (yalnızca bunlar): {', '.join(SAHNELER)}
 
 Görüntü:
 - Sözde adı geçen nesne o anda ekranda belirir. Robotun kendi çizdiği nesneler: {', '.join(n for n in NESNELER if not re.search(r"_[0-9]|sonuk", n))}
+- Karakterin türü sözdeki hayvanla aynı olmalı: kedi=Boncuk, köpek=Karamel, koyun=Bulut, inek=Minnoş, ayı=Tonton, ördek=Vakvak, kurbağa=Zıpzıp, tavşan=Luniş. "ekip"/"bas" alanına yalnızca sözlerde adı ya da türü geçen karakteri yaz. Eşek, tavuk, at, keçi gibi çizgi karakteri olmayan hayvanları ekip/bas yapma; onları sözde tür adıyla an, oyunda nesne olarak göster ("gor:esek", "besle:tavuk+bugday"). Başka hayvan karakterini başka hayvanmış gibi gösterme: Bulut koyundur, eşek değildir; Minnoş inektir, tavuk değildir.
 - Bu listede olmayan ama sözlerde geçen her somut şey için "nesneler" alanını doldur: kelimenin ek alınca değişmeyen kökü -> tek emoji. Örnek: "nesneler": {{"dinozor": "🦕", "yumurta": "🥚", "yapra": "🌿"}}. Kök sözlerde geçtiği gibi olsun; bayrak, aile ve ten rengi emojileri kullanma. Emojisi olmayan şeyi sözlere koyma.
 - Yukarıdaki listede olan nesnelere (yatak, yorgan, çarşaf, yastık, kitap, pasta, elma...) "nesneler" alanında emoji yazma; robot onları zaten çizer. Emoji yalnızca listede olmayan şeyler içindir.
 - Her şarkının sözlerinde en az 3 farklı çizilebilir nesne geçsin.
@@ -178,7 +179,7 @@ Oyunlar (yalnızca bunlar):
 
 Söz kuralları:
 - Her satır 5-10 hece. Aynı kıtadaki satırların hece sayısı birbirine yakın, satır sonları kafiyeli.
-- Günlük, doğru Türkçe; küçük çocuğun bildiği kelimeler. Devrik ama anlaşılır cümle olabilir, anlamsız dolgu olmaz.
+- Günlük, doğru Türkçe; küçük çocuğun bildiği kelimeler. Her satır tam cümle olsun; devrik diziliş serbest ama özne-yüklem anlaşılır kalsın, uydurma fiil kullanma ("kabını sereyim" olmaz, "kabına mama koyayım" olur). Hayvan şarkısında her hayvanın kendi sesi sözde geçsin: köpek "hav hav", kedi "miyav", tavuk "gıdak", eşek "iha iha", inek "möö", koyun "mee", ördek "vak vak", kurbağa "vırak"; sesi geçmeyen hayvanı şarkıya koyma.
 - Şarkı düzeni: {p["duzen"]}; her biri 4 satır. Bir şarkının nakaratları aynı.
 - Tempo ve tarz şarkıdan şarkıya değişsin; "tarz" İngilizce müzik tarifi olsun, "Turkish children's song" içersin ve sesi mutlaka "sweet gentle young female singing voice, soft innocent tone" diye tarif etsin (tatlı, naif bir kadın sesi).
 - "sure" en az 12 + satır sayısı x 8 x 60 / bpm saniye olsun, en fazla 150.

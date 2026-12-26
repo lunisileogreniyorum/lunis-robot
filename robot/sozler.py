@@ -10,6 +10,8 @@ UNLU = "aeıioöuüâîû"
 AGIZ = {"a": "a", "â": "a", "e": "e", "ı": "i", "i": "i", "î": "i", "o": "o", "ö": "o", "u": "u", "ü": "u", "û": "u"}
 SAYILAR = {"bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10}
 VARSAYILAN_SURE = [124, 174]   # konu süre yazmasa da video ~2-3 dakika: şarkıların "sure" toplamı aralığı (sn)
+TUR_KELIME = {"köpek": "kopek", "kedi": "kedi", "eşek": "esek", "tavuk": "tavuk", "koyun": "koyun",
+              "inek": "inek", "ördek": "ordek", "kurbağa": "kurbaga", "ayı": "ayi", "tavşan": "tavsan"}  # anahtarlar _duz biçiminde, değerler KARAKTERLER tür adları
 
 # (nesne, kökler) -- "=" ile başlayan kök yalnızca tam kelimeyle eşleşir ("sarı" var, "sarıldı" yok).
 NESNE_KOK = [
@@ -217,11 +219,11 @@ def ace_sozu(sarki, anons_ayri=False):
     return "\n\n".join(parca)
 
 
-GIRIS_SATIR = "Luniş ile Öğreniyorum!"     # marka satırı: giriş bölümünün ikinci satırı (selamlama ile konu arasinda)
+GIRIS_SATIR = "Luniş ile Öğreniyorum."     # marka satırı: giriş bölümünün ikinci satırı (selamlama ile konu arasinda)
 VEDA_SATIRLARI = [                         # videonun sonundaki veda: kısa ve net söylenen satırlar; son satır hep aynı tek kapanış
-    ["Görüşmek üzere canım arkadaşım!", "Bir sonraki videoda görüşelim!", "Hoşça kal!"],
-    ["Kendine iyi bak tatlı arkadaşım!", "Yeni videoda buluşalım!", "Hoşça kal!"],
-    ["Seni özleyeceğim arkadaşım!", "Bir sonraki macerada görüşürüz!", "Hoşça kal!"],
+    ["Görüşmek üzere canım arkadaşım.", "Bir sonraki videoda görüşelim.", "Hoşça kal!"],
+    ["Kendine iyi bak tatlı arkadaşım.", "Yeni videoda buluşalım.", "Hoşça kal!"],
+    ["Seni özleyeceğim arkadaşım.", "Bir sonraki macerada görüşürüz.", "Hoşça kal!"],
 ]
 
 
@@ -244,11 +246,11 @@ def _konu_satiri(bolum):
         x = re.sub(r"^luniş\s+(ile|ve)\s+", "", x)
         if not x or "luniş" in x or x.startswith("günaydın") or any(c.isdigit() for c in x) or x.startswith("bir ") or len(x) > 34 or len(x.split()) > 5:
             continue
-        sarki = [f"{x} zamanı!", f"Bugün {x}!"] if len(x.split()) < 3 else [f"Bugün {x}!", f"{x} zamanı!"]
+        sarki = [f"{x} zamanı.", f"Bugün {x}."] if len(x.split()) < 3 else [f"Bugün {x}.", f"{x} zamanı."]
         for satir in sarki:
             if 3 <= _hece_say(satir) <= 12:
                 return {"i": "İ", "ı": "I"}.get(satir[0], satir[0].upper()) + satir[1:]
-    return "Bugün çok eğleneceğiz!"
+    return "Bugün çok eğleneceğiz."
 
 
 def giris_veda_ekle(bolum):
@@ -265,7 +267,7 @@ def giris_veda_ekle(bolum):
     if not sarki[0]["bolumler"] or not sarki[-1]["bolumler"]:
         return False
     sec = int(hashlib.md5(str(bolum.get("kimlik", "")).encode()).hexdigest()[:8], 16)
-    giris_satirlar = ["Merhaba canım arkadaşım!", GIRIS_SATIR, _konu_satiri(bolum)]
+    giris_satirlar = ["Merhaba canım arkadaşım.", GIRIS_SATIR, _konu_satiri(bolum)]
     veda_satirlar = list(VEDA_SATIRLARI[sec % len(VEDA_SATIRLARI)])
     giris = dict(tur="giris", sahne=sarki[0]["bolumler"][0].get("sahne") or "cayir",
                  satirlar=giris_satirlar, oyunlar=["selam"] * len(giris_satirlar))
@@ -327,7 +329,7 @@ def plan_hatalari(bolum, q, ad):
     diş fırçalama sahnesi, diş fırçası nesnesi ya da dans pozu sızarsa video yapılmadan taslak geri çevrilir.
     """
     from . import oyunlar
-    from .cizim import NESNELER, cizilir
+    from .cizim import KARAKTERLER, NESNELER, cizilir
 
     ek = bolum.get("nesneler") or {}
 
@@ -361,6 +363,15 @@ def plan_hatalari(bolum, q, ad):
         dis_satir = dis_baglam(kel) or (guclu_dis and any(_duz(w).startswith("fırça") for w in kel))
         if o:
             oyun, ns = o.get("ad"), o.get("ns") or []
+            bas_k = o.get("bas") or ""
+            if oyun in ("ye", "ic", "besle") and bas_k and bas_k != "lunis":
+                btur = KARAKTERLER.get(bas_k, {}).get("tur")
+                for w in kel:
+                    wd = _duz(w)
+                    tk = next((t for t in TUR_KELIME if wd.startswith(t)), None)
+                    if tk and TUR_KELIME[tk] != btur:
+                        hatalar.append(f"{ad}: '{satir}' satırında {bas_k} ({btur}) başrolde ama söz '{w}' diyor; hayvan yerine başka tür gösteriliyor")
+                        break
             if oyun in oyunlar.DIS_SAHNELERI and tip != "dis" and not dis_satir:
                 hatalar.append(f"{ad}: '{satir}' satırında '{oyun}' sahnesi oynuyor ama konu diş fırçalama değil")
             if tip != "dis" and not dis_satir and any(str(n).startswith("disfircasi") for n in ns):
@@ -371,6 +382,11 @@ def plan_hatalari(bolum, q, ad):
                 hatalar.append(f"{ad}: '{satir}' satırında el-yıkama yakın planı oynuyor ama satırda el/sabun yok")
         elif tip != "dis" and not dis_satir and any(kelime_hareketi(w) == "fircala" for w in kel):
             hatalar.append(f"{ad}: '{satir}' satırında dans pozu diş fırçalama oluyor ama konu diş değil")
+    lunis_sonu = sum(1 for x in q.get("bolumler") or [] if x.get("tur") not in ("giris", "veda")
+                     for satir in x.get("satirlar") or []
+                     if kelimeler(satir) and _duz(kelimeler(satir)[-1].strip(".,!?;:'’")) in ("lunis", "luniş"))
+    if lunis_sonu > 2:
+        hatalar.append(f"{ad}: {lunis_sonu} satır 'Luniş' ile bitiyor; en fazla 2 satır doğal özne olarak öyle bitsin, cümleyi bozma")
     for a in q.get("ara") or []:
         ad_, _, ek_ = str(a).partition(":")
         ns = [bul(x.strip()) for x in ek_.replace(",", "+").split("+") if x.strip()]

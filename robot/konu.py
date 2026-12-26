@@ -62,7 +62,7 @@ def kapat(no, bitti=True):
 def bekleyenler():
     """Sahibin açık konuları, eskiden yeniye. Herkese açık depoda yabancıların açtıkları sayılmaz."""
     sahip = os.environ["GITHUB_REPOSITORY"].split("/")[0].lower()
-    return [dict(no=i["number"], konu=(i["title"] or "").strip()[:200], **{"not": (i.get("body") or "").strip()[:1500]})
+    return [dict(no=i["number"], konu=(i["title"] or "").strip()[:1000], **{"not": (i.get("body") or "").strip()[:1500]})
             for i in _gh("issues?state=open&sort=created&direction=asc&per_page=100")
             if "pull_request" not in i and (i["user"]["login"].lower() == sahip or i.get("author_association") in YETKILI)]
 
@@ -199,7 +199,7 @@ def sec(elle=False):
 def elle_konu(konu, not_=""):
     """Komut satırından ya da 'Run workflow' kutusundan verilen konu."""
     HATA.unlink(missing_ok=True)
-    i = _isle({"konu": konu.strip()[:200], "not": not_.strip()[:1500]})
+    i = _isle({"konu": konu.strip()[:2000], "not": not_.strip()[:1500]})
     is_yaz(i)
     _bildir(i)
 

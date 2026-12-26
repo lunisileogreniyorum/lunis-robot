@@ -7,9 +7,9 @@ import skia
 
 from . import oyun_gunluk, oyun_temizlik  # noqa: F401  (oyunları kaydeder)
 from .canlandir import OYUNLAR, An, etiket, yumusak
-from .cizim import RENK_HEX, SAYI_RENK, cizgi
+from .cizim import KARAKTERLER, RENK_HEX, SAYI_RENK, cizgi
 from .sahneler import G, Y
-from .sozler import KARAKTER_ADI, SAYILAR, _duz, dis_baglam, firca_nesnesi, kelime_hareketi, kelimeler, renkli_firca, satir_firca_rengi, yalin
+from .sozler import KARAKTER_ADI, SAYILAR, TUR_KELIME, _duz, dis_baglam, firca_nesnesi, kelime_hareketi, kelimeler, renkli_firca, satir_firca_rengi, yalin
 
 ARAC = ("araba", "otobus", "tren", "ucak", "gemi", "🚀", "🚁", "🚂", "🚒", "🚓", "🚑", "🚲", "🛵", "🚜", "🚚", "⛵", "🚢", "🚤", "🎈", "🛸", "🛶")
 
@@ -557,11 +557,26 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
         n = gelis[ad] = gelis.get(ad, 0) + 1
         kel = [k.strip(".,!?;:'’") for k in metin.split()]
         adli = [k for k in hep if any(w == KARAKTER_ADI[k] or w.startswith((KARAKTER_ADI[k] + "'", KARAKTER_ADI[k] + "’")) for w in kel)]
+        turler = [TUR_KELIME[tk] for w in kel_duz for tk in TUR_KELIME if w.startswith(tk)]
+        turcu = next((k for k in hep if KARAKTERLER.get(k, {}).get("tur") in turler), None)
+        if ad in ("ye", "ic") and turler and not turcu and not adli:
+            ad = "gor"                                     # tavuk/eşek gibi karakteri olmayan hayvan onun yerine yiyip içmesin: hayvanı göster
+            hayvan = next((x for tk in TUR_KELIME if TUR_KELIME[tk] in turler for x in [nesne_bul(TUR_KELIME[tk]), nesne_bul(tk)] if x), None)
+            ns = ([hayvan] if hayvan else []) + [x for x in ns if x != hayvan]
         if ad == "dur":                                     # adı geçen, durduran arkadaştır
             uyaran = next((k for k in adli if k != bas), None)
             oy, dost = bas, sorted((k for k in hep if k != bas), key=lambda k: k != uyaran)
         else:
-            oy = adli[0] if adli else hep[(n - 1) % len(hep)]
+            if ad in ("besle", "ver") and (not adli or adli[0] == bas or f"bas_{KARAKTERLER.get(adli[0], {}).get('tur')}" in ns or adli[0] in ns):
+                oy = bas                                   # besleyen/veren sabit başrol: hayvan kendini beslemez
+            elif adli:
+                oy = adli[0]
+            elif turcu and ad in ("ye", "ic", "gor", "goster"):
+                oy = turcu                                 # sözdeki tür sahnedeyse o türün karakteri oynar
+            elif ad == "goster" or bolumler[b].get("tur") in ("giris", "veda"):
+                oy = bas                                   # gösteren ve giriş/veda sözleri hep başrolündür
+            else:
+                oy = hep[(n - 1) % len(hep)]
             dost = [k for k in hep if k != oy]
         out.append(dict(ad=ad, ns=ns, bas=oy, es=dost, tek=n - 1, renk=renk, varyant=varyant))
         onceki = ad
