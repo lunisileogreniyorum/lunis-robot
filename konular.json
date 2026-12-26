@@ -1,5 +1,17 @@
 [
   {
+    "gun": 31,
+    "konu_id": 31,
+    "kategori": "Hayvanlar ve Doga",
+    "baslik": "Çiftlik Şarkısı: Hayvanlar Ne Yer?",
+    "kazanim": "Hayvan seslerini ve ne yediklerini tanıma: köpek kemik, kedi süt, inek ot, tavuk buğday yer",
+    "sarki_1": "Acıkan Dostlar",
+    "sarki_2": "Çiftlikte Afiyet Olsun",
+    "ana_obje": "kemik, süt, ot ve buğday",
+    "thumbnail_metin": "HAYVAN MAMA",
+    "durum": "bekliyor"
+  },
+  {
     "gun": 1,
     "konu_id": 1,
     "kategori": "Öz Bakım ve Hijyen",
