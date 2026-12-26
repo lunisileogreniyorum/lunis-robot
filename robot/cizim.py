@@ -164,6 +164,7 @@ KARAKTERLER = {
     "bulut": dict(tur="koyun", ana="#ffffff", yuz="#ffe3d0", ic="#ffc2ae", giysi="#ff8ac0", kesim="papyon"),
     "minnos": dict(tur="inek", ana="#ffffff", yuz="#ffd2c4", ic="#ffb7a6", giysi="#ff9f1c", kesim="atki"),
     "zipzip": dict(tur="kurbaga", ana="#6fd36b", yuz="#d9f7c0", ic="#4db04f", giysi="#ff7a45", kesim="papyon"),
+    "sincap": dict(tur="sincap", ana="#c07a3e", yuz="#fbe8cf", ic="#e59a63", giysi="#57a773", kesim="tisort"),
 }
 
 
@@ -305,6 +306,17 @@ def _kulaklar(c, k, poz):
             oval(c, s * 28, 2, 32, 15, dolgu(ic))
             c.restore()
 
+    elif t == "sincap":
+        for s in (-1, 1):
+            c.save()
+            c.translate(s * 122, -514)
+            c.rotate(s * 12 + poz.kulak * 0.5)
+            oval(c, 0, 0, 56, 54, dolgu(ana))
+            oval(c, 0, 3, 31, 29, dolgu(ic))
+            for a in (-30, 0, 30):
+                r = math.radians(a)
+                c.drawLine(0, -48, 17 * math.sin(r), -48 - 40 * math.cos(r), cizgi(koyu(ana, 0.12), 12))
+            c.restore()
 
 def _bas_ustu(c, k, poz):
     t = k["tur"]
@@ -370,6 +382,10 @@ def bas_ciz(c, k, poz):
         oval(c, 0, -306, 128, 62, dolgu(yuz))
     elif t == "tavsan":
         oval(c, 0, -330, 78, 56, dolgu(yuz))
+    elif t == "sincap":
+        oval(c, 0, -332, 88, 66, dolgu(yuz))
+        for s in (-1, 1):
+            oval(c, s * 58, -322, 40, 34, dolgu(acik(yuz, 0.04)))
     c.restore()
     _bas_ustu(c, k, poz)
     c.save()
@@ -422,7 +438,7 @@ def _yuz_ciz(c, k, poz):
             oval(c, s * 36, -346, 10, 8, dolgu("#d98775"))
         _agiz(c, 0, -316, poz.agiz, poz.acik, 0.95)
         return
-    burun = {"tavsan": "#ff8fa3", "kedi": "#ff7f8f", "koyun": "#e58c86"}.get(t, "#4a3340")
+    burun = {"tavsan": "#ff8fa3", "kedi": "#ff7f8f", "koyun": "#e58c86", "sincap": "#b25a44"}.get(t, "#4a3340")
     ny, buyuk = (-368, 1.35) if t in ("ayi", "kopek") else (-372, 1.0)
     c.save()
     c.translate(0, ny)
@@ -433,11 +449,19 @@ def _yuz_ciz(c, k, poz):
     if t == "tavsan" and poz.acik < 0.12:
         kutu(c, -13, -340, 26, 25, 6, dolgu("#ffffff"))
         c.drawLine(0, -338, 0, -318, cizgi("#d9d3de", 3))
+    if t == "sincap":
+        for s in (-1, 1):
+            kutu(c, s * 18 - 16, -350, 16, 34, 5, dolgu("#ffffff"))
+        c.drawLine(0, -350, 0, -320, cizgi("#cbb8c9", 3))
     _agiz(c, 0, -342, poz.agiz, poz.acik)
     if t == "kedi":
         for s in (-1, 1):
             for dy, e in ((-6, -8), (10, 6)):
                 c.drawLine(s * 88, -348 + dy, s * 168, -352 + dy + e, cizgi("#ffffff", 5, 220))
+    if t == "sincap":
+        for s in (-1, 1):
+            for dy, e in ((-4, -6), (8, 4)):
+                c.drawLine(s * 78, -344 + dy, s * 150, -348 + dy + e, cizgi("#ffffff", 4, 200))
 
 
 def _kol(c, k, s, a, b, poz):
@@ -525,6 +549,15 @@ def karakter_ciz(c, ad, x, y, olcek, poz, golge=True):
         p.cubicTo(150, -160, 140, -80, 168 + poz.kulak, -96)
         c.drawPath(p, cizgi("#e9e4ee", 12))
         oval(c, 170 + poz.kulak, -92, 18, 22, dolgu("#5b4a57"))
+    elif t == "sincap":
+        p = skia.Path()
+        p.moveTo(58, -84)
+        p.cubicTo(150, -70, 196, -150 + poz.kulak, 182 + poz.kulak, -250)
+        p.cubicTo(172, -330 + poz.kulak * 1.4, 118 + poz.kulak, -372, 104 + poz.kulak, -352)
+        p.cubicTo(88, -332 + poz.kulak, 96, -240, 86, -170)
+        p.cubicTo(78, -120, 66, -96, 58, -84)
+        p.close()
+        c.drawPath(p, gecis(acik(renk, 0.22), koyu(renk, 0.06), -360, -90))
     # bacaklar
     ayak = {"ordek": "#ff9a1f", "inek": "#5b4a57"}.get(t, koyu(renk, 0.06) if t != "koyun" else k["yuz"])
     for s in (-1, 1):
@@ -1626,6 +1659,58 @@ def _camur(c, t):
     oval(c, -22, -26, 26, 12, dolgu("#b98a5e"))
 
 
+def _ekmek(c, t):
+    """Somun ekmek: kabuk gövde, üstte üç yarık, altta kızarmış taban."""
+    p = skia.Path()
+    p.moveTo(-96, 34)
+    p.cubicTo(-100, -34, -56, -78, 0, -80)
+    p.cubicTo(56, -78, 100, -34, 96, 34)
+    p.cubicTo(88, 72, 40, 88, 0, 88)
+    p.cubicTo(-40, 88, -88, 72, -96, 34)
+    p.close()
+    c.drawPath(p, isik(acik("#e8a75c", 0.18), koyu("#c97e35", 0.10), -30, -40, 150))
+    for x in (-48, 0, 48):
+        c.save()
+        c.translate(x, -52)
+        c.rotate(-18)
+        oval(c, 0, 0, 24, 9, dolgu("#f6d9ae"))
+        c.restore()
+    oval(c, -40, 34, 30, 12, dolgu("#b96f2a", 90))
+
+
+def _findik(c, t):
+    """Fındık: sivri uçlu kabuk gövde, parlaklık, dipte yeşil kabuk yaprakları."""
+    p = skia.Path()
+    p.moveTo(0, -86)
+    p.cubicTo(44, -60, 72, -18, 68, 26)
+    p.cubicTo(62, 74, 30, 96, 0, 96)
+    p.cubicTo(-30, 96, -62, 74, -68, 26)
+    p.cubicTo(-72, -18, -44, -60, 0, -86)
+    p.close()
+    c.drawPath(p, gecis("#a8642f", "#6f3f1d", -70, 80))
+    oval(c, -24, -28, 20, 34, dolgu("#ffffff", 110))
+    oval(c, 0, 84, 36, 13, dolgu("#4c8a4c"))
+
+
+def _ot(c, t):
+    """Ot demeti: sallanan yapraklar ve küçük çiçekler."""
+    for dx, u, a, renk in ((-56, 92, -20, "#3fae5a"), (-28, 122, -8, "#57c46e"), (0, 136, 0, "#46b863"), (28, 118, 8, "#57c46e"), (56, 88, 19, "#3fae5a")):
+        c.save()
+        c.translate(dx, 74)
+        c.rotate(a + 4 * math.sin(t * 2 + dx))
+        p = skia.Path()
+        p.moveTo(0, 0)
+        p.quadTo(7, -u * 0.55, 0, -u)
+        p.quadTo(-7, -u * 0.55, 0, 0)
+        p.close()
+        c.drawPath(p, dolgu(renk))
+        c.restore()
+    oval(c, 0, 82, 46, 15, dolgu("#3fae5a"))
+    for x, y, renk in ((-38, -58, "#ff8fb3"), (24, -84, "#ffd84a"), (48, -34, "#ffffff")):
+        oval(c, x, y, 11, 11, dolgu(renk))
+        oval(c, x, y, 4, 4, dolgu("#ffdf5e"))
+
+
 NESNELER = {
     "gunes": _gunes, "ay": _ay, "yildiz": _yildiz, "bulut": _bulutlu, "cicek": _cicek, "kalp": _kalp, "elma": _elma,
     "portakal": _portakal, "muz": _muz, "cilek": _cilek, "havuc": _havuc, "karpuz": _karpuz, "balon": _balon, "top": _top,
@@ -1636,12 +1721,12 @@ NESNELER = {
     "nota": _nota, "sabun": _sabun, "havlu": _havlu, "mikrop": mikrop("#6fd36b"), "camur": _camur, "el": _el, "mum": _mum, "mum_sonuk": _mum_sonuk, "hediye": _hediye, "dilim": _dilim, "parmak": parmak(5),
     **{f"parmak_{i}": parmak(i) for i in range(1, 6)},
     "bas_tavsan": _bas("lunis"), "bas_kedi": _bas("boncuk"), "bas_ayi": _bas("tonton"), "bas_ordek": _bas("vakvak"),
-    "bas_kopek": _bas("karamel"), "bas_koyun": _bas("bulut"), "bas_inek": _bas("minnos"), "bas_kurbaga": _bas("zipzip"),
+    "bas_kopek": _bas("karamel"), "bas_koyun": _bas("bulut"), "bas_inek": _bas("minnos"), "bas_kurbaga": _bas("zipzip"), "bas_sincap": _bas("sincap"),
     "renk_kirmizi": boya("#f5404e"), "renk_mavi": boya("#3d95f5"), "renk_sari": boya("#ffd22e"), "renk_yesil": boya("#3dbb5b"),
     "renk_turuncu": boya("#ff8a1f"), "renk_mor": boya("#9457eb"), "renk_pembe": boya("#ff7fb8"), "renk_beyaz": boya("#ffffff"),
     "corap": _corap, "ayakkabi": _ayakkabi, "priz": _priz, "stetoskop": _stetoskop, "fener": _fener, "daire": _daire, "kare": _kare,
     "ucgen": _ucgen, "dikdortgen": _dikdortgen, "geridonusum": _geridonusum, "ordek": _ordek, "lazimlik": _lazimlik, "mendil": _mendil,
-    "tabak": _tabak, "bardak": _bardak, "dondurma": _dondurma, "suluk": _suluk, "polis": _polis,
+    "ekmek": _ekmek, "findik": _findik, "ot": _ot, "tabak": _tabak, "bardak": _bardak, "dondurma": _dondurma, "suluk": _suluk, "polis": _polis,
     **{f"disfircasi_{k[5:]}": (lambda renk: lambda c, t: _fircasi(c, t, renk))(v) for k, v in RENK_HEX.items()},
     **{f"boya_fircasi_{k[5:]}": (lambda renk: lambda c, t: _boya_fircasi(c, t, renk))(v) for k, v in RENK_HEX.items()},
 }

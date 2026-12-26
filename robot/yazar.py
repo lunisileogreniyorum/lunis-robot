@@ -17,7 +17,7 @@ from .sozler import VARSAYILAN_SURE, denetle, giris_veda_ekle, kelime_nesnesi, k
 API = "https://generativelanguage.googleapis.com/v1beta"
 KISILIK = {"lunis": "Luniş, tavşan, meraklı ve neşeli", "boncuk": "Boncuk, kedi, titiz", "tonton": "Tonton, ayı, yumuşak kalpli",
            "vakvak": "Vakvak, ördek, şakacı", "karamel": "Karamel, köpek, sadık ve hareketli", "bulut": "Bulut, koyun, uykucu",
-           "minnos": "Minnoş, inek, cömert", "zipzip": "Zıpzıp, kurbağa, zıpır"}
+           "minnos": "Minnoş, inek, cömert", "zipzip": "Zıpzıp, kurbağa, zıpır", "sincap": "Sincap, sincap, çevik ve meraklı"}
 
 
 class AnahtarHatasi(RuntimeError):
@@ -179,7 +179,7 @@ Oyunlar (yalnızca bunlar):
 
 Söz kuralları:
 - Her satır 5-10 hece. Aynı kıtadaki satırların hece sayısı birbirine yakın, satır sonları kafiyeli.
-- Günlük, doğru Türkçe; küçük çocuğun bildiği kelimeler. Her satır tam cümle olsun; devrik diziliş serbest ama özne-yüklem anlaşılır kalsın, uydurma fiil kullanma ("kabını sereyim" olmaz, "kabına mama koyayım" olur). Hayvan şarkısında her hayvanın kendi sesi sözde geçsin: köpek "hav hav", kedi "miyav", tavuk "gıdak", eşek "iha iha", inek "möö", koyun "mee", ördek "vak vak", kurbağa "vırak"; sesi geçmeyen hayvanı şarkıya koyma.
+- Günlük, doğru Türkçe; küçük çocuğun bildiği kelimeler. Her satır tam cümle olsun; devrik diziliş serbest ama özne-yüklem anlaşılır kalsın, uydurma fiil kullanma ("kabını sereyim" olmaz, "kabına mama koyayım" olur). Hayvan şarkısında her hayvanın kendi sesi sözde geçsin: köpek "hav hav", kedi "miyav", tavuk "gıdak", eşek "iha iha", inek "möö", koyun "mee", ördek "vak vak", kurbağa "vırak", sincap "cır cır"; sesi geçmeyen hayvanı şarkıya koyma.
 - Şarkı düzeni: {p["duzen"]}; her biri 4 satır. Bir şarkının nakaratları aynı.
 - Tempo ve tarz şarkıdan şarkıya değişsin; "tarz" İngilizce müzik tarifi olsun, "Turkish children's song" içersin ve sesi mutlaka "sweet gentle young female singing voice, soft innocent tone" diye tarif etsin (tatlı, naif bir kadın sesi).
 - "sure" en az 12 + satır sayısı x 8 x 60 / bpm saniye olsun, en fazla 150.

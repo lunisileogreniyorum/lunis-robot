@@ -11,11 +11,12 @@ AGIZ = {"a": "a", "â": "a", "e": "e", "ı": "i", "i": "i", "î": "i", "o": "o",
 SAYILAR = {"bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10}
 VARSAYILAN_SURE = [124, 174]   # konu süre yazmasa da video ~2-3 dakika: şarkıların "sure" toplamı aralığı (sn)
 TUR_KELIME = {"köpek": "kopek", "kedi": "kedi", "eşek": "esek", "tavuk": "tavuk", "koyun": "koyun",
-              "inek": "inek", "ördek": "ordek", "kurbağa": "kurbaga", "ayı": "ayi", "tavşan": "tavsan"}  # anahtarlar _duz biçiminde, değerler KARAKTERLER tür adları
+              "inek": "inek", "ördek": "ordek", "kurbağa": "kurbaga", "ayı": "ayi", "tavşan": "tavsan", "sincap": "sincap"}  # anahtarlar _duz biçiminde, değerler KARAKTERLER tür adları
 
 # (nesne, kökler) -- "=" ile başlayan kök yalnızca tam kelimeyle eşleşir ("sarı" var, "sarıldı" yok).
 NESNE_KOK = [
-    ("bas_ayi", "=ayı =ayıcık =ayılar"), ("ay", "=ay =aydede =ay'a"), ("gunes", "güneş"), ("yildiz", "yıldız"), ("bulut", "bulut"),
+    ("bas_ayi", "=ayı =ayıcık =ayılar"),
+    ("bas_sincap", "=sincap =sincabı =sincaplar"), ("ekmek", "ekmek"), ("findik", "fındık"), ("ot", "=otu =otları =otunu =otlar"), ("ay", "=ay =aydede =ay'a"), ("gunes", "güneş"), ("yildiz", "yıldız"), ("bulut", "bulut"),
     ("cicek", "çiçe"), ("kalp", "kalp kalb sevgi"), ("elma", "elma"), ("portakal", "portakal"), ("muz", "=muz =muzlar =muzu"),
     ("cilek", "çile"), ("havuc", "havu"), ("karpuz", "karpuz"), ("balon", "=balon =balonlar =balonum =balonu"),
     ("top", "=top =topu =topum =toplar"), ("araba", "araba"), ("otobus", "otobüs"), ("tren", "tren"), ("ucak", "uçak uçağ"),
@@ -48,7 +49,7 @@ HAREKET_KOK = [
     ("kos", "koş yürü"), ("uc", "uçu uçar uçal"), ("saril", "sarıl kucak paylaş"), ("elsalla", "günaydın merhaba hoşça selam görüş"),
     ("mutlu", "gül mutlu neşe"),
 ]
-KARAKTER_ADI = {"lunis": "Luniş", "boncuk": "Boncuk", "tonton": "Tonton", "vakvak": "Vakvak", "karamel": "Karamel", "bulut": "Bulut", "minnos": "Minnoş", "zipzip": "Zıpzıp"}
+KARAKTER_ADI = {"lunis": "Luniş", "boncuk": "Boncuk", "tonton": "Tonton", "vakvak": "Vakvak", "karamel": "Karamel", "bulut": "Bulut", "minnos": "Minnoş", "zipzip": "Zıpzıp", "sincap": "Sincap"}
 YASAK = ("öldür ölüm ölü kan silah bıçak tabanca savaş döv vur kavga aptal salak gerizekalı çirkin şişko nefret intihar sigara "
          "alkol bira şarap kumar seks çıplak lanet cehennem şeytan korkunç canavar yakışıklı reklam satın abone").split()
 
