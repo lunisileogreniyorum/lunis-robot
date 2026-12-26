@@ -242,6 +242,9 @@ def ana(a):
     elif a == ["denetlevideo"]:
         from .denetle_video import calistir
         calistir()
+    elif a == ["onar"]:
+        from .onar import onar
+        onar()
     else:
         sys.exit(__doc__)
 
