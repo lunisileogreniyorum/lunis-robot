@@ -7,7 +7,8 @@
       "gun": "2026-12-24",
       "tarih": "2026-12-24 15:39",
       "gizlilik": "public",
-      "konu_no": 1
+      "konu_no": 1,
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
     },
     {
       "kimlik": "11-dis-fircalama",
@@ -15,7 +16,8 @@
       "video": "https://youtu.be/8qvskJcBlqw",
       "gun": "2026-12-25",
       "tarih": "2026-12-25 04:58",
-      "gizlilik": "public"
+      "gizlilik": "public",
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
     },
     {
       "kimlik": "12-dis-fircalama",
@@ -24,7 +26,8 @@
       "gun": "2026-12-25",
       "tarih": "2026-12-25 05:41",
       "gizlilik": "public",
-      "konu_no": 2
+      "konu_no": 2,
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
     },
     {
       "kimlik": "13-yatak-toplama",
@@ -32,7 +35,8 @@
       "video": "https://youtu.be/jiVOEv0gWT8",
       "gun": "2026-12-25",
       "tarih": "2026-12-25 06:28",
-      "gizlilik": "public"
+      "gizlilik": "public",
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
     },
     {
       "kimlik": "16-renklerin-sihri",
@@ -40,7 +44,8 @@
       "video": "https://youtu.be/iiLLc1jvG4k",
       "gun": "2026-12-26",
       "tarih": "2026-12-26 06:53",
-      "gizlilik": "public"
+      "gizlilik": "public",
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
     },
     {
       "kimlik": "17-hayvanlar-mama",
@@ -49,7 +54,8 @@
       "gun": "2026-12-26",
       "tarih": "2026-12-26 20:33",
       "gizlilik": "public",
-      "konu_no": 31
+      "konu_no": 31,
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
     },
     {
       "kimlik": "18-oyuncak-toplama",
@@ -58,7 +64,8 @@
       "gun": "2026-12-27",
       "tarih": "2026-12-27 05:29",
       "gizlilik": "public",
-      "konu_no": 7
+      "konu_no": 7,
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
     }
   ]
 }
