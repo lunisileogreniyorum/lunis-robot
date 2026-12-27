@@ -1799,12 +1799,264 @@ class Pazar(Sahne):
         c.restore()
 
 
+def _isik_faz(t):
+    """Trafik ışığı ritmi: kırmızı 3 sn, sarı 1 sn, yeşil 3 sn."""
+    f = t % 7
+    return 0 if f < 3 else (1 if f < 4 else 2)
+
+
+_ISIK_RENKLERI = ("#ff4d57", "#ffd22e", "#3ddc74")
+
+
+def _isik_kutu(c, x, y, g, h, t):
+    """Dikey trafik ışığı kutusu: üstte kırmızı, ortada sarı, altta yeşil; yanan renk t'ye göre değişir."""
+    kutu(c, x, y, g, h, 22, dolgu("#333a52"))
+    kutu(c, x + 10, y + 10, g - 20, h - 20, 16, dolgu("#454e6e"))
+    adim = h / 3
+    for i, r in enumerate(_ISIK_RENKLERI):
+        cx, cy, rad = x + g / 2, y + adim * (i + 0.5), min(g, adim) * 0.34
+        kutu(c, cx - rad - 7, cy - rad - 15, rad * 2 + 14, 13, 6, dolgu("#232838"))   # siperlik
+        oval(c, cx, cy, rad, rad, dolgu(koyu(r, 0.72)))
+    i = _isik_faz(t)
+    cx, cy, rad = x + g / 2, y + adim * (i + 0.5), min(g, adim) * 0.34
+    oval(c, cx, cy, rad * 1.85, rad * 1.85, dolgu(_ISIK_RENKLERI[i], 65))
+    oval(c, cx, cy, rad, rad, isik(_ISIK_RENKLERI[i], koyu(_ISIK_RENKLERI[i], 0.18), cx, cy, rad * 1.5))
+    oval(c, cx - rad * 0.3, cy - rad * 0.35, rad * 0.28, rad * 0.2, dolgu("#ffffff", 200))
+
+
+def _yaya_figur(c, x, y, s, renk, yuruyor):
+    """Yaya sinyal piktogramı: kafa, gövde, kollar ve bacaklar (s ölçek)."""
+    oval(c, x, y - 34 * s, 10 * s, 10 * s, dolgu(renk))
+    c.drawLine(x, y - 24 * s, x, y + 6 * s, cizgi(renk, 9 * s))
+    if yuruyor:
+        c.drawLine(x, y + 6 * s, x - 15 * s, y + 26 * s, cizgi(renk, 8 * s))
+        c.drawLine(x, y + 6 * s, x + 16 * s, y + 22 * s, cizgi(renk, 8 * s))
+        c.drawLine(x, y - 16 * s, x + 14 * s, y - 2 * s, cizgi(renk, 7 * s))
+        c.drawLine(x, y - 16 * s, x - 12 * s, y - 4 * s, cizgi(renk, 7 * s))
+    else:
+        c.drawLine(x, y + 6 * s, x - 8 * s, y + 26 * s, cizgi(renk, 8 * s))
+        c.drawLine(x, y + 6 * s, x + 8 * s, y + 26 * s, cizgi(renk, 8 * s))
+        c.drawLine(x, y - 16 * s, x - 13 * s, y + 2 * s, cizgi(renk, 7 * s))
+        c.drawLine(x, y - 16 * s, x + 13 * s, y + 2 * s, cizgi(renk, 7 * s))
+
+
+class Kavsak(Sahne):
+    """Kavşak: dükkânlar, DUR tabelası, büyük trafik ışığı, iki yönlü akan arabalar."""
+
+    def arka(self, c):
+        boyali(c, "#7ec8f7", "#fdf0d8")
+        z = random.Random(31)
+        x = -PX
+        while x < G + PX:
+            g = z.randint(150, 240)
+            h = z.randint(240, 420)
+            kutu(c, x, 790 - h, g - 10, h, 10, dolgu("#c7e2f2"))
+            x += g
+        # sol dükkân (çatısı üçgen, çizgili tentesiyle)
+        kutu(c, 24, 340, 500, 450, 14, gecis("#ffe3b3", "#ffd08a", 340, 790))
+        c.drawPath(cokgen((0, 348), (274, 250), (548, 348)), dolgu("#e8734a"))
+        for i in range(10):
+            kutu(c, 56 + i * 44, 548, 44, 30, 6, dolgu("#ef5d68" if i % 2 else "#fff3e0"))
+        kutu(c, 56, 578, 440, 10, 5, dolgu("#c94f5e"))
+        kutu(c, 80, 612, 190, 150, 10, dolgu("#8a5a34"))
+        kutu(c, 92, 624, 166, 126, 8, dolgu("#bfe9ff"))
+        kutu(c, 330, 612, 120, 178, 10, dolgu("#a5703f"))
+        oval(c, 428, 704, 8, 8, dolgu("#ffd84a"))
+        oval(c, 452, 468, 40, 40, dolgu("#ffffff"))
+        oval(c, 452, 468, 29, 29, dolgu("#ff8f7d"))
+        # sağ binalar
+        for (bx, w, h, r) in ((1080, 300, 380, "#ffb0cf"), (1400, 300, 450, "#9db8ff"), (1720, 280, 360, "#8fd9a8")):
+            kutu(c, bx, 790 - h, w, h, 10, dolgu(r))
+            for wy in range(790 - h + 34, 700, 64):
+                for wx in range(bx + 26, bx + w - 40, 58):
+                    kutu(c, wx, wy, 32, 40, 6, dolgu("#fffbe6", 225))
+        agac(c, 650, 795, 0.8)
+        agac(c, 1010, 795, 0.65)
+        # kaldırım (karakterler burada durur) ve yol
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 790, G + PX, 880), dolgu("#ece4d2"))
+        kutu(c, -PX, 874, G + 2 * PX, 9, 0, dolgu("#cbb894"))
+        for x in range(-PX + 90, G + PX, 190):
+            c.drawLine(x, 798, x, 872, cizgi("#ddd0b8", 4))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 880, G + PX, Y + PY), gecis("#7d869c", "#5d6579", 880, 1200))
+        for bx in range(1180, 1740, 105):
+            kutu(c, bx, 898, 62, 172, 9, dolgu("#ffffff", 235))
+        for x in range(-PX, 1150, 170):
+            kutu(c, x, 978, 95, 15, 7, dolgu("#ffffff", 205))
+        # bank ve trafik konisi
+        kutu(c, 716, 742, 176, 18, 8, dolgu("#b87a4b"))
+        kutu(c, 708, 788, 192, 16, 8, dolgu("#a5703f"))
+        kutu(c, 728, 804, 14, 52, 5, dolgu("#6b4c2e"))
+        kutu(c, 866, 804, 14, 52, 5, dolgu("#6b4c2e"))
+        c.drawPath(cokgen((1196, 880), (1256, 880), (1236, 772), (1216, 772)), dolgu("#ff7a3d"))
+        c.drawPath(cokgen((1214, 838), (1238, 838), (1232, 808), (1220, 808)), dolgu("#ffffff"))
+        kutu(c, 1184, 874, 84, 14, 6, dolgu("#e8632a"))
+        # DUR tabelası
+        kutu(c, 238, 600, 14, 280, 6, dolgu("#59637f"))
+        cx, cy, r = 245, 525, 82
+        nok = [(cx + r * math.cos(math.radians(22.5 + i * 45)), cy + r * math.sin(math.radians(22.5 + i * 45))) for i in range(8)]
+        c.drawPath(cokgen(*nok), dolgu("#ffffff"))
+        nok2 = [(cx + r * 0.86 * math.cos(math.radians(22.5 + i * 45)), cy + r * 0.86 * math.sin(math.radians(22.5 + i * 45))) for i in range(8)]
+        c.drawPath(cokgen(*nok2), dolgu("#e9404e"))
+        yazi(c, "DUR", cx, cy + 21, 58, "#ffffff")
+        # trafik ışığı direği (kutuyu canli çizer)
+        kutu(c, 1546, 856, 42, 26, 9, dolgu("#454e6e"))
+        kutu(c, 1558, 540, 18, 320, 8, dolgu("#59637f"))
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(260, 140)
+        _gunes(c, t)
+        c.restore()
+        bulutlar(c, t, 7, 4, 50, 200)
+        kuslar(c, t, 3, 120)
+        for i, (ad, hiz, y, s, yon) in enumerate((("araba", 170, 918, 0.85, 1), ("araba", 150, 985, 0.95, -1), ("otobus", 120, 1030, 1.05, 1))):
+            x = (i * 850 + t * hiz * yon) % (G + 900) - 450
+            c.save()
+            c.translate(x, y)
+            c.scale(s * yon, s)
+            nesne(c, ad, t)
+            c.restore()
+        _isik_kutu(c, 1505, 190, 124, 350, t)
+
+
+class Yaya(Sahne):
+    """Yaya geçidi: kaldırım, zebra, yaya sinyali (kırmızı duran / yeşil yürüyen), bekleyen arabalar."""
+
+    def arka(self, c):
+        boyali(c, "#8fd0f5", "#fff1cf")
+        z = random.Random(43)
+        x = 760
+        while x < 1380:
+            g = z.randint(130, 200)
+            h = z.randint(200, 320)
+            kutu(c, x, 770 - h, g - 8, h, 10, dolgu("#cfe4f2"))
+            x += g
+        for (bx, w, h, r) in ((1380, 280, 400, "#ffd06b"), (1680, 300, 460, "#ff9db0")):
+            kutu(c, bx, 770 - h, w, h, 10, dolgu(r))
+            for wy in range(770 - h + 32, 680, 62):
+                for wx in range(bx + 26, bx + w - 40, 58):
+                    kutu(c, wx, wy, 32, 40, 6, dolgu("#fffbe6", 225))
+        agac(c, 170, 800, 1.0)
+        agac(c, 430, 800, 0.78)
+        agac(c, 660, 795, 0.62)
+        # kaldırım, yol ve büyük zebra geçit
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 770, G + PX, 880), dolgu("#f0e7d3"))
+        kutu(c, -PX, 874, G + 2 * PX, 9, 0, dolgu("#cbb894"))
+        for x in range(-PX + 110, G + PX, 210):
+            c.drawLine(x, 778, x, 868, cizgi("#ddd0b8", 4))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 880, G + PX, Y + PY), gecis("#7d869c", "#5d6579", 880, 1200))
+        for bx in range(560, 1370, 150):
+            c.drawPath(cokgen((bx, 888), (bx + 92, 888), (bx + 132, 1095), (bx + 40, 1095)), dolgu("#ffffff", 242))
+        for x in range(-PX, 500, 170):
+            kutu(c, x, 982, 95, 15, 7, dolgu("#ffffff", 200))
+        # bank ve sokak lambası
+        kutu(c, 96, 742, 176, 18, 8, dolgu("#b87a4b"))
+        kutu(c, 88, 788, 192, 16, 8, dolgu("#a5703f"))
+        kutu(c, 108, 804, 14, 52, 5, dolgu("#6b4c2e"))
+        kutu(c, 248, 804, 14, 52, 5, dolgu("#6b4c2e"))
+        kutu(c, 1076, 560, 12, 320, 6, dolgu("#59637f"))
+        oval(c, 1082, 545, 27, 19, dolgu("#ffd98a"))
+        # yaya sinyal kutusu (figürleri canli yakar)
+        kutu(c, 297, 520, 14, 360, 6, dolgu("#59637f"))
+        kutu(c, 240, 296, 122, 224, 18, dolgu("#333a52"))
+        kutu(c, 252, 308, 98, 96, 12, dolgu("#454e6e"))
+        kutu(c, 252, 416, 98, 96, 12, dolgu("#454e6e"))
+        _yaya_figur(c, 301, 368, 1.1, "#6e2430", False)
+        _yaya_figur(c, 301, 472, 1.1, "#175c33", True)
+        # araç trafik ışığı direği (kutuyu canli çizer)
+        kutu(c, 1680, 850, 40, 26, 9, dolgu("#454e6e"))
+        kutu(c, 1691, 550, 18, 310, 8, dolgu("#59637f"))
+        # yaya tabelası
+        kutu(c, 1473, 538, 14, 342, 6, dolgu("#59637f"))
+        kutu(c, 1404, 386, 152, 152, 18, dolgu("#2f7de1"))
+        kutu(c, 1416, 398, 128, 128, 12, dolgu("#3f8df0"))
+        for bx in (1432, 1462, 1492):
+            kutu(c, bx, 492, 18, 30, 4, dolgu("#ffffff", 230))
+        _yaya_figur(c, 1480, 452, 0.95, "#ffffff", True)
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(1780, 130)
+        _gunes(c, t)
+        c.restore()
+        bulutlar(c, t, 9, 4, 50, 200)
+        kuslar(c, t, 3, 110)
+        oval(c, 1082, 545, 46, 34, dolgu("#ffd98a", int(78 + 32 * math.sin(t * 3))))
+        # kenarlarda bekleyen araçlar
+        c.save()
+        c.translate(60, 1006 + 2 * math.sin(t * 9))
+        nesne(c, "otobus", t)
+        c.restore()
+        c.save()
+        c.translate(1640, 996 + 2 * math.sin(t * 9 + 2))
+        nesne(c, "araba", t)
+        c.restore()
+        # yaya sinyali araç ışığıyla senkron: araç kırmızıyken yeşil yürüyen adam
+        if _isik_faz(t) == 0:
+            oval(c, 301, 472, 58, 58, dolgu("#3ddc74", 60))
+            _yaya_figur(c, 301, 472, 1.1, "#3ddc74", True)
+        else:
+            oval(c, 301, 368, 58, 58, dolgu("#ff4d57", 60))
+            _yaya_figur(c, 301, 368, 1.1, "#ff4d57", False)
+        _isik_kutu(c, 1648, 250, 104, 300, t)
+
+
+class Trafik(Sahne):
+    """Büyük trafik ışığı yakın planı: renkleri tek tek öğreten dev lamba, tepeler ve kelebekler."""
+
+    def arka(self, c):
+        boyali(c, "#aee3ff", "#eef9ff")
+        c.drawPath(tepe([(0, 650), (560, 570), (1180, 640), (1920, 585)]), gecis("#b8e6a3", "#7fc96f", 560, 1080))
+        agac(c, 150, 838, 0.95)
+        agac(c, 430, 812, 0.62)
+        agac(c, 1790, 838, 1.05)
+        agac(c, 1560, 812, 0.62)
+        # kaldırım yolu ve alt yol
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 880, G + PX, 975), dolgu("#f5ecd7"))
+        kutu(c, -PX, 968, G + 2 * PX, 9, 0, dolgu("#cbb894"))
+        for x in range(-PX + 120, G + PX, 220):
+            c.drawLine(x, 888, x, 962, cizgi("#ddd0b8", 4))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 975, G + PX, Y + PY), gecis("#7d869c", "#5d6579", 975, 1200))
+        for x in range(-PX, G + PX, 185):
+            kutu(c, x, 1042, 100, 15, 7, dolgu("#ffffff", 205))
+        # çiçekli saksılar
+        z = random.Random(77)
+        for bx in (170, 1540):
+            kutu(c, bx, 842, 220, 40, 10, dolgu("#b87a4b"))
+            for _ in range(9):
+                fx, fy = bx + z.uniform(16, 204), z.uniform(812, 838)
+                k = z.choice(["#ff8fb2", "#ffd84a", "#ffffff", "#c9a7ff"])
+                oval(c, fx, fy, 9, 9, dolgu(k))
+                oval(c, fx, fy, 4, 4, dolgu("#ffb52e"))
+        # dev direk (kutuyu canli çizer)
+        oval(c, 960, 888, 105, 16, dolgu("#1d1838", 45))
+        kutu(c, 902, 852, 116, 30, 10, dolgu("#454e6e"))
+        kutu(c, 946, 690, 28, 170, 10, dolgu("#59637f"))
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(180, 140)
+        _gunes(c, t)
+        c.restore()
+        bulutlar(c, t, 11, 4, 50, 210)
+        kuslar(c, t, 2, 130)
+        _isik_kutu(c, 795, 140, 330, 560, t)
+        for i, renk in enumerate(("#ff9ec4", "#8fd9ff")):
+            x = 520 + 300 * math.sin(t * 0.7 + i * 2.1)
+            y = 750 + 62 * math.sin(t * 1.3 + i * 1.7)
+            kanat = 12 + 24 * abs(math.sin(t * 11 + i * 2))
+            oval(c, x - kanat - 6, y, kanat, kanat * 0.72, dolgu(renk))
+            oval(c, x + kanat + 6, y, kanat, kanat * 0.72, dolgu(renk))
+            oval(c, x, y, 7, 15, dolgu(koyu(renk, 0.35)))
+
+
 SAHNELER = {"cayir": Cayir, "oda": Oda, "banyo": Banyo, "bahce": Bahce, "gece": Gece, "ciftlik": Ciftlik, "deniz": Deniz,
             "sehir": Sehir, "kis": Kis, "disko": Disko, "uzay": Uzay,
             "oyuncak": Oyuncak, "mutfak": Mutfak, "orman": Orman, "sinif": Sinif,
             "park": Park, "klinik": Klinik, "araba": Araba, "kutuphane": Kutuphane, "piknik": Piknik,
             "sonbahar": Sonbahar, "sera": Sera, "lamba": Lamba, "mikrop": Mikrop, "geri": Geri,
-            "polis": Polis, "kamp": Kamp, "pazar": Pazar}
+            "polis": Polis, "kamp": Kamp, "pazar": Pazar,
+            "kavsak": Kavsak, "yaya": Yaya, "trafik": Trafik}
 _bellek = {}
 
 

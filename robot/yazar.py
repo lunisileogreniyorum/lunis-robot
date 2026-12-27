@@ -165,7 +165,7 @@ Görüntü:
 - "say" ve "kapak_nesneler" listedeki adlardan ya da "nesneler" köklerinden seçilir. kapak_nesneler konuyu gösteren 2 nesnedir.
 - Her satır gözle görülen bir iş ya da olay anlatsın: karakter bir şey yapar, bulur, yer, taşır, onarır, denemeye girişir. Duygu ve öğüt satırı şarkı başına en fazla 2.
 - "oyunlar" alanı: her "bolumler" öğesinde, "satirlar" ile aynı sayıda. Satır söylenirken ekranda canlandırılacak küçük sahnedir: "oyun" ya da "oyun:nesne" ya da "oyun:nesne+nesne" (ör. "ye:elma", "dusun:yildiz+ay"). Nesne listedeki adlardan ya da "nesneler" köklerindendir.
-- "sahne" alanı: her kıtanın arka planı; şunlardan biri: cayir (çayır), oda (çocuk odası), oyuncak (oyuncak odası), mutfak, sinif (sınıf tahtası), banyo, bahce (çiçekli bahçe), ciftlik, orman, deniz, sehir (cadde ve trafik ışığı), park (oyun parkı: salıncak, kaydırak), araba (araba içi, emniyet kemeri), klinik (doktor odası), kutuphane (kütüphane), piknik, sonbahar, sera (bitki serası), lamba (loş oda, gölge oyunları), mikrop (mikrop dünyası), geri (geri dönüşüm kutuları), polis (polis merkezi ve arabası), kamp (kamp ateşi), pazar (pazar tezgâhı), kis, gece, disko (yalnız nakarat/dans kıtalarında), uzay. Sahneyi konunun geçtiği yere göre seç: oyuncak toplama→oyuncak; yemek ve mutfak işleri→mutfak; sayılar, renkler, şekiller ve duygular→sinif; trafik ve yaya geçidi→sehir; sıra bekleme ve oyun parkı işleri→park; emniyet kemeri→araba; doktor→klinik; sakinleşme ve kitap→kutuphane ya da kamp; paylaşma ve empati→park ya da kamp; diş ve banyo işleri→banyo; uyku ve akşam rutini→lamba, oda ya da gece; hayvanlar→ciftlik, bahce ya da orman; karanlık korkusu ve gölge oyunları→lamba; hapşırma ve mikroplar→mikrop; tohum ve bitki→sera; geri dönüşüm→geri; kaybolma ve polis→polis; mevsimler→bahce, sonbahar ya da kis; tabak ve sayılar için pazar tezgâhı da olur; kış→kis; uzay→uzay. Bitişik kıtalarda sahneyi değiştir; bölümde en az 3 farklı sahne kullan, aynı arka planı üst üste tekrarlama.
+- "sahne" alanı: her kıtanın arka planı; şunlardan biri: cayir (çayır), oda (çocuk odası), oyuncak (oyuncak odası), mutfak, sinif (sınıf tahtası), banyo, bahce (çiçekli bahçe), ciftlik, orman, deniz, sehir (cadde ve trafik ışığı), kavsak (kavşak, büyük trafik ışığı, arabalar), yaya (yaya geçidi ve kaldırım), trafik (büyük trafik ışığı yakın planı), park (oyun parkı: salıncak, kaydırak), araba (araba içi, emniyet kemeri), klinik (doktor odası), kutuphane (kütüphane), piknik, sonbahar, sera (bitki serası), lamba (loş oda, gölge oyunları), mikrop (mikrop dünyası), geri (geri dönüşüm kutuları), polis (polis merkezi ve arabası), kamp (kamp ateşi), pazar (pazar tezgâhı), kis, gece, disko (yalnız nakarat/dans kıtalarında), uzay. Sahneyi konunun geçtiği yere göre seç: oyuncak toplama→oyuncak; yemek ve mutfak işleri→mutfak; sayılar, renkler, şekiller ve duygular→sinif; trafik ışıkları→kavsak ya da trafik; yaya geçidi→yaya; sıra bekleme ve oyun parkı işleri→park; emniyet kemeri→araba; doktor→klinik; sakinleşme ve kitap→kutuphane ya da kamp; paylaşma ve empati→park ya da kamp; diş ve banyo işleri→banyo; uyku ve akşam rutini→lamba, oda ya da gece; hayvanlar→ciftlik, bahce ya da orman; karanlık korkusu ve gölge oyunları→lamba; hapşırma ve mikroplar→mikrop; tohum ve bitki→sera; geri dönüşüm→geri; kaybolma ve polis→polis; mevsimler→bahce, sonbahar ya da kis; tabak ve sayılar için pazar tezgâhı da olur; kış→kis; uzay→uzay. Bitişik kıtalarda sahneyi değiştir; bölümde en az 4 farklı sahne kullan, aynı arka planı üst üste tekrarlama. Trafik konusunda karıştırma: trafik ışığı dikey kutuda üstte kırmızı, ortada sarı, altta yeşil olur; dur satırında kırmızı, bekle satırında sarı, geç satırında yeşil yansın; karakterler kırmızıdayken kaldırımda beklesin, yola adım atmasın, yeşilde yaya geçidinden geçsin; aynı sahneyi art arda iki kıta kullanma, kavşak/yaya/trafik/şehir/polis arasında döndür.
 - Oyun, satırda söylenen işin aynısını göstersin. Konunun asıl işi (ör. diş fırçalama, araca binme, hayvan besleme) adım adım ve en az 3 satırda canlandırılsın.
 - Konu adım adım bir beceriyse (yatak toplama, diş fırçalama, el yıkama, oyuncak toplama gibi) her adımın sözünü o işi gerçekten gösteren oyuna bağla. Yatakta: "çarşafı düzelt" -> yatakyap:carsaf, "yorganı ört/çek" -> yatakyap:yorgan, "yastığı koy" -> yatakyap:yastik, son düzen -> yatakyap:yatak. Adım sözüne alakasız oyun yazma: çarşaflı satırda blok kulesi (yap), yastıklı satırda sepete toplama (topla) olmaz; çocuk adımı ekranda görerek öğrenir.
 - Konu şu becerilerden biriyse adım sahneleri zorunludur, adım sözüne genel oyun (blok/sepet/dans) yazma: banyo -> banyoyap (su/kopuk/goz/durula/kurula), tuvalet -> tuvaletyap (sinyal/otur/sifon/yika), emniyet kemeri -> kemertak (otur/tak/klik), renk karıştırma -> renkkaristir (yesil=sarı+mavi, turuncu=kırmızı+sarı, mor=kırmızı+mavi), sakinleşme -> sakinles (cicek=çiçeği kokla, nefes=derin nefes al 1-2-3 say, mum=mumu üfle), karanlık korkusu -> golge (golge/nasil/isik), bedenim/balon -> balonkoruma (balon/dur/kalp), giyinme -> giyin (corap/ayakkabi/fermuar/dugme). Yeni konular: duygu -> duygular (mutlu/uzgun/kizgin/saskin/korkmus), şekil -> sekiller (daire/kare/ucgen/dikdortgen), yaya geçidi -> yayagecidi (bak/tut/gec), trafik ışıkları -> trafikisik (kirmizi/sari/yesil), oyuncak toplama -> oyuncaktopla (bul/koy/diz), tohum/bitki -> tohum (tohum/filiz/cicek), mevsimler -> mevsimler (ilkbahar/yaz/sonbahar/kis), su içme -> suici (solgun/ic/cicek), sihirli kelimeler -> sihirlikelime (lutfen/tesekkur/ozur/gunaydin), evde güvenlik -> evguvenligi (priz/tencere/ilac/kaygan), kule yıkılması/hata -> kuleyik (kur/yikil/tekrar), hapşırma -> hapsir (hapsu/dirsek/mendil/yika), sıra bekleme -> sirabekle (bekle/kay/on), kaybolma/polis -> polisbul (dur/polis/sor), geri dönüşüm -> geridonusumyap (kagit/plastik/cam), empati -> empati (uzgun/yaninda/paylas), zıt kavramlar -> zitlar (buyuk/kucuk/hizli/yavas/sicak/soguk/agir/hafif), tabaktaki gökkuşağı/yemek -> renklitabak (ekle/ye/guc), uyku akşam rutini -> aksamrutini (pijama/isik/yat), el yıkama -> el_yikama (kirli/islat/sabun/kopurt/durula/kurula), sayılar -> sayilar (nesne adım yerine 1..10 çilek sayısı ya da eksik/fazla), doktor/stetoskop -> doktoroyna (dinle/bant/iyilesti).
@@ -226,8 +226,8 @@ SAHNE_HAVUZ = {"oyuncak": ["oyuncak", "oda", "sinif"], "tabak": ["mutfak", "paza
                "suic": ["mutfak", "piknik", "bahce"], "evguven": ["mutfak", "oda", "sinif"],
                "sayi": ["sinif", "pazar", "oyuncak"], "sekil": ["sinif", "oda", "oyuncak"],
                "renk": ["sinif", "oyuncak", "bahce"], "duygu": ["sinif", "park", "kamp"],
-               "trafikisik": ["sehir", "park", "cayir"], "yaya": ["sehir", "park", "cayir"],
-               "polis": ["polis", "sehir", "park"], "sira": ["park", "sehir", "cayir"],
+               "trafikisik": ["kavsak", "yaya", "trafik", "sehir", "polis"], "yaya": ["yaya", "kavsak", "trafik", "sehir", "polis"],
+               "polis": ["polis", "kavsak", "sehir", "park"], "sira": ["park", "sehir", "cayir"],
                "dis": ["banyo", "oda", "mutfak"], "el": ["banyo", "mutfak", "oda"],
                "banyo": ["banyo", "oda", "mutfak"], "tuvalet": ["banyo", "oda"],
                "yatak": ["oda", "gece", "oyuncak"], "aksam": ["lamba", "gece", "oda"],
@@ -245,7 +245,8 @@ def _ayarla(b, hedef):
     b["kapak_nesneler"] = [n for n in b.get("kapak_nesneler") or [] if cizilir(ek.get(n, n))]
     if b.get("kapak_sahne") not in SAHNELER:
         b.pop("kapak_sahne", None)
-    havuz = SAHNE_HAVUZ.get(oyunlar.konu_tipi(b.get("konu") or ""), SAHNE_HAVUZ_VARSAYILAN)
+    tip = oyunlar.konu_tipi(b.get("konu") or "")
+    havuz = SAHNE_HAVUZ.get(tip, SAHNE_HAVUZ_VARSAYILAN)
     ipucu = havuz[0]
     if b.get("sarkilar"):     # sahnesiz ilk/son içerik kıta ipucunu alır; giriş/veda da onu miras alır
         def _icerik(q):
@@ -257,6 +258,7 @@ def _ayarla(b, hedef):
             son_icerik[-1]["sahne"] = ipucu
     giris_veda_ekle(b)     # sesli açılış ("Luniş ile Öğreniyorum" + konu) ve veda anonsu robotun işi: modelin yazdığını yeniler
     onceki = None
+    son_sahneler = []
     havuz_sayac = 0
     for q in b["sarkilar"]:
         q["ekip"] = [k for k in dict.fromkeys(q.get("ekip") or []) if k in KARAKTERLER and k != q["bas"]][:4]
@@ -275,8 +277,16 @@ def _ayarla(b, hedef):
                         if aday != onceki:
                             secilen = aday
                             break
+                if tip in ("trafikisik", "yaya") and secilen in son_sahneler[-2:]:
+                    for _ in range(len(havuz)):
+                        aday = havuz[havuz_sayac % len(havuz)]
+                        havuz_sayac += 1
+                        if aday not in son_sahneler[-2:]:
+                            secilen = aday
+                            break
                 x["sahne"] = secilen
                 onceki = secilen
+                son_sahneler.append(secilen)
             oy, x["oyunlar"] = x.get("oyunlar") if isinstance(x.get("oyunlar"), list) else [], []
             for o in (oy + [""] * len(x["satirlar"]))[:len(x["satirlar"])]:
                 x["oyunlar"].append(_oyun_temizle(o, ek, x["oyunlar"][-1] if x["oyunlar"] else ""))
