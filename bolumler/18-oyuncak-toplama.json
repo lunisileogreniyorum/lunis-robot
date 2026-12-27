@@ -1,0 +1,231 @@
+{
+  "kimlik": "18-oyuncak-toplama",
+  "baslik": "Oyuncak Toplama: Küpler Evini Buldu mu?",
+  "kanca": "Bir küp kayıp! Acaba nereye saklandı?",
+  "kapak_yazi": "OYUNCAK TOPLAMA",
+  "kapak_sahne": "oda",
+  "kapak_nesneler": [
+    "küp",
+    "kutu"
+  ],
+  "aciklama": "Luniş ve arkadaşları oyun sonrası dağınık odada oyuncak toplama macerasına çıkıyor! Kayıp ahşap küpü ararken oyuncakları kategorize ederek kutuya koymayı ve rafa dizmeyi keşfediyorlar. Bu bölümde çocuklar sorumluluk almayı, düzenli olmayı ve güvenli oyun alanı oluşturmayı öğreniyor.",
+  "etiketler": [
+    "oyuncak toplama şarkısı",
+    "oyuncak toplama",
+    "oyuncak toplama çizgi film",
+    "düzenli olma şarkısı",
+    "çocuk şarkıları",
+    "sorumluluk öğreniyorum",
+    "odanı topla şarkısı",
+    "luniş oyuncak toplama",
+    "renkli küpler",
+    "oyuncakları toplayalım"
+  ],
+  "nesneler": {
+    "küp": "🟦",
+    "blok": "🧱",
+    "kutu": "📦",
+    "oyuncak": "🧸",
+    "raf": "📚"
+  },
+  "sarkilar": [
+    {
+      "ad": "Eyvah! Kayıp Blok Nerede?",
+      "bpm": 126,
+      "ton": "C major",
+      "sure": 85,
+      "tarz": "Turkish children's song, upbeat playful xylophone and marimba pop, light acoustic guitar, gentle claps, sweet gentle young female singing voice, soft innocent tone, catchy melody",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk"
+      ],
+      "ara": [
+        "ara:küp",
+        "topla:blok",
+        "sevin:kutu"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "oda",
+          "satirlar": [
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Oyuncak toplama zamanı."
+          ],
+          "oyunlar": [
+            "selam",
+            "selam",
+            "selam"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "oda",
+          "satirlar": [
+            "Oyun bitti, dedi Luniş:",
+            "Renkli küpler nereye gitmiş?",
+            "Yerde kalmasın araba,",
+            "Kayıp blok nerde acaba?"
+          ],
+          "oyunlar": [
+            "gor:oyuncak+küp",
+            "incele:küp+renk_kirmizi",
+            "dur:araba",
+            "dusun:küp"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "oda",
+          "satirlar": [
+            "Haydi topla oyuncakları",
+            "Ayıralım renkli küpleri",
+            "Kutuyu getir Boncuk hemen",
+            "Oda tertemiz olsun bizden"
+          ],
+          "oyunlar": [
+            "topla:oyuncak",
+            "goster:küp+renk_mavi",
+            "ver:kutu",
+            "sevin:kutu"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "oda",
+          "satirlar": [
+            "Yastığın altına baktı",
+            "Kitap ile topu ayırdı",
+            "Sorumluluk aldı Luniş",
+            "Kayıp blok nerde saklanmış?"
+          ],
+          "oyunlar": [
+            "ara:yastik",
+            "goster:kitap+top",
+            "yakin:küp",
+            "dusun:blok"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "oda",
+          "satirlar": [
+            "Haydi topla oyuncakları",
+            "Ayıralım renkli küpleri",
+            "Kutuyu getir Boncuk hemen",
+            "Oda tertemiz olsun bizden"
+          ],
+          "oyunlar": [
+            "topla:blok",
+            "incele:küp+renk_yesil",
+            "kos:kutu",
+            "halka"
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Kutuya Koy, Rafa Diz, Oda Tertemiz",
+      "bpm": 132,
+      "ton": "G major",
+      "sure": 82,
+      "tarz": "Turkish children's song, cheerful bouncy ukulele and accordion march, wood block, playful bassline, sweet gentle young female singing voice, soft innocent tone, sing-along melody",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk",
+        "tonton"
+      ],
+      "ara": [
+        "yuruyus",
+        "goster:küp+kutu",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "oda",
+          "satirlar": [
+            "Kayıp bloğu buldu Luniş,",
+            "Oda hemen toparlanmış.",
+            "Sarı, mavi renkli küpler,",
+            "Büyük kutusuna gider."
+          ],
+          "oyunlar": [
+            "oyuncaktopla",
+            "goster:renk_sari+renk_mavi",
+            "oyuncaktopla",
+            "ver:küp"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "oda",
+          "satirlar": [
+            "Kutuya koy oyuncakları",
+            "Oda tertemiz, hep hazırız",
+            "Rafa diz kutu, kitapları",
+            "Güvenli alanda oynarız"
+          ],
+          "oyunlar": [
+            "oyuncaktopla",
+            "sevin:yildiz",
+            "oyuncaktopla",
+            "oyna:top"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "oda",
+          "satirlar": [
+            "Boncuk arabayı topladı,",
+            "Tonton rafa küp sıraladı.",
+            "Oynamaya yer açıldı,",
+            "Sorumluluk tamamlandı."
+          ],
+          "oyunlar": [
+            "topla:araba",
+            "oyuncaktopla",
+            "yuruyus",
+            "yakin:kalp"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "oda",
+          "satirlar": [
+            "Kutuya koy oyuncakları",
+            "Oda tertemiz, hep hazırız",
+            "Rafa diz kutu, kitapları",
+            "Güvenli alanda oynarız"
+          ],
+          "oyunlar": [
+            "oyuncaktopla",
+            "saril",
+            "oyuncaktopla",
+            "dans"
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "oda",
+          "satirlar": [
+            "Seni özleyeceğim arkadaşım.",
+            "Bir sonraki macerada görüşürüz.",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "selam",
+            "selam"
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "Oyuncak Toplama: Küpler Evini Buldu mu?",
+  "hedef": [
+    124,
+    174
+  ]
+}
