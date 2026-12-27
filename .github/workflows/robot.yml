@@ -385,7 +385,7 @@ jobs:
           echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.deno/bin:$PATH"
           deno --version
-          pip install -q -r requirements.txt yt-dlp
+          pip install -q -r requirements.txt "yt-dlp[default]"
 
       - name: YouTube oturumu (cookies, secret varsa)
         env:
