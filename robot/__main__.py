@@ -298,6 +298,10 @@ def eskishort(sinir=2):
             except Exception:
                 bolum = None
         yol = next((p for p in (CALISMA / kimlik / f"{kimlik}.mp4", CALISMA / f"{kimlik}.mp4") if p.exists()), None)
+        onceki_hata = str(kayit.get("eski_short_hata") or "")
+        if yol is None and ("removed by the uploader" in onceki_hata or "Private video" in onceki_hata):
+            yaz(f"{kimlik}: video yayinda degil (kaldirilmis/gizli), atlandi.")
+            continue
         if yol is None:
             try:
                 yol = shorts_mod.video_indir(kayit.get("video"), kimlik)

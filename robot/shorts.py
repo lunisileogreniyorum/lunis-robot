@@ -349,6 +349,12 @@ def video_indir(adres, kimlik):
     if shutil.which("deno"):
         komut += ["--js-runtimes", "deno"]    # YouTube artik JS motoru istiyor; kosuda kuruluyor
     komut += ["--remote-components", "ejs:github"]  # JS bulmaca cozucusunu cek (yoksa formatlar gelmiyor)
+    try:
+        ff_yol = shutil.which(FFMPEG) if FFMPEG == "ffmpeg" else FFMPEG
+        if ff_yol and Path(ff_yol).exists():
+            komut += ["--ffmpeg-location", str(ff_yol)]  # goruntu+ses birlestirme icin (sistemde ffmpeg yoksa)
+    except Exception:
+        pass
     cookies = os.environ.get("YT_COOKIES_FILE") or ""
     if cookies and Path(cookies).exists():
         komut += ["--cookies", cookies]       # datacenter IP bot kontrolunu gecmek icin oturum
