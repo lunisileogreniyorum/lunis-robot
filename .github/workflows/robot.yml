@@ -381,6 +381,10 @@ jobs:
       - name: Kurulum
         run: |
           if [ "$RUNNER_ENVIRONMENT" = "github-hosted" ]; then sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1; fi
+          curl -fsSL https://deno.land/install.sh | sh
+          echo "$HOME/.deno/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.deno/bin:$PATH"
+          deno --version
           pip install -q -r requirements.txt yt-dlp
 
       - name: Eski videolardan Shorts kes
