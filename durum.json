@@ -8,7 +8,7 @@
       "tarih": "2026-12-24 15:39",
       "gizlilik": "public",
       "konu_no": 1,
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] IEJm72n526Q: Unable to download API page: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)\nWARNING: [youtube] IEJm72n526Q: Unable to download API"
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] [jsc] Remote components challenge solver script (deno) and NPM package (deno) were skipped. These may be required to solve JS challenges. You can enable these do"
     },
     {
       "kimlik": "11-dis-fircalama",
@@ -17,7 +17,7 @@
       "gun": "2026-12-25",
       "tarih": "2026-12-25 04:58",
       "gizlilik": "public",
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] 8qvskJcBlqw: Unable to download API page: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)\nWARNING: [youtube] 8qvskJcBlqw: Unable to download API"
+      "eski_short_hata": "Video indirilemedi: ERROR: [youtube] 8qvskJcBlqw: Video unavailable. This video has been removed by the uploader"
     },
     {
       "kimlik": "12-dis-fircalama",
