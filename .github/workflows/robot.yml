@@ -387,6 +387,18 @@ jobs:
           deno --version
           pip install -q -r requirements.txt yt-dlp
 
+      - name: YouTube oturumu (cookies, secret varsa)
+        env:
+          YT_COOKIES_TXT: ${{ secrets.YT_COOKIES_TXT }}
+        run: |
+          if [ -n "$YT_COOKIES_TXT" ]; then
+            printf '%s' "$YT_COOKIES_TXT" > "$RUNNER_TEMP/cookies.txt"
+            echo "YT_COOKIES_FILE=$RUNNER_TEMP/cookies.txt" >> "$GITHUB_ENV"
+            echo "YouTube cookies dosyasi hazir."
+          else
+            echo "Cookies secret yok; oturumsuz deneniyor."
+          fi
+
       - name: Eski videolardan Shorts kes
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
