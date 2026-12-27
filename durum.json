@@ -8,7 +8,7 @@
       "tarih": "2026-12-24 15:39",
       "gizlilik": "public",
       "konu_no": 1,
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] IEJm72n526Q: Unable to download API page: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)\nWARNING: [youtube] IEJm72n526Q: Unable to download API"
     },
     {
       "kimlik": "11-dis-fircalama",
@@ -17,7 +17,7 @@
       "gun": "2026-12-25",
       "tarih": "2026-12-25 04:58",
       "gizlilik": "public",
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] 8qvskJcBlqw: Unable to download API page: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)\nWARNING: [youtube] 8qvskJcBlqw: Unable to download API"
     },
     {
       "kimlik": "12-dis-fircalama",
