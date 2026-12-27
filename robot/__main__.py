@@ -1,7 +1,9 @@
 """Kullanım:
   python -m robot konu "Dinozorlar" ["not"]   sıradaki iş bu konu olsun
   python -m robot uret [bolum.json]   seçilen konuyu, yoksa sıradaki hazır bölümü (ya da verilen dosyayı) video yapar
-  python -m robot yukle               üretilen videoyu YouTube'a yükler
+  python -m robot yukle               üretilen videoyu YouTube'a yükler (ardından Shorts kesimini de yükler)
+  python -m robot short               son uzun videonun eksik Shorts kesimlerini tamamlar
+  python -m robot eskishort [sınır]   eski videolardan eksik Shorts kesimlerini tamamlar (varsayılan sınır 2 bölüm)
   python -m robot tam                 üret + yükle
   python -m robot denetle             bütün bölüm dosyalarını kontrol eder
   python -m robot denetlevideo        üretilen videoyu otomatik denetle (qa_ok çıktısı yazar)
@@ -149,8 +151,188 @@ def yukle():
     h = youtube.kapak_koy(vid, bilgi["kapak"], tok)
     not_ = f"Kapak konamadı: {h}. Kanalı youtube.com/verify adresinde telefonla doğrulayın." if h else ""
     yaz(not_ or "Kapak kondu.")
-    konu.yayinda(bilgi, adres, ayar["gizlilik"], [not_] if not_ else [])
+    notlar = [not_] if not_ else []
+    # Shorts: uzun video yayında ve kaydı yazıldı; kesim/yükleme bozulursa uzun video etkilenmez.
+    short_cfg = ayarlar().get("shorts") or {}
+    if short_cfg.get("acik", True):
+        try:
+            from . import shorts as shorts_mod
+
+            try:
+                adet = int(short_cfg.get("adet", 3) or 3)
+            except (TypeError, ValueError):
+                adet = 3
+            try:
+                sonuclar = shorts_mod.yukle_sonra(bilgi, vid, ayar, tok, adet=adet)
+            except Exception as e:
+                sonuclar = getattr(e, "sonuclar", []) or []
+                if sonuclar:
+                    _short_kaydet(kayit, sonuclar)
+                    durum_yaz(d)
+                raise
+            baglar = _short_kaydet(kayit, sonuclar)
+            for adres_s, sb in sonuclar:
+                yaz(f"Short yüklendi: https://youtu.be/{adres_s} ({sb['title']})")
+            if baglar:
+                durum_yaz(d)
+                notlar.append("Kısa kesimler (Shorts): " + ", ".join(baglar) +
+                              "\nİstersen YouTube Studio'da bu Short'ların «İlgili video» kısmına uzun videosunu bağlayabilirsin (bu bağlantı YouTube API'siyle konulamıyor, açıklama kısmında linki hazır).")
+        except Exception as e:
+            yaz(f"Short yüklenemedi (uzun video yayında): {e}")
+            kayit["short_hata"] = str(e)[:200]
+            try:
+                durum_yaz(d)
+            except Exception:
+                pass
+    konu.yayinda(bilgi, adres, ayar["gizlilik"], notlar)
     konu.IS.unlink(missing_ok=True)
+
+
+def _short_kaydet(kayit, sonuclar):
+    """Yüklenen Short'ları durum kaydına işler (mevcutların üstüne ekler). Yeni adresleri döner."""
+    mevcut = list(kayit.get("shortlar") or ([kayit["short"]] if kayit.get("short") else []))
+    detaylar = list(kayit.get("short_detay") or [])
+    baglar = []
+    for sid, sb in sonuclar or []:
+        adres = f"https://youtu.be/{sid}"
+        baglar.append(adres)
+        aday = (sb or {}).get("aday") or {}
+        detaylar.append(dict(id=sid, bas=aday.get("bas"), son=aday.get("son"),
+                             sarki=aday.get("sarki"), satir=aday.get("satir")))
+    if baglar:
+        kayit["shortlar"] = mevcut + baglar
+        kayit["short"] = kayit["shortlar"][0]
+        kayit["short_detay"] = detaylar
+        kayit.pop("short_hata", None)
+        kayit.pop("eski_short_hata", None)
+    return baglar
+
+
+def _short_adet(cfg):
+    try:
+        return max(1, int((cfg or {}).get("adet", 3) or 3))
+    except (TypeError, ValueError):
+        return 3
+
+
+def _uzun_id(kayit):
+    eslesme = re.search(r"(?:v=|youtu\.be/)([\w-]{6,})", (kayit or {}).get("video") or "")
+    return eslesme.group(1) if eslesme else None
+
+
+def short_yukle():
+    """Son yüklenen uzun videonun eksik Shorts kesimlerini tamamlar."""
+    from . import shorts as shorts_mod
+    from . import youtube
+
+    bilgi = json.loads((CALISMA / "son.json").read_text(encoding="utf-8"))
+    d = durum()
+    kayit = next((v for v in reversed(d.get("yuklenen") or []) if v.get("kimlik") == bilgi["kimlik"]), None)
+    if not kayit:
+        yaz("Bu bölümün uzun videosu yüklenmemiş görünüyor; önce 'yukle' çalıştırın.")
+        return
+    cfg = ayarlar().get("shorts") or {}
+    adet = _short_adet(cfg)
+    mevcut = list(kayit.get("shortlar") or ([kayit["short"]] if kayit.get("short") else []))
+    if len(mevcut) >= adet:
+        yaz(f"Short'lar zaten tamam ({kayit.get('short')}).")
+        return
+    kullanilan = [(x.get("bas"), x.get("son")) for x in kayit.get("short_detay") or []]
+    ayar = ayarlar()["youtube"]
+    tok = youtube.anahtar()
+    try:
+        sonuclar = shorts_mod.yukle_sonra(bilgi, _uzun_id(kayit), ayar, tok,
+                                          adet=adet - len(mevcut), kullanilanlar=kullanilan)
+    except Exception as e:
+        sonuclar = getattr(e, "sonuclar", []) or []
+        _short_kaydet(kayit, sonuclar)
+        kayit["short_hata"] = str(e)[:200]
+        durum_yaz(d)
+        raise
+    baglar = _short_kaydet(kayit, sonuclar)
+    if baglar:
+        durum_yaz(d)
+        for adres in baglar:
+            yaz(f"Short yüklendi: {adres}")
+    else:
+        yaz("Uygun farklı kesim kalmadı.")
+
+
+def eskishort(sinir=2):
+    """Daha önce yayınlanmış videolardan eksik Shorts kesimlerini tamamlar.
+
+    Kay/takvim: durum.json'daki her bölüm için önce yerel dosya, yoksa YouTube
+    adresinden indirilen kopya kullanılır. Kesim aralıkları bölüm yapısından
+    tahmin edilir (eski üretimlerde satır zamanları saklanmıyordu). Koşu başına
+    en çok `sinir` bölüm işlenir; kota dolarsa güvenli durur, kalanlar sonraki
+    koşuda yapılır.
+    """
+    from . import shorts as shorts_mod
+    from . import youtube
+
+    try:
+        sinir = max(1, int(sinir or 2))
+    except (TypeError, ValueError):
+        sinir = 2
+    cfg = ayarlar().get("shorts") or {}
+    if not cfg.get("acik", True):
+        yaz("Shorts kapalı (ayarlar.json > shorts.acik).")
+        return
+    adet = _short_adet(cfg)
+    ayar = ayarlar()["youtube"]
+    d = durum()
+    tok = youtube.anahtar()
+    islenen = 0
+    for kayit in list(d.get("yuklenen") or []):
+        if islenen >= sinir:
+            break
+        kimlik = kayit.get("kimlik") or ""
+        mevcut = list(kayit.get("shortlar") or ([kayit["short"]] if kayit.get("short") else []))
+        if not kimlik or len(mevcut) >= adet:
+            continue
+        bolum = None
+        byol = KOK / "bolumler" / f"{kimlik}.json"
+        if byol.exists():
+            try:
+                bolum = json.loads(byol.read_text(encoding="utf-8"))
+            except Exception:
+                bolum = None
+        yol = next((p for p in (CALISMA / kimlik / f"{kimlik}.mp4", CALISMA / f"{kimlik}.mp4") if p.exists()), None)
+        if yol is None:
+            try:
+                yol = shorts_mod.video_indir(kayit.get("video"), kimlik)
+            except Exception as e:
+                kayit["eski_short_hata"] = str(e)[:200]
+                durum_yaz(d)
+                yaz(f"{kimlik}: video indirilemedi, geçildi. {e}"[:240])
+                continue
+        sure = shorts_mod.video_suresi(yol)
+        adaylar = shorts_mod.tahmini_adaylar(bolum, sure)
+        bilgi = dict(video=str(yol), kimlik=kimlik, sure=round(sure, 1),
+                     title=kayit.get("baslik") or kimlik, description="", tags=[],
+                     short_adaylari=adaylar, short_adayi=adaylar[0] if adaylar else None)
+        kullanilan = [(x.get("bas"), x.get("son")) for x in kayit.get("short_detay") or []]
+        try:
+            sonuclar = shorts_mod.yukle_sonra(bilgi, _uzun_id(kayit), ayar, tok,
+                                              adet=adet - len(mevcut), kullanilanlar=kullanilan)
+        except Exception as e:
+            _short_kaydet(kayit, getattr(e, "sonuclar", []) or [])
+            baglar = list(kayit.get("shortlar") or [])
+            kayit["short_hata"] = str(e)[:200]
+            durum_yaz(d)
+            yaz(f"{kimlik}: Short yüklenemedi: {e}"[:240])
+            if "quota" in str(e).lower() or "kota" in str(e).lower():
+                yaz("YouTube günlük kotası doldu; kalan bölümler sonraki koşuda yapılır.")
+                break
+            continue
+        baglar = _short_kaydet(kayit, sonuclar)
+        if not baglar:
+            yaz(f"{kimlik}: uygun farklı kesim kalmadı.")
+            continue
+        durum_yaz(d)
+        islenen += 1
+        yaz(f"{kimlik}: {len(baglar)} Short yüklendi ({', '.join(baglar)}).")
+    yaz(f"Eski videolardan Shorts tamam: {islenen} bölüm işlendi.")
 
 
 def kontrol():
@@ -230,6 +412,10 @@ def ana(a):
         _hatayla(uret, *a[1:2])
     elif a == ["yukle"]:
         _hatayla(yukle)
+    elif a == ["short"]:
+        short_yukle()
+    elif a and a[0] == "eskishort":
+        eskishort(*(a[1:2]))
     elif a == ["tam"]:
         if _hatayla(uret):
             _hatayla(yukle)

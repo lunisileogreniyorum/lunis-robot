@@ -189,6 +189,7 @@ def video(bolum, klasor):
     klasor = Path(klasor)
     klasor.mkdir(parents=True, exist_ok=True)
     parca, sesler, zaman, t = [], [], [], 0.0
+    hayvan_sesleri, sarki_baslari = [], []
 
     def ekle(yol, ses, sure):
         nonlocal t
@@ -198,7 +199,7 @@ def video(bolum, klasor):
         sesler.append(ses)
         t += n / HZ
 
-    from . import sesklon
+    from . import hayvanses, sesklon
 
     anons = sesklon.hazirla(bolum, klasor)   # giriş/veda kendi sesinle; olmazsa şarkılar anonsları da söyler
     ayri = anons is not None
@@ -223,13 +224,17 @@ def video(bolum, klasor):
         _anons_klip(klasor / "kg0.mp4", bolum, bolum["sarkilar"][0], giris_b, sure_g, RENK[0], konuklar, varyant, konu_etiketi)
         ekle(klasor / "kg0.mp4", _wav(giris_yol), sure_g)
     for i, (q, b) in enumerate(zip(bolum["sarkilar"], sarkilar)):
+        sarki_baslari.append(t)    # Shorts kesiminin uzun videodaki yeri buradan hesaplanır
         yol = klasor / f"k{i + 1}.mp4"
         sure = round(b["sure"] * FPS) / FPS
         yaz(f"Animasyon {i + 1}/{len(sarkilar)}: {q['ad']} ({sure:.0f} sn)")
         Klip(q, b["satirlar"], b["vurus"], sure, RENK[i % len(RENK)], bolum.get("nesneler"),
              konuklar, varyant=varyant, konu=konu_etiketi).yaz(yol, lambda p: yaz(f"  %{p * 100:.0f}"))
         zaman.append((t if i else 0.0, q["ad"]))        # YouTube bölümleri 00:00 ile başlamalı ve 10 sn'den uzun olmalı
-        ekle(yol, _wav(b["wav"]), sure)
+        ses = _wav(b["wav"])
+        ses, kullanilan = hayvanses.karistir(ses, b["satirlar"])   # satır başlarında gerçek hayvan sesleri
+        hayvan_sesleri.extend(kullanilan)
+        ekle(yol, ses, sure)
     if ayri:
         sure_v = round(len(_wav(veda_yol)) / HZ * FPS) / FPS
         yaz(f"Klon veda anonsu çiziliyor ({sure_v:.0f} sn)")
@@ -255,6 +260,21 @@ def video(bolum, klasor):
     kapak(bolum, klasor / "kapak.jpg")
     bilgi = dict(video=str(cikti), kapak=str(klasor / "kapak.jpg"), sure=round(t, 1), kimlik=bolum["kimlik"],
                  puanlar=[b["puan"] for b in sarkilar], **metinler(bolum, zaman, ayar))
+    if hayvan_sesleri:
+        bilgi["hayvan_sesleri"] = sorted(set(hayvan_sesleri))
+        kaynak = hayvanses.kaynak_metni(bilgi["hayvan_sesleri"])
+        if kaynak:
+            bilgi["description"] = (bilgi["description"] + "\n\n" + kaynak)[:5000]
+    try:
+        from . import shorts as _shorts
+
+        adaylar = _shorts.en_iyi_adaylar(bolum, sarkilar, sarki_baslari)
+        if adaylar:
+            bilgi["short_adaylari"] = adaylar[:8]    # havuz geniş: yüklemede üst üste binmeyenler seçilir
+            bilgi["short_adayi"] = adaylar[0]
+            yaz(f"Short adayı: {adaylar[0]['sarki']} / {adaylar[0]['tur']} ({adaylar[0]['bas']:.0f}-{adaylar[0]['son']:.0f}. sn)")
+    except Exception as e:
+        yaz(f"Short adayı hesaplanamadı (üretim sürüyor): {e}")
     (klasor / "bilgi.json").write_text(json.dumps(bilgi, ensure_ascii=False, indent=2), encoding="utf-8")
     yaz(f"Video hazır: {cikti.name}, {t / 60:.1f} dakika, {cikti.stat().st_size / 1e6:.0f} MB")
     return bilgi

@@ -4,7 +4,7 @@ import random
 
 import skia
 
-from .cizim import (acik, cizgi, cokgen, dolgu, gecis, isik, karistir, koyu, kutu, nesne, oval, yildiz_yolu, yumru,
+from .cizim import (acik, cizgi, cokgen, dolgu, gecis, isik, karistir, koyu, kutu, nesne, oval, yazi, yildiz_yolu, yumru,
                     yuvarlat, _ay, _bulut, _gunes)
 
 G, Y = 1920, 1080
@@ -124,6 +124,7 @@ class Cayir(Sahne):
         _gunes(c, t)
         c.restore()
         bulutlar(c, t, 2)
+        kuslar(c, t)
         for i, r in enumerate(("#c77dff", "#ff9f1c")):
             c.save()
             c.translate(420 + i * 980 + 150 * math.sin(t * 0.5 + i * 2), 470 + 60 * math.sin(t * 1.3 + i))
@@ -290,6 +291,7 @@ class Bahce(Sahne):
         _gunes(c, t)
         c.restore()
         bulutlar(c, t, 7, 4, 90, 250)
+        kuslar(c, t)
 
 
 class Gece(Sahne):
@@ -377,6 +379,7 @@ class Ciftlik(Sahne):
         _gunes(c, t)
         c.restore()
         bulutlar(c, t, 9, 4, 70, 230)
+        kuslar(c, t)
         c.save()
         c.translate(1650, 400)
         c.rotate(t * 34)
@@ -608,8 +611,1200 @@ class Uzay(Sahne):
             c.restore()
 
 
+
+class Oyuncak(Sahne):
+    """Oyuncak odası: alçak raflar, oyuncak kutusu, küpler, bayrak süsü."""
+    def arka(self, c):
+        c.drawPaint(gecis("#ffeedd", "#ffd9c4", 0, 760))
+        renkler = ("#ff6b7a", "#ffb52e", "#4aa8ff", "#3ecf8e", "#9b7bff", "#ff8a5c")
+        for x0 in (-120, 620, 1360):
+            pth = skia.Path()
+            pth.moveTo(x0, 44)
+            pth.quadTo(x0 + 320, 150, x0 + 640, 44)
+            c.drawPath(pth, cizgi("#ffffff", 5, 200))
+            for i in range(1, 6):
+                tt = i / 6
+                x, y = x0 + 640 * tt, 44 + 106 * 4 * tt * (1 - tt) / 1.0
+                y = 44 + 96 * (4 * tt * (1 - tt))
+                c.drawPath(cokgen((x - 27, y), (x + 27, y), (x, y + 54)), dolgu(renkler[(i + int(x0 // 100)) % 6]))
+        # yuvarlak pencere
+        oval(c, 960, 252, 168, 168, dolgu("#a86f43"))
+        oval(c, 960, 252, 146, 146, gecis("#bfe9ff", "#e8f9ff", 120, 380))
+        c.drawLine(960, 106, 960, 398, cizgi("#a86f43", 14))
+        c.drawLine(814, 252, 1106, 252, cizgi("#a86f43", 14))
+        c.drawPath(cokgen((812, 130), (880, 110), (856, 300), (820, 320)), dolgu("#ff9e8a"))
+        c.drawPath(cokgen((1108, 130), (1040, 110), (1064, 300), (1100, 320)), dolgu("#ff9e8a"))
+        # zemin ve halı
+        kutu(c, -PX, 738, G + 2 * PX, 30, 0, dolgu("#fff7ee"))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 766, G + PX, Y + PY), gecis("#e8b98a", "#d69f68", 766, 1100))
+        for y in (840, 930, 1030):
+            c.drawLine(-PX, y, G + PX, y, cizgi("#bd8752", 4, 140))
+        oval(c, 680, 950, 660, 112, dolgu("#ff9e8a"))
+        oval(c, 680, 950, 540, 88, dolgu("#ffd3c2"))
+        oval(c, 680, 950, 420, 64, dolgu("#ff9e8a"))
+        # sol raf: kitaplar, top, ayıcık, küpler
+        kutu(c, -120, 420, 580, 360, 24, dolgu("#c98d5a"))
+        kutu(c, -92, 448, 524, 304, 16, dolgu("#a87446"))
+        for x, g, h, r in ((20, 40, 150, "#ff6b7a"), (68, 34, 130, "#ffb52e"), (110, 44, 160, "#4aa8ff"), (162, 32, 140, "#3ecf8e")):
+            kutu(c, x, 590 - h, g, h, 6, dolgu(r))
+        oval(c, 300, 512, 62, 62, dolgu("#ff6b7a"))
+        c.drawArc(skia.Rect.MakeLTRB(244, 456, 356, 568), 200, 130, False, cizgi("#ffffff", 13))
+        c.save()
+        c.translate(150, 600)
+        c.scale(0.52, 0.52)
+        nesne(c, "bas_ayi", 0)
+        c.restore()
+        kutu(c, -92, 592, 524, 20, 8, dolgu("#8a5a34"))
+        for (x, y, a, r) in ((60, 700, -10, "#4aa8ff"), (150, 712, 8, "#ffb52e"), (105, 636, 4, "#3ecf8e")):
+            c.save()
+            c.translate(x, y)
+            c.rotate(a)
+            kutu(c, -42, -42, 84, 84, 12, dolgu(r))
+            c.restore()
+        oval(c, 320, 700, 58, 58, dolgu("#9b7bff"))
+        c.drawArc(skia.Rect.MakeLTRB(268, 648, 372, 752), 200, 130, False, cizgi("#ffffff", 12))
+        # sağ: oyuncak kutusu
+        c.save()
+        c.translate(1680, 640)
+        c.rotate(24)
+        kutu(c, -230, -150, 460, 44, 16, dolgu("#e8735f"))
+        c.restore()
+        oval(c, 1500, 618, 54, 54, dolgu("#ffb52e"))
+        oval(c, 1620, 600, 62, 62, dolgu("#4aa8ff"))
+        c.drawArc(skia.Rect.MakeLTRB(1564, 544, 1676, 656), 200, 130, False, cizgi("#ffffff", 12))
+        c.save()
+        c.translate(1740, 622)
+        c.rotate(-14)
+        kutu(c, -40, -40, 80, 80, 12, dolgu("#3ecf8e"))
+        c.restore()
+        kutu(c, 1400, 640, 520, 250, 26, gecis("#ff8a7a", "#f2735f", 640, 890))
+        kutu(c, 1400, 640, 520, 42, 18, dolgu("#e85d4b"))
+        c.save()
+        c.translate(1660, 770)
+        c.drawPath(yildiz_yolu(34), dolgu("#ffffff"))
+        c.restore()
+        # yerde küpler
+        for (x, y, a, r) in ((1120, 880, 16, "#ffb52e"), (1210, 896, -8, "#4aa8ff"), (1168, 812, 5, "#ff6b7a")):
+            c.save()
+            c.translate(x, y)
+            c.rotate(a)
+            kutu(c, -40, -40, 80, 80, 12, dolgu(r))
+            oval(c, 0, 0, 15, 15, dolgu("#ffffff", 200))
+            c.restore()
+
+    def canli(self, c, t, v):
+        for i, (x, y) in enumerate(((420, 300), (760, 180), (1180, 330), (1500, 240), (240, 520), (1780, 420))):
+            a = int(120 + 110 * math.sin(t * 2.2 + i * 1.7))
+            c.save()
+            c.translate(x, y)
+            c.drawPath(yildiz_yolu(15), dolgu("#ffd84a", max(0, min(255, a))))
+            c.restore()
+        x = 1150 + 60 * math.sin(t * 0.9)
+        y = 852 - abs(math.sin(t * 2.4)) * 74
+        c.save()
+        c.translate(x, y)
+        c.rotate(math.degrees(t * 1.4) % 360)
+        oval(c, 0, 0, 44, 44, dolgu("#ff6b7a"))
+        kutu(c, -44, -11, 88, 22, 10, dolgu("#ffffff", 230))
+        c.restore()
+
+
+class Mutfak(Sahne):
+    """Mutfak: dolaplar, buzdolabı, tezgâh, meyve kasesi ve tencere."""
+    def arka(self, c):
+        c.drawPaint(gecis("#dcf5e8", "#f4fdf7", 0, 760))
+        for x in range(0, G + 240, 120):
+            c.drawLine(x, 0, x, 760, cizgi("#ffffff", 3, 110))
+        for y in range(60, 760, 120):
+            c.drawLine(-PX, y, G + PX, y, cizgi("#ffffff", 3, 110))
+        # üst dolaplar
+        for x in (-60, 300, 660):
+            kutu(c, x, 96, 330, 210, 18, dolgu("#8fc7a5"))
+            kutu(c, x + 24, 120, 282, 162, 12, dolgu("#a5d8ba"))
+            oval(c, x + 292, 200, 11, 11, dolgu("#5d8f71"))
+        # asılı tavalar
+        c.drawLine(-20, 330, 1030, 330, cizgi("#9fb4a8", 8))
+        for x, r in ((120, "#8fa3b8"), (230, "#e8735f"), (340, "#8fa3b8")):
+            c.drawLine(x + 40, 330, x + 40, 366, cizgi("#9fb4a8", 6))
+            oval(c, x + 40, 404, 38, 38, dolgu(r))
+            oval(c, x + 40, 404, 26, 26, dolgu(koyu(r, 0.12)))
+        # pencere ve perde
+        kutu(c, 1080, 120, 420, 330, 20, dolgu("#ffffff"))
+        kutu(c, 1102, 142, 376, 286, 12, gecis("#bfe9ff", "#e8f9ff", 142, 428))
+        c.save()
+        c.translate(1180, 210)
+        c.scale(0.5, 0.5)
+        _gunes(c, 0)
+        c.restore()
+        p = skia.Path()
+        p.moveTo(1102, 428)
+        p.cubicTo(1200, 330, 1380, 330, 1478, 428)
+        p.close()
+        c.drawPath(p, dolgu("#a8df8e"))
+        for x in (1290,):
+            c.drawLine(x, 142, x, 428, cizgi("#ffffff", 14))
+        kutu(c, 1064, 104, 452, 40, 18, dolgu("#ff9e8a"))
+        for x in range(1072, 1520, 56):
+            oval(c, x, 150, 26, 20, dolgu("#ff9e8a"))
+        # saat
+        oval(c, 300, 520, 64, 64, dolgu("#ffffff"))
+        oval(c, 300, 520, 72, 72, cizgi("#e8735f", 10))
+        c.drawLine(300, 520, 300, 472, cizgi("#3a3f5a", 8))
+        c.drawLine(300, 520, 342, 536, cizgi("#3a3f5a", 8))
+        # buzdolabı
+        kutu(c, 1580, 150, 340, 650, 34, gecis("#fff8ec", "#ffe9cf", 150, 800))
+        c.drawLine(1580, 320, 1920, 320, cizgi("#e8c9a0", 6))
+        kutu(c, 1610, 180, 18, 110, 8, dolgu("#c9ccd6"))
+        kutu(c, 1610, 350, 18, 150, 8, dolgu("#c9ccd6"))
+        for (x, y, r) in ((1740, 230, "#ff6b7a"), (1820, 260, "#4aa8ff"), (1780, 420, "#ffd84a"), (1860, 470, "#3ecf8e")):
+            oval(c, x, y, 16, 16, dolgu(r))
+        c.save()
+        c.translate(1700, 540)
+        c.rotate(-6)
+        kutu(c, -52, -42, 104, 84, 8, dolgu("#fff3a6"))
+        c.restore()
+        # tezgâh
+        kutu(c, -220, 710, 1720, 170, 16, dolgu("#a5d8ba"))
+        kutu(c, -240, 680, 1760, 36, 14, dolgu("#ffffff"))
+        for x in (120, 460, 800, 1140):
+            kutu(c, x, 738, 280, 116, 12, dolgu("#8fc7a5"))
+            oval(c, x + 140, 796, 11, 11, dolgu("#5d8f71"))
+        # tencere ve meyve kasesi
+        kutu(c, 500, 600, 170, 84, 20, dolgu("#8fa3b8"))
+        oval(c, 585, 602, 88, 26, dolgu("#b9c9d9"))
+        oval(c, 585, 578, 20, 16, dolgu("#5d6b7a"))
+        c.save()
+        c.translate(1180, 634)
+        p = skia.Path()
+        p.moveTo(-130, 0)
+        p.cubicTo(-110, 52, -50, 74, 0, 74)
+        p.cubicTo(50, 74, 110, 52, 130, 0)
+        p.close()
+        c.drawPath(p, gecis("#ff8a5c", "#f2735f", -60, 60))
+        c.restore()
+        for (x, y, r) in ((1100, 612, "#ffb52e"), (1180, 598, "#ff6b7a"), (1260, 612, "#8edb84"), (1140, 590, "#ffd84a")):
+            oval(c, x, y, 30, 30, dolgu(r))
+        # zemin (damalı)
+        kutu(c, -PX, 880, G + 2 * PX, 330, 0, dolgu("#fdf3e3"))
+        for j in range(3):
+            for i in range(-2, 18):
+                if (i + j) % 2:
+                    kutu(c, i * 130, 880 + j * 70, 130, 70, 0, dolgu("#eec9a8"))
+
+    def canli(self, c, t, v):
+        for i in range(3):
+            faz = ((t * 0.55 + i / 3) % 1.0)
+            y = 566 - faz * 130
+            x = 585 + 26 * math.sin(t * 2 + i * 2.1) * (0.4 + faz)
+            a = int(170 * (1 - faz))
+            oval(c, x, y, 15 + 13 * faz, 20 + 16 * faz, dolgu("#ffffff", max(0, a)))
+        c.save()
+        c.translate(300, 520)
+        c.rotate(math.degrees(t * 0.8) % 360)
+        c.drawLine(0, 14, 0, -52, cizgi("#ff4d57", 4))
+        c.restore()
+
+
+class Orman(Sahne):
+    """Orman: katmanlı çamlar, patika, mantarlar, düşen yapraklar."""
+    def arka(self, c):
+        c.drawPaint(gecis("#aee2f5", "#e6f7df", 0, 560))
+        c.drawPath(tepe([(0, 560), (480, 470), (960, 550), (1440, 460), (1920, 545)]), gecis("#7fc98a", "#6db877", 460, 700))
+        z = random.Random(4)
+        for x in range(-80, G + 160, 150):
+            y = 640 + ((x * 37) % 60)
+            s = 0.85 + ((x * 13) % 40) / 100
+            kutu(c, x - 10 * s, y - 90 * s, 20 * s, 96 * s, 4, dolgu("#7a4a2a"))
+            for k in range(3):
+                w = (120 - k * 30) * s
+                yy = y - (70 + k * 66) * s
+                c.drawPath(cokgen((x - w, yy), (x, yy - 105 * s), (x + w, yy)), dolgu("#2f7d5a" if k % 2 else "#37a06b"))
+        for x, y, s in ((90, 800, 1.15), (330, 780, 0.8), (1620, 785, 0.85), (1850, 810, 1.25)):
+            agac(c, x, y, s, "#3d9950")
+        c.drawPath(tepe([(0, 790), (600, 750), (1240, 795), (1920, 755)]), gecis("#69c46b", "#4fb75c", 750, 1080))
+        c.drawPath(cokgen((820, 1080), (1100, 1080), (990, 765), (930, 765)), dolgu("#ecd9ae"))
+        for (x, y, r) in ((905, 990, 18), (1015, 1010, 15), (930, 880, 12), (1000, 905, 11), (950, 810, 9)):
+            oval(c, x, y, r, r * 0.75, dolgu("#d9c08a"))
+        for (x, y, s) in ((620, 920, 1.0), (1310, 905, 0.8)):
+            kutu(c, x - 14 * s, y - 44 * s, 28 * s, 48 * s, 10, dolgu("#f6ead2"))
+            p = skia.Path()
+            p.moveTo(x - 52 * s, y - 36 * s)
+            p.cubicTo(x - 40 * s, y - 92 * s, x + 40 * s, y - 92 * s, x + 52 * s, y - 36 * s)
+            p.close()
+            c.drawPath(p, dolgu("#ff6b5e"))
+            for dx, dy in ((-24, -64), (10, -78), (30, -54)):
+                oval(c, x + dx * s, y + dy * s, 7 * s, 6 * s, dolgu("#ffffff", 220))
+        for x, y in ((180, 960), (420, 1010), (1500, 990), (1740, 940)):
+            oval(c, x, y, 90, 56, dolgu("#57b563"))
+            oval(c, x - 40, y - 34, 56, 40, dolgu("#6cc473"))
+        cim(c, "#3f9b4f", 7)
+
+    def canli(self, c, t, v):
+        renkler = ("#7ed957", "#ffb52e", "#ff9e5c", "#57c46e")
+        for i in range(10):
+            x = (i * 223 + t * 42) % (G + 280) - 140
+            y = (i * 149 + t * 63) % 1040
+            c.save()
+            c.translate(x, y)
+            c.rotate((t * 130 + i * 47) % 360)
+            oval(c, 0, 0, 16, 10, dolgu(renkler[i % 4], 230))
+            c.restore()
+        c.save()
+        c.translate(520 + 320 * math.sin(t * 0.7), 430 + 70 * math.sin(t * 1.8))
+        c.scale(0.34, 0.34)
+        nesne(c, "kelebek", t)
+        c.restore()
+
+
+class Sinif(Sahne):
+    """Sınıf: tebeşir tahtası, abaküs, küre, sıralar ve uçan kağıt uçak."""
+    def arka(self, c):
+        c.drawPaint(gecis("#cfe8ff", "#eef7ff", 0, 760))
+        renkler = ("#ff6b7a", "#ffb52e", "#4aa8ff", "#3ecf8e", "#9b7bff")
+        for i, x in enumerate(range(60, G, 150)):
+            c.drawPath(cokgen((x, 30), (x + 110, 30), (x + 55, 96)), dolgu(renkler[i % 5]))
+        c.drawLine(20, 26, G - 20, 26, cizgi("#ffffff", 5, 220))
+        # tahta
+        kutu(c, 150, 150, 1020, 540, 18, dolgu("#a86f43"))
+        kutu(c, 176, 176, 968, 488, 12, dolgu("#2e6b57"))
+        kutu(c, 176, 664, 968, 26, 8, dolgu("#8a5a34"))
+        kutu(c, 300, 646, 52, 12, 5, dolgu("#ffffff"))
+        kutu(c, 420, 648, 44, 10, 5, dolgu("#ffd3e0"))
+        beyaz = "#f4fff8"
+        c.drawOval(skia.Rect.MakeLTRB(250, 220, 350, 320), cizgi(beyaz, 7))
+        for a in range(8):
+            q = math.radians(a * 45)
+            c.drawLine(300 + 58 * math.cos(q), 270 + 58 * math.sin(q), 300 + 84 * math.cos(q), 270 + 84 * math.sin(q), cizgi(beyaz, 6))
+        c.drawRect(skia.Rect.MakeLTRB(430, 250, 570, 380), cizgi(beyaz, 7))
+        c.drawPath(cokgen((410, 252), (500, 168), (590, 252)), cizgi(beyaz, 9))
+        c.drawOval(skia.Rect.MakeLTRB(680, 210, 830, 360), cizgi(beyaz, 7))
+        p = skia.Path()
+        p.moveTo(900, 350)
+        p.lineTo(990, 215)
+        p.lineTo(1080, 350)
+        p.close()
+        c.drawPath(p, cizgi(beyaz, 8))
+        for (x, y) in ((300, 470), (380, 470), (460, 470)):
+            for a in range(5):
+                q = math.radians(a * 72 + 18)
+                oval(c, x + 20 * math.cos(q), y + 20 * math.sin(q), 13, 13, dolgu(beyaz, 230))
+            oval(c, x, y, 9, 9, dolgu("#ffd84a"))
+        c.drawLine(680, 470, 1080, 470, cizgi(beyaz, 6, 200))
+        c.drawLine(680, 520, 1000, 520, cizgi(beyaz, 6, 170))
+        c.drawLine(680, 570, 1040, 570, cizgi(beyaz, 6, 140))
+        # raf: kitaplar, küre, abaküs
+        kutu(c, 1260, 220, 600, 480, 20, dolgu("#c98d5a"))
+        kutu(c, 1286, 246, 548, 428, 12, dolgu("#a87446"))
+        for x, g, h, r in ((1320, 38, 140, "#ff6b7a"), (1366, 32, 120, "#ffb52e"), (1406, 42, 150, "#4aa8ff")):
+            kutu(c, x, 430 - h, g, h, 6, dolgu(r))
+        oval(c, 1650, 382, 95, 95, dolgu("#6cc3ff"))
+        oval(c, 1608, 336, 38, 26, dolgu("#7ed37e"))
+        oval(c, 1692, 420, 30, 22, dolgu("#7ed37e"))
+        oval(c, 1650, 382, 95, 95, cizgi("#3a7ca8", 6))
+        c.drawArc(skia.Rect.MakeLTRB(1580, 330, 1720, 470), 20, 300, False, cizgi("#8a5a34", 7))
+        c.drawPath(cokgen((1610, 478), (1690, 478), (1678, 438), (1622, 438)), dolgu("#8a5a34"))
+        kutu(c, 1286, 432, 548, 18, 8, dolgu("#8a5a34"))
+        kutu(c, 1300, 560, 520, 90, 12, dolgu("#8a5a34"))
+        for j, r in enumerate(("#ff6b7a", "#ffb52e", "#ffb52e", "#3ecf8e", "#9b7bff")):
+            oval(c, 1370 + j * 96, 605, 24, 24, dolgu(r))
+        for y in (578, 632):
+            c.drawLine(1310, y, 1810, y, cizgi("#e8d8bc", 6))
+        # sıralar
+        for x, w in ((-90, 560), (1460, 560)):
+            kutu(c, x, 796, w, 34, 12, dolgu("#d79c68"))
+            kutu(c, x + 30, 830, 26, 70, 8, dolgu("#a87446"))
+            kutu(c, x + w - 56, 830, 26, 70, 8, dolgu("#a87446"))
+        kutu(c, 60, 756, 120, 40, 6, dolgu("#ff6b7a"))
+        kutu(c, 1700, 752, 130, 44, 6, dolgu("#4aa8ff"))
+        # zemin ve halı
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 880, G + PX, Y + PY), gecis("#e8b98a", "#d69f68", 880, 1100))
+        for y in (940, 1020):
+            c.drawLine(-PX, y, G + PX, y, cizgi("#bd8752", 4, 140))
+        oval(c, 960, 970, 620, 96, dolgu("#bfe3ff"))
+        oval(c, 960, 970, 500, 74, dolgu("#dcf1ff"))
+
+    def canli(self, c, t, v):
+        for i, (x, y) in enumerate(((280, 240), (560, 300), (820, 260), (1020, 330))):
+            a = int(110 + 100 * math.sin(t * 2.6 + i * 1.9))
+            c.save()
+            c.translate(x, y)
+            c.drawPath(yildiz_yolu(13), dolgu("#ffffff", max(0, min(230, a))))
+            c.restore()
+        x = (t * 170) % (G + 420) - 210
+        y = 330 + 80 * math.sin(t * 1.4)
+        c.save()
+        c.translate(x, y)
+        c.rotate(10 * math.sin(t * 1.4))
+        c.drawPath(cokgen((70, 0), (-60, -26), (-28, 0), (-60, 26)), dolgu("#ffffff", 240))
+        c.restore()
+
+
+
+class Park(Sahne):
+    """Oyun parkı: salıncak, kaydırak, tahterevalli, kum havuzu."""
+    def arka(self, c):
+        boyali(c, "#8fd4f7", "#e6f8ff")
+        c.drawPath(tepe([(0, 640), (500, 560), (1100, 630), (1920, 570)]), gecis("#b5ecb0", "#9ce09b", 560, 760))
+        cit(c, 690)
+        for x, y, s_ in ((120, 760, 0.9), (1780, 770, 1.0), (1830, 740, 0.7)):
+            agac(c, x, y, s_, "#58c468")
+        c.drawPath(tepe([(0, 790), (600, 750), (1240, 795), (1920, 755)]), gecis("#72d070", "#4fb75c", 750, 1080))
+        # salıncak çerçevesi (oturma yerleri canlı katmanda sallanır)
+        for x in (250, 560):
+            kutu(c, x - 14, 400, 28, 400, 10, dolgu("#5b8dd9"))
+        kutu(c, 200, 366, 410, 30, 12, dolgu("#4a7fc9"))
+        # kaydırak: platform, basamaklar, oluk
+        for x in (1030, 1180):
+            kutu(c, x, 560, 26, 240, 8, dolgu("#e8735f"))
+        kutu(c, 1000, 520, 230, 28, 10, dolgu("#ff8a5c"))
+        for i in range(4):
+            kutu(c, 920 - i * 52, 640 + i * 44, 56, 20, 8, dolgu("#e8735f"))
+        c.drawLine(900, 560, 730, 780, cizgi("#e8735f", 14))
+        c.drawPath(cokgen((1200, 545), (1650, 775), (1700, 815), (1240, 590)), dolgu("#ffb52e"))
+        c.drawLine(1230, 560, 1670, 782, cizgi("#e89a1e", 10))
+        # tahterevalli
+        c.drawPath(cokgen((1540, 830), (1620, 830), (1580, 740)), dolgu("#4aa8ff"))
+        c.save()
+        c.translate(1580, 742)
+        c.rotate(-7)
+        kutu(c, -270, -15, 540, 30, 12, dolgu("#3ecf8e"))
+        kutu(c, -262, -52, 16, 40, 6, dolgu("#2fae6e"))
+        kutu(c, 246, -52, 16, 40, 6, dolgu("#2fae6e"))
+        c.restore()
+        # kum havuzu
+        kutu(c, 60, 860, 380, 130, 30, dolgu("#a86f43"))
+        kutu(c, 84, 880, 332, 92, 22, dolgu("#f6e3ae"))
+        oval(c, 170, 920, 46, 30, dolgu("#eed094"))
+        c.drawPath(cokgen((300, 930), (360, 930), (348, 880), (312, 880)), dolgu("#ff6b7a"))
+        c.drawLine(330, 880, 386, 836, cizgi("#4aa8ff", 12))
+        cim(c, "#43a552", 11)
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(1690, 150)
+        c.scale(0.85, 0.85)
+        _gunes(c, t)
+        c.restore()
+        bulutlar(c, t, 6, 4, 60, 240)
+        kuslar(c, t)
+        for px, faz in ((300, 0), (470, 1.8)):
+            c.save()
+            c.translate(px, 396)
+            c.rotate(13 * math.sin(t * 1.6 + faz))
+            c.drawLine(-30, 0, -30, 210, cizgi("#7a8aa0", 6))
+            c.drawLine(30, 0, 30, 210, cizgi("#7a8aa0", 6))
+            kutu(c, -48, 210, 96, 20, 8, dolgu("#ff6b7a"))
+            c.restore()
+        x, y = 1420 + 34 * math.sin(t * 0.8), 330 + 26 * math.sin(t * 1.15)
+        c.save()
+        c.translate(x, y)
+        oval(c, 0, 0, 52, 64, dolgu("#ff6b7a"))
+        oval(c, -18, -22, 15, 22, dolgu("#ffffff", 150))
+        c.drawPath(cokgen((-10, 60), (10, 60), (0, 78)), dolgu("#e85d6b"))
+        c.drawLine(0, 78, -14 + 10 * math.sin(t * 2), 150, cizgi("#8a5a34", 4))
+        c.restore()
+
+
+class Klinik(Sahne):
+    """Doktor odası: muayene yatağı, ilaç dolabı, kırmızı haç posteri, pencere."""
+    def arka(self, c):
+        c.drawPaint(gecis("#e8f6f3", "#f7fdfb", 0, 760))
+        kutu(c, -PX, 620, G + 2 * PX, 260, 0, dolgu("#bfe8dd"))
+        c.drawLine(-PX, 622, G + PX, 622, cizgi("#8fc7b8", 6))
+        # poster (kırmızı haç)
+        kutu(c, 150, 150, 300, 300, 16, dolgu("#ffffff"))
+        kutu(c, 168, 168, 264, 264, 10, dolgu("#ffeef0"))
+        kutu(c, 272, 226, 56, 148, 8, dolgu("#ff4d57"))
+        kutu(c, 226, 272, 148, 56, 8, dolgu("#ff4d57"))
+        # ilaç rafı
+        kutu(c, 560, 190, 520, 180, 16, dolgu("#ffffff"))
+        kutu(c, 560, 272, 520, 20, 8, dolgu("#cfe4de"))
+        for (x, h, r) in ((610, 74, "#ffb52e"), (690, 92, "#4aa8ff"), (770, 66, "#3ecf8e"), (845, 84, "#ff6b7a"), (930, 70, "#9b7bff")):
+            kutu(c, x, 272 - h, 52, h, 8, dolgu(r))
+            kutu(c, x + 10, 252 - h, 32, 22, 6, dolgu("#ffffff"))
+        # pencere (panurlu)
+        kutu(c, 1240, 130, 480, 330, 16, dolgu("#ffffff"))
+        kutu(c, 1262, 152, 436, 286, 8, gecis("#bfe9ff", "#e8f9ff", 152, 438))
+        for y in range(176, 430, 34):
+            c.drawLine(1262, y, 1698, y, cizgi("#ffffff", 12, 200))
+        # muayene yatağı
+        kutu(c, 120, 620, 760, 90, 30, gecis("#7fc8ff", "#5aa8e8", 620, 710))
+        kutu(c, 120, 600, 760, 34, 16, dolgu("#ffffff"))
+        c.drawPath(yumru(200, 596, 120, 54, 0.8), dolgu("#eaf6ff"))
+        for x in (170, 800):
+            kutu(c, x, 710, 26, 120, 8, dolgu("#8fa3b8"))
+        kutu(c, 120, 748, 760, 42, 14, dolgu("#bcd2e4"))
+        # masa ve sandalye
+        kutu(c, 1180, 650, 480, 36, 12, dolgu("#d79c68"))
+        for x in (1210, 1600):
+            kutu(c, x, 686, 26, 150, 8, dolgu("#a87446"))
+        kutu(c, 1300, 618, 150, 34, 6, dolgu("#ffffff"))
+        kutu(c, 1500, 600, 56, 52, 8, dolgu("#ff6b7a"))
+        for dx in (-14, 0, 14):
+            c.drawLine(1528 + dx, 606, 1528 + dx * 1.6, 548, cizgi("#ffb52e", 6))
+        # zemin
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 880, G + PX, Y + PY), gecis("#d9eee6", "#c3e2d4", 880, 1100))
+        for x in range(-2, 16):
+            c.drawLine(x * 140, 880, x * 140 - 60, 1100, cizgi("#ffffff", 4, 140))
+        # saksı
+        c.drawPath(cokgen((960, 800), (1040, 800), (1024, 876), (976, 876)), dolgu("#e8735f"))
+        for a in (-40, -14, 12, 38):
+            c.save()
+            c.translate(1000, 802)
+            c.rotate(a)
+            oval(c, 0, -52, 20, 56, dolgu("#57b563"))
+            c.restore()
+
+    def canli(self, c, t, v):
+        # duvara asılı stetoskop hafif sallanır
+        c.save()
+        c.translate(540, 392)
+        c.rotate(5 * math.sin(t * 1.3))
+        c.drawLine(0, 0, 0, 90, cizgi("#3a3f5a", 9))
+        c.drawArc(skia.Rect.MakeLTRB(-56, 70, 56, 182), 0, 180, False, cizgi("#3a3f5a", 9))
+        oval(c, -56, 126, 17, 17, dolgu("#8fa3b8"))
+        oval(c, 56, 126, 17, 17, dolgu("#8fa3b8"))
+        c.restore()
+        for i, (x, y) in enumerate(((240, 210), (360, 380), (1480, 240))):
+            a = int(100 + 90 * math.sin(t * 2 + i * 2))
+            c.save()
+            c.translate(x, y)
+            c.drawPath(yildiz_yolu(13), dolgu("#ffd84a", max(0, min(220, a))))
+            c.restore()
+
+
+class Araba(Sahne):
+    """Arabanın içi: ön camdan yol, koltuklar, emniyet kemeri, direksiyon."""
+    def _cam(self):
+        p = skia.Path()
+        p.moveTo(430, 480)
+        p.cubicTo(470, 220, 620, 120, 960, 116)
+        p.cubicTo(1300, 120, 1450, 220, 1490, 480)
+        p.close()
+        return p
+
+    def arka(self, c):
+        c.drawPaint(gecis("#7d9bb8", "#647e99", 0, 300))
+        cam = self._cam()
+        c.drawPath(cam, gecis("#aee2f5", "#e6f7df", 110, 480))
+        p = skia.Path()
+        p.moveTo(430, 480)
+        p.cubicTo(650, 380, 820, 360, 960, 372)
+        p.cubicTo(1100, 360, 1280, 380, 1490, 480)
+        p.lineTo(430, 480)
+        p.close()
+        c.drawPath(p, dolgu("#8edb84"))
+        p2 = skia.Path()
+        p2.moveTo(430, 480)
+        p2.lineTo(1490, 480)
+        p2.lineTo(1420, 400)
+        p2.lineTo(500, 400)
+        p2.close()
+        c.drawPath(p2, dolgu("#cfd8e2"))
+        oval(c, 640, 190, 44, 44, dolgu("#ffd84a"))
+        c.drawPath(cam, cizgi("#2e4258", 26))
+        # dikiz aynası
+        c.drawLine(960, 116, 960, 170, cizgi("#2e4258", 12))
+        kutu(c, 872, 170, 176, 20, 10, dolgu("#2e4258"))
+        kutu(c, 884, 176, 152, 8, 4, dolgu("#bfe9ff"))
+        # koltuklar
+        for x in (120, 1400):
+            kutu(c, x + 60, 470, 150, 90, 30, dolgu("#7498bd"))
+            kutu(c, x, 540, 270, 300, 40, gecis("#a8cbe8", "#8fb4d8", 540, 840))
+            kutu(c, x - 16, 800, 310, 90, 30, dolgu("#8fb4d8"))
+        # emniyet kemeri (sağ koltuk)
+        c.drawLine(1560, 560, 1720, 872, cizgi("#e8eef4", 30))
+        c.drawLine(1720, 872, 1620, 872, cizgi("#e8eef4", 30))
+        kutu(c, 1592, 788, 64, 52, 10, dolgu("#ff4d57"))
+        # direksiyon ve torpido
+        kutu(c, -PX, 820, G + 2 * PX, 260, 0, dolgu("#55677c"))
+        c.drawOval(skia.Rect.MakeLTRB(240, 760, 480, 1000), cizgi("#22303f", 26))
+        c.drawLine(360, 880, 258, 812, cizgi("#22303f", 20))
+        c.drawLine(360, 880, 462, 812, cizgi("#22303f", 20))
+        c.drawLine(360, 880, 360, 972, cizgi("#22303f", 20))
+        oval(c, 360, 880, 34, 34, dolgu("#22303f"))
+        for x in (700, 960, 1220):
+            oval(c, x, 856, 26, 26, dolgu("#ffd84a", 200))
+
+    def canli(self, c, t, v):
+        c.save()
+        c.clipPath(self._cam(), True)
+        for i in range(7):
+            x = (i * 180 - t * 230) % 1120 + 420
+            kutu(c, x, 452, 74, 14, 6, dolgu("#ffffff", 220))
+        for i in range(4):
+            x = (i * 340 - t * 120) % 1260 + 400
+            c.drawPath(cokgen((x, 410), (x + 34, 330), (x + 68, 410)), dolgu("#57b563"))
+            kutu(c, x + 28, 404, 12, 26, 4, dolgu("#7a4a2a"))
+        c.restore()
+        c.save()
+        c.translate(360, 880)
+        c.rotate(4 * math.sin(t * 1.8))
+        c.drawOval(skia.Rect.MakeLTRB(-120, -120, 120, 120), cizgi("#22303f", 26))
+        c.restore()
+
+
+class Kutuphane(Sahne):
+    """Kütüphane: kitap rafları, merdiven, koltuk, okuma lambası."""
+    def arka(self, c):
+        c.drawPaint(gecis("#f3e2c7", "#ffeeda", 0, 760))
+        z = random.Random(23)
+        renkler = ("#ff6b7a", "#ffb52e", "#4aa8ff", "#3ecf8e", "#9b7bff", "#ff8a5c", "#57c4d8")
+        for bx in (-60, 640, 1340):
+            kutu(c, bx, 140, 600, 620, 18, dolgu("#8a5a34"))
+            kutu(c, bx + 24, 164, 552, 572, 12, dolgu("#6f4526"))
+            for ry in (330, 510, 690):
+                kutu(c, bx + 24, ry - 16, 552, 18, 8, dolgu("#8a5a34"))
+                x = bx + 40
+                while x < bx + 520:
+                    w, h = z.uniform(26, 44), z.uniform(105, 145)
+                    kutu(c, x, ry - 16 - h, w, h, 5, dolgu(z.choice(renkler)))
+                    if z.random() < 0.5:
+                        kutu(c, x, ry - 16 - h + 16, w, 9, 3, dolgu("#ffffff", 200))
+                    x += w + 7
+        # merdiven
+        c.save()
+        c.translate(1290, 760)
+        c.rotate(-13)
+        c.drawLine(-46, 0, -46, -560, cizgi("#a87446", 18))
+        c.drawLine(46, 0, 46, -560, cizgi("#a87446", 18))
+        for y in range(-70, -540, -78):
+            c.drawLine(-46, y, 46, y, cizgi("#a87446", 14))
+        c.restore()
+        # okuma lambası (sağ altta, ışık halesiyle)
+        oval(c, 1740, 540, 150, 150, dolgu("#ffe9a8", 80))
+        c.drawLine(1740, 560, 1740, 830, cizgi("#8a5a34", 14))
+        c.drawPath(cokgen((1664, 560), (1816, 560), (1788, 448), (1692, 448)), dolgu("#ffd84a"))
+        oval(c, 1740, 864, 84, 24, dolgu("#8a5a34"))
+        # okuma koltuğu (sol altta)
+        kutu(c, 90, 700, 300, 180, 50, dolgu("#c96f5e"))
+        kutu(c, 130, 640, 220, 170, 44, dolgu("#d98573"))
+        oval(c, 150, 720, 60, 90, dolgu("#c96f5e"))
+        oval(c, 330, 720, 60, 90, dolgu("#c96f5e"))
+        kutu(c, 170, 790, 140, 60, 16, dolgu("#ffe3ae"))
+        # zemin ve halı
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 880, G + PX, Y + PY), gecis("#a87446", "#8a5a34", 880, 1100))
+        for y in (950, 1030):
+            c.drawLine(-PX, y, G + PX, y, cizgi("#6f4526", 5, 160))
+        oval(c, 960, 960, 620, 100, dolgu("#b0503f"))
+        oval(c, 960, 960, 500, 78, dolgu("#cf6f5a"))
+        for (x, y, a, r) in ((760, 930, 10, "#4aa8ff"), (880, 920, -6, "#ffb52e"), (820, 862, 4, "#3ecf8e")):
+            c.save()
+            c.translate(x, y)
+            c.rotate(a)
+            kutu(c, -58, -24, 116, 48, 8, dolgu(r))
+            c.restore()
+
+    def canli(self, c, t, v):
+        a = int(70 + 35 * math.sin(t * 2))
+        oval(c, 1740, 540, 150, 150, dolgu("#ffedb0", max(0, a)))
+        for i in range(12):
+            x = 300 + (i * 173 + t * 14) % 1400
+            y = 300 + 90 * math.sin(t * 0.9 + i * 1.3) + (i * 37) % 380
+            oval(c, x, y, 5, 5, dolgu("#ffffff", 130))
+
+
+class Piknik(Sahne):
+    """Piknik: örtü, sepet, karpuz, ekmek; karıncalar ve uçan balon canlı katmanda."""
+    def arka(self, c):
+        boyali(c, "#8fd4f7", "#e6f8ff")
+        bulutlar(c, 0.0, 8, 4, 70, 260)
+        c.drawPath(tepe([(0, 620), (500, 540), (1100, 610), (1920, 550)]), gecis("#b5ecb0", "#9ce09b", 540, 760))
+        agac(c, 170, 840, 1.45, "#4fbf62")
+        agac(c, 1800, 820, 1.2, "#58c468")
+        c.drawPath(tepe([(0, 800), (600, 760), (1240, 805), (1920, 765)]), gecis("#72d070", "#4fb75c", 760, 1080))
+        cim(c, "#43a552", 17)
+        # örtü (damalı)
+        c.save()
+        c.translate(980, 930)
+        c.rotate(-4)
+        kutu(c, -460, -100, 920, 200, 18, dolgu("#ff8a7a"))
+        for j in range(4):
+            for i in range(10):
+                if (i + j) % 2:
+                    kutu(c, -460 + i * 92, -100 + j * 50, 92, 50, 0, dolgu("#fff1e6"))
+        c.restore()
+        # sepet
+        kutu(c, 570, 830, 230, 130, 26, dolgu("#d79c68"))
+        kutu(c, 570, 830, 230, 30, 12, dolgu("#b87a4b"))
+        c.drawArc(skia.Rect.MakeLTRB(610, 756, 760, 900), 180, 180, False, cizgi("#b87a4b", 16))
+        c.drawPath(cokgen((612, 832), (660, 808), (684, 832)), dolgu("#ffffff"))
+        c.drawPath(cokgen((698, 832), (746, 808), (770, 832)), dolgu("#ffffff"))
+        for x in (640, 720):
+            c.drawLine(x, 862, x, 958, cizgi("#b87a4b", 8, 170))
+        # tabaklar ve bardaklar
+        for x in (900, 1140):
+            oval(c, x, 918, 72, 22, dolgu("#ffffff"))
+            oval(c, x, 912, 52, 15, dolgu("#ffd3e0"))
+        kutu(c, 1010, 880, 42, 52, 8, dolgu("#4aa8ff"))
+        kutu(c, 1260, 884, 42, 48, 8, dolgu("#ff6b7a"))
+        # karpuz yarısı
+        p = skia.Path()
+        p.moveTo(1310, 900)
+        p.cubicTo(1330, 962, 1430, 962, 1450, 900)
+        p.close()
+        c.drawPath(p, dolgu("#2f9e57"))
+        p = skia.Path()
+        p.moveTo(1326, 900)
+        p.cubicTo(1342, 946, 1418, 946, 1434, 900)
+        p.close()
+        c.drawPath(p, dolgu("#ff5d73"))
+        for (x, y) in ((1360, 918), (1396, 926), (1380, 936)):
+            oval(c, x, y, 5, 7, dolgu("#3a2b33"))
+        # ekmek
+        c.save()
+        c.translate(1090, 900)
+        c.scale(0.55, 0.55)
+        nesne(c, "ekmek", 0)
+        c.restore()
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(1690, 150)
+        c.scale(0.85, 0.85)
+        _gunes(c, t)
+        c.restore()
+        bulutlar(c, t, 8, 4, 60, 240)
+        kuslar(c, t)
+        c.save()
+        c.translate(560 + 380 * math.sin(t * 0.6), 400 + 60 * math.sin(t * 1.7))
+        c.scale(0.34, 0.34)
+        nesne(c, "kelebek", t + 2)
+        c.restore()
+        # sepete bağlı balon
+        x, y = 685 + 26 * math.sin(t * 1.2), 640 + 22 * math.sin(t * 1.6)
+        c.save()
+        c.translate(x, y)
+        oval(c, 0, 0, 50, 62, dolgu("#4aa8ff"))
+        oval(c, -17, -21, 14, 21, dolgu("#ffffff", 150))
+        c.drawPath(cokgen((-9, 58), (9, 58), (0, 74)), dolgu("#3a8fd9"))
+        c.restore()
+        c.drawLine(x, y + 74, 685, 800, cizgi("#8a5a34", 4))
+        # karınca yürüyüşü
+        for i in range(6):
+            x = 480 + (i * 64 + t * 46) % 620
+            oval(c, x, 1026 + 6 * math.sin(t * 6 + i), 11, 8, dolgu("#5b3a24"))
+            oval(c, x + 13, 1022 + 6 * math.sin(t * 6 + i), 7, 6, dolgu("#5b3a24"))
+
+
+
+def kuslar(c, t, n=3, y0=150):
+    """Gökyüzünde süzülen küçük kuş sürüsü (dış mekan sahnelerine canlı katman)."""
+    for i in range(n):
+        x = (i * 530 + t * 55) % (G + 320) - 160
+        y = y0 + 60 * math.sin(t * 1.3 + i * 1.9) + i * 38
+        cap = max(4.0, 12 + 8 * math.sin(t * 9 + i * 2))
+        p = skia.Path()
+        p.moveTo(x - 27, y - cap)
+        p.quadTo(x - 10, y + 9, x, y)
+        p.quadTo(x + 10, y + 9, x + 27, y - cap)
+        c.drawPath(p, cizgi("#5b7fa6", 5, 210))
+
+
+
+class Sonbahar(Sahne):
+    """Sonbahar: turuncu ağaçlar, düşen yapraklar, balkabağı, saman balyası."""
+    def arka(self, c):
+        boyali(c, "#ffd9a8", "#fff2df")
+        c.drawPath(tepe([(0, 620), (500, 540), (1100, 620), (1920, 550)]), gecis("#f2b879", "#e39a54", 540, 760))
+        for x, y, s_, r in ((140, 780, 1.2, "#e8833a"), (420, 750, 0.85, "#d95f43"), (1620, 760, 0.9, "#f2a541"), (1840, 790, 1.15, "#e2703a")):
+            agac(c, x, y, s_, r)
+        cit(c, 730, "#b07a4a")
+        c.drawPath(tepe([(0, 800), (600, 760), (1240, 805), (1920, 765)]), gecis("#e8a25e", "#cf7f3e", 760, 1080))
+        c.drawPath(cokgen((830, 1080), (1090, 1080), (995, 780), (925, 780)), dolgu("#ecd9ae"))
+        kutu(c, 1420, 820, 240, 150, 36, dolgu("#f2c14e"))
+        for dx in (60, 120, 180):
+            c.drawLine(1420 + dx, 832, 1420 + dx, 958, cizgi("#d9a832", 10))
+        for (x, y, s_) in ((520, 950, 1.0), (640, 975, 0.75), (1560, 985, 0.85)):
+            oval(c, x, y, 72 * s_, 58 * s_, dolgu("#f2822e"))
+            for dx in (-36, 0, 36):
+                c.drawLine(x + dx * s_, y - 46 * s_, x + dx * 0.8 * s_, y + 46 * s_, cizgi("#d96a1e", 6))
+            c.drawLine(x, y - 52 * s_, x + 12 * s_, y - 76 * s_, cizgi("#5d8f43", 10))
+        for x, y in ((250, 990), (760, 1030), (1240, 1000)):
+            oval(c, x, y, 90, 52, dolgu("#d95f43"))
+        cim(c, "#c47b3a", 13, cicek=False)
+        for x, y in ((330, 1010), (1080, 1040), (1720, 1020)):
+            oval(c, x, y, 14, 10, dolgu("#e8833a", 220))
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(300, 170)
+        c.scale(0.9, 0.9)
+        _gunes(c, t)
+        c.restore()
+        kuslar(c, t, 4, 120)
+        renkler = ("#f2822e", "#d95f43", "#ffb52e", "#e2703a")
+        for i in range(18):
+            x = (i * 179 + t * 48) % (G + 260) - 130
+            y = (i * 127 + t * 72) % 1040
+            c.save()
+            c.translate(x, y)
+            c.rotate((t * 150 + i * 61) % 360)
+            oval(c, 0, 0, 19, 12, dolgu(renkler[i % 4], 235))
+            c.restore()
+
+
+class Sera(Sahne):
+    """Sera: cam paneller, saksılar, sulama kabı, asma bitki."""
+    def arka(self, c):
+        c.drawPaint(gecis("#e8f7ee", "#f7fdf9", 0, 760))
+        for x in (300, 900, 1500):
+            c.drawLine(x, 60, x, 760, cizgi("#8fc7a5", 20, 180))
+        for y in (60, 400):
+            c.drawLine(-PX, y, G + PX, y, cizgi("#8fc7a5", 20, 160))
+        for (x, y) in ((80, 120), (1000, 90), (1580, 180)):
+            c.drawPath(cokgen((x, y + 260), (x + 130, y), (x + 230, y), (x + 100, y + 260)), dolgu("#ffffff", 90))
+        oval(c, 420, 220, 260, 130, dolgu("#a8dcb0", 120))
+        oval(c, 1350, 260, 300, 150, dolgu("#a8dcb0", 110))
+        # tezgâhlar ve saksılar
+        z = random.Random(5)
+        for ty in (660, 820):
+            kutu(c, 240, ty, 1440, 26, 10, dolgu("#b87a4b"))
+            for x in (280, 1640):
+                kutu(c, x, ty + 26, 24, 90, 8, dolgu("#8a5a34"))
+            x = 290
+            while x < 1600:
+                w = z.uniform(64, 92)
+                c.drawPath(cokgen((x, ty - 52), (x + w, ty - 52), (x + w - 12, ty), (x + 12, ty)), dolgu("#d97b54"))
+                kutu(c, x - 5, ty - 66, w + 10, 18, 7, dolgu("#c4683f"))
+                sx = x + w / 2
+                c.drawLine(sx, ty - 62, sx, ty - 96, cizgi("#57b563", 7))
+                for d in (-1, 1):
+                    c.save()
+                    c.translate(sx, ty - 96)
+                    c.rotate(d * 38)
+                    oval(c, d * 20, 0, 22, 11, dolgu("#6cc473"))
+                    c.restore()
+                x += w + z.uniform(40, 90)
+        # asma bitki
+        for dx in (-110, -40, 30, 100):
+            c.drawLine(210 + dx, 120, 210 + dx * 1.2, 330 + abs(dx), cizgi("#57b563", 6))
+            for yy in (210, 270, 330):
+                if yy < 330 + abs(dx):
+                    oval(c, 210 + dx * 1.2 + (12 if dx % 2 else -12), yy, 17, 12, dolgu("#6cc473"))
+        kutu(c, 120, 84, 180, 44, 12, dolgu("#d97b54"))
+        # sulama kabı
+        kutu(c, 150, 900, 170, 120, 24, dolgu("#5aa8e8"))
+        c.drawPath(cokgen((150, 960), (70, 1000), (84, 1024), (150, 1000)), dolgu("#4a97d9"))
+        oval(c, 66, 1006, 20, 26, dolgu("#4a97d9"))
+        c.drawArc(skia.Rect.MakeLTRB(210, 900, 340, 1010), 270, 180, False, cizgi("#4a97d9", 14))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 880, G + PX, Y + PY), gecis("#8a5a34", "#754a2a", 880, 1100))
+
+    def canli(self, c, t, v):
+        for i in range(6):
+            y = 1010 + ((t * 130 + i * 41) % 90)
+            oval(c, 66 + 6 * math.sin(t * 3 + i), y, 6, 9, dolgu("#7fc8ff", 200))
+        for i, (x, y) in enumerate(((500, 300), (1000, 200), (1500, 340))):
+            a = int(90 + 80 * math.sin(t * 2.4 + i * 2))
+            c.save()
+            c.translate(x, y)
+            c.drawPath(yildiz_yolu(14), dolgu("#ffffff", max(0, min(200, a))))
+            c.restore()
+        c.save()
+        c.translate(900 + 420 * math.sin(t * 0.55), 430 + 60 * math.sin(t * 1.6))
+        c.scale(0.3, 0.3)
+        nesne(c, "kelebek", t + 1)
+        c.restore()
+
+
+class Lamba(Sahne):
+    """Loş oda: yer lambası, gölge oyunları, ay penceresi (karanlık korkusu / akşam)."""
+    def _golge(self, c, cx, cy, s):
+        c.save()
+        c.translate(cx, cy)
+        c.scale(s, s)
+        oval(c, 0, 40, 74, 66, dolgu("#1e1e38", 155))
+        for d in (-1, 1):
+            c.save()
+            c.translate(d * 44, -58)
+            c.rotate(d * 14)
+            oval(c, 0, -52, 21, 58, dolgu("#1e1e38", 155))
+            c.restore()
+        oval(c, -64, 92, 26, 18, dolgu("#1e1e38", 155))
+        oval(c, 66, 88, 34, 20, dolgu("#1e1e38", 140))
+        c.restore()
+
+    def arka(self, c):
+        c.drawPaint(gecis("#4a4a72", "#38385c", 0, 760))
+        c.drawLine(-PX, 640, G + PX, 640, cizgi("#2e2e4a", 8))
+        # pencere + ay + yıldızlar
+        kutu(c, 1350, 150, 430, 390, 18, dolgu("#2e2e4a"))
+        kutu(c, 1372, 172, 386, 346, 12, gecis("#1d2b52", "#33477a", 172, 518))
+        z = random.Random(3)
+        for _ in range(26):
+            oval(c, z.uniform(1390, 1740), z.uniform(190, 500), 4, 4, dolgu("#ffffff", 200))
+        c.save()
+        c.translate(1630, 270)
+        c.scale(0.85, 0.85)
+        _ay(c, 0)
+        c.restore()
+        c.drawLine(1554, 172, 1554, 518, cizgi("#2e2e4a", 14))
+        c.drawLine(1372, 345, 1758, 345, cizgi("#2e2e4a", 14))
+        # ışık konisi
+        c.drawPath(cokgen((470, 560), (610, 560), (880, 900), (200, 900)), dolgu("#ffe9a8", 46))
+        # yer lambası
+        oval(c, 540, 480, 210, 210, dolgu("#ffd98a", 60))
+        c.drawLine(540, 560, 540, 862, cizgi("#ffd84a", 16))
+        oval(c, 540, 868, 74, 22, dolgu("#8a5a34"))
+        c.drawPath(cokgen((462, 560), (618, 560), (592, 428), (488, 428)), dolgu("#ffb52e"))
+        oval(c, 540, 556, 34, 18, dolgu("#fff3c4", 220))
+        # gölge oyunu (tavşan)
+        self._golge(c, 1120, 360, 1.0)
+        # kuş gölgesi
+        c.save()
+        c.translate(880, 250)
+        oval(c, 0, 0, 62, 40, dolgu("#1e1e38", 130))
+        c.drawPath(cokgen((-50, -10), (30, -70), (20, 6)), dolgu("#1e1e38", 130))
+        c.restore()
+        # kanepe ve yastık
+        kutu(c, 60, 700, 560, 190, 44, dolgu("#3f6d7a"))
+        kutu(c, 96, 660, 488, 150, 40, dolgu("#4a7d8c"))
+        oval(c, 150, 740, 66, 100, dolgu("#3f6d7a"))
+        oval(c, 530, 740, 66, 100, dolgu("#3f6d7a"))
+        for x in (150, 540):
+            kutu(c, x, 856, 26, 44, 8, dolgu("#8a5a34"))
+        c.save()
+        c.translate(300, 770)
+        c.rotate(-10)
+        c.drawPath(yildiz_yolu(44), dolgu("#ffd84a"))
+        c.restore()
+        # tablo
+        kutu(c, 240, 200, 200, 160, 12, dolgu("#8a5a34"))
+        kutu(c, 258, 218, 164, 124, 8, dolgu("#33477a"))
+        c.save()
+        c.translate(340, 280)
+        c.drawPath(yildiz_yolu(30), dolgu("#ffd84a"))
+        c.restore()
+        # zemin
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 880, G + PX, Y + PY), gecis("#5a4632", "#463624", 880, 1100))
+        for y in (950, 1030):
+            c.drawLine(-PX, y, G + PX, y, cizgi("#382818", 5, 180))
+
+    def canli(self, c, t, v):
+        a = int(52 + 26 * math.sin(t * 2))
+        oval(c, 540, 480, 210, 210, dolgu("#ffd98a", max(0, a)))
+        self._golge(c, 1120, 360, 1.0 + 0.035 * math.sin(t * 3))
+        for i, (x, y) in enumerate(((1420, 220), (1500, 300), (1680, 420), (1460, 460), (1720, 250))):
+            aa = int(120 + 110 * math.sin(t * 2.6 + i * 1.8))
+            oval(c, x, y, 5, 5, dolgu("#ffffff", max(0, min(255, aa))))
+        for i in range(7):
+            x = 400 + (i * 83 + t * 22) % 420
+            y = 620 + (i * 71 + t * 16) % 240
+            oval(c, x, y, 4, 4, dolgu("#ffe9a8", 170))
+
+
+class Mikrop(Sahne):
+    """Mikrop dünyası: kocaman sevimli mikroplar ve kabarcıklar (hapşırma / el yıkama)."""
+    def arka(self, c):
+        c.drawPaint(gecis("#2b5876", "#1d3a4d", 0, 800))
+        for x, a in ((300, -18), (900, -6), (1500, 8)):
+            c.save()
+            c.translate(x, 200)
+            c.rotate(a)
+            kutu(c, -70, -300, 140, 520, 60, dolgu("#ffffff", 42))
+            c.restore()
+        z = random.Random(6)
+        for _ in range(20):
+            x, y, r = z.uniform(0, G), z.uniform(40, 820), z.uniform(14, 64)
+            c.drawOval(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), cizgi("#bfe9ff", 5, 130))
+        for (x, y, s_, a) in ((340, 360, 1.5, 12), (1580, 330, 1.3, -10), (1700, 700, 0.9, 20), (250, 740, 0.8, -16)):
+            c.save()
+            c.translate(x, y)
+            c.rotate(a)
+            c.scale(s_, s_)
+            nesne(c, "mikrop", 0)
+            c.restore()
+        for (x, y, r, renk) in ((900, 250, 52, "#c99bff"), (700, 620, 40, "#ffb52e"), (1300, 560, 46, "#ff8fb3")):
+            oval(c, x, y, r, r, dolgu(renk))
+            for k in range(8):
+                q = math.radians(k * 45 + 20)
+                c.drawLine(x + r * 0.8 * math.cos(q), y + r * 0.8 * math.sin(q), x + r * 1.45 * math.cos(q), y + r * 1.45 * math.sin(q), cizgi(renk, 12))
+                oval(c, x + r * 1.5 * math.cos(q), y + r * 1.5 * math.sin(q), 11, 11, dolgu(renk))
+            oval(c, x - r * 0.3, y - r * 0.3, r * 0.22, r * 0.22, dolgu("#ffffff", 200))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 880, G + PX, Y + PY), gecis("#35617f", "#274b63", 880, 1100))
+
+    def canli(self, c, t, v):
+        for i in range(12):
+            x = (i * 171) % (G + 80) - 40
+            y = 860 - ((t * 42 + i * 97) % 800)
+            r = 9 + (i % 4) * 7
+            c.drawOval(skia.Rect.MakeLTRB(x - r, y - r, x + r, y + r), cizgi("#bfe9ff", 4, 170))
+            oval(c, x - r * 0.35, y - r * 0.35, r * 0.22, r * 0.22, dolgu("#ffffff", 190))
+        c.save()
+        c.translate(1760, 820)
+        c.scale(0.85 + 0.06 * math.sin(t * 2.4), 0.85 + 0.06 * math.sin(t * 2.4))
+        nesne(c, "mikrop", t)
+        c.restore()
+
+
+class Geri(Sahne):
+    """Geri dönüşüm alanı: renkli atık kutuları, asfalt yol, park yeşili."""
+    def _kutu(self, c, x, y, w, h, renk, sembol):
+        kutu(c, x, y, w, h, 22, dolgu(renk))
+        kutu(c, x - 12, y - 30, w + 24, 34, 14, dolgu(koyu(renk, 0.16)))
+        cx, cy = x + w / 2, y + h / 2
+        if sembol == "kagit":
+            kutu(c, cx - 44, cy - 58, 88, 116, 10, dolgu("#ffffff", 240))
+            for dy in (-28, 0, 28):
+                c.drawLine(cx - 28, cy + dy, cx + 28, cy + dy, cizgi("#8fb4d8", 8))
+        elif sembol == "sise":
+            c.drawPath(cokgen((cx - 34, cy + 70), (cx - 34, cy - 16), (cx - 13, cy - 52), (cx - 13, cy - 78), (cx + 13, cy - 78), (cx + 13, cy - 52), (cx + 34, cy - 16), (cx + 34, cy + 70)), dolgu("#ffffff", 240))
+        elif sembol == "cam":
+            kutu(c, cx - 40, cy - 48, 80, 118, 14, dolgu("#ffffff", 240))
+            kutu(c, cx - 40, cy - 66, 80, 24, 10, dolgu("#ffffff", 240))
+        else:
+            kutu(c, cx - 36, cy - 62, 72, 124, 18, dolgu("#ffffff", 240))
+            oval(c, cx, cy - 62, 36, 12, dolgu(koyu(renk, 0.2)))
+
+    def arka(self, c):
+        boyali(c, "#8fd4f7", "#e6f8ff")
+        c.drawPath(tepe([(0, 620), (500, 540), (1100, 620), (1920, 550)]), gecis("#b5ecb0", "#9ce09b", 540, 760))
+        for x, y, s_ in ((90, 780, 1.0), (1830, 790, 1.1)):
+            agac(c, x, y, s_, "#58c468")
+        c.drawPath(tepe([(0, 800), (700, 770), (1300, 805), (1920, 775)]), gecis("#72d070", "#4fb75c", 770, 1080))
+        cim(c, "#43a552", 19)
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 850, G + PX, Y + PY), dolgu("#9aa3ad"))
+        for x in range(-1, 10):
+            kutu(c, x * 240 + 30, 955, 120, 16, 8, dolgu("#ffffff", 200))
+        self._kutu(c, 400, 560, 270, 300, "#4aa8ff", "kagit")
+        self._kutu(c, 730, 560, 270, 300, "#ffb52e", "sise")
+        self._kutu(c, 1060, 560, 270, 300, "#3ecf8e", "cam")
+        self._kutu(c, 1390, 560, 270, 300, "#ff6b7a", "metal")
+        # sarı kutunun kapağı canlı katmanda zıplar; arkada çizilmez
+        c.drawLine(865, 530, 865, 560, cizgi("#8a5a34", 8))
+        # yön tabelası
+        kutu(c, 170, 560, 18, 300, 8, dolgu("#8a5a34"))
+        oval(c, 179, 520, 74, 74, dolgu("#3ecf8e"))
+        oval(c, 179, 520, 74, 74, cizgi("#ffffff", 7))
+        c.drawPath(cokgen((150, 520), (196, 520), (208, 506), (196, 492), (150, 492)), dolgu("#ffffff"))
+
+    def canli(self, c, t, v):
+        kuslar(c, t, 3, 140)
+        c.save()
+        c.translate(730, 560)
+        c.rotate(-368 * 0 - 9 * abs(math.sin(t * 2.2)))
+        kutu(c, -14, -32, 294, 34, 14, dolgu(koyu("#ffb52e", 0.16)))
+        c.restore()
+        c.save()
+        c.translate(300 + 240 * math.sin(t * 0.7), 400 + 60 * math.sin(t * 1.8))
+        c.scale(0.32, 0.32)
+        nesne(c, "kelebek", t + 3)
+        c.restore()
+
+
+class Polis(Sahne):
+    """Polis merkezi ve arabası: tabela, devriye arabası, trafik konisi, yaya geçidi."""
+    def arka(self, c):
+        boyali(c, "#8fc9f5", "#f3f9ff")
+        for (x, w, h, r) in ((700, 260, 340, "#b9c9dc"), (1000, 300, 420, "#a8bdd2"), (1340, 260, 320, "#b9c9dc"), (1640, 300, 400, "#a8bdd2")):
+            kutu(c, x, 640 - h, w, h, 10, dolgu(r))
+            for wy in range(640 - h + 30, 620, 52):
+                for wx in range(x + 24, x + w - 24, 52):
+                    kutu(c, wx, wy, 28, 34, 5, dolgu("#e8f4ff", 220))
+        c.drawPath(tepe([(0, 660), (700, 620), (1300, 660), (1920, 630)]), gecis("#cfe4f7", "#b9d4ee", 620, 800))
+        # polis merkezi
+        kutu(c, 60, 300, 590, 500, 16, gecis("#f6ead2", "#ecd9b8", 300, 800))
+        kutu(c, 40, 260, 630, 56, 14, dolgu("#274b8f"))
+        kutu(c, 110, 336, 490, 92, 14, dolgu("#274b8f"))
+        yazi(c, "POLİS", 320, 398, 62, "#ffffff")
+        c.save()
+        c.translate(552, 382)
+        c.drawPath(yildiz_yolu(30), dolgu("#ffd84a"))
+        c.restore()
+        kutu(c, 300, 620, 110, 180, 10, dolgu("#8a5a34"))
+        oval(c, 170, 520, 62, 80, dolgu("#bfe9ff"))
+        oval(c, 540, 520, 62, 80, dolgu("#bfe9ff"))
+        kutu(c, 40, 788, 630, 22, 8, dolgu("#b87a4b"))
+        # yol ve yaya geçidi
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 800, G + PX, Y + PY), dolgu("#6b7684"))
+        for x in range(1480, 1860, 76):
+            kutu(c, x, 830, 46, 210, 8, dolgu("#ffffff", 220))
+        for x in range(-1, 10):
+            kutu(c, x * 230 + 20, 935, 110, 14, 7, dolgu("#ffd84a", 220))
+        # polis arabası
+        kutu(c, 880, 700, 690, 150, 44, gecis("#ffffff", "#e8eef4", 700, 850))
+        kutu(c, 1010, 596, 410, 130, 36, dolgu("#f4f8fb"))
+        kutu(c, 1034, 616, 170, 84, 18, dolgu("#bfe9ff"))
+        kutu(c, 1230, 616, 166, 84, 18, dolgu("#bfe9ff"))
+        kutu(c, 880, 762, 690, 28, 12, dolgu("#274b8f"))
+        yazi(c, "POLİS", 1245, 816, 44, "#274b8f")
+        for wx in (1015, 1435):
+            oval(c, wx, 852, 54, 54, dolgu("#2b3340"))
+            oval(c, wx, 852, 24, 24, dolgu("#c9d4e0"))
+        kutu(c, 1140, 566, 180, 36, 12, dolgu("#2b3340"))
+        kutu(c, 1148, 572, 82, 26, 10, dolgu("#ff4d57"))
+        kutu(c, 1230, 572, 82, 26, 10, dolgu("#4aa8ff"))
+        # trafik konisi
+        c.drawPath(cokgen((1660, 930), (1730, 930), (1712, 812), (1678, 812)), dolgu("#ff7a3d"))
+        c.drawPath(cokgen((1684, 884), (1706, 884), (1701, 852), (1689, 852)), dolgu("#ffffff"))
+        kutu(c, 1646, 926, 98, 18, 8, dolgu("#e8632a"))
+
+    def canli(self, c, t, v):
+        kuslar(c, t, 3, 120)
+        bulutlar(c, t, 4, 4, 60, 210)
+        if math.sin(t * 7) > 0:
+            oval(c, 1189, 585, 62, 40, dolgu("#ff4d57", 150))
+        else:
+            oval(c, 1271, 585, 62, 40, dolgu("#4aa8ff", 150))
+
+
+class Kamp(Sahne):
+    """Kamp: çadır, kamp ateşi, kütükler, yıldızlı akşam gökyüzü."""
+    def arka(self, c):
+        c.drawPaint(gecis("#2b3a67", "#8a5a7a", 0, 620))
+        z = random.Random(9)
+        for _ in range(70):
+            oval(c, z.uniform(0, G), z.uniform(20, 420), z.uniform(2.5, 5), z.uniform(2.5, 5), dolgu("#ffffff", 200))
+        c.save()
+        c.translate(1660, 170)
+        c.scale(0.9, 0.9)
+        _ay(c, 0)
+        c.restore()
+        for x in range(-60, G + 120, 170):
+            y = 640 + ((x * 29) % 50)
+            s_ = 1.1 + ((x * 7) % 30) / 100
+            c.drawPath(cokgen((x - 110 * s_, y), (x, y - 300 * s_), (x + 110 * s_, y)), dolgu("#23405a"))
+        c.drawPath(tepe([(0, 760), (600, 710), (1240, 765), (1920, 720)]), gecis("#274435", "#1e3329", 710, 1080))
+        # çadır
+        c.drawPath(cokgen((550, 470), (250, 810), (850, 810)), dolgu("#e8735f"))
+        c.drawPath(cokgen((550, 470), (700, 810), (850, 810)), dolgu("#d95f4b"))
+        c.drawPath(cokgen((550, 600), (450, 810), (650, 810)), dolgu("#8a3b2e"))
+        c.drawLine(550, 430, 550, 810, cizgi("#8a5a34", 10))
+        c.drawLine(550, 470, 300, 810, cizgi("#ffffff", 5, 180))
+        c.drawLine(550, 470, 800, 810, cizgi("#ffffff", 5, 180))
+        kutu(c, 230, 800, 640, 22, 8, dolgu("#5d6b7a"))
+        # kamp ateşi yeri
+        for x, y in ((1040, 884), (1100, 906), (1170, 910), (1240, 900), (1286, 868), (1062, 856), (1236, 858)):
+            oval(c, x, y, 30, 22, dolgu("#8fa3b8"))
+        oval(c, 1163, 892, 92, 30, dolgu("#3a2b24"))
+        c.save()
+        c.translate(1163, 886)
+        c.rotate(24)
+        kutu(c, -120, -16, 240, 32, 14, dolgu("#8a5a34"))
+        c.restore()
+        c.save()
+        c.translate(1163, 886)
+        c.rotate(-20)
+        kutu(c, -110, -14, 220, 28, 12, dolgu("#a87446"))
+        c.restore()
+        # kütük oturakları
+        for (x, y, w) in ((880, 950, 240), (1400, 960, 260)):
+            kutu(c, x, y, w, 52, 24, dolgu("#a87446"))
+            oval(c, x + 8, y + 26, 14, 22, dolgu("#e8d8bc"))
+            oval(c, x + w - 8, y + 26, 14, 22, dolgu("#e8d8bc"))
+        # marshmallow çubuğu
+        c.drawLine(1290, 930, 1410, 820, cizgi("#8a5a34", 7))
+        oval(c, 1422, 806, 24, 18, dolgu("#ffffff"))
+
+    def canli(self, c, t, v):
+        for i in range(8):
+            x = 200 + (i * 241 + t * 30) % 1520
+            y = 180 + 120 * math.sin(t * 0.9 + i * 1.7) + (i * 53) % 300
+            a = int(140 + 110 * math.sin(t * 3 + i * 2.2))
+            oval(c, x, y, 6, 6, dolgu("#ffe98a", max(0, min(255, a))))
+        for i, (dx, sc, renk) in enumerate(((-30, 0.95, "#ff8a3d"), (0, 1.3, "#ff7a2e"), (30, 0.8, "#ff8a3d"))):
+            c.save()
+            c.translate(1163 + dx, 884)
+            k = sc * (1 + 0.13 * math.sin(t * 11 + i * 2))
+            c.scale(k, k)
+            p = skia.Path()
+            p.moveTo(0, -118)
+            p.cubicTo(38, -60, 42, -20, 0, 0)
+            p.cubicTo(-42, -20, -38, -60, 0, -118)
+            p.close()
+            c.drawPath(p, dolgu(renk, 235))
+            c.restore()
+        c.save()
+        c.translate(1163, 860)
+        c.scale(0.55, 0.55)
+        p = skia.Path()
+        p.moveTo(0, -110)
+        p.cubicTo(34, -52, 36, -16, 0, 0)
+        p.cubicTo(-36, -16, -34, -52, 0, -110)
+        p.close()
+        c.drawPath(p, dolgu("#ffd84a", 240))
+        c.restore()
+        for i in range(3):
+            faz = (t * 0.3 + i / 3) % 1.0
+            oval(c, 1163 + 30 * math.sin(t * 1.5 + i * 2) * faz, 760 - faz * 190, 16 + 22 * faz, 13 + 16 * faz, dolgu("#cfe4f7", int(120 * (1 - faz))))
+
+
+class Pazar(Sahne):
+    """Pazar: şeritli tenteler, meyve kasaları, fiyat etiketleri, bayraklar."""
+    def arka(self, c):
+        boyali(c, "#aee2f5", "#eafbff")
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 830, G + PX, Y + PY), dolgu("#ecd9ae"))
+        z = random.Random(15)
+        for _ in range(46):
+            oval(c, z.uniform(-60, G + 60), z.uniform(855, 1060), z.uniform(16, 42), z.uniform(8, 16), dolgu("#dcc08a", 150))
+        # tezgâhlar
+        for (x0, renk) in ((40, "#ff6b7a"), (1180, "#2fb3a6")):
+            kutu(c, x0 + 30, 430, 24, 420, 10, dolgu("#8a5a34"))
+            kutu(c, x0 + 626, 430, 24, 420, 10, dolgu("#8a5a34"))
+            kutu(c, x0, 700, 680, 180, 16, dolgu("#b87a4b"))
+            kutu(c, x0 - 14, 682, 708, 26, 10, dolgu("#8a5a34"))
+            c.save()
+            c.translate(x0 + 340, 430)
+            c.rotate(-4 if x0 < 600 else 4)
+            for i in range(8):
+                kutu(c, -340 + i * 85, -30, 85, 120, 8, dolgu(renk if i % 2 else "#ffffff"))
+            for i in range(8):
+                oval(c, -298 + i * 85, 92, 40, 20, dolgu(renk if i % 2 else "#ffffff"))
+            c.restore()
+            # kasalar ve meyveler
+            for ci, cx in enumerate((x0 + 40, x0 + 260, x0 + 480)):
+                kutu(c, cx, 612, 180, 78, 10, dolgu("#d79c68"))
+                for dx in (20, 80, 140):
+                    c.drawLine(cx + dx, 616, cx + dx, 686, cizgi("#b87a4b", 7))
+                fr = ("#ff9a3d", "#ff5d5d", "#8edb84")[ci % 3]
+                for r_i in range(2):
+                    for f_i in range(4):
+                        oval(c, cx + 34 + f_i * 38, 600 - r_i * 26, 17, 17, dolgu(fr))
+                c.save()
+                c.translate(cx + 90, 566)
+                c.rotate(-8)
+                c.drawLine(0, 26, 0, 52, cizgi("#8a5a34", 5))
+                kutu(c, -26, -22, 52, 48, 6, dolgu("#ffffff"))
+                c.restore()
+        # ortada bayraklar
+        p = skia.Path()
+        p.moveTo(700, 120)
+        p.quadTo(960, 210, 1220, 120)
+        c.drawPath(p, cizgi("#ffffff", 5, 220))
+        renkler = ("#ff6b7a", "#ffb52e", "#4aa8ff", "#3ecf8e", "#9b7bff")
+        for i in range(1, 7):
+            tt = i / 7
+            x = 700 + 520 * tt
+            y = 120 + 78 * (4 * tt * (1 - tt))
+            c.drawPath(cokgen((x - 24, y), (x + 24, y), (x, y + 48)), dolgu(renkler[i % 5]))
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(270, 150)
+        c.scale(0.8, 0.8)
+        _gunes(c, t)
+        c.restore()
+        kuslar(c, t, 3, 110)
+        bulutlar(c, t, 5, 4, 60, 220)
+        for i, (x, y) in enumerate(((300, 640), (560, 660), (1340, 640), (1600, 660))):
+            a = int(80 + 70 * math.sin(t * 2.6 + i * 1.6))
+            c.save()
+            c.translate(x, y)
+            c.drawPath(yildiz_yolu(12), dolgu("#ffffff", max(0, min(190, a))))
+            c.restore()
+        c.save()
+        c.translate(960 + 300 * math.sin(t * 0.6), 430 + 60 * math.sin(t * 1.7))
+        c.scale(0.32, 0.32)
+        nesne(c, "kelebek", t + 4)
+        c.restore()
+
+
 SAHNELER = {"cayir": Cayir, "oda": Oda, "banyo": Banyo, "bahce": Bahce, "gece": Gece, "ciftlik": Ciftlik, "deniz": Deniz,
-            "sehir": Sehir, "kis": Kis, "disko": Disko, "uzay": Uzay}
+            "sehir": Sehir, "kis": Kis, "disko": Disko, "uzay": Uzay,
+            "oyuncak": Oyuncak, "mutfak": Mutfak, "orman": Orman, "sinif": Sinif,
+            "park": Park, "klinik": Klinik, "araba": Araba, "kutuphane": Kutuphane, "piknik": Piknik,
+            "sonbahar": Sonbahar, "sera": Sera, "lamba": Lamba, "mikrop": Mikrop, "geri": Geri,
+            "polis": Polis, "kamp": Kamp, "pazar": Pazar}
 _bellek = {}
 
 
