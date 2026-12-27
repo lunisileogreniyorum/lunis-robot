@@ -305,6 +305,7 @@ def eskishort(sinir=2):
                 kayit["eski_short_hata"] = str(e)[:200]
                 durum_yaz(d)
                 yaz(f"{kimlik}: video indirilemedi, geçildi. {e}"[:240])
+                islenen += 1
                 continue
         sure = shorts_mod.video_suresi(yol)
         adaylar = shorts_mod.tahmini_adaylar(bolum, sure)
@@ -328,11 +329,12 @@ def eskishort(sinir=2):
         baglar = _short_kaydet(kayit, sonuclar)
         if not baglar:
             yaz(f"{kimlik}: uygun farklı kesim kalmadı.")
+            islenen += 1
             continue
         durum_yaz(d)
         islenen += 1
         yaz(f"{kimlik}: {len(baglar)} Short yüklendi ({', '.join(baglar)}).")
-    yaz(f"Eski videolardan Shorts tamam: {islenen} bölüm işlendi.")
+    yaz(f"Eski videolardan Shorts tamam: {islenen} bölüm denendi.")
 
 
 def kontrol():

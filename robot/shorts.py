@@ -344,7 +344,10 @@ def video_indir(adres, kimlik):
     klasor.mkdir(parents=True, exist_ok=True)
     sablon = str(klasor / f"{kimlik}.%(ext)s")
     komut = [exe, "-f", "bv*[height<=1080]+ba/b[height<=1080]/b", "--merge-output-format", "mp4",
-             "-o", sablon, "--no-playlist", str(adres)]
+             "-o", sablon, "--no-playlist"]
+    if shutil.which("deno"):
+        komut += ["--js-runtimes", "deno"]    # YouTube artik JS motoru istiyor; kosuda kuruluyor
+    komut.append(str(adres))
     r = subprocess.run(komut, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
     dosyalar = sorted(klasor.glob(f"{kimlik}.mp4"), key=lambda p: p.stat().st_mtime)
     if r.returncode or not dosyalar:
