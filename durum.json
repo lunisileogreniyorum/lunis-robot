@@ -8,7 +8,7 @@
       "tarih": "2026-12-24 15:39",
       "gizlilik": "public",
       "konu_no": 1,
-      "eski_short_hata": "Video indirilemedi: WARNING: You have requested merging of multiple formats but ffmpeg is not installed. The formats won't be merged"
+      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] The provided YouTube account cookies are no longer valid. They have likely been rotated in the browser as a security measure. For tips on how to effectively expo"
     },
     {
       "kimlik": "11-dis-fircalama",
@@ -27,7 +27,7 @@
       "tarih": "2026-12-25 05:41",
       "gizlilik": "public",
       "konu_no": 2,
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
+      "eski_short_hata": "Video indirilemedi: ERROR: [youtube] 9i1SefuXWKE: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://gi"
     },
     {
       "kimlik": "13-yatak-toplama",
