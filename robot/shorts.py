@@ -348,6 +348,7 @@ def video_indir(adres, kimlik):
              "-o", sablon, "--no-playlist"]
     if shutil.which("deno"):
         komut += ["--js-runtimes", "deno"]    # YouTube artik JS motoru istiyor; kosuda kuruluyor
+    komut += ["--remote-components", "ejs:github"]  # JS bulmaca cozucusunu cek (yoksa formatlar gelmiyor)
     cookies = os.environ.get("YT_COOKIES_FILE") or ""
     if cookies and Path(cookies).exists():
         komut += ["--cookies", cookies]       # datacenter IP bot kontrolunu gecmek icin oturum
