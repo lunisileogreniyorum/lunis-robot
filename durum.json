@@ -8,7 +8,7 @@
       "tarih": "2026-12-24 15:39",
       "gizlilik": "public",
       "konu_no": 1,
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] [jsc] Remote components challenge solver script (deno) and NPM package (deno) were skipped. These may be required to solve JS challenges. You can enable these do"
+      "eski_short_hata": "Video indirilemedi: WARNING: You have requested merging of multiple formats but ffmpeg is not installed. The formats won't be merged"
     },
     {
       "kimlik": "11-dis-fircalama",
