@@ -8,7 +8,35 @@
       "tarih": "2026-12-24 15:39",
       "gizlilik": "public",
       "konu_no": 1,
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] The provided YouTube account cookies are no longer valid. They have likely been rotated in the browser as a security measure. For tips on how to effectively expo"
+      "shortlar": [
+        "https://youtu.be/wARZgClVNv4",
+        "https://youtu.be/yf07-4L2MvQ",
+        "https://youtu.be/QE-KMfVhQJc"
+      ],
+      "short": "https://youtu.be/wARZgClVNv4",
+      "short_detay": [
+        {
+          "id": "wARZgClVNv4",
+          "bas": 31.01,
+          "son": 66.57,
+          "sarki": "Yıka Yıka Ellerini",
+          "satir": "Yıka yıka ellerini"
+        },
+        {
+          "id": "yf07-4L2MvQ",
+          "bas": 64.52,
+          "son": 81.02,
+          "sarki": "Yıka Yıka Ellerini",
+          "satir": "Yıka yıka ellerini"
+        },
+        {
+          "id": "QE-KMfVhQJc",
+          "bas": 97.32,
+          "son": 132.88,
+          "sarki": "Köpük Köpük Ovala",
+          "satir": "Avuçları ovala"
+        }
+      ]
     },
     {
       "kimlik": "11-dis-fircalama",
@@ -27,7 +55,35 @@
       "tarih": "2026-12-25 05:41",
       "gizlilik": "public",
       "konu_no": 2,
-      "eski_short_hata": "Video indirilemedi: ERROR: [youtube] 9i1SefuXWKE: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://gi"
+      "shortlar": [
+        "https://youtu.be/K0KvvG2LJdU",
+        "https://youtu.be/akSq9jplqR4",
+        "https://youtu.be/U-32wvPtEPk"
+      ],
+      "short": "https://youtu.be/K0KvvG2LJdU",
+      "short_detay": [
+        {
+          "id": "K0KvvG2LJdU",
+          "bas": 29.53,
+          "son": 64.08,
+          "sarki": "Aynadaki Lekeler",
+          "satir": "Fırçala fırçala dişleri"
+        },
+        {
+          "id": "akSq9jplqR4",
+          "bas": 61.39,
+          "son": 77.08,
+          "sarki": "Aynadaki Lekeler",
+          "satir": "Fırçala fırçala dişleri"
+        },
+        {
+          "id": "U-32wvPtEPk",
+          "bas": 93.26,
+          "son": 127.81,
+          "sarki": "Fırçala ve Parlat",
+          "satir": "Suyla çalkala ağzını"
+        }
+      ]
     },
     {
       "kimlik": "13-yatak-toplama",
