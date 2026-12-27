@@ -92,7 +92,7 @@
       "gun": "2026-12-25",
       "tarih": "2026-12-25 06:28",
       "gizlilik": "public",
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
+      "eski_short_hata": "Video indirilemedi: ERROR: [youtube] jiVOEv0gWT8: Video unavailable. This video has been removed by the uploader"
     },
     {
       "kimlik": "16-renklerin-sihri",
@@ -101,7 +101,35 @@
       "gun": "2026-12-26",
       "tarih": "2026-12-26 06:53",
       "gizlilik": "public",
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
+      "shortlar": [
+        "https://youtu.be/4vQeVmOS6gI",
+        "https://youtu.be/tsjakobcrIQ",
+        "https://youtu.be/oSEzPh51HnQ"
+      ],
+      "short": "https://youtu.be/4vQeVmOS6gI",
+      "short_detay": [
+        {
+          "id": "4vQeVmOS6gI",
+          "bas": 28.28,
+          "son": 65.16,
+          "sarki": "Boya Kavanozlarının Gizli Dansı",
+          "satir": "Boya fırçayı boya"
+        },
+        {
+          "id": "tsjakobcrIQ",
+          "bas": 88.91,
+          "son": 125.79,
+          "sarki": "Sarı ve Mavi: Karıştır, Keşfet!",
+          "satir": "Sarı mavi karışır"
+        },
+        {
+          "id": "oSEzPh51HnQ",
+          "bas": 119.22,
+          "son": 145.48,
+          "sarki": "Sarı ve Mavi: Karıştır, Keşfet!",
+          "satir": "Sarı mavi karışır"
+        }
+      ]
     },
     {
       "kimlik": "17-hayvanlar-mama",
