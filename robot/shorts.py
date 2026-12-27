@@ -11,6 +11,7 @@ Kesim ya da yazı çizimi bozulursa uzun video etkilenmez: yazısız yeniden
 denenir, o da olmazsa hata çağırana bırakılır (çağıran, uzun videonun kaydını
 çoktan yazmış olur).
 """
+import os
 import re
 import shutil
 import subprocess
@@ -343,10 +344,15 @@ def video_indir(adres, kimlik):
     klasor = CALISMA / "eski-videolar"
     klasor.mkdir(parents=True, exist_ok=True)
     sablon = str(klasor / f"{kimlik}.%(ext)s")
-    komut = [exe, "-f", "bv*[height<=1080]+ba/b[height<=1080]/b", "--merge-output-format", "mp4",
+    komut = [exe, "-4", "-f", "bv*[height<=1080]+ba/b[height<=1080]/b", "--merge-output-format", "mp4",
              "-o", sablon, "--no-playlist"]
     if shutil.which("deno"):
         komut += ["--js-runtimes", "deno"]    # YouTube artik JS motoru istiyor; kosuda kuruluyor
+    cookies = os.environ.get("YT_COOKIES_FILE") or ""
+    if cookies and Path(cookies).exists():
+        komut += ["--cookies", cookies]       # datacenter IP bot kontrolunu gecmek icin oturum
+    elif (CALISMA / "cookies.txt").exists():
+        komut += ["--cookies", str(CALISMA / "cookies.txt")]
     komut.append(str(adres))
     r = subprocess.run(komut, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
     dosyalar = sorted(klasor.glob(f"{kimlik}.mp4"), key=lambda p: p.stat().st_mtime)
