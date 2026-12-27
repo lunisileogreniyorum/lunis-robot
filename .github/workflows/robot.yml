@@ -15,13 +15,14 @@ on:
   workflow_dispatch:
     inputs:
       ne:
-        description: "Ne yapılsın? (kontrol: anahtarları dene, uret: video yap ama yükleme, tam: yap, onaylayınca yükle)"
+        description: "Ne yapılsın? (kontrol: anahtarları dene, uret: video yap ama yükleme, tam: yap, onaylayınca yükle, eskishort: eski videolardan Shorts kes)"
         type: choice
         default: kontrol
         options:
           - kontrol
           - uret
           - tam
+          - eskishort
       konu:
         description: "Konu (boş bırakılırsa sıradaki konu, o da yoksa hazır bölüm)"
         type: string
@@ -46,7 +47,7 @@ jobs:
   uret:
     name: Videoyu üret
     # Herkese açık depoda başkalarının açtığı konular robotu çalıştırmaz.
-    if: github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner
+    if: (github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner) && inputs.ne != 'eskishort'
     outputs:
       yuklenecek: ${{ steps.hazir.outputs.yuklenecek }}
       qa_ok: ${{ steps.kalite.outputs.qa_ok }}
@@ -113,6 +114,14 @@ jobs:
             motor/models
             ~/.cache/huggingface
           key: modeller-${{ hashFiles('ayarlar.json', 'kurulum/motor.sh') }}
+
+      # Gerçek hayvan sesi kayıtları (Wikimedia): kosular arasi onbelleglenir, her kosuda indirilmez.
+      - name: Hayvan sesleri (önbellek)
+        if: steps.bolum.outputs.var == '1'
+        uses: actions/cache@v6
+        with:
+          path: calisma/sesler
+          key: hayvan-sesleri-${{ hashFiles('robot/hayvanses.py') }}
 
       - name: Şarkı motoru
         if: steps.bolum.outputs.var == '1'
@@ -347,3 +356,43 @@ jobs:
           git add -A durum.json bolumler konular.json
           git diff --cached --quiet || { git commit -q -m "Robot kaydı"; git pull --rebase; git push; }
 
+
+  # Eski (daha önce yayınlanmış) videolardan da Shorts keser: video YouTube'dan indirilir,
+  # bölüm dosyasındaki şarkı yapısına göre en ilgi çekici aralıklar tahmin edilir ve eksik
+  # Short'lar tamamlanır (koşu başına en çok 2 bölüm; kota dolarsa güvenli durur).
+  eski-shorts:
+    name: Eski videolardan Shorts
+    if: github.event_name == 'workflow_dispatch' && inputs.ne == 'eskishort'
+    runs-on: ${{ vars.MAKINE || 'ubuntu-24.04' }}
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          clean: ${{ runner.environment == 'github-hosted' }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Kurulum
+        run: |
+          if [ "$RUNNER_ENVIRONMENT" = "github-hosted" ]; then sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1; fi
+          pip install -q -r requirements.txt yt-dlp
+
+      - name: Eski videolardan Shorts kes
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m robot eskishort
+
+      - name: Kaydı yaz
+        run: |
+          git config user.name "youtube-robotu"
+          git config user.email "robot@users.noreply.github.com"
+          git add -A durum.json bolumler konular.json
+          git diff --cached --quiet || { git commit -q -m "Robot kaydı"; git pull --rebase; git push; }
