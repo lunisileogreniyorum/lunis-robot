@@ -150,6 +150,36 @@
       "gizlilik": "public",
       "konu_no": 7,
       "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
+    },
+    {
+      "kimlik": "19-sayilar-cilek",
+      "baslik": "Sepette Kaç Çilek Kaldı? 1-10 Sayalım | Luniş ile Öğreniyorum - Çocuk Şarkıları",
+      "video": "https://youtu.be/FffQDNG_kPY",
+      "gun": "2026-12-28",
+      "tarih": "2026-12-28 06:46",
+      "gizlilik": "public",
+      "konu_no": 28,
+      "shortlar": [
+        "https://youtu.be/9zdDAtv3pAM",
+        "https://youtu.be/A-_eGP5b0yo"
+      ],
+      "short": "https://youtu.be/9zdDAtv3pAM",
+      "short_detay": [
+        {
+          "id": "9zdDAtv3pAM",
+          "bas": 31.42,
+          "son": 74.18,
+          "sarki": "Sepetten Kaçan Çilekler",
+          "satir": "Çilekler nerede, nereye kaçtı"
+        },
+        {
+          "id": "A-_eGP5b0yo",
+          "bas": 108.36,
+          "son": 152.44,
+          "sarki": "Bir İki Üç Ona Kadar Say",
+          "satir": "Bir'den on'a kadar sayalım"
+        }
+      ]
     }
   ]
 }
