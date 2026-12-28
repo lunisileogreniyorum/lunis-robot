@@ -1,0 +1,228 @@
+{
+  "kimlik": "20-sayilar-1-10-sepette-kac-cilek-kaldi",
+  "baslik": "Sayılar Şarkısı: Sepette Kaç Çilek Kaldı?",
+  "kanca": "Sepette kaç kırmızı çilek kaldı acaba?",
+  "kapak_yazi": "ÇİLEK SAYMA",
+  "kapak_sahne": "bahce",
+  "kapak_nesneler": [
+    "cilek",
+    "sepet"
+  ],
+  "aciklama": "Luniş ile sepette kaç çilek kaldığını 1'den 10'a sayarak öğreniyoruz! Bahçeden taze çilekleri tek tek toplayıp sepete koyuyor, arkadaşlarıyla paylaşırken kalan çilekleri adım adım buluyoruz. Çocuklar ritmik saymayı ve paylaşmayı bu neşeli hikâyede keşfediyor.",
+  "etiketler": [
+    "sayılar şarkısı",
+    "çilek şarkısı",
+    "1 den 10 a sayma",
+    "sayıları öğreniyorum",
+    "sayı sayma şarkısı",
+    "çocuk şarkıları",
+    "okul öncesi sayılar",
+    "sepette kaç çilek var",
+    "türkçe çocuk şarkıları",
+    "eğitici çocuk şarkısı"
+  ],
+  "nesneler": {},
+  "sarkilar": [
+    {
+      "ad": "Sepete On Çilek",
+      "bpm": 124,
+      "ton": "C major",
+      "sure": 86,
+      "tarz": "Turkish children's song, sweet gentle young female singing voice, soft innocent tone, playful acoustic guitar, marimba, light rhythm, happy counting melody",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk",
+        "tonton"
+      ],
+      "say": "cilek",
+      "ara": [
+        "ara:cilek",
+        "topla:cilek",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "balon",
+          "satirlar": [
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Sayılar zamanı."
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "cilek",
+          "satirlar": [
+            "Kırmızı çileğe baktı Luniş",
+            "Sepette kaç çilek var demiş",
+            "Bir çilek, iki çilek topladı",
+            "Üç çilek, dört çilek, beş çilek saydı"
+          ],
+          "oyunlar": [
+            "gor:cilek",
+            "dusun:cilek+sepet",
+            "sayilar",
+            ""
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "tren",
+          "satirlar": [
+            "Kırmızı çilekler sepette",
+            "Parıldar hepsi de bahçede",
+            "Sallanır yapraklar rüzgârla",
+            "Toplarız neşeyle coşkuyla"
+          ],
+          "oyunlar": [
+            "incele:cilek+sepet",
+            "goster:cilek",
+            "cal",
+            "topla:cilek"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "gokkusagi",
+          "satirlar": [
+            "Altı çilek, yedi çilek toplarız",
+            "Sekiz çilek, dokuz çilek sayarız",
+            "On çilek doldu bak sepete",
+            "Kaç çilek kalacak piknikte?"
+          ],
+          "oyunlar": [
+            "sayilar",
+            "",
+            "sayilar",
+            "ara:cilek"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "sinif",
+          "satirlar": [
+            "Kırmızı çilekler sepette",
+            "Parıldar hepsi de bahçede",
+            "Sallanır yapraklar rüzgârla",
+            "Toplarız neşeyle coşkuyla"
+          ],
+          "oyunlar": [
+            "sevin:sepet",
+            "halka",
+            "kos:cilek",
+            "dans"
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Sepette Kaç Çilek Kaldı?",
+      "bpm": 122,
+      "ton": "G major",
+      "sure": 87,
+      "tarz": "Turkish children's song, sweet gentle young female singing voice, soft innocent tone, ukulele, glockenspiel, warm upright bass, joyful sing-along",
+      "bas": "lunis",
+      "ekip": [
+        "tonton",
+        "boncuk"
+      ],
+      "say": "cilek",
+      "ara": [
+        "yuruyus",
+        "oyna:top",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "pazar",
+          "satirlar": [
+            "On çilek saydı sepetten Luniş",
+            "Dokuz çilek, sekiz çilek vermiş",
+            "Yedi çilek, altı çilek tabakta",
+            "Tonton ayı bekler bu masada"
+          ],
+          "oyunlar": [
+            "sayilar",
+            "",
+            "sayilar",
+            "gor:tabak"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "cilek",
+          "satirlar": [
+            "Sepete bakar güleriz",
+            "Kaç çilek kaldı söyleriz",
+            "Paylaşınca tatlı meyve",
+            "Gülümser bütün dostlar yine"
+          ],
+          "oyunlar": [
+            "incele:sepet",
+            "dusun:cilek",
+            "ver:cilek",
+            "saril"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "balon",
+          "satirlar": [
+            "Beş çilek, dört çilek azaldı",
+            "Üç çilek sepette yalnız kaldı",
+            "İki çilek kaldı sepette",
+            "Bir çilek kaldı bu piknikte"
+          ],
+          "oyunlar": [
+            "sayilar",
+            "",
+            "sayilar",
+            ""
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "tren",
+          "satirlar": [
+            "Sepete bakar güleriz",
+            "Kaç çilek kaldı söyleriz",
+            "Paylaşınca tatlı meyve",
+            "Gülümser bütün dostlar yine"
+          ],
+          "oyunlar": [
+            "sevin:cilek",
+            "goster:tabak",
+            "ye:cilek",
+            "dans"
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "gokkusagi",
+          "satirlar": [
+            "Kendine iyi bak tatlı arkadaşım.",
+            "Yeni videoda buluşalım.",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "Sayılar 1'den 10'a: Sepette Kaç Çilek Kaldı?",
+  "hedef": [
+    124,
+    174
+  ]
+}

@@ -108,6 +108,18 @@
     "durum": "bekliyor"
   },
   {
+    "gun": 9,
+    "konu_id": 14,
+    "kategori": "Güvenlik ve Trafik",
+    "baslik": "Yaya Geçidi: Beyaz Çizgiler Bizi Korur mu?",
+    "kazanim": "Zebra geçidi kullanımı, sola-sağa-sola bakma ve el tutma",
+    "sarki_1": "Yoldaki Çizgilerin Sırrı",
+    "sarki_2": "Dur, Bak, Dinle, Elini Tut",
+    "ana_obje": "beyaz zebra yaya geçidi ve sevimli cadde",
+    "thumbnail_metin": "DUR, BAK, GEÇ!",
+    "durum": "bekliyor"
+  },
+  {
     "gun": 12,
     "konu_id": 27,
     "kategori": "Kavramlar ve Doğa",
@@ -120,15 +132,15 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 9,
-    "konu_id": 14,
-    "kategori": "Güvenlik ve Trafik",
-    "baslik": "Yaya Geçidi: Beyaz Çizgiler Bizi Korur mu?",
-    "kazanim": "Zebra geçidi kullanımı, sola-sağa-sola bakma ve el tutma",
-    "sarki_1": "Yoldaki Çizgilerin Sırrı",
-    "sarki_2": "Dur, Bak, Dinle, Elini Tut",
-    "ana_obje": "beyaz zebra yaya geçidi ve sevimli cadde",
-    "thumbnail_metin": "DUR, BAK, GEÇ!",
+    "gun": 15,
+    "konu_id": 21,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Karanlık Korkusu: Duvardaki Dev Gölge Kim?",
+    "kazanim": "Işık-gölge ilişkisi üzerinden gece korkusunu yenme",
+    "sarki_1": "Duvarda Dev Bir Kulak!",
+    "sarki_2": "Işığı Yak, Gölgeyle Barış",
+    "ana_obje": "el feneri ve duvarda tavşan kulağı gölgesi",
+    "thumbnail_metin": "GÖLGE KİM?",
     "durum": "bekliyor"
   },
   {
@@ -144,18 +156,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 5,
-    "konu_id": 19,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Duygular Şarkısı: Kızdığında Ejderha mı Olursun?",
-    "kazanim": "Mutlu, üzgün, kızgın, şaşkın ve korkmuş ifadelerini tanıma",
-    "sarki_1": "Kule Yıkılınca Ne Hissettim?",
-    "sarki_2": "Yüzüne Bak, Duygunu Sözle Söyle",
-    "ana_obje": "duygu yüz ifadeli balonlar ve yıkılan blok kulesi",
-    "thumbnail_metin": "SEN NE HİSSETTİN?",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 11,
     "konu_id": 3,
     "kategori": "Öz Bakım ve Hijyen",
@@ -165,6 +165,18 @@
     "sarki_2": "Pijamanı Giy, Işıkları Kıs, İyi Geceler",
     "ana_obje": "hilal ay dede, yıldızlar, yastık ve uyku lambası",
     "thumbnail_metin": "İYİ GECELER!",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 5,
+    "konu_id": 19,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Duygular Şarkısı: Kızdığında Ejderha mı Olursun?",
+    "kazanim": "Mutlu, üzgün, kızgın, şaşkın ve korkmuş ifadelerini tanıma",
+    "sarki_1": "Kule Yıkılınca Ne Hissettim?",
+    "sarki_2": "Yüzüne Bak, Duygunu Sözle Söyle",
+    "ana_obje": "duygu yüz ifadeli balonlar ve yıkılan blok kulesi",
+    "thumbnail_metin": "SEN NE HİSSETTİN?",
     "durum": "bekliyor"
   },
   {
@@ -192,18 +204,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 15,
-    "konu_id": 21,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Karanlık Korkusu: Duvardaki Dev Gölge Kim?",
-    "kazanim": "Işık-gölge ilişkisi üzerinden gece korkusunu yenme",
-    "sarki_1": "Duvarda Dev Bir Kulak!",
-    "sarki_2": "Işığı Yak, Gölgeyle Barış",
-    "ana_obje": "el feneri ve duvarda tavşan kulağı gölgesi",
-    "thumbnail_metin": "GÖLGE KİM?",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 18,
     "konu_id": 10,
     "kategori": "Günlük Yaşam ve Sorumluluk",
@@ -213,18 +213,6 @@
     "sarki_2": "Lütfen De, Teşekkür Et, Gülümse",
     "ana_obje": "yıldızlı sihirli kapı ve konuşma balonları",
     "thumbnail_metin": "SİHİRLİ SÖZ!",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 29,
-    "konu_id": 18,
-    "kategori": "Güvenlik ve Trafik",
-    "baslik": "Bedenim Bana Ait: Görünmez Balonumda Kim Var?",
-    "kazanim": "Kişisel sınırlar, 'hayır' diyebilme ve güvendiği büyüğe anlatma",
-    "sarki_1": "Görünmez Balonumun İçinde Ben",
-    "sarki_2": "İstemiyorsan Hayır De, Hemen Anlat",
-    "ana_obje": "Luniş'i saran şeffaf pastel koruma balonu",
-    "thumbnail_metin": "BENİM BALONUM!",
     "durum": "bekliyor"
   },
   {
@@ -240,15 +228,15 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 25,
-    "konu_id": 23,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Doktor Korkusu: Stetoskop Neyi Dinliyor?",
-    "kazanim": "Doktor aletlerini oyunlaştırarak muayene kaygısını azaltma",
-    "sarki_1": "Kalbimde 'Tık-Tık' Kim Var?",
-    "sarki_2": "Ağzını Aç, Derin Nefes Al, Cesursun",
-    "ana_obje": "stetoskop, oyuncak kalp ve sevimli yara bandı",
-    "thumbnail_metin": "TIK-TIK KİM VAR?",
+    "gun": 29,
+    "konu_id": 18,
+    "kategori": "Güvenlik ve Trafik",
+    "baslik": "Bedenim Bana Ait: Görünmez Balonumda Kim Var?",
+    "kazanim": "Kişisel sınırlar, 'hayır' diyebilme ve güvendiği büyüğe anlatma",
+    "sarki_1": "Görünmez Balonumun İçinde Ben",
+    "sarki_2": "İstemiyorsan Hayır De, Hemen Anlat",
+    "ana_obje": "Luniş'i saran şeffaf pastel koruma balonu",
+    "thumbnail_metin": "BENİM BALONUM!",
     "durum": "bekliyor"
   },
   {
@@ -276,6 +264,18 @@
     "durum": "bekliyor"
   },
   {
+    "gun": 25,
+    "konu_id": 23,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Doktor Korkusu: Stetoskop Neyi Dinliyor?",
+    "kazanim": "Doktor aletlerini oyunlaştırarak muayene kaygısını azaltma",
+    "sarki_1": "Kalbimde 'Tık-Tık' Kim Var?",
+    "sarki_2": "Ağzını Aç, Derin Nefes Al, Cesursun",
+    "ana_obje": "stetoskop, oyuncak kalp ve sevimli yara bandı",
+    "thumbnail_metin": "TIK-TIK KİM VAR?",
+    "durum": "bekliyor"
+  },
+  {
     "gun": 19,
     "konu_id": 16,
     "kategori": "Güvenlik ve Trafik",
@@ -300,18 +300,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 8,
-    "konu_id": 8,
-    "kategori": "Günlük Yaşam ve Sorumluluk",
-    "baslik": "Giyinme Şarkısı: Çoraplar Neden Karıştı?",
-    "kazanim": "Sağ-sol ayakkabı eşleştirme, fermuar/düğme sırası",
-    "sarki_1": "Ters Kazak ve Komik Ayakkabı",
-    "sarki_2": "Önce Çorap, Sonra Ayakkabı, Fermuarı Çek",
-    "ana_obje": "farklı renkli çorap çiftleri, kazak ve ayakkabı",
-    "thumbnail_metin": "ÇORAPLAR KARIŞTI!",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 24,
     "konu_id": 17,
     "kategori": "Güvenlik ve Trafik",
@@ -321,6 +309,18 @@
     "sarki_2": "Dur, Bekle, Anne-Baba Adını Söyle",
     "ana_obje": "güler yüzlü polis şapkası ve park ağacı",
     "thumbnail_metin": "KAYBOLURSAM?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 8,
+    "konu_id": 8,
+    "kategori": "Günlük Yaşam ve Sorumluluk",
+    "baslik": "Giyinme Şarkısı: Çoraplar Neden Karıştı?",
+    "kazanim": "Sağ-sol ayakkabı eşleştirme, fermuar/düğme sırası",
+    "sarki_1": "Ters Kazak ve Komik Ayakkabı",
+    "sarki_2": "Önce Çorap, Sonra Ayakkabı, Fermuarı Çek",
+    "ana_obje": "farklı renkli çorap çiftleri, kazak ve ayakkabı",
+    "thumbnail_metin": "ÇORAPLAR KARIŞTI!",
     "durum": "bekliyor"
   },
   {
