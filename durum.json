@@ -180,6 +180,35 @@
           "satir": "Bir'den on'a kadar sayalım"
         }
       ]
+    },
+    {
+      "kimlik": "20-sayilar-1-10-sepette-kac-cilek-kaldi",
+      "baslik": "Sayılar Şarkısı: Sepette Kaç Çilek Kaldı? | Luniş ile Öğreniyorum - Çocuk Şarkıları",
+      "video": "https://youtu.be/eJIFeE2t0-c",
+      "gun": "2026-12-28",
+      "tarih": "2026-12-28 10:19",
+      "gizlilik": "public",
+      "shortlar": [
+        "https://youtu.be/DADemwPqs7c",
+        "https://youtu.be/1Ab_owz8B5I"
+      ],
+      "short": "https://youtu.be/DADemwPqs7c",
+      "short_detay": [
+        {
+          "id": "DADemwPqs7c",
+          "bas": 28.88,
+          "son": 72.58,
+          "sarki": "Sepete On Çilek",
+          "satir": "Kırmızı çilekler sepette"
+        },
+        {
+          "id": "1Ab_owz8B5I",
+          "bas": 102.78,
+          "son": 145.78,
+          "sarki": "Sepette Kaç Çilek Kaldı?",
+          "satir": "Sepete bakar güleriz"
+        }
+      ]
     }
   ]
 }
