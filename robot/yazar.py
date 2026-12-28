@@ -270,6 +270,20 @@ def _ayarla(b, hedef):
                     x["sahne"] = onceki or ipucu
             else:
                 secilen = x.get("sahne") if x.get("sahne") in SAHNELER else (onceki or ipucu)
+                if tip in SAHNE_HAVUZ and secilen not in havuz and havuz:
+                    # Konuya özel havuz varsa, havuz dışı sahne havuza döner (yeni sahneler gerçekten kullanılır)
+                    yedek = None
+                    for _ in range(len(havuz)):
+                        aday = havuz[havuz_sayac % len(havuz)]
+                        havuz_sayac += 1
+                        if yedek is None and aday != onceki:
+                            yedek = aday
+                        if aday != onceki and aday not in son_sahneler[-2:]:
+                            secilen = aday
+                            break
+                    else:
+                        secilen = yedek or havuz[havuz_sayac % len(havuz)]
+                        havuz_sayac += 1
                 if secilen == onceki:     # ardışık aynı sahne: havuzdaki bir sonraki sahneye geç (sayaç tüm havuzu sırayla kullanır)
                     for _ in range(len(havuz)):
                         aday = havuz[havuz_sayac % len(havuz)]
