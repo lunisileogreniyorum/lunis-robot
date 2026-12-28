@@ -20,12 +20,30 @@
     "gizlilik": "public",
     "cocuklara_ozel": true,
     "yapay_zeka_bildirimi": true,
-    "kategori": "27"
+    "kategori": "27",
+    "yerel_diller": [
+      "en",
+      "de",
+      "es",
+      "ar",
+      "ru",
+      "hi",
+      "zh-CN",
+      "id",
+      "pt-BR",
+      "bn",
+      "ur",
+      "ja",
+      "fil",
+      "vi"
+    ]
   },
   "shorts": {
     "acik": true,
     "adet": 3,
-    "hedef_sure": 42
+    "hedef_sure": 42,
+    "dongu": true,
+    "kanca_buyuk": true
   },
   "sarki": {
     "lm": "acestep-5Hz-lm-0.6B-Q8_0.gguf",
@@ -38,5 +56,15 @@
     "ad_deneme": 1,
     "vae_parca": 256,
     "vae_ortusme": 16
+  },
+  "kapak": {
+    "varyantlar": true,
+    "adet": 3
+  },
+  "analitik": {
+    "acik": true
+  },
+  "talep": {
+    "acik": true
   }
 }
