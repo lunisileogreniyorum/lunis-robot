@@ -43,7 +43,7 @@
       "bolumler": [
         {
           "tur": "giris",
-          "sahne": "balon",
+          "sahne": "cilek",
           "satirlar": [
             "Merhaba canım arkadaşım.",
             "Luniş ile Öğreniyorum.",
@@ -51,7 +51,7 @@
           ],
           "oyunlar": [
             "selam",
-            "",
+            "selam",
             "selam"
           ]
         },
@@ -205,15 +205,15 @@
         },
         {
           "tur": "veda",
-          "sahne": "gokkusagi",
+          "sahne": "tren",
           "satirlar": [
-            "Kendine iyi bak tatlı arkadaşım.",
-            "Yeni videoda buluşalım.",
+            "Görüşmek üzere canım arkadaşım.",
+            "Bir sonraki videoda görüşelim.",
             "Hoşça kal!"
           ],
           "oyunlar": [
             "selam",
-            "",
+            "selam",
             "selam"
           ]
         }
