@@ -221,23 +221,46 @@ def _oyun_temizle(o, ek, onceki=""):
 
 
 # Konu tipine göre sahne havuzu: ilki ipucu (sahnesiz kıta buradan alır), ardışık kıtalar aynı sahnede kalırsa sıradakine döner.
-SAHNE_HAVUZ_VARSAYILAN = ["cayir", "bahce", "ciftlik"]
-SAHNE_HAVUZ = {"oyuncak": ["oyuncak", "oda", "sinif"], "tabak": ["mutfak", "pazar", "piknik"],
-               "suic": ["mutfak", "piknik", "bahce"], "evguven": ["mutfak", "oda", "sinif"],
-               "sayi": ["cilek", "balon", "tren", "gokkusagi", "sinif", "pazar"], "sekil": ["sinif", "oda", "oyuncak"],
-               "renk": ["sinif", "oyuncak", "bahce"], "duygu": ["sinif", "park", "kamp"],
-               "trafikisik": ["kavsak", "yaya", "trafik", "sehir", "polis"], "yaya": ["yaya", "kavsak", "trafik", "sehir", "polis"],
-               "polis": ["polis", "kavsak", "sehir", "park"], "sira": ["park", "sehir", "cayir"],
-               "dis": ["banyo", "oda", "mutfak"], "el": ["banyo", "mutfak", "oda"],
-               "banyo": ["banyo", "oda", "mutfak"], "tuvalet": ["banyo", "oda"],
-               "yatak": ["oda", "gece", "oyuncak"], "aksam": ["lamba", "gece", "oda"],
-               "sakin": ["kutuphane", "kamp", "bahce"], "golge": ["lamba", "gece", "orman"],
-               "kemer": ["araba", "sehir", "cayir"], "doktoroyun": ["klinik", "oda", "sinif"],
-               "balon": ["park", "cayir", "bahce"], "giyin": ["oda", "oyuncak", "banyo"],
-               "tohum": ["sera", "bahce", "orman"], "mevsim": ["bahce", "sonbahar", "kis"],
-               "sihirli": ["park", "bahce", "cayir"], "kule": ["oyuncak", "sinif", "oda"],
-               "hapsirma": ["mikrop", "sinif", "oda"], "geridonusum": ["geri", "park", "sehir"],
-               "empati": ["park", "kamp", "bahce"], "zit": ["pazar", "cayir", "park"]}
+SAHNE_HAVUZ_VARSAYILAN = ["cayir", "bahce", "park", "piknik", "gokkusagi", "balon", "ciftlik", "deniz", "orman", "kamp", "tren", "pazar"]
+# Her havuz 10+ sahnelik: bölümdeki her kısım farklı arka plan alır (görsel şölen), tekrar ancak havuz biterse olur.
+SAHNE_HAVUZ = {"oyuncak": ["oyuncak", "oda", "sinif", "park", "bahce", "cayir", "piknik", "balon", "gokkusagi", "tren"],
+               "tabak": ["mutfak", "pazar", "piknik", "bahce", "cilek", "ciftlik", "cayir", "oda", "sinif", "tren"],
+               "suic": ["mutfak", "piknik", "bahce", "sera", "cayir", "ciftlik", "park", "deniz", "pazar", "oda"],
+               "evguven": ["mutfak", "oda", "sinif", "banyo", "park", "bahce", "cayir", "oyuncak", "kutuphane", "lamba"],
+               "sayi": ["cilek", "balon", "tren", "gokkusagi", "sinif", "pazar", "park", "bahce", "cayir", "piknik", "oyuncak", "disko"],
+               "sekil": ["sinif", "oda", "oyuncak", "park", "bahce", "kutuphane", "pazar", "cayir", "balon", "tren"],
+               "renk": ["sinif", "oyuncak", "bahce", "park", "pazar", "cilek", "balon", "gokkusagi", "cayir", "piknik"],
+               "duygu": ["sinif", "park", "kamp", "bahce", "cayir", "oda", "piknik", "gokkusagi", "ciftlik", "orman"],
+               "trafikisik": ["kavsak", "yaya", "trafik", "sehir", "polis", "araba", "park", "cayir", "pazar", "tren"],
+               "yaya": ["yaya", "kavsak", "trafik", "sehir", "polis", "araba", "park", "pazar", "cayir", "tren"],
+               "polis": ["polis", "kavsak", "sehir", "park", "yaya", "trafik", "araba", "cayir", "pazar", "tren"],
+               "sira": ["park", "sehir", "cayir", "bahce", "piknik", "oyuncak", "sinif", "pazar", "kamp", "tren"],
+               "dis": ["banyo", "oda", "mutfak", "sinif", "bahce", "park", "oyuncak", "cayir", "kutuphane", "pazar"],
+               "el": ["banyo", "mutfak", "oda", "bahce", "piknik", "pazar", "cayir", "sinif", "ciftlik", "park"],
+               "banyo": ["banyo", "oda", "mutfak", "deniz", "bahce", "park", "cayir", "piknik", "oyuncak", "sinif"],
+               "tuvalet": ["banyo", "oda", "mutfak", "oyuncak", "kutuphane", "bahce", "park", "cayir", "sinif", "lamba"],
+               "yatak": ["oda", "gece", "oyuncak", "lamba", "kutuphane", "bahce", "park", "cayir", "kamp", "sinif"],
+               "aksam": ["lamba", "gece", "oda", "oyuncak", "kutuphane", "bahce", "kamp", "park", "cayir", "piknik"],
+               "sakin": ["kutuphane", "kamp", "bahce", "cayir", "orman", "park", "piknik", "gokkusagi", "deniz", "sinif"],
+               "golge": ["lamba", "gece", "orman", "oda", "kamp", "bahce", "park", "cayir", "kutuphane", "piknik"],
+               "kemer": ["araba", "sehir", "cayir", "kavsak", "trafik", "park", "tren", "bahce", "pazar", "yaya"],
+               "doktoroyun": ["klinik", "oda", "sinif", "bahce", "park", "cayir", "oyuncak", "kutuphane", "pazar", "piknik"],
+               "balon": ["park", "cayir", "bahce", "gokkusagi", "balon", "piknik", "pazar", "tren", "deniz", "cilek"],
+               "giyin": ["oda", "oyuncak", "banyo", "sinif", "park", "bahce", "cayir", "pazar", "piknik", "kutuphane"],
+               "tohum": ["sera", "bahce", "orman", "cayir", "ciftlik", "park", "piknik", "pazar", "gokkusagi", "sinif"],
+               "mevsim": ["bahce", "sonbahar", "kis", "cayir", "park", "orman", "ciftlik", "piknik", "deniz", "pazar"],
+               "sihirli": ["park", "bahce", "cayir", "orman", "kamp", "piknik", "gokkusagi", "balon", "deniz", "tren"],
+               "kule": ["oyuncak", "sinif", "oda", "park", "bahce", "cayir", "kutuphane", "piknik", "balon", "tren"],
+               "hapsirma": ["mikrop", "sinif", "oda", "klinik", "bahce", "park", "cayir", "oyuncak", "kutuphane", "mutfak"],
+               "geridonusum": ["geri", "park", "sehir", "pazar", "cayir", "bahce", "piknik", "tren", "deniz", "kamp"],
+               "empati": ["park", "kamp", "bahce", "cayir", "orman", "piknik", "sinif", "ciftlik", "gokkusagi", "deniz"],
+               "zit": ["pazar", "cayir", "park", "bahce", "piknik", "ciftlik", "orman", "deniz", "kamp", "tren"],
+               "harf": ["sinif", "kutuphane", "oda", "oyuncak", "park", "bahce", "cayir", "pazar", "tren", "balon"],
+               "hava": ["cayir", "bahce", "park", "deniz", "orman", "piknik", "gokkusagi", "kamp", "ciftlik", "sehir"],
+               "uzay": ["uzay", "gece", "kamp", "tren", "gokkusagi", "cayir", "park", "orman", "bahce", "sinif"],
+               "meyve": ["pazar", "bahce", "cilek", "piknik", "ciftlik", "mutfak", "cayir", "park", "sera", "orman"],
+               "deniz": ["deniz", "park", "bahce", "piknik", "cayir", "kamp", "gokkusagi", "balon", "tren", "pazar"],
+               "meslek": ["sehir", "polis", "klinik", "sinif", "pazar", "kavsak", "araba", "park", "cayir", "tren"]}
 
 def _ayarla(b, hedef):
     """Aritmetiği ve küçük kusurları modele sordurmadan düzeltir: tempo, süre, çizilemeyen nesne, bilinmeyen karakter ve sahne."""
@@ -261,7 +284,7 @@ def _ayarla(b, hedef):
     # hemen tekrar etmez, konu havuzundaki sahne bölüm başına en çok azami kez kullanılır (havuz dışı havuza döner).
     havuzlu = tip in SAHNE_HAVUZ and bool(havuz)
     toplam_bolum = sum(len(q.get("bolumler") or []) for q in b["sarkilar"])
-    azami = max(2, -(-toplam_bolum // len(havuz))) if havuzlu else 0
+    azami = max(1, -(-toplam_bolum // len(havuz)))   # havuz bölümden büyükse her bölüm farklı sahne alır
     sahne_sayac = {}
     onceki = None
     son_sahneler = []
@@ -274,7 +297,7 @@ def _ayarla(b, hedef):
             if havuzlu and secilen is not None and secilen not in havuz:
                 secilen = None      # havuz dışı sahne havuza döner (yeni sahneler gerçekten kullanılır)
             if secilen is not None and (secilen == onceki or secilen in son_sahneler[-2:]
-                                        or (havuzlu and sahne_sayac.get(secilen, 0) >= azami)):
+                                        or sahne_sayac.get(secilen, 0) >= azami):
                 secilen = None      # üst üste tekrar: başka sahne seçilir
             if secilen is None:
                 kaynak = havuz if havuzlu else SAHNE_HAVUZ_VARSAYILAN

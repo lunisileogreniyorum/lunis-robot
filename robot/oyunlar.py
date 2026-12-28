@@ -91,9 +91,9 @@ def konu_tipi(konu):
         return "sakin"
     if "karanlık" in k or "gölge" in k:
         return "golge"
-    if "balonum" in k or "bedenim" in k:
+    if "balonum" in k or "bedenim" in k or "görünmez balon" in k:
         return "balon"
-    if "giyin" in k:
+    if "giyin" in k or "kıyafet" in k or "kiyafet" in k:
         return "giyin"
     if "tabağındaki" in k or "gökkuşağı" in k or "renkli tabak" in k:
         return "tabak"
@@ -137,6 +137,18 @@ def konu_tipi(konu):
         return "doktoroyun"
     if "sayı" in k or "sayi" in k:
         return "sayi"
+    if any(w in k for w in ("harf", "alfabe")) or "abc" in k:
+        return "harf"
+    if any(w in k for w in ("hava durumu", "yağmur", "kar yağ", "meteoroloji", "fırtına")):
+        return "hava"
+    if any(w in k for w in ("uzay", "gezegen", "roket")):
+        return "uzay"
+    if any(w in k for w in ("meyve", "sebze")):
+        return "meyve"
+    if any(w in k for w in ("deniz altı", "denizaltı", "okyanus", "deniz hayvan")):
+        return "deniz"
+    if "meslek" in k:
+        return "meslek"
     return None
 
 
