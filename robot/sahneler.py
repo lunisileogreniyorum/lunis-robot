@@ -2050,13 +2050,278 @@ class Trafik(Sahne):
             oval(c, x, y, 7, 15, dolgu(koyu(renk, 0.35)))
 
 
+GOKKUSAGI = ["#ff5d6c", "#ff9f1c", "#ffd84a", "#3ecf6e", "#38b6ff", "#7d6cff", "#ff5da8", "#2fd4c4"]
+
+
+def _gokkusagi(c, cx, cy, r):
+    """Üst yarım gökkuşağı kemeri (kalın yaylar)."""
+    for i, renk in enumerate(GOKKUSAGI[:6]):
+        rr = r - i * 30
+        if rr <= 20:
+            break
+        c.drawArc(skia.Rect.MakeLTRB(cx - rr, cy - rr, cx + rr, cy + rr), 180, 180, False, cizgi(renk, 26))
+
+
+def _parilti(c, x, y, r, renk="#ffffff", a=220):
+    c.save()
+    c.translate(x, y)
+    c.drawPath(yildiz_yolu(r, 0.3, 4), dolgu(renk, a))
+    c.restore()
+
+
+def _cilek(c, x, y, s=1.0):
+    """Tek çilek: sivri uçlu kırmızı gövde + yeşil taç + çekirdekler + parlama noktası."""
+    w, h = 16 * s, 21 * s
+    p = skia.Path()
+    p.moveTo(x - w, y - h * 0.5)
+    p.cubicTo(x - w, y + h * 0.4, x - w * 0.45, y + h * 0.85, x, y + h)
+    p.cubicTo(x + w * 0.45, y + h * 0.85, x + w, y + h * 0.4, x + w, y - h * 0.5)
+    p.cubicTo(x + w * 0.45, y - h * 0.95, x - w * 0.45, y - h * 0.95, x - w, y - h * 0.5)
+    p.close()
+    c.drawPath(p, dolgu("#f23b4e"))
+    tac = [(-13, -11), (-6, -23), (-2, -13), (3, -25), (7, -13), (13, -21), (11, -9), (-11, -9)]
+    c.drawPath(cokgen(*[(x + dx * s, y + dy * s) for dx, dy in tac]), dolgu("#2f9e4f"))
+    for dx, dy in ((-6, 1), (6, 3), (0, 10)):
+        oval(c, x + dx * s, y + dy * s, 1.9 * s, 2.6 * s, dolgu("#ffe9ec", 180))
+    oval(c, x - 6 * s, y - 3 * s, 3.2 * s, 5.5 * s, dolgu("#ffffff", 160))
+
+
+class Cilek(Sahne):
+    """Çilek bahçesi: sıra sıra çilek çalıları, kocaman sepet, kelebekler ve arı."""
+
+    def arka(self, c):
+        boyali(c, "#6ccbff", "#eaf9ff")
+        c.drawPath(tepe([(0, 570), (430, 480), (900, 560), (1400, 475), (1920, 550)]), gecis("#c9f2bd", "#a8e69f", 430, 700))
+        c.drawPath(tepe([(0, 700), (650, 660), (1300, 705), (1920, 670)]), gecis("#8edb84", "#74cc6e", 640, 820))
+        for x, y, s in ((95, 710, 0.6), (1835, 715, 0.66)):
+            agac(c, x, y, s, "#58c468")
+        # toprak sıraları
+        for y0, h, renk in ((792, 58, "#a97c50"), (898, 78, "#96693f"), (1012, 96, "#7f562e")):
+            kutu(c, -50, y0, 2020, h, 20, dolgu(renk))
+            kutu(c, -50, y0, 2020, 12, 6, dolgu(acik(renk, 0.25)))
+        # çilek çalıları (sıra sıra)
+        for si, (y, olcek, tohum) in enumerate(((822, 0.8, 7), (935, 1.05, 11), (1052, 1.35, 13))):
+            z = random.Random(tohum)
+            x = -30
+            while x < G + 60:
+                s = olcek * z.uniform(0.9, 1.12)
+                for dx, dy, r in ((-46, -14, 44), (44, -16, 48), (0, -38, 52)):
+                    oval(c, x + dx * s, y + dy * s, r * s, r * 0.82 * s, dolgu("#3fae5a" if (dx + dy) % 2 else "#359b4d"))
+                for _ in range(6):
+                    _cilek(c, x + z.uniform(-58, 58) * s, y + z.uniform(-48, 16) * s, s * z.uniform(0.8, 1.1))
+                x += z.uniform(165, 205) * olcek
+        cim(c, "#3f9e4d", 17, y0=700, y1=790, n=36, cicek=False)
+        # kocaman sepet (sağ ön)
+        c.drawArc(skia.Rect.MakeLTRB(1412, 692, 1632, 892), 180, 180, False, cizgi("#8a5a30", 17))
+        c.drawPath(cokgen((1396, 858), (1648, 858), (1612, 1042), (1432, 1042)), dolgu("#c98d54"))
+        for f in (0.22, 0.48, 0.74):
+            yl = 858 + int(184 * f)
+            xl, xr = 1396 + int(36 * f), 1648 - int(36 * f)
+            c.drawLine(xl + 8, yl, xr - 8, yl, cizgi("#a8743f", 11))
+        for fx in (1452, 1496, 1548, 1592):
+            c.drawLine(fx, 866, fx - 14, 1032, cizgi("#b07f47", 8))
+        oval(c, 1522, 860, 132, 20, dolgu("#7c5228"))
+        kutu(c, 1380, 836, 284, 46, 20, dolgu("#a8743f"))
+        for dx in (-84, -28, 28, 84):
+            _cilek(c, 1522 + dx, 826, 1.5)
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(182, 178)
+        c.scale(1.2 + 0.04 * v, 1.2 + 0.04 * v)
+        _gunes(c, t)
+        c.restore()
+        bulutlar(c, t, 23, 4)
+        kuslar(c, t, 2, 150)
+        for i, r in enumerate(("#c77dff", "#ff9f1c")):
+            c.save()
+            c.translate(360 + i * 1150 + 170 * math.sin(t * 0.45 + i * 2.1), 430 + 70 * math.sin(t * 1.25 + i * 1.3))
+            c.scale(0.34, 0.34)
+            nesne(c, "kelebek", t + i)
+            c.restore()
+        # arı: zikzak uçuş
+        bx, by = 520 + 330 * math.sin(t * 0.5), 380 + 55 * math.sin(t * 1.9)
+        oval(c, bx, by, 23, 16, dolgu("#ffc93c"))
+        for dx in (-6, 6):
+            c.drawLine(bx + dx, by - 13, bx + dx, by + 13, cizgi("#3a2d20", 7))
+        oval(c, bx + 20, by - 2, 9, 9, dolgu("#3a2d20"))
+        oval(c, bx - 2, by - 18, 15, 9, dolgu("#ffffff", 170))
+        # sepetin üstündeki çilekler hafif hoplar
+        for i, dx in enumerate((-56, 0, 56)):
+            _cilek(c, 1522 + dx, 818 + 4 * math.sin(t * 2.2 + i * 1.4), 1.5)
+        # parıltılar
+        for i, (x, y) in enumerate(((250, 300), (880, 260), (1420, 330), (1700, 520), (620, 560), (1120, 620))):
+            r = 12 + 7 * abs(math.sin(t * 2 + i * 1.7))
+            _parilti(c, x, y, r, "#fff3b0", 200)
+
+
+class Balon(Sahne):
+    """Sayı balonları: gökyüzünde 1'den 10'a renkli balonlar salınır."""
+
+    def arka(self, c):
+        boyali(c, "#5db9ff", "#e3f7ff")
+        _gokkusagi(c, 960, 640, 600)
+        c.drawPath(tepe([(0, 620), (450, 540), (950, 625), (1450, 535), (1920, 610)]), gecis("#c9f2bd", "#a8e69f", 520, 720))
+        c.drawPath(tepe([(0, 800), (620, 745), (1250, 805), (1920, 760)]), gecis("#8edb84", "#5cbb57", 720, 1080))
+        for x, y, s in ((120, 790, 0.62), (1810, 800, 0.7)):
+            agac(c, x, y, s, "#58c468")
+        cim(c, "#43a552", 19, y0=830, n=46)
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(1745, 168)
+        c.scale(1.25 + 0.04 * v, 1.25 + 0.04 * v)
+        _gunes(c, t)
+        c.restore()
+        bulutlar(c, t, 31, 5)
+        kuslar(c, t, 3, 180)
+        for i in range(10):
+            renk = GOKKUSAGI[i % len(GOKKUSAGI)]
+            x = 150 + i * 182 + 12 * math.sin(t * 0.9 + i * 0.8)
+            y = 435 + (i % 3) * 58 + 16 * math.sin(t * 1.5 + i * 1.35)
+            # ip (dalgalı)
+            p = skia.Path()
+            p.moveTo(x, y + 70)
+            for k in range(1, 5):
+                p.lineTo(x + 9 * math.sin(t * 2 + i + k * 1.4), y + 70 + k * 22)
+            c.drawPath(p, cizgi("#5a4a3a", 4, 190))
+            c.drawPath(cokgen((x - 11, y + 62), (x + 11, y + 62), (x, y + 78)), dolgu(koyu(renk, 0.3)))
+            oval(c, x, y, 58, 72, dolgu(renk))
+            oval(c, x - 20, y - 26, 16, 24, dolgu("#ffffff", 115))
+            yazi(c, str(i + 1), x, y + 22, 60, "#ffffff", "#2b2140", 5)
+        for i, (x, y) in enumerate(((300, 250), (960, 200), (1620, 300))):
+            _parilti(c, x, y, 13 + 6 * abs(math.sin(t * 2.2 + i)), "#ffffff", 190)
+
+
+class Tren(Sahne):
+    """Sayı treni: istasyonda meyve taşıyan renkli vagonlar, dönen tekerlekler, buhar."""
+
+    def arka(self, c):
+        boyali(c, "#6ccbff", "#eaf9ff")
+        c.drawPath(tepe([(0, 600), (500, 520), (1000, 600), (1500, 520), (1920, 590)]), gecis("#b5ecb0", "#9ce09b", 500, 760))
+        c.drawPath(tepe([(0, 760), (700, 720), (1400, 765), (1920, 730)]), gecis("#7ed37a", "#5cbb57", 700, 900))
+        for x, y, s in ((140, 780, 0.55), (1780, 770, 0.5)):
+            agac(c, x, y, s, "#58c468")
+        # tabela: 1 2 3
+        kutu(c, 108, 468, 20, 330, 9, dolgu("#6b7280"))
+        kutu(c, 52, 372, 310, 112, 24, dolgu("#2b3a67"))
+        yazi(c, "1 2 3", 207, 452, 58, "#ffffff", "#1c2745", 4)
+        # peron + raylar
+        kutu(c, -50, 880, 2020, 228, 0, dolgu("#ccd4dc"))
+        kutu(c, -50, 880, 2020, 18, 8, dolgu("#eef2f5"))
+        for x in range(-30, 1980, 92):
+            kutu(c, x, 992, 54, 24, 6, dolgu("#7a5230"))
+        c.drawLine(-50, 988, 1970, 988, cizgi("#8a93a0", 10))
+        c.drawLine(-50, 1020, 1970, 1020, cizgi("#8a93a0", 10))
+        # sinyal
+        kutu(c, 1752, 560, 18, 330, 8, dolgu("#6b7280"))
+        kutu(c, 1716, 468, 88, 216, 20, dolgu("#374151"))
+        for y, renk in ((516, "#ff5d6c"), (568, "#ffb52e"), (620, "#3fe07a")):
+            oval(c, 1760, y, 21, 21, dolgu(koyu(renk, 0.45)))
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(1810, 158)
+        c.scale(1.1 + 0.04 * v, 1.1 + 0.04 * v)
+        _gunes(c, t)
+        c.restore()
+        bulutlar(c, t, 41, 4)
+
+        def tekerlek(x, y, r):
+            oval(c, x, y, r, r, dolgu("#333a45"))
+            c.save()
+            c.translate(x, y)
+            c.rotate(math.degrees(t * 1.8) % 360)
+            for a in (0, 120, 240):
+                q = math.radians(a)
+                c.drawLine(0, 0, (r - 5) * math.cos(q), (r - 5) * math.sin(q), cizgi("#e5e9ee", 8))
+            c.restore()
+            oval(c, x, y, r * 0.34, r * 0.34, dolgu("#9aa5b1"))
+
+        c.save()
+        c.translate(0, 2.5 * math.sin(t * 7))
+        # vagonlar (meyve yüküyle)
+        for wi, (vx, renk) in enumerate(((724, "#3ecf6e"), (1084, "#ff9f1c"), (1444, "#38b6ff"))):
+            kutu(c, vx, 788, 308, 142, 16, dolgu(renk))
+            kutu(c, vx, 788, 308, 26, 12, dolgu(koyu(renk, 0.22)))
+            for fi in range(4):
+                fx = vx + 48 + fi * 72
+                meyve = ("#f23b4e", "#ff9f1c", "#ffd84a", "#c77dff")[fi % 4]
+                oval(c, fx, 772, 27, 27, dolgu(meyve))
+                oval(c, fx - 8, 762, 8, 6, dolgu("#ffffff", 130))
+            tekerlek(vx + 62, 960, 29)
+            tekerlek(vx + 246, 960, 29)
+        # lokomotif
+        kutu(c, 250, 690, 152, 240, 16, dolgu("#2f7fd0"))
+        kutu(c, 232, 664, 188, 36, 15, dolgu("#245f9e"))
+        kutu(c, 274, 716, 86, 82, 12, dolgu("#bfe8ff"))
+        kutu(c, 298, 798, 340, 122, 42, dolgu("#e8483f"))
+        oval(c, 638, 859, 36, 61, dolgu("#c9362e"))
+        kutu(c, 298, 876, 340, 18, 9, dolgu("#ffd84a"))
+        c.drawPath(cokgen((556, 802), (602, 802), (614, 718), (544, 718)), dolgu("#374151"))
+        kutu(c, 536, 696, 86, 28, 11, dolgu("#374151"))
+        oval(c, 432, 792, 44, 34, dolgu("#ffd84a"))
+        c.drawPath(cokgen((634, 918), (706, 986), (634, 986)), dolgu("#ffb02e"))
+        for wx in (332, 474, 616):
+            tekerlek(wx, 958, 35)
+        c.restore()
+        # buhar pufları
+        for i in range(4):
+            p = (t * 0.55 + i * 0.27) % 1
+            oval(c, 585 + 36 * p, 678 - 175 * p, 15 + 42 * p, 13 + 34 * p, dolgu("#ffffff", int(185 * (1 - p))))
+        # sinyal yeşili yanıp söner
+        a = 255 if math.sin(t * 2.2) > 0 else 80
+        oval(c, 1760, 620, 21, 21, dolgu("#3fe07a", a))
+
+
+class Gokkusagi(Sahne):
+    """Gökkuşağı basamakları: 1'den 10'a renkli merdiven, konfetiler ve parıltılar."""
+
+    def arka(self, c):
+        boyali(c, "#8fdcff", "#ffe9f8")
+        _gokkusagi(c, 960, 780, 720)
+        c.drawPath(tepe([(0, 890), (520, 838), (1120, 892), (1920, 852)]), gecis("#b5ecb0", "#8edb84", 810, 1080))
+        for x, y, s in ((120, 920, 1.9), (1820, 940, 2.1), (980, 1005, 1.5)):
+            c.save()
+            c.translate(x, y)
+            c.scale(s, s)
+            _bulut(c, 0.0, "#ffffff")
+            c.restore()
+        # 1'den 10'a basamaklar
+        for i in range(10):
+            x, top, renk = 150 + i * 168, 952 - i * 54, GOKKUSAGI[i % len(GOKKUSAGI)]
+            kutu(c, x, top, 164, 1080 - top + 40, 14, dolgu(renk))
+            kutu(c, x, top, 164, 22, 10, dolgu(acik(renk, 0.38)))
+            yazi(c, str(i + 1), x + 82, top + 62, 46, "#ffffff", "#2b2140", 4)
+        cim(c, "#43a552", 23, y0=950, n=30)
+
+    def canli(self, c, t, v):
+        c.save()
+        c.translate(1745, 155)
+        c.scale(1.15 + 0.04 * v, 1.15 + 0.04 * v)
+        _gunes(c, t)
+        c.restore()
+        bulutlar(c, t, 53, 4, y0=60, y1=230)
+        kuslar(c, t, 2, 200)
+        # düşen konfetiler
+        for i in range(26):
+            x = (i * 211 + 40) % 1920
+            y = (i * 137 + t * 75) % 640 + 30
+            oval(c, x + 8 * math.sin(t * 2 + i), y, 7, 10, dolgu(GOKKUSAGI[i % len(GOKKUSAGI)], 215))
+        # basamak üstlerinde parıltılar
+        for i in range(10):
+            x, top = 150 + i * 168 + 82, 952 - i * 54
+            r = 12 + 6 * abs(math.sin(t * 3 + i * 1.7))
+            _parilti(c, x, top - 36, r, "#ffffff", 200)
+
 SAHNELER = {"cayir": Cayir, "oda": Oda, "banyo": Banyo, "bahce": Bahce, "gece": Gece, "ciftlik": Ciftlik, "deniz": Deniz,
             "sehir": Sehir, "kis": Kis, "disko": Disko, "uzay": Uzay,
             "oyuncak": Oyuncak, "mutfak": Mutfak, "orman": Orman, "sinif": Sinif,
             "park": Park, "klinik": Klinik, "araba": Araba, "kutuphane": Kutuphane, "piknik": Piknik,
             "sonbahar": Sonbahar, "sera": Sera, "lamba": Lamba, "mikrop": Mikrop, "geri": Geri,
             "polis": Polis, "kamp": Kamp, "pazar": Pazar,
-            "kavsak": Kavsak, "yaya": Yaya, "trafik": Trafik}
+            "kavsak": Kavsak, "yaya": Yaya, "trafik": Trafik,
+            "cilek": Cilek, "balon": Balon, "tren": Tren, "gokkusagi": Gokkusagi}
 _bellek = {}
 
 

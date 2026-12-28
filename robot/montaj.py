@@ -75,14 +75,21 @@ def _kapak_nesneleri(bolum):
     return [renkli_firca(rn) if a == "disfircasi" else a for a in adlar] if rn else adlar
 
 
-def kapak(bolum, yol):
+def kapak(bolum, yol, varyant="a"):
+    """Kapak çizer. varyant: a=klasik, b=büyük yazı/uzun karakterler, c=yakın plan (Test & Compare için)."""
+    parametre = {
+        "a": dict(zoom=1.12, yazi=1.0, karakter=1.0, unlem=""),
+        "b": dict(zoom=1.0, yazi=1.25, karakter=1.18, unlem="!"),
+        "c": dict(zoom=1.30, yazi=0.92, karakter=0.92, unlem="!"),
+    }
+    p = parametre.get(str(varyant or "a").lower(), parametre["a"])
     s = skia.Surface(G, Y)
     c = s.getCanvas()
     sn = bolum.get("kapak_sahne") or bolum["sarkilar"][0]["bolumler"][-1]["sahne"]
     sh = sahne(sn)
     c.save()
     c.translate(G / 2, Y / 2)
-    c.scale(1.12, 1.12)
+    c.scale(p["zoom"], p["zoom"])
     c.translate(-G / 2, -Y / 2)
     sh.ciz(c, 2.0, 0.3)
     c.restore()
@@ -91,7 +98,8 @@ def kapak(bolum, yol):
           Poz(kol=[40, 100, 40, 100], goz="mutlu", agiz="e", acik=0.9)]
     yer = [(480, 1130, 1.42), (1450, 1130, 1.36), (965, 1070, 1.0)][: max(1, len(e))]
     for i in sorted(range(len(yer[: len(e)])), key=lambda i: yer[i][2]):
-        karakter_ciz(c, e[i], *yer[i], pz[i])
+        kx, ky, ks = yer[i]
+        karakter_ciz(c, e[i], kx, ky, ks * p["karakter"], pz[i])
     for i, ad in enumerate(_kapak_nesneleri(bolum)[:2]):
         ad = nesne_adi(bolum, ad)
         cizim = ad in NESNELER
@@ -106,7 +114,9 @@ def kapak(bolum, yol):
         c.restore()
     m = bolum["kapak_yazi"].replace("i", "İ").upper()
     rakam = m.replace(" ", "").isdigit()
-    enb = 330 if rakam else 250
+    if p["unlem"] and not rakam and not m.endswith(("!", "?")):
+        m += p["unlem"]
+    enb = (330 if rakam else 250) * p["yazi"]
     boy = min(enb, enb * 1760 / yazi_gen(m, enb))
     kel = m.split()
     bos = yazi_gen(" ", boy) + boy * (0.3 if rakam else 0.1)
@@ -119,6 +129,26 @@ def kapak(bolum, yol):
     k2 = skia.Surface(1280, 720)
     k2.getCanvas().drawImageRect(s.makeImageSnapshot(), skia.Rect.MakeWH(1280, 720), skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
     k2.makeImageSnapshot().save(str(yol), skia.kJPEG, 92)
+
+
+def kapak_varyantlari(bolum, klasor, adet=3):
+    """A/B/C kapak varyantları üretir; üretemediği varyantı atlar, olanları {harf: yol} döner."""
+    klasor = Path(klasor)
+    try:
+        adet = max(1, min(3, int(adet or 3)))
+    except (TypeError, ValueError):
+        adet = 3
+    sonuc = {}
+    for v in ["a", "b", "c"][:adet]:
+        yol = klasor / ("kapak.jpg" if v == "a" else f"kapak-{v}.jpg")
+        try:
+            kapak(bolum, yol, v)
+        except Exception as e:
+            yaz(f"Kapak varyantı ({v}) çizilemedi, atlandı: {e}")
+            continue
+        if Path(yol).exists():
+            sonuc[v] = str(yol)
+    return sonuc
 
 
 def metinler(bolum, zaman, ayar):
@@ -152,6 +182,9 @@ def metinler(bolum, zaman, ayar):
         if e not in et and top + len(e) + 3 < 480:
             et.append(e)
             top += len(e) + 3
+    from .etiketler import genisle
+
+    et = genisle(f"{bolum.get('konu', '')} {bolum.get('baslik', '')} {bolum.get('kimlik', '')}", et)
     return dict(title=baslik, description=ac, tags=et)
 
 
@@ -257,14 +290,31 @@ def video(bolum, klasor):
         if tepe <= 1.0:
             break
         yaz(f"  ses tepesi {tepe:.2f}, daha düşük düzeyle yeniden yazılıyor")
-    kapak(bolum, klasor / "kapak.jpg")
-    bilgi = dict(video=str(cikti), kapak=str(klasor / "kapak.jpg"), sure=round(t, 1), kimlik=bolum["kimlik"],
+    kapak_ayar = (ayar.get("kapak") or {}) if isinstance(ayar, dict) else {}
+    varyantlar = {}
+    if kapak_ayar.get("varyantlar", True):
+        try:
+            varyantlar = kapak_varyantlari(bolum, klasor, kapak_ayar.get("adet", 3))
+        except Exception as e:
+            yaz(f"Kapak varyantları üretilemedi (tek kapak sürüyor): {e}")
+            varyantlar = {}
+    if not varyantlar:
+        kapak(bolum, klasor / "kapak.jpg")
+        varyantlar = {"a": str(klasor / "kapak.jpg")}
+    yaz(f"Kapak varyantları hazır: {', '.join(varyantlar)} (b/c, Test & Compare için saklanır)")
+    bilgi = dict(video=str(cikti), kapak=str(varyantlar.get("a") or next(iter(varyantlar.values()))), sure=round(t, 1), kimlik=bolum["kimlik"],
                  puanlar=[b["puan"] for b in sarkilar], **metinler(bolum, zaman, ayar))
     if hayvan_sesleri:
         bilgi["hayvan_sesleri"] = sorted(set(hayvan_sesleri))
         kaynak = hayvanses.kaynak_metni(bilgi["hayvan_sesleri"])
         if kaynak:
             bilgi["description"] = (bilgi["description"] + "\n\n" + kaynak)[:5000]
+    if varyantlar.get("b"):
+        bilgi["kapak_b"] = varyantlar["b"]
+    if varyantlar.get("c"):
+        bilgi["kapak_c"] = varyantlar["c"]
+    if len(varyantlar) > 1:
+        bilgi["kapak_varyantlari"] = list(varyantlar.values())
     try:
         from . import shorts as _shorts
 
@@ -275,6 +325,23 @@ def video(bolum, klasor):
             yaz(f"Short adayı: {adaylar[0]['sarki']} / {adaylar[0]['tur']} ({adaylar[0]['bas']:.0f}-{adaylar[0]['son']:.0f}. sn)")
     except Exception as e:
         yaz(f"Short adayı hesaplanamadı (üretim sürüyor): {e}")
+    try:
+        from . import altyazi as _altyazi
+
+        srt_yol = klasor / "altyazi.srt"
+        if _altyazi.yaz(srt_yol, sarkilar, sarki_baslari):
+            bilgi["altyazi"] = str(srt_yol)
+    except Exception as e:
+        yaz(f"Altyazı üretilemedi (video sürüyor): {e}")
+    try:
+        from .ceviri import yerellestir
+
+        yer = yerellestir(bilgi["title"], bilgi["description"])
+        if yer:
+            bilgi["yerellesen"] = yer
+            yaz(f"Yerelleştirme hazır: {', '.join(yer)}")
+    except Exception as e:
+        yaz(f"Yerelleştirme atlandı (Türkçe yayın sürüyor): {e}")
     (klasor / "bilgi.json").write_text(json.dumps(bilgi, ensure_ascii=False, indent=2), encoding="utf-8")
     yaz(f"Video hazır: {cikti.name}, {t / 60:.1f} dakika, {cikti.stat().st_size / 1e6:.0f} MB")
     return bilgi

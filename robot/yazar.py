@@ -224,7 +224,7 @@ def _oyun_temizle(o, ek, onceki=""):
 SAHNE_HAVUZ_VARSAYILAN = ["cayir", "bahce", "ciftlik"]
 SAHNE_HAVUZ = {"oyuncak": ["oyuncak", "oda", "sinif"], "tabak": ["mutfak", "pazar", "piknik"],
                "suic": ["mutfak", "piknik", "bahce"], "evguven": ["mutfak", "oda", "sinif"],
-               "sayi": ["sinif", "pazar", "oyuncak"], "sekil": ["sinif", "oda", "oyuncak"],
+               "sayi": ["cilek", "balon", "tren", "gokkusagi", "sinif", "pazar"], "sekil": ["sinif", "oda", "oyuncak"],
                "renk": ["sinif", "oyuncak", "bahce"], "duygu": ["sinif", "park", "kamp"],
                "trafikisik": ["kavsak", "yaya", "trafik", "sehir", "polis"], "yaya": ["yaya", "kavsak", "trafik", "sehir", "polis"],
                "polis": ["polis", "kavsak", "sehir", "park"], "sira": ["park", "sehir", "cayir"],

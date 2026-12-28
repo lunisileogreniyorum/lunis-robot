@@ -8,6 +8,8 @@
   python -m robot denetle             bütün bölüm dosyalarını kontrol eder
   python -m robot denetlevideo        üretilen videoyu otomatik denetle (qa_ok çıktısı yazar)
   python -m robot kontrol             gizli anahtarları dener, hiçbir şey yüklemez
+  python -m robot analitik [csv] [ulke.csv]  Studio CSV'lerinden CTR/izlenme/ülke raporu üretir (veri/analitik.csv)
+  python -m robot talep [uygula]        bekleyen konuları YouTube arama talebine göre sıralar; uygula sırayı yazar
 GitHub'daki çalışmanın adımları:
   python -m robot sec [elle]          sırası gelen konuyu seçer
   python -m robot yazdir              konuyu şarkı sözlerine ve sahnelere çevirir
@@ -152,6 +154,15 @@ def yukle():
     not_ = f"Kapak konamadı: {h}. Kanalı youtube.com/verify adresinde telefonla doğrulayın." if h else ""
     yaz(not_ or "Kapak kondu.")
     notlar = [not_] if not_ else []
+    if bilgi.get("altyazi"):
+        try:
+            ah = youtube.altyazi_koy(vid, bilgi["altyazi"], tok)
+            yaz("Altyazı yüklendi (Türkçe; YouTube izleyicinin diline otomatik çevirir)." if not ah else f"Altyazı konamadı: {ah}")
+            if ah:
+                notlar.append(f"Altyazı konamadı: {ah} (token kapsamı 'youtube.force-ssl' gerektirebilir)")
+        except Exception as e:
+            yaz(f"Altyazı konamadı (video yayında): {e}")
+            notlar.append(f"Altyazı konamadı: {e}")
     # Shorts: uzun video yayında ve kaydı yazıldı; kesim/yükleme bozulursa uzun video etkilenmez.
     short_cfg = ayarlar().get("shorts") or {}
     if short_cfg.get("acik", True):
@@ -437,6 +448,12 @@ def ana(a):
     elif a == ["onar"]:
         from .onar import onar
         onar()
+    elif ne == "analitik":
+        from .analitik import main as _analitik
+        _analitik(a[1:])
+    elif ne == "talep":
+        from .talep import main as _talep
+        _talep(a[1:])
     else:
         sys.exit(__doc__)
 

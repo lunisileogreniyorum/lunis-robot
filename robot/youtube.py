@@ -1,4 +1,5 @@
 """YouTube Data API ile yükleme. Yalnızca üç gizli anahtar ister: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN."""
+import json
 import os
 import time
 from pathlib import Path
@@ -51,13 +52,20 @@ def anahtar():
 
 
 def govde(bilgi, ayar):
-    return {
+    g = {
         "snippet": {"title": bilgi["title"], "description": bilgi["description"], "tags": bilgi["tags"],
                     "categoryId": ayar["kategori"], "defaultLanguage": "tr", "defaultAudioLanguage": "tr"},
         "status": {"privacyStatus": ayar["gizlilik"], "selfDeclaredMadeForKids": ayar["cocuklara_ozel"],
                    "containsSyntheticMedia": ayar["yapay_zeka_bildirimi"], "embeddable": True},
         "paidProductPlacementDetails": {"hasPaidProductPlacement": False},
     }
+    yer = {}
+    for dil, v in (bilgi.get("yerellesen") or {}).items():
+        if dil in ("en", "de", "es", "ar", "ru", "hi", "zh-CN", "id", "pt-BR", "bn", "ur", "ja", "fil", "vi") and isinstance(v, dict) and str(v.get("title") or "").strip():
+            yer[dil] = {"title": str(v["title"])[:100], "description": str(v.get("description") or "")[:5000]}
+    if yer:
+        g["localizations"] = yer
+    return g
 
 
 def yukle(bilgi, ayar, anahtar_=None, api=API):
@@ -66,7 +74,9 @@ def yukle(bilgi, ayar, anahtar_=None, api=API):
     b = {"Authorization": f"Bearer {tok}"}
     yol = Path(bilgi["video"])
     boy = yol.stat().st_size
-    r = requests.post(f"{api}/upload/youtube/v3/videos", params={"uploadType": "resumable", "part": "snippet,status,paidProductPlacementDetails"}, json=govde(bilgi, ayar),
+    gov = govde(bilgi, ayar)
+    parcalar = "snippet,status,paidProductPlacementDetails" + (",localizations" if "localizations" in gov else "")
+    r = requests.post(f"{api}/upload/youtube/v3/videos", params={"uploadType": "resumable", "part": parcalar}, json=gov,
                       headers={**b, "X-Upload-Content-Length": str(boy), "X-Upload-Content-Type": "video/mp4"}, timeout=60)
     if not r.ok:
         _hata(r, "Yükleme başlatılamadı")
@@ -106,4 +116,22 @@ def kapak_koy(video_id, yol, anahtar_=None, api=API):
     tok = anahtar_ or anahtar()
     r = requests.post(f"{api}/upload/youtube/v3/thumbnails/set", params={"videoId": video_id, "uploadType": "media"},
                       data=Path(yol).read_bytes(), headers={"Authorization": f"Bearer {tok}", "Content-Type": "image/jpeg"}, timeout=120)
+    return None if r.ok else f"{_neden(r)} (HTTP {r.status_code})"
+
+
+def altyazi_koy(video_id, yol, anahtar_=None, api=API):
+    """Türkçe altyazı izini yükler (YouTube izleyicinin diline otomatik çevirir).
+
+    Yetki kapsamı (youtube.force-ssl) yoksa YouTube reddeder; bu, videoyu etkilemez."""
+    tok = anahtar_ or anahtar()
+    sinir = "----LunisAltyaziSiniri7MA4"
+    snippet = {"videoId": video_id, "language": "tr", "name": "Türkçe", "isDraft": False}
+    govde = (
+        f"--{sinir}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
+        + json.dumps(snippet, ensure_ascii=False) + "\r\n"
+        + f"--{sinir}\r\nContent-Type: application/octet-stream\r\n\r\n"
+    ).encode("utf-8") + Path(yol).read_bytes() + f"\r\n--{sinir}--\r\n".encode("utf-8")
+    r = requests.post(f"{api}/upload/youtube/v3/captions", params={"part": "snippet", "uploadType": "media"},
+                      data=govde, headers={"Authorization": f"Bearer {tok}",
+                                           "Content-Type": f"multipart/related; boundary={sinir}"}, timeout=120)
     return None if r.ok else f"{_neden(r)} (HTTP {r.status_code})"

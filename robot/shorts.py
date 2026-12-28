@@ -206,7 +206,8 @@ def _yazi_png(yol, ust_satir):
         return False
     try:
         ust = _buyuk(_temiz(ust_satir, 42))
-        boy = 86
+        buyuk = bool(_ayar().get("kanca_buyuk", True))
+        boy = 98 if buyuk else 86
 
         def sar(boy_):
             satirlar, cur = [], ""
@@ -222,7 +223,7 @@ def _yazi_png(yol, ust_satir):
             return satirlar
 
         satirlar = sar(boy) if ust else []
-        while len(satirlar) > 2 and boy > 44:
+        while len(satirlar) > 2 and boy > 48:
             boy -= 7
             satirlar = sar(boy)
         if len(satirlar) > 2:
@@ -242,7 +243,7 @@ def _yazi_png(yol, ust_satir):
             for i, satir in enumerate(satirlar):
                 yazi(c, satir, GEN / 2, baslangic + i * satir_h, boy, "#ffffff", "#2b2140", max(4, boy * 0.15))
         alt = "TAMAMI KANALDA"
-        boy2 = 62
+        boy2 = 66 if buyuk else 62
         gen2 = min(GEN - 80, yazi_gen(alt, boy2) + 90)
         hap2_h = int(boy2 * 1.7)
         x2, y2 = (GEN - gen2) / 2, YUK - 380
@@ -285,13 +286,10 @@ def _aciklama(baslik, bilgi, uzun_id):
 
 
 def _etiketler(bilgi):
-    et, top = [], 0
-    for e in [*(bilgi.get("tags") or []), "shorts", "çocuk şarkıları", "okul öncesi"]:
-        e = str(e).strip()
-        if e and _duz(e) not in [_duz(x) for x in et] and top + len(e) + 3 < 480:
-            et.append(e)
-            top += len(e) + 3
-    return et
+    from .etiketler import genisle
+
+    metin = f"{bilgi.get('title') or ''} {bilgi.get('kimlik') or ''}"
+    return genisle(metin, [*(bilgi.get("tags") or []), "shorts"])
 
 
 def _aralik(x):
@@ -369,6 +367,31 @@ def video_indir(adres, kimlik):
     return dosyalar[-1]
 
 
+def _yerel_short(bilgi, baslik, aciklama, uzun_id):
+    """Short başlık/açıklamasının çevirileri: uzun videonun çevirileri hazırsa onları
+    (uzun video bağlantısı ekleyerek) devralır; yoksa Gemini ile üretir. Üretemezse {}."""
+    try:
+        yer = bilgi.get("yerellesen") or {}
+        sonuc = {}
+        for dil, v in yer.items():
+            if not isinstance(v, dict) or not str(v.get("title") or "").strip():
+                continue
+            acik = str(v.get("description") or "").strip()
+            if uzun_id and f"https://youtu.be/{uzun_id}" not in acik:
+                acik = (acik + f"\n\nhttps://youtu.be/{uzun_id}").strip()
+            sonuc[dil] = {"title": str(v["title"])[:100], "description": acik[:5000]}
+        if sonuc:
+            return sonuc
+    except Exception:
+        pass
+    try:
+        from .ceviri import yerellestir
+
+        return yerellestir(baslik, aciklama)
+    except Exception:
+        return {}
+
+
 def yap(bilgi, uzun_id=None, aday=None, cikis=None):
     """Uzun videodan dikey Shorts dosyasını keser; yüklemeye hazır bilgi sözlüğü döner."""
     kaynak = Path(str(bilgi.get("video") or ""))
@@ -392,7 +415,7 @@ def yap(bilgi, uzun_id=None, aday=None, cikis=None):
     png = cikis.with_suffix(".png")
     yazili = _yazi_png(png, aday.get("satir") or "")
 
-    def kes(yazili_mi):
+    def kes(yazili_mi, dongu_mu=False):
         zincir = ("[0:v]split=2[bg][fg];"
                   "[bg]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=18:4,eq=brightness=-0.10[sb];"
                   "[fg]scale=1080:-2[fb];"
@@ -403,30 +426,57 @@ def yap(bilgi, uzun_id=None, aday=None, cikis=None):
             komut += ["-loop", "1", "-i", str(png)]
             zincir += ";[v0][1:v]overlay=0:0[v1]"
             onceki = "v1"
-        dis = max(0.0, dur - 0.35)
-        zincir += f";[{onceki}]fade=t=in:st=0:d=0.35,fade=t=out:st={dis:.2f}:d=0.35[v]"
-        zincir += f";[0:a]afade=t=in:st=0:d=0.4,afade=t=out:st={max(0.0, dur - 0.4):.2f}:d=0.4[a]"
+        if dongu_mu and dur >= 8:
+            # Döngü: son 0,6 sn, baştaki görüntü/sesle kaynaşır; video başa dönünce sıçrama olmaz, tekrar izlenir.
+            k = min(0.6, dur * 0.15)
+            zincir += (f";[{onceki}]split=2[don_a][don_b]"
+                       f";[don_a]trim=end={dur:.3f},setpts=PTS-STARTPTS[don_main]"
+                       f";[don_b]trim=end={k:.3f},setpts=PTS-STARTPTS[don_head]"
+                       f";[don_main][don_head]xfade=transition=fade:duration={k:.3f}:offset={dur - k:.3f},fade=t=in:st=0:d=0.18[v]")
+            zincir += (f";[0:a]asplit=2[ds_a][ds_b]"
+                       f";[ds_a]atrim=end={dur:.3f},asetpts=PTS-STARTPTS[da]"
+                       f";[ds_b]atrim=end={k:.3f},asetpts=PTS-STARTPTS[db]"
+                       f";[da][db]acrossfade=d={k:.3f}[a]")
+        else:
+            dis = max(0.0, dur - 0.35)
+            zincir += f";[{onceki}]fade=t=in:st=0:d=0.35,fade=t=out:st={dis:.2f}:d=0.35[v]"
+            zincir += f";[0:a]afade=t=in:st=0:d=0.4,afade=t=out:st={max(0.0, dur - 0.4):.2f}:d=0.4[a]"
         komut += ["-filter_complex", zincir, "-map", "[v]", "-map", "[a]",
                   "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
                   "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{dur:.2f}", str(cikis)]
         r = subprocess.run(komut, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, errors="replace")
         return r
 
-    r = kes(yazili)
-    if r.returncode or not cikis.exists():
-        if yazili:
+    dongu_ayar = bool(_ayar().get("dongu", True))
+    denemeler = []
+    for dnm in ((yazili, dongu_ayar), (yazili, False), (False, dongu_ayar), (False, False)):
+        if dnm not in denemeler:
+            denemeler.append(dnm)
+    r, dongu_kullanildi = None, False
+    for yazili_mi, dongu_mu in denemeler:
+        r = kes(yazili_mi, dongu_mu)
+        if not (r.returncode or not cikis.exists()):
+            dongu_kullanildi = dongu_mu
+            break
+        if dongu_mu:
+            yaz("Short döngü kesimi tutmadı; düz kesim deneniyor...")
+        elif yazili_mi:
             yaz("Short yazılı kesilemedi; yazısız yeniden deneniyor...")
-            r = kes(False)
-        if r.returncode or not cikis.exists():
-            hata = "\n".join((r.stderr or "").strip().splitlines()[-6:])
-            raise RuntimeError(f"Short kesilemedi: {hata}")
+    if r is None or r.returncode or not cikis.exists():
+        hata = "\n".join(((r.stderr if r else "") or "").strip().splitlines()[-6:])
+        raise RuntimeError(f"Short kesilemedi: {hata}")
     if png.exists():
         png.unlink()
     baslik = _baslik(aday, bilgi)
-    yaz(f"Short hazır: {cikis.name}, {bas:.1f}-{son:.1f}. sn arası ({dur:.0f} sn), 1080x1920")
-    return dict(video=str(cikis), title=baslik, description=_aciklama(baslik, bilgi, uzun_id),
-                tags=_etiketler(bilgi), kimlik=kimlik, sure=round(dur, 1),
-                aday={k: aday.get(k) for k in ("bas", "son", "sarki", "tur", "satir")})
+    yaz(f"Short hazır: {cikis.name}, {bas:.1f}-{son:.1f}. sn arası ({dur:.0f} sn), 1080x1920" + ("; döngüye hazır kesildi" if dongu_kullanildi else ""))
+    aciklama = _aciklama(baslik, bilgi, uzun_id)
+    sonuc = dict(video=str(cikis), title=baslik, description=aciklama,
+                 tags=_etiketler(bilgi), kimlik=kimlik, sure=round(dur, 1),
+                 aday={k: aday.get(k) for k in ("bas", "son", "sarki", "tur", "satir")})
+    yer = _yerel_short(bilgi, baslik, aciklama, uzun_id)
+    if yer:
+        sonuc["yerellesen"] = yer
+    return sonuc
 
 
 def yukle_sonra(bilgi, uzun_id, ayar, tok=None, adet=1, kullanilanlar=None):
