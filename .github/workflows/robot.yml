@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       ne:
-        description: "Ne yapılsın? (kontrol: anahtarları dene, uret: video yap ama yükleme, tam: yap, onaylayınca yükle, eskishort: eski videolardan Shorts kes)"
+        description: "Ne yapılsın? (kontrol: anahtarları dene, uret: video yap ama yükleme, tam: yap, onaylayınca yükle, eskishort: eski videolardan Shorts kes, talep: konu talep sıralaması, analitik: Studio CSV raporu)"
         type: choice
         default: kontrol
         options:
@@ -23,6 +23,8 @@ on:
           - uret
           - tam
           - eskishort
+          - talep
+          - analitik
       konu:
         description: "Konu (boş bırakılırsa sıradaki konu, o da yoksa hazır bölüm)"
         type: string
@@ -47,7 +49,7 @@ jobs:
   uret:
     name: Videoyu üret
     # Herkese açık depoda başkalarının açtığı konular robotu çalıştırmaz.
-    if: (github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner) && inputs.ne != 'eskishort'
+    if: (github.event_name != 'issues' || github.event.issue.user.login == github.repository_owner) && inputs.ne != 'eskishort' && inputs.ne != 'talep' && inputs.ne != 'analitik'
     outputs:
       yuklenecek: ${{ steps.hazir.outputs.yuklenecek }}
       qa_ok: ${{ steps.kalite.outputs.qa_ok }}
@@ -66,6 +68,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+
+      # Otomatik: is secilmeden once bekleyen konular talep sirasina dizilir,
+      # zaten videosu olan konular kuyruktan cikarilir. Hata olursa uretim surer.
+      - name: Konu talep sıralaması (otomatik)
+        if: env.NE != 'kontrol'
+        continue-on-error: true
+        run: python -m robot talep uygula || echo "Talep sıralaması atlandı; üretim sürüyor."
 
       - name: İşi seç
         id: is
@@ -139,6 +148,8 @@ jobs:
       - name: Üret, denetle, gerekirse düzelt
         id: kalite
         if: steps.bolum.outputs.var == '1'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           qa=false
           uretildi=false
@@ -180,8 +191,9 @@ jobs:
           for ad in ('son.json', 'is.json'):
               s = kok / ad
               if s.exists(): shutil.copy(s, h / ad)
-          for k in ('video', 'kapak'):
-              s = pathlib.Path(str(b.get(k, '')))
+          for k in ('video', 'kapak', 'kapak_b', 'kapak_c', 'altyazi'):
+              if not b.get(k): continue
+              s = pathlib.Path(str(b[k]))
               if s.exists(): shutil.copy(s, h / b['kimlik'] / s.name)
           v = pathlib.Path(str(b.get('video', '')))
           if v.exists(): shutil.copy(v, pathlib.Path('onay-paketi') / v.name)
@@ -250,8 +262,9 @@ jobs:
           (hedef / b['kimlik']).mkdir(parents=True, exist_ok=True)
           shutil.copy(son, hedef / 'son.json')
           if (son.parent / 'is.json').exists(): shutil.copy(son.parent / 'is.json', hedef / 'is.json')
-          for k in ('video', 'kapak'):
-              ad = pathlib.Path(str(b.get(k, ''))).name
+          for k in ('video', 'kapak', 'kapak_b', 'kapak_c', 'altyazi'):
+              if not b.get(k): continue
+              ad = pathlib.Path(str(b[k])).name
               bulunan = next((p for p in alinan.rglob(ad) if p.is_file()), None)
               if bulunan:
                   dst = hedef / b['kimlik'] / ad
@@ -265,6 +278,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m robot yukle
 
       - name: Sorunu bildir
@@ -324,8 +338,9 @@ jobs:
           (hedef / b['kimlik']).mkdir(parents=True, exist_ok=True)
           shutil.copy(son, hedef / 'son.json')
           if (son.parent / 'is.json').exists(): shutil.copy(son.parent / 'is.json', hedef / 'is.json')
-          for k in ('video', 'kapak'):
-              ad = pathlib.Path(str(b.get(k, ''))).name
+          for k in ('video', 'kapak', 'kapak_b', 'kapak_c', 'altyazi'):
+              if not b.get(k): continue
+              ad = pathlib.Path(str(b[k])).name
               bulunan = next((p for p in alinan.rglob(ad) if p.is_file()), None)
               if bulunan:
                   dst = hedef / b['kimlik'] / ad
@@ -339,6 +354,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m robot yukle
 
       - name: Sorunu bildir
@@ -404,6 +420,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m robot eskishort
 
       - name: Kaydı yaz
@@ -412,3 +429,59 @@ jobs:
           git config user.email "robot@users.noreply.github.com"
           git add -A durum.json bolumler konular.json
           git diff --cached --quiet || { git commit -q -m "Robot kaydı"; git pull --rebase; git push; }
+
+  talep:
+    name: Konu Talep Sıralaması
+    if: github.event_name == 'workflow_dispatch' && inputs.ne == 'talep'
+    runs-on: ${{ vars.MAKINE || 'ubuntu-24.04' }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          clean: ${{ runner.environment == 'github-hosted' }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Konuları talep sırasına koy
+        run: python -m robot talep uygula
+
+      - name: Sırayı kaydet
+        run: |
+          git config user.name "youtube-robotu"
+          git config user.email "robot@users.noreply.github.com"
+          git add konular.json
+          git diff --cached --quiet || { git commit -q -m "Talep sıralaması"; git pull --rebase; git push; }
+
+  analitik:
+    name: Analytics Raporu
+    if: github.event_name == 'workflow_dispatch' && inputs.ne == 'analitik'
+    runs-on: ${{ vars.MAKINE || 'ubuntu-24.04' }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          clean: ${{ runner.environment == 'github-hosted' }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Analytics raporu üret (veri/analitik.csv)
+        run: python -m robot analitik
+
+      - name: Raporu kaydet
+        run: |
+          git config user.name "youtube-robotu"
+          git config user.email "robot@users.noreply.github.com"
+          git add veri/analitik-rapor.md veri/analitik.json
+          git diff --cached --quiet || { git commit -q -m "Analytics raporu"; git pull --rebase; git push; }
