@@ -1853,11 +1853,11 @@ def zitlar(a):
     c.restore()
 
 
-@oyun("sayilar", "sepetteki çilekler tek tek sayılır; nesne adım olur: 1..10 (o kadar çilek sepetin üstünde sırayla belirir, parmak elleri ve büyük sayı balonu gösterilir), eksik (boş yuvalar soru işaretli kalır), fazla (sepetin yanında taşan çilekler)")
+@oyun("sayilar", "sepetteki çilekler tek tek sayılır; nesne adım olur: 1..10 (o kadar çilek sepetin üstünde sırayla belirir, her çilekte sıra numarası rozeti çıkar, parmak elleri üst ortada ve büyük sayı balonu gösterilir), eksik (boş yuvalar soru işaretli kalır), fazla (sepetin yanında taşan çilekler)")
 def sayilar(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.06)
-    fon(a, "bahce", o=18)
+    fon(a, o=18)   # bölümün sahnesi: sahne değişince fon da değişir (eskiden hep bahçeydi, ekran hep aynı görünürdü)
     if a.n in ("eksik", "fazla"):
         adim = a.n
         adet = 7 if a.n == "eksik" else 10
@@ -1866,38 +1866,43 @@ def sayilar(a):
     else:
         adim, adet = "say", a.tek % 10 + 1
     u = a.u
-    zemin_golge(c, 960, 1020, 380)
+    zemin_golge(c, 1020, 1020, 380)
     zemin_golge(c, 1620, 860, 240)
-    koy(c, "sepet", 960, 862, 2.3, a.t, 0, False)
+    koy(c, "sepet", 1020, 892, 2.05, a.t, 0, False)
     yuva = []
     for i in range(10):
         r_, s_ = divmod(i, 5)
-        yuva.append((720 + s_ * 120, 688 + r_ * 88))
+        yuva.append((680 + s_ * 170, 640 + r_ * 160))
     for i, (yx, yy) in enumerate(yuva):
         if i < adet:
             q = min(1.0, max(0.0, u * 1.7 - i * (0.7 / max(1, adet))))
             if q > 0.02:
-                koy(c, "cilek", yx, yy, 1.02 * esnek(q), a.t, 0, False)
+                koy(c, "cilek", yx, yy, 0.8 * esnek(q), a.t, 0, False)
+                if q >= 0.9:   # sıra rozeti: çocuk her çileği tek tek işaretleyerek sayar, çilekler üst üste binmez
+                    oval(c, yx + 48, yy + 4, 27, 27, dolgu("#ffffff", 245))
+                    oval(c, yx + 48, yy + 4, 27, 27, cizgi("#ff5d8f", 5))
+                    yazi(c, str(i + 1), yx + 48, yy + 18, 40, "#e11d63", golge=False)
         elif adim == "eksik":
-            oval(c, yx, yy, 54, 54, cizgi("#b0b8c8", 5, 210))
+            oval(c, yx, yy, 50, 50, cizgi("#b0b8c8", 5, 210))
             yazi(c, "?", yx, yy + 32, 84, "#8b6bff", golge=False)
     if adim == "fazla":
         koy(c, "sepet", 1614, 800, 1.15, a.t, 0, False)
         for i, (yx, yy) in enumerate(((1560, 700), (1668, 700), (1560, 802), (1668, 802))):
             q = min(1.0, max(0.0, u * 1.5 - i * 0.12))
             if q > 0.02:
-                koy(c, "cilek", yx, yy, 1.02 * esnek(q), a.t, 0, False)
+                koy(c, "cilek", yx, yy, 0.8 * esnek(q), a.t, 0, False)
         yazi(c, "+", 1614, 648, 110, "#f5404e", golge=False)
-    koy(c, "parmak_%d" % min(adet, 5), 470, 792, 1.7, a.t, 0, False)
+    # Parmak elleri üst ortada, çileklerden ve karakterden uzakta: eli görmek saymayı engellemez
+    koy(c, "parmak_%d" % min(adet, 5), 585, 255, 1.15, a.t, 0, False)
     if adet > 5:
-        koy(c, "parmak_%d" % (adet - 5), 628, 792, 1.7, a.t, 0, False)
+        koy(c, "parmak_%d" % (adet - 5), 752, 255, 1.15, a.t, 0, False)
     bx, by = 1555, 330
     oval(c, bx, by, 106, 106, dolgu("#ffffff", 242))
     oval(c, bx, by, 106, 106, cizgi("#ff5d8f", 8))
     yazi(c, str(adet), bx, by + 58, 154, "#ff5d8f", "#ffffff", 10)
     cx = 330
     aktor(a, a.bas, cx, 1020, 1.12, yon=0.6, goz="acik", bak=(0.6, -0.3),
-          tut=yerel(cx, 1020, 1.12, (560, 790), (420, 880)))
+          tut=yerel(cx, 1020, 1.12, (680, 720), (420, 880)))
     if a.es:
         aktor(a, a.dost(), 1740, 1020, 0.95, soyle=False, yon=-0.7, goz="mutlu", **ALKIS(a))
     c.restore()

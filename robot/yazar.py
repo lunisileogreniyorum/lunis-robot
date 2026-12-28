@@ -257,50 +257,40 @@ def _ayarla(b, hedef):
         if son_icerik and son_icerik[-1].get("sahne") not in SAHNELER:
             son_icerik[-1]["sahne"] = ipucu
     giris_veda_ekle(b)     # sesli açılış ("Luniş ile Öğreniyorum" + konu) ve veda anonsu robotun işi: modelin yazdığını yeniler
+    # Sahne seçimi TÜM bölümlere (giriş/veda dahil) uygulanır: ardışık aynı sahne yok, son iki sahne
+    # hemen tekrar etmez, konu havuzundaki sahne bölüm başına en çok azami kez kullanılır (havuz dışı havuza döner).
+    havuzlu = tip in SAHNE_HAVUZ and bool(havuz)
+    toplam_bolum = sum(len(q.get("bolumler") or []) for q in b["sarkilar"])
+    azami = max(2, -(-toplam_bolum // len(havuz))) if havuzlu else 0
+    sahne_sayac = {}
     onceki = None
     son_sahneler = []
-    havuz_sayac = 0
     for q in b["sarkilar"]:
         q["ekip"] = [k for k in dict.fromkeys(q.get("ekip") or []) if k in KARAKTERLER and k != q["bas"]][:4]
         if q.get("say") and not cizilir(ek.get(q["say"], q["say"])):
             q.pop("say")
         for x in q["bolumler"]:
-            if x.get("tur") in ("giris", "veda"):
-                if x.get("sahne") not in SAHNELER:
-                    x["sahne"] = onceki or ipucu
-            else:
-                secilen = x.get("sahne") if x.get("sahne") in SAHNELER else (onceki or ipucu)
-                if tip in SAHNE_HAVUZ and secilen not in havuz and havuz:
-                    # Konuya özel havuz varsa, havuz dışı sahne havuza döner (yeni sahneler gerçekten kullanılır)
-                    yedek = None
-                    for _ in range(len(havuz)):
-                        aday = havuz[havuz_sayac % len(havuz)]
-                        havuz_sayac += 1
-                        if yedek is None and aday != onceki:
-                            yedek = aday
-                        if aday != onceki and aday not in son_sahneler[-2:]:
-                            secilen = aday
-                            break
-                    else:
-                        secilen = yedek or havuz[havuz_sayac % len(havuz)]
-                        havuz_sayac += 1
-                if secilen == onceki:     # ardışık aynı sahne: havuzdaki bir sonraki sahneye geç (sayaç tüm havuzu sırayla kullanır)
-                    for _ in range(len(havuz)):
-                        aday = havuz[havuz_sayac % len(havuz)]
-                        havuz_sayac += 1
-                        if aday != onceki:
-                            secilen = aday
-                            break
-                if tip in ("trafikisik", "yaya") and secilen in son_sahneler[-2:]:
-                    for _ in range(len(havuz)):
-                        aday = havuz[havuz_sayac % len(havuz)]
-                        havuz_sayac += 1
-                        if aday not in son_sahneler[-2:]:
-                            secilen = aday
-                            break
-                x["sahne"] = secilen
-                onceki = secilen
-                son_sahneler.append(secilen)
+            secilen = x.get("sahne") if x.get("sahne") in SAHNELER else None
+            if havuzlu and secilen is not None and secilen not in havuz:
+                secilen = None      # havuz dışı sahne havuza döner (yeni sahneler gerçekten kullanılır)
+            if secilen is not None and (secilen == onceki or secilen in son_sahneler[-2:]
+                                        or (havuzlu and sahne_sayac.get(secilen, 0) >= azami)):
+                secilen = None      # üst üste tekrar: başka sahne seçilir
+            if secilen is None:
+                kaynak = havuz if havuzlu else SAHNE_HAVUZ_VARSAYILAN
+                adaylar = sorted(kaynak, key=lambda s: (sahne_sayac.get(s, 0), kaynak.index(s)))
+                for kosul in (lambda s: s != onceki and s not in son_sahneler[-2:] and sahne_sayac.get(s, 0) < azami,
+                              lambda s: s != onceki and s not in son_sahneler[-2:],
+                              lambda s: s != onceki,
+                              lambda s: True):
+                    secilen = next((s for s in adaylar if kosul(s)), None)
+                    if secilen:
+                        break
+                secilen = secilen or ipucu
+            x["sahne"] = secilen
+            onceki = secilen
+            son_sahneler.append(secilen)
+            sahne_sayac[secilen] = sahne_sayac.get(secilen, 0) + 1
             oy, x["oyunlar"] = x.get("oyunlar") if isinstance(x.get("oyunlar"), list) else [], []
             for o in (oy + [""] * len(x["satirlar"]))[:len(x["satirlar"])]:
                 x["oyunlar"].append(_oyun_temizle(o, ek, x["oyunlar"][-1] if x["oyunlar"] else ""))
