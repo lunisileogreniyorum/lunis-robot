@@ -49,7 +49,7 @@
       "bolumler": [
         {
           "tur": "giris",
-          "sahne": "geri",
+          "sahne": "park",
           "satirlar": [
             "Merhaba canım arkadaşım.",
             "Luniş ile Öğreniyorum.",
@@ -64,10 +64,10 @@
             {
               "spoken_text": "Merhaba canım arkadaşım.",
               "duration": 3.92,
-              "background": "geri",
+              "background": "park",
               "camera_angle": "pan left",
               "action": "karakterler sırayla öne çıkıp ekrana el sallar",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, pan left: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, pan left: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "selam",
               "sarki": 0,
               "bolum": 0,
@@ -81,10 +81,10 @@
             {
               "spoken_text": "Luniş ile Öğreniyorum.",
               "duration": 3.92,
-              "background": "park",
+              "background": "geri",
               "camera_angle": "zoom in",
               "action": "dans eder ve şarkıya ritimle eşlik eder",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, zoom in: dans eder ve şarkıya ritimle eşlik eder. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, zoom in: dans eder ve şarkıya ritimle eşlik eder. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "",
               "sarki": 0,
               "bolum": 0,
@@ -98,10 +98,10 @@
             {
               "spoken_text": "Geri dönüşüm zamanı.",
               "duration": 3.92,
-              "background": "geri",
+              "background": "sehir",
               "camera_angle": "zoom out",
               "action": "karakterler sırayla öne çıkıp ekrana el sallar",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, zoom out: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Geri dönüşüm zamanı.\" | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, zoom out: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Geri dönüşüm zamanı.\" | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "selam",
               "sarki": 0,
               "bolum": 0,
@@ -109,14 +109,14 @@
               "sfx": "pop",
               "sfx_varyant": "",
               "emotion": "şaşkın",
-              "popup_label": "dönüşüm",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             }
           ]
         },
         {
           "tur": "kita",
-          "sahne": "park",
+          "sahne": "geri",
           "satirlar": [
             "Güneş altında kâğıt bulmuş",
             "Geri dönüşümü gördü Luniş",
@@ -157,10 +157,10 @@
             {
               "spoken_text": "Güneş altında kâğıt bulmuş",
               "duration": 3.92,
-              "background": "sehir",
+              "background": "geri",
               "camera_angle": "close-up",
               "action": "karakter büyüteçle nesneye yakından bakar; ikinci nesne varsa merceğin içinde çevresinde dolaşır",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, close-up: karakter büyüteçle nesneye yakından bakar; ikinci nesne varsa merceğin içinde çevresinde dolaşır. Lunis inspecting a crumpled white paper on the park grass under warm sunlight | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, close-up: karakter büyüteçle nesneye yakından bakar; ikinci nesne varsa merceğin içinde çevresinde dolaşır. Lunis inspecting a crumpled white paper on the park grass under warm sunlight | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "incele:kagit",
               "sarki": 0,
               "bolum": 1,
@@ -168,16 +168,16 @@
               "sfx": "pop",
               "sfx_varyant": "",
               "emotion": "meraklı",
-              "popup_label": "Kâğıt",
+              "popup_label": "güneş",
               "popup_tur": "nesne"
             },
             {
               "spoken_text": "Geri dönüşümü gördü Luniş",
               "duration": 3.92,
-              "background": "geri",
+              "background": "pazar",
               "camera_angle": "low angle",
               "action": "karakter yürürken nesneyi fark eder, ona hayranlıkla bakar",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, low angle: karakter yürürken nesneyi fark eder, ona hayranlıkla bakar. Lunis looking excitedly at three colorful recycling bins in the park | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, low angle: karakter yürürken nesneyi fark eder, ona hayranlıkla bakar. Lunis looking excitedly at three colorful recycling bins in the park | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "gor:geridonusum",
               "sarki": 0,
               "bolum": 1,
@@ -185,16 +185,16 @@
               "sfx": "sparkle",
               "sfx_varyant": "",
               "emotion": "şaşkın",
-              "popup_label": "Geri Dönüşüm",
+              "popup_label": "dönüşümü",
               "popup_tur": "nesne"
             },
             {
               "spoken_text": "Kâğıt hangi kutuya girer?",
               "duration": 3.92,
-              "background": "pazar",
+              "background": "geri",
               "camera_angle": "close-up",
               "action": "karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, close-up: karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler. Close-up of Lunis thinking with a question mark and paper icon in a thought bubble | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, close-up: karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler. Close-up of Lunis thinking with a question mark and paper icon in a thought bubble | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "dusun:kagit",
               "sarki": 0,
               "bolum": 1,
@@ -202,16 +202,16 @@
               "sfx": "chime",
               "sfx_varyant": "",
               "emotion": "meraklı",
-              "popup_label": "Hangi kutu?",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             },
             {
               "spoken_text": "Evet! Maviye girer, süper!",
               "duration": 3.92,
               "background": "cayir",
               "camera_angle": "wide shot",
-              "action": "karakter atıkları doğru kutuya ayırır; nesne adım olur: kagit (mavi kutuya kâğıt), plastik (sarı kutuya plastik şişe), cam (yeşil kutuya cam kavanoz)",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, wide shot: karakter atıkları doğru kutuya ayırır; nesne adım olur: kagit (mavi kutuya kâğıt), plastik (sarı kutuya plastik şişe), cam (yeşil kutuya cam kavanoz). Lunis happily dropping the paper into the blue recycling bin with sparkles | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "action": "karakter atıkları doğru kutuya ayırır; nesne adım olur: plastik_sise (sarı/mavi kapaklı plastik şişe sarı kutuya), kagit (beyaz kâğıt mavi kutuya), cam_sise (yeşil cam şişe yeşil kutuya); atık, hedef kutu ve etiket RECYCLING_MAP kaydından gelir",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, wide shot: karakter atıkları doğru kutuya ayırır; nesne adım olur: plastik_sise (sarı/mavi kapaklı plastik şişe sarı kutuya), kagit (beyaz kâğıt mavi kutuya), cam_sise (yeşil cam şişe yeşil kutuya); atık, hedef kutu ve etiket RECYCLING_MAP kaydından gelir. Lunis happily dropping the paper into the blue recycling bin with sparkles | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "geridonusumyap:kagit",
               "sarki": 0,
               "bolum": 1,
@@ -219,7 +219,7 @@
               "sfx": "applause",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Mavi Kutu",
+              "popup_label": "maviye",
               "popup_tur": "nesne"
             }
           ]
@@ -278,7 +278,7 @@
               "sfx": "sparkle",
               "sfx_varyant": "",
               "emotion": "neşeli",
-              "popup_label": "Geri Dönüşüm",
+              "popup_label": "dönüşüm",
               "popup_tur": "nesne"
             },
             {
@@ -295,8 +295,8 @@
               "sfx": "pop",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Mavi Kutu",
-              "popup_tur": "nesne"
+              "popup_label": "mavi",
+              "popup_tur": "renk"
             },
             {
               "spoken_text": "Sarı kutu plastik ister",
@@ -312,8 +312,8 @@
               "sfx": "pop",
               "sfx_varyant": "",
               "emotion": "heyecanlı",
-              "popup_label": "Sarı Kutu",
-              "popup_tur": "nesne"
+              "popup_label": "sarı",
+              "popup_tur": "renk"
             },
             {
               "spoken_text": "Doğamızı korur bu işler",
@@ -329,8 +329,8 @@
               "sfx": "boing",
               "sfx_varyant": "",
               "emotion": "neşeli",
-              "popup_label": "Temiz Doğa",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             }
           ]
         },
@@ -388,8 +388,8 @@
               "sfx": "boing",
               "sfx_varyant": "",
               "emotion": "heyecanlı",
-              "popup_label": "Plastik Şişe",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             },
             {
               "spoken_text": "Plastik şişe nereye uçar?",
@@ -405,16 +405,16 @@
               "sfx": "chime",
               "sfx_varyant": "",
               "emotion": "meraklı",
-              "popup_label": "Nereye?",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             },
             {
               "spoken_text": "Evet! Sarıya, harika!",
               "duration": 3.92,
               "background": "tren",
               "camera_angle": "wide shot",
-              "action": "karakter atıkları doğru kutuya ayırır; nesne adım olur: kagit (mavi kutuya kâğıt), plastik (sarı kutuya plastik şişe), cam (yeşil kutuya cam kavanoz)",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, wide shot: karakter atıkları doğru kutuya ayırır; nesne adım olur: kagit (mavi kutuya kâğıt), plastik (sarı kutuya plastik şişe), cam (yeşil kutuya cam kavanoz). Plastic bottle dropping neatly into the yellow recycling bin as friends cheer | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "action": "karakter atıkları doğru kutuya ayırır; nesne adım olur: plastik_sise (sarı/mavi kapaklı plastik şişe sarı kutuya), kagit (beyaz kâğıt mavi kutuya), cam_sise (yeşil cam şişe yeşil kutuya); atık, hedef kutu ve etiket RECYCLING_MAP kaydından gelir",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, wide shot: karakter atıkları doğru kutuya ayırır; nesne adım olur: plastik_sise (sarı/mavi kapaklı plastik şişe sarı kutuya), kagit (beyaz kâğıt mavi kutuya), cam_sise (yeşil cam şişe yeşil kutuya); atık, hedef kutu ve etiket RECYCLING_MAP kaydından gelir. Plastic bottle dropping neatly into the yellow recycling bin as friends cheer | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "geridonusumyap",
               "sarki": 0,
               "bolum": 3,
@@ -422,8 +422,8 @@
               "sfx": "applause",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Sarı Kutu",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             },
             {
               "spoken_text": "Cam kavanoz nereye kaçar?",
@@ -439,8 +439,8 @@
               "sfx": "chime",
               "sfx_varyant": "",
               "emotion": "meraklı",
-              "popup_label": "Cam Nereye?",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             }
           ]
         },
@@ -498,7 +498,7 @@
               "sfx": "applause",
               "sfx_varyant": "",
               "emotion": "heyecanlı",
-              "popup_label": "Geri Dönüşüm",
+              "popup_label": "dönüşüm",
               "popup_tur": "nesne"
             },
             {
@@ -515,16 +515,16 @@
               "sfx": "pop",
               "sfx_varyant": "",
               "emotion": "neşeli",
-              "popup_label": "Mavi Kutu",
-              "popup_tur": "nesne"
+              "popup_label": "mavi",
+              "popup_tur": "renk"
             },
             {
               "spoken_text": "Sarı kutu plastik ister",
               "duration": 3.92,
-              "background": "kamp",
+              "background": "park",
               "camera_angle": "low angle",
               "action": "karakter yüksekteki nesneye zıplayarak uzanır ve yakalar",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kamp background, low angle: karakter yüksekteki nesneye zıplayarak uzanır ve yakalar. Boncuk jumping up to catch a plastic bottle and put it in the yellow bin | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, low angle: karakter yüksekteki nesneye zıplayarak uzanır ve yakalar. Boncuk jumping up to catch a plastic bottle and put it in the yellow bin | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "uzan:sise",
               "sarki": 0,
               "bolum": 4,
@@ -532,16 +532,16 @@
               "sfx": "boing",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Sarı Kutu",
-              "popup_tur": "nesne"
+              "popup_label": "sarı",
+              "popup_tur": "renk"
             },
             {
               "spoken_text": "Doğamızı korur bu işler",
               "duration": 3.92,
-              "background": "park",
+              "background": "sehir",
               "camera_angle": "wide shot",
               "action": "bütün karakterler halka olup dönerek dans eder",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, wide shot: bütün karakterler halka olup dönerek dans eder. Lunis, Boncuk, and Karamel holding hands and dancing in a circle | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, wide shot: bütün karakterler halka olup dönerek dans eder. Lunis, Boncuk, and Karamel holding hands and dancing in a circle | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "halka",
               "sarki": 0,
               "bolum": 4,
@@ -549,8 +549,8 @@
               "sfx": "sparkle",
               "sfx_varyant": "",
               "emotion": "neşeli",
-              "popup_label": "Temiz Doğa",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             }
           ]
         }
@@ -625,8 +625,8 @@
               "sfx": "pop",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Tonton ve Vakvak",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             },
             {
               "spoken_text": "Cam kavanoz nereye gider?",
@@ -642,16 +642,16 @@
               "sfx": "chime",
               "sfx_varyant": "",
               "emotion": "meraklı",
-              "popup_label": "Cam Nereye?",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             },
             {
               "spoken_text": "Evet! Yeşile gider, süper!",
               "duration": 3.92,
-              "background": "sehir",
+              "background": "pazar",
               "camera_angle": "pan left",
-              "action": "karakter atıkları doğru kutuya ayırır; nesne adım olur: kagit (mavi kutuya kâğıt), plastik (sarı kutuya plastik şişe), cam (yeşil kutuya cam kavanoz)",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, pan left: karakter atıkları doğru kutuya ayırır; nesne adım olur: kagit (mavi kutuya kâğıt), plastik (sarı kutuya plastik şişe), cam (yeşil kutuya cam kavanoz). Glass jar dropping smoothly into the green recycling bin with stars | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "action": "karakter atıkları doğru kutuya ayırır; nesne adım olur: plastik_sise (sarı/mavi kapaklı plastik şişe sarı kutuya), kagit (beyaz kâğıt mavi kutuya), cam_sise (yeşil cam şişe yeşil kutuya); atık, hedef kutu ve etiket RECYCLING_MAP kaydından gelir",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, pan left: karakter atıkları doğru kutuya ayırır; nesne adım olur: plastik_sise (sarı/mavi kapaklı plastik şişe sarı kutuya), kagit (beyaz kâğıt mavi kutuya), cam_sise (yeşil cam şişe yeşil kutuya); atık, hedef kutu ve etiket RECYCLING_MAP kaydından gelir. Glass jar dropping smoothly into the green recycling bin with stars | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "geridonusumyap",
               "sarki": 1,
               "bolum": 0,
@@ -659,16 +659,16 @@
               "sfx": "applause",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Yeşil Kutu",
+              "popup_label": "yeşile",
               "popup_tur": "nesne"
             },
             {
               "spoken_text": "Sepetlerle topladı Luniş",
               "duration": 3.92,
-              "background": "pazar",
+              "background": "bahce",
               "camera_angle": "pan right",
               "action": "karakter düşen nesneleri sepetiyle koşup yakalar",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, pan right: karakter düşen nesneleri sepetiyle koşup yakalar. Lunis holding a neat basket and collecting clean glass jars safely | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, pan right: karakter düşen nesneleri sepetiyle koşup yakalar. Lunis holding a neat basket and collecting clean glass jars safely | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "topla:kavanoz",
               "sarki": 1,
               "bolum": 0,
@@ -676,7 +676,7 @@
               "sfx": "pop",
               "sfx_varyant": "",
               "emotion": "neşeli",
-              "popup_label": "Sepet",
+              "popup_label": "sepet",
               "popup_tur": "nesne"
             }
           ]
@@ -735,16 +735,16 @@
               "sfx": "pop",
               "sfx_varyant": "",
               "emotion": "neşeli",
-              "popup_label": "Mavi Kutu",
-              "popup_tur": "nesne"
+              "popup_label": "mavi",
+              "popup_tur": "renk"
             },
             {
               "spoken_text": "Sarı kutu plastiği toplar",
               "duration": 3.92,
-              "background": "bahce",
+              "background": "piknik",
               "camera_angle": "pan left",
               "action": "karakter nesneyi arkadaşına verir, paylaşırlar, sevinirler",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, pan left: karakter nesneyi arkadaşına verir, paylaşırlar, sevinirler. Tonton catching plastic bottles into the bright yellow recycling bin | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, pan left: karakter nesneyi arkadaşına verir, paylaşırlar, sevinirler. Tonton catching plastic bottles into the bright yellow recycling bin | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "ver:sise",
               "sarki": 1,
               "bolum": 1,
@@ -752,8 +752,8 @@
               "sfx": "pop",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Sarı Kutu",
-              "popup_tur": "nesne"
+              "popup_label": "sarı",
+              "popup_tur": "renk"
             },
             {
               "spoken_text": "Yeşile gider cam şişeler",
@@ -769,16 +769,16 @@
               "sfx": "sparkle",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Yeşil Kutu",
+              "popup_label": "yeşile",
               "popup_tur": "nesne"
             },
             {
               "spoken_text": "Geri dönüşür tüm bu şeyler",
               "duration": 3.92,
-              "background": "piknik",
+              "background": "tren",
               "camera_angle": "pan left",
               "action": "dans eder ve şarkıya ritimle eşlik eder",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, pan left: dans eder ve şarkıya ritimle eşlik eder. Lunis, Tonton, and Vakvak dancing cheerfully on the sunny meadow | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, pan left: dans eder ve şarkıya ritimle eşlik eder. Lunis, Tonton, and Vakvak dancing cheerfully on the sunny meadow | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "dans",
               "sarki": 1,
               "bolum": 1,
@@ -786,8 +786,8 @@
               "sfx": "boing",
               "sfx_varyant": "",
               "emotion": "heyecanlı",
-              "popup_label": "Geri Dönüşüm",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             }
           ]
         },
@@ -845,16 +845,16 @@
               "sfx": "sparkle",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Çiçekler",
+              "popup_label": "çiçekler",
               "popup_tur": "nesne"
             },
             {
               "spoken_text": "Ağaçlar neşeyle mi parlar?",
               "duration": 3.92,
-              "background": "tren",
+              "background": "deniz",
               "camera_angle": "close-up",
               "action": "dans eder ve şarkıya ritimle eşlik eder; çocuğa soruyu sorar, cevabı bekler",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, close-up: dans eder ve şarkıya ritimle eşlik eder; çocuğa soruyu sorar, cevabı bekler. Lunis looking up through a magnifying glass at bright green trees | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | deniz background, close-up: dans eder ve şarkıya ritimle eşlik eder; çocuğa soruyu sorar, cevabı bekler. Lunis looking up through a magnifying glass at bright green trees | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "",
               "sarki": 1,
               "bolum": 2,
@@ -862,16 +862,16 @@
               "sfx": "chime",
               "sfx_varyant": "",
               "emotion": "meraklı",
-              "popup_label": "Ağaçlar",
+              "popup_label": "ağaçlar",
               "popup_tur": "nesne"
             },
             {
               "spoken_text": "Evet! Harika, pırıl pırıl!",
               "duration": 3.92,
-              "background": "deniz",
+              "background": "park",
               "camera_angle": "pan right",
               "action": "bütün karakterler halka olup dönerek dans eder",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | deniz background, pan right: bütün karakterler halka olup dönerek dans eder. Lunis and friends cheering happily under shiny green trees | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, pan right: bütün karakterler halka olup dönerek dans eder. Lunis and friends cheering happily under shiny green trees | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "halka:agac",
               "sarki": 1,
               "bolum": 2,
@@ -879,8 +879,8 @@
               "sfx": "applause",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Pırıl Pırıl",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             },
             {
               "spoken_text": "Geri dönüşüm yaptı Luniş",
@@ -896,7 +896,7 @@
               "sfx": "sparkle",
               "sfx_varyant": "",
               "emotion": "neşeli",
-              "popup_label": "Geri Dönüşüm",
+              "popup_label": "dönüşüm",
               "popup_tur": "nesne"
             }
           ]
@@ -944,10 +944,10 @@
             {
               "spoken_text": "Mavi kutu kâğıtla dolar",
               "duration": 3.92,
-              "background": "kamp",
+              "background": "sehir",
               "camera_angle": "pan left",
               "action": "karakterler blokları üst üste dizip kule yapar, tepeye nesneyi koyar",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kamp background, pan left: karakterler blokları üst üste dizip kule yapar, tepeye nesneyi koyar. Lunis and Tonton stacking neat cardboard boxes next to the blue bin | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, pan left: karakterler blokları üst üste dizip kule yapar, tepeye nesneyi koyar. Lunis and Tonton stacking neat cardboard boxes next to the blue bin | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "yap:kutu",
               "sarki": 1,
               "bolum": 3,
@@ -955,8 +955,8 @@
               "sfx": "pop",
               "sfx_varyant": "",
               "emotion": "neşeli",
-              "popup_label": "Mavi Kutu",
-              "popup_tur": "nesne"
+              "popup_label": "mavi",
+              "popup_tur": "renk"
             },
             {
               "spoken_text": "Sarı kutu plastiği toplar",
@@ -972,16 +972,16 @@
               "sfx": "boing",
               "sfx_varyant": "",
               "emotion": "heyecanlı",
-              "popup_label": "Sarı Kutu",
-              "popup_tur": "nesne"
+              "popup_label": "sarı",
+              "popup_tur": "renk"
             },
             {
               "spoken_text": "Yeşile gider cam şişeler",
               "duration": 3.92,
-              "background": "park",
+              "background": "pazar",
               "camera_angle": "zoom out",
               "action": "dans eder ve şarkıya ritimle eşlik eder",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, zoom out: dans eder ve şarkıya ritimle eşlik eder. Close-up of Lunis smiling warmly while holding a clean glass jar | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, zoom out: dans eder ve şarkıya ritimle eşlik eder. Close-up of Lunis smiling warmly while holding a clean glass jar | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "",
               "sarki": 1,
               "bolum": 3,
@@ -989,7 +989,7 @@
               "sfx": "sparkle",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Yeşil Kutu",
+              "popup_label": "yeşile",
               "popup_tur": "nesne"
             },
             {
@@ -1006,8 +1006,8 @@
               "sfx": "applause",
               "sfx_varyant": "",
               "emotion": "mutlu",
-              "popup_label": "Geri Dönüşüm",
-              "popup_tur": "nesne"
+              "popup_label": "",
+              "popup_tur": ""
             }
           ]
         },
@@ -1045,10 +1045,10 @@
             {
               "spoken_text": "Bir sonraki videoda görüşelim.",
               "duration": 3.92,
-              "background": "sehir",
+              "background": "cayir",
               "camera_angle": "zoom in",
               "action": "dans eder ve şarkıya ritimle eşlik eder",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, zoom in: dans eder ve şarkıya ritimle eşlik eder. Sahnede söylenen söz canlanır: \"Bir sonraki videoda görüşelim.\" | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, zoom in: dans eder ve şarkıya ritimle eşlik eder. Sahnede söylenen söz canlanır: \"Bir sonraki videoda görüşelim.\" | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "",
               "sarki": 1,
               "bolum": 4,
@@ -1062,10 +1062,10 @@
             {
               "spoken_text": "Hoşça kal!",
               "duration": 3.92,
-              "background": "pazar",
+              "background": "piknik",
               "camera_angle": "low angle",
               "action": "karakterler sırayla öne çıkıp ekrana el sallar",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, low angle: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Hoşça kal!\" | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, low angle: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Hoşça kal!\" | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "selam",
               "sarki": 1,
               "bolum": 4,
