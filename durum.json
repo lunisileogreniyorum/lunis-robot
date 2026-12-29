@@ -209,6 +209,36 @@
           "satir": "Sepete bakar güleriz"
         }
       ]
+    },
+    {
+      "kimlik": "21-geri-donusum",
+      "baslik": "Geri Dönüşüm Şarkısı: Şişe Hangi Kutuya Gider? | Luniş ile Öğreniyorum - Çocuk Şarkıları",
+      "video": "https://youtu.be/MiBXkYk97U8",
+      "gun": "2026-12-29",
+      "tarih": "2026-12-29 08:02",
+      "gizlilik": "public",
+      "konu_no": 12,
+      "shortlar": [
+        "https://youtu.be/j8OzpDpTYO8",
+        "https://youtu.be/8e66QgzixcE"
+      ],
+      "short": "https://youtu.be/j8OzpDpTYO8",
+      "short_detay": [
+        {
+          "id": "j8OzpDpTYO8",
+          "bas": 39.78,
+          "son": 83.68,
+          "sarki": "Yere Düşen Şişe Üzüldü",
+          "satir": "Ağlama sen plastik şişe"
+        },
+        {
+          "id": "8e66QgzixcE",
+          "bas": 110.86,
+          "son": 155.29,
+          "sarki": "Maviye Kâğıt Sarıya Plastik Yeşile Cam",
+          "satir": "Maviye kâğıt atalım"
+        }
+      ]
     }
   ]
 }
