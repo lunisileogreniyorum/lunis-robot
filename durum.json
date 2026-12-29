@@ -7,36 +7,7 @@
       "gun": "2026-12-24",
       "tarih": "2026-12-24 15:39",
       "gizlilik": "public",
-      "konu_no": 1,
-      "shortlar": [
-        "https://youtu.be/wARZgClVNv4",
-        "https://youtu.be/yf07-4L2MvQ",
-        "https://youtu.be/QE-KMfVhQJc"
-      ],
-      "short": "https://youtu.be/wARZgClVNv4",
-      "short_detay": [
-        {
-          "id": "wARZgClVNv4",
-          "bas": 31.01,
-          "son": 66.57,
-          "sarki": "Yıka Yıka Ellerini",
-          "satir": "Yıka yıka ellerini"
-        },
-        {
-          "id": "yf07-4L2MvQ",
-          "bas": 64.52,
-          "son": 81.02,
-          "sarki": "Yıka Yıka Ellerini",
-          "satir": "Yıka yıka ellerini"
-        },
-        {
-          "id": "QE-KMfVhQJc",
-          "bas": 97.32,
-          "son": 132.88,
-          "sarki": "Köpük Köpük Ovala",
-          "satir": "Avuçları ovala"
-        }
-      ]
+      "konu_no": 1
     },
     {
       "kimlik": "11-dis-fircalama",
@@ -44,8 +15,7 @@
       "video": "https://youtu.be/8qvskJcBlqw",
       "gun": "2026-12-25",
       "tarih": "2026-12-25 04:58",
-      "gizlilik": "public",
-      "eski_short_hata": "Video indirilemedi: ERROR: [youtube] 8qvskJcBlqw: Video unavailable. This video has been removed by the uploader"
+      "gizlilik": "public"
     },
     {
       "kimlik": "12-dis-fircalama",
@@ -54,36 +24,7 @@
       "gun": "2026-12-25",
       "tarih": "2026-12-25 05:41",
       "gizlilik": "public",
-      "konu_no": 2,
-      "shortlar": [
-        "https://youtu.be/K0KvvG2LJdU",
-        "https://youtu.be/akSq9jplqR4",
-        "https://youtu.be/U-32wvPtEPk"
-      ],
-      "short": "https://youtu.be/K0KvvG2LJdU",
-      "short_detay": [
-        {
-          "id": "K0KvvG2LJdU",
-          "bas": 29.53,
-          "son": 64.08,
-          "sarki": "Aynadaki Lekeler",
-          "satir": "Fırçala fırçala dişleri"
-        },
-        {
-          "id": "akSq9jplqR4",
-          "bas": 61.39,
-          "son": 77.08,
-          "sarki": "Aynadaki Lekeler",
-          "satir": "Fırçala fırçala dişleri"
-        },
-        {
-          "id": "U-32wvPtEPk",
-          "bas": 93.26,
-          "son": 127.81,
-          "sarki": "Fırçala ve Parlat",
-          "satir": "Suyla çalkala ağzını"
-        }
-      ]
+      "konu_no": 2
     },
     {
       "kimlik": "13-yatak-toplama",
@@ -91,8 +32,7 @@
       "video": "https://youtu.be/jiVOEv0gWT8",
       "gun": "2026-12-25",
       "tarih": "2026-12-25 06:28",
-      "gizlilik": "public",
-      "eski_short_hata": "Video indirilemedi: ERROR: [youtube] jiVOEv0gWT8: Video unavailable. This video has been removed by the uploader"
+      "gizlilik": "public"
     },
     {
       "kimlik": "16-renklerin-sihri",
@@ -100,182 +40,7 @@
       "video": "https://youtu.be/iiLLc1jvG4k",
       "gun": "2026-12-26",
       "tarih": "2026-12-26 06:53",
-      "gizlilik": "public",
-      "shortlar": [
-        "https://youtu.be/4vQeVmOS6gI",
-        "https://youtu.be/tsjakobcrIQ",
-        "https://youtu.be/oSEzPh51HnQ"
-      ],
-      "short": "https://youtu.be/4vQeVmOS6gI",
-      "short_detay": [
-        {
-          "id": "4vQeVmOS6gI",
-          "bas": 28.28,
-          "son": 65.16,
-          "sarki": "Boya Kavanozlarının Gizli Dansı",
-          "satir": "Boya fırçayı boya"
-        },
-        {
-          "id": "tsjakobcrIQ",
-          "bas": 88.91,
-          "son": 125.79,
-          "sarki": "Sarı ve Mavi: Karıştır, Keşfet!",
-          "satir": "Sarı mavi karışır"
-        },
-        {
-          "id": "oSEzPh51HnQ",
-          "bas": 119.22,
-          "son": 145.48,
-          "sarki": "Sarı ve Mavi: Karıştır, Keşfet!",
-          "satir": "Sarı mavi karışır"
-        }
-      ]
-    },
-    {
-      "kimlik": "17-hayvanlar-mama",
-      "baslik": "Çiftlik Şarkısı: Hayvanlar Ne Yer? | Luniş ile Öğreniyorum - Çocuk Şarkıları",
-      "video": "https://youtu.be/10VpGDvlaFw",
-      "gun": "2026-12-26",
-      "tarih": "2026-12-26 20:33",
-      "gizlilik": "public",
-      "konu_no": 31,
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
-    },
-    {
-      "kimlik": "18-oyuncak-toplama",
-      "baslik": "Oyuncak Toplama: Küpler Evini Buldu mu? | Luniş ile Öğreniyorum - Çocuk Şarkıları",
-      "video": "https://youtu.be/Yj182cjvI3Q",
-      "gun": "2026-12-27",
-      "tarih": "2026-12-27 05:29",
-      "gizlilik": "public",
-      "konu_no": 7,
-      "eski_short_hata": "Video indirilemedi: WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config"
-    },
-    {
-      "kimlik": "19-sayilar-cilek",
-      "baslik": "Sepette Kaç Çilek Kaldı? 1-10 Sayalım | Luniş ile Öğreniyorum - Çocuk Şarkıları",
-      "video": "https://youtu.be/FffQDNG_kPY",
-      "gun": "2026-12-28",
-      "tarih": "2026-12-28 06:46",
-      "gizlilik": "public",
-      "konu_no": 28,
-      "shortlar": [
-        "https://youtu.be/9zdDAtv3pAM",
-        "https://youtu.be/A-_eGP5b0yo"
-      ],
-      "short": "https://youtu.be/9zdDAtv3pAM",
-      "short_detay": [
-        {
-          "id": "9zdDAtv3pAM",
-          "bas": 31.42,
-          "son": 74.18,
-          "sarki": "Sepetten Kaçan Çilekler",
-          "satir": "Çilekler nerede, nereye kaçtı"
-        },
-        {
-          "id": "A-_eGP5b0yo",
-          "bas": 108.36,
-          "son": 152.44,
-          "sarki": "Bir İki Üç Ona Kadar Say",
-          "satir": "Bir'den on'a kadar sayalım"
-        }
-      ]
-    },
-    {
-      "kimlik": "20-sayilar-1-10-sepette-kac-cilek-kaldi",
-      "baslik": "Sayılar Şarkısı: Sepette Kaç Çilek Kaldı? | Luniş ile Öğreniyorum - Çocuk Şarkıları",
-      "video": "https://youtu.be/eJIFeE2t0-c",
-      "gun": "2026-12-28",
-      "tarih": "2026-12-28 10:19",
-      "gizlilik": "public",
-      "shortlar": [
-        "https://youtu.be/DADemwPqs7c",
-        "https://youtu.be/1Ab_owz8B5I"
-      ],
-      "short": "https://youtu.be/DADemwPqs7c",
-      "short_detay": [
-        {
-          "id": "DADemwPqs7c",
-          "bas": 28.88,
-          "son": 72.58,
-          "sarki": "Sepete On Çilek",
-          "satir": "Kırmızı çilekler sepette"
-        },
-        {
-          "id": "1Ab_owz8B5I",
-          "bas": 102.78,
-          "son": 145.78,
-          "sarki": "Sepette Kaç Çilek Kaldı?",
-          "satir": "Sepete bakar güleriz"
-        }
-      ]
-    },
-    {
-      "kimlik": "21-geri-donusum",
-      "baslik": "Geri Dönüşüm Şarkısı: Şişe Hangi Kutuya Gider? | Luniş ile Öğreniyorum - Çocuk Şarkıları",
-      "video": "https://youtu.be/MiBXkYk97U8",
-      "gun": "2026-12-29",
-      "tarih": "2026-12-29 08:02",
-      "gizlilik": "public",
-      "konu_no": 12,
-      "shortlar": [
-        "https://youtu.be/j8OzpDpTYO8",
-        "https://youtu.be/8e66QgzixcE"
-      ],
-      "short": "https://youtu.be/j8OzpDpTYO8",
-      "short_detay": [
-        {
-          "id": "j8OzpDpTYO8",
-          "bas": 39.78,
-          "son": 83.68,
-          "sarki": "Yere Düşen Şişe Üzüldü",
-          "satir": "Ağlama sen plastik şişe"
-        },
-        {
-          "id": "8e66QgzixcE",
-          "bas": 110.86,
-          "son": 155.29,
-          "sarki": "Maviye Kâğıt Sarıya Plastik Yeşile Cam",
-          "satir": "Maviye kâğıt atalım"
-        }
-      ]
-    },
-    {
-      "kimlik": "23-geri-donusum",
-      "baslik": "Geri Dönüşüm: Şişe Nereye Gider? | Geri Dönüşüm Zamanı | Luniş ile Öğreniyorum - Çocuk Şarkıları",
-      "video": "https://youtu.be/NKulAjl-60I",
-      "gun": "2026-12-29",
-      "tarih": "2026-12-29 16:13",
-      "gizlilik": "public",
-      "shortlar": [
-        "https://youtu.be/bnhUpid9DJA",
-        "https://youtu.be/sKjS7cBnepU",
-        "https://youtu.be/zQXpOHkEpCc"
-      ],
-      "short": "https://youtu.be/bnhUpid9DJA",
-      "short_detay": [
-        {
-          "id": "bnhUpid9DJA",
-          "bas": 35.62,
-          "son": 79.16,
-          "sarki": "Mavi ve Sarı Kutular",
-          "satir": "Geri dönüşüm çok güzel iş"
-        },
-        {
-          "id": "sKjS7cBnepU",
-          "bas": 108.34,
-          "son": 152.58,
-          "sarki": "Yeşil Kutu ve Temiz Doğa",
-          "satir": "Mavi kutu kâğıtla dolar"
-        },
-        {
-          "id": "zQXpOHkEpCc",
-          "bas": 137.43,
-          "son": 169.92,
-          "sarki": "Yeşil Kutu ve Temiz Doğa",
-          "satir": "Mavi kutu kâğıtla dolar"
-        }
-      ]
+      "gizlilik": "public"
     }
   ]
 }

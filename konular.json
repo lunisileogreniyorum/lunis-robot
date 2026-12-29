@@ -9,7 +9,7 @@
     "sarki_2": "Bahçede Afiyet Olsun",
     "ana_obje": "ekmek, ot ve fındık",
     "thumbnail_metin": "HAYVAN MAMA",
-    "durum": "tamamlandi"
+    "durum": "bekliyor"
   },
   {
     "gun": 1,
@@ -45,42 +45,6 @@
     "sarki_2": "Kutuya Koy, Rafa Diz, Oda Tertemiz",
     "ana_obje": "renkli ahşap küpler ve oyuncak kutusu",
     "thumbnail_metin": "KÜPLER NEREDE?",
-    "durum": "tamamlandi"
-  },
-  {
-    "gun": 17,
-    "konu_id": 28,
-    "kategori": "Kavramlar ve Doğa",
-    "baslik": "Sayılar 1'den 10'a: Sepette Kaç Çilek Kaldı?",
-    "kazanim": "Parmakla eşleştirerek 1-10 ritmik sayma ve eksik-fazla kavramı",
-    "sarki_1": "Sepetten Kaçan Çilekler",
-    "sarki_2": "Bir, İki, Üç... On'a Kadar Say",
-    "ana_obje": "hasır sepet ve 10 adet kırmızı çilek",
-    "thumbnail_metin": "1'DEN 10'A SAY!",
-    "durum": "tamamlandi"
-  },
-  {
-    "gun": 28,
-    "konu_id": 12,
-    "kategori": "Günlük Yaşam ve Sorumluluk",
-    "baslik": "Geri Dönüşüm: Şişe Hangi Kutuya Gider?",
-    "kazanim": "Çevre bilinci ve temel atık ayrıştırma (kâğıt, plastik, cam)",
-    "sarki_1": "Yere Düşen Şişe Üzüldü",
-    "sarki_2": "Maviye Kâğıt, Sarıya Plastik, Yeşile Cam",
-    "ana_obje": "mavi, sarı, yeşil geri dönüşüm kutuları ve plastik şişe",
-    "thumbnail_metin": "HANGİ KUTUYA?",
-    "durum": "tamamlandi"
-  },
-  {
-    "gun": 22,
-    "konu_id": 29,
-    "kategori": "Kavramlar ve Doğa",
-    "baslik": "Dört Mevsim: Bugün Şemsiye Almalı mıyız?",
-    "kazanim": "Mevsim özellikleri ve hava durumuna göre hazırlık yapma",
-    "sarki_1": "Yapraklar Neden Sararıyor?",
-    "sarki_2": "Güneşte Şapka, Yağmurda Şemsiye",
-    "ana_obje": "şemsiye, güneş şapkası, sonbahar yaprağı ve kar tanesi",
-    "thumbnail_metin": "DÖRT MEVSİM!",
     "durum": "bekliyor"
   },
   {
@@ -96,15 +60,15 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 9,
-    "konu_id": 14,
-    "kategori": "Güvenlik ve Trafik",
-    "baslik": "Yaya Geçidi: Beyaz Çizgiler Bizi Korur mu?",
-    "kazanim": "Zebra geçidi kullanımı, sola-sağa-sola bakma ve el tutma",
-    "sarki_1": "Yoldaki Çizgilerin Sırrı",
-    "sarki_2": "Dur, Bak, Dinle, Elini Tut",
-    "ana_obje": "beyaz zebra yaya geçidi ve sevimli cadde",
-    "thumbnail_metin": "DUR, BAK, GEÇ!",
+    "gun": 5,
+    "konu_id": 19,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Duygular Şarkısı: Kızdığında Ejderha mı Olursun?",
+    "kazanim": "Mutlu, üzgün, kızgın, şaşkın ve korkmuş ifadelerini tanıma",
+    "sarki_1": "Kule Yıkılınca Ne Hissettim?",
+    "sarki_2": "Yüzüne Bak, Duygunu Sözle Söyle",
+    "ana_obje": "duygu yüz ifadeli balonlar ve yıkılan blok kulesi",
+    "thumbnail_metin": "SEN NE HİSSETTİN?",
     "durum": "bekliyor"
   },
   {
@@ -120,6 +84,66 @@
     "durum": "bekliyor"
   },
   {
+    "gun": 7,
+    "konu_id": 26,
+    "kategori": "Kavramlar ve Doğa",
+    "baslik": "Şekiller Dedektifi: Odada Kaç Daire Var?",
+    "kazanim": "Daire, kare, üçgen ve dikdörtgeni günlük nesnelerde bulma",
+    "sarki_1": "Şekiller Nereye Saklandı?",
+    "sarki_2": "Yuvarlak Saat, Köşeli Pencere, Sivri Çatı",
+    "ana_obje": "büyüteç, daire, kare, üçgen ve dikdörtgen şekiller",
+    "thumbnail_metin": "KAÇ DAİRE VAR?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 8,
+    "konu_id": 8,
+    "kategori": "Günlük Yaşam ve Sorumluluk",
+    "baslik": "Giyinme Şarkısı: Çoraplar Neden Karıştı?",
+    "kazanim": "Sağ-sol ayakkabı eşleştirme, fermuar/düğme sırası",
+    "sarki_1": "Ters Kazak ve Komik Ayakkabı",
+    "sarki_2": "Önce Çorap, Sonra Ayakkabı, Fermuarı Çek",
+    "ana_obje": "farklı renkli çorap çiftleri, kazak ve ayakkabı",
+    "thumbnail_metin": "ÇORAPLAR KARIŞTI!",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 9,
+    "konu_id": 14,
+    "kategori": "Güvenlik ve Trafik",
+    "baslik": "Yaya Geçidi: Beyaz Çizgiler Bizi Korur mu?",
+    "kazanim": "Zebra geçidi kullanımı, sola-sağa-sola bakma ve el tutma",
+    "sarki_1": "Yoldaki Çizgilerin Sırrı",
+    "sarki_2": "Dur, Bak, Dinle, Elini Tut",
+    "ana_obje": "beyaz zebra yaya geçidi ve sevimli cadde",
+    "thumbnail_metin": "DUR, BAK, GEÇ!",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 10,
+    "konu_id": 20,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Sakinleşme Şarkısı: Çiçek Kokla, Mum Üfle!",
+    "kazanim": "Öfke anında nefes egzersiziyle kendini sakinleştirme",
+    "sarki_1": "Şişen Kızgın Balon Patlıyor mu?",
+    "sarki_2": "Çiçek Kokla, Yavaşça Mum Üfle",
+    "ana_obje": "papatya çiçeği ve pastadaki küçük mum",
+    "thumbnail_metin": "ÇİÇEK KOKLA!",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 11,
+    "konu_id": 3,
+    "kategori": "Öz Bakım ve Hijyen",
+    "baslik": "Uyku Şarkısı: Ay Dede Nereye Gidiyor?",
+    "kazanim": "Akşam rutini hazırlığı ve uykunun büyümeye etkisi",
+    "sarki_1": "Esneyen Ayıcık ve Yıldızlar",
+    "sarki_2": "Pijamanı Giy, Işıkları Kıs, İyi Geceler",
+    "ana_obje": "hilal ay dede, yıldızlar, yastık ve uyku lambası",
+    "thumbnail_metin": "İYİ GECELER!",
+    "durum": "bekliyor"
+  },
+  {
     "gun": 12,
     "konu_id": 27,
     "kategori": "Kavramlar ve Doğa",
@@ -129,6 +153,18 @@
     "sarki_2": "Dev ve Minik, Hızlı ve Yavaş",
     "ana_obje": "büyük kahverengi ayı ve minik sevimli karınca",
     "thumbnail_metin": "BÜYÜK MÜ KÜÇÜK MÜ?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 13,
+    "konu_id": 9,
+    "kategori": "Günlük Yaşam ve Sorumluluk",
+    "baslik": "Tuvalet Şarkısı: Luniş Bezine Veda Ediyor!",
+    "kazanim": "Vücut sinyallerini fark etme, tuvalet ve sifon/el yıkama zinciri",
+    "sarki_1": "Karnımdaki Küçük Zil Çaldı",
+    "sarki_2": "Otur, Bitir, Sifonu Çek, Ellerini Yıka",
+    "ana_obje": "pastel renkli lazımlık/çocuk tuvaleti ve rulo kağıt",
+    "thumbnail_metin": "BEZE VEDA!",
     "durum": "bekliyor"
   },
   {
@@ -156,51 +192,27 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 11,
-    "konu_id": 3,
+    "gun": 16,
+    "konu_id": 4,
     "kategori": "Öz Bakım ve Hijyen",
-    "baslik": "Uyku Şarkısı: Ay Dede Nereye Gidiyor?",
-    "kazanim": "Akşam rutini hazırlığı ve uykunun büyümeye etkisi",
-    "sarki_1": "Esneyen Ayıcık ve Yıldızlar",
-    "sarki_2": "Pijamanı Giy, Işıkları Kıs, İyi Geceler",
-    "ana_obje": "hilal ay dede, yıldızlar, yastık ve uyku lambası",
-    "thumbnail_metin": "İYİ GECELER!",
+    "baslik": "Tabağındaki Gökkuşağı: Havuç Neden Süper Güç Verir?",
+    "kazanim": "Renkli sebze-meyvelerin vücuda faydaları ve dengeli beslenme",
+    "sarki_1": "Boncuk Neden Brokoli Yemiyor?",
+    "sarki_2": "Kırmızı, Yeşil, Turuncu: Güçlü Tabağım",
+    "ana_obje": "havuç, brokoli, domates ve renkli yemek tabağı",
+    "thumbnail_metin": "SÜPER TABAK!",
     "durum": "bekliyor"
   },
   {
-    "gun": 5,
-    "konu_id": 19,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Duygular Şarkısı: Kızdığında Ejderha mı Olursun?",
-    "kazanim": "Mutlu, üzgün, kızgın, şaşkın ve korkmuş ifadelerini tanıma",
-    "sarki_1": "Kule Yıkılınca Ne Hissettim?",
-    "sarki_2": "Yüzüne Bak, Duygunu Sözle Söyle",
-    "ana_obje": "duygu yüz ifadeli balonlar ve yıkılan blok kulesi",
-    "thumbnail_metin": "SEN NE HİSSETTİN?",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 13,
-    "konu_id": 9,
-    "kategori": "Günlük Yaşam ve Sorumluluk",
-    "baslik": "Tuvalet Şarkısı: Luniş Bezine Veda Ediyor!",
-    "kazanim": "Vücut sinyallerini fark etme, tuvalet ve sifon/el yıkama zinciri",
-    "sarki_1": "Karnımdaki Küçük Zil Çaldı",
-    "sarki_2": "Otur, Bitir, Sifonu Çek, Ellerini Yıka",
-    "ana_obje": "pastel renkli lazımlık/çocuk tuvaleti ve rulo kağıt",
-    "thumbnail_metin": "BEZE VEDA!",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 23,
-    "konu_id": 11,
-    "kategori": "Günlük Yaşam ve Sorumluluk",
-    "baslik": "Sıra Bekleme: Kaydırakta Kim Önce?",
-    "kazanim": "Sabır, ortak oyuncak paylaşma ve iş birliği",
-    "sarki_1": "Aynı Anda Kaymak Olur mu?",
-    "sarki_2": "Sıraya Gir, Bekle, Birlikte Oyna",
-    "ana_obje": "park kaydırağı ve neşeli sıra olmuş karakterler",
-    "thumbnail_metin": "KİM ÖNCE?",
+    "gun": 17,
+    "konu_id": 28,
+    "kategori": "Kavramlar ve Doğa",
+    "baslik": "Sayılar 1'den 10'a: Sepette Kaç Çilek Kaldı?",
+    "kazanim": "Parmakla eşleştirerek 1-10 ritmik sayma ve eksik-fazla kavramı",
+    "sarki_1": "Sepetten Kaçan Çilekler",
+    "sarki_2": "Bir, İki, Üç... On'a Kadar Say",
+    "ana_obje": "hasır sepet ve 10 adet kırmızı çilek",
+    "thumbnail_metin": "1'DEN 10'A SAY!",
     "durum": "bekliyor"
   },
   {
@@ -216,66 +228,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 30,
-    "konu_id": 24,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Empati Şarkısı: Boncuk Neden Üzgün?",
-    "kazanim": "Arkadaşının duygusunu anlama, teselli ve yardım etme",
-    "sarki_1": "Düşen Dondurma ve Islak Gözler",
-    "sarki_2": "Yanına Otur, Elini Tut, Paylaş",
-    "ana_obje": "paylaşılan iki külah dondurma ve kalp simgesi",
-    "thumbnail_metin": "NEDEN ÜZGÜN?",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 29,
-    "konu_id": 18,
-    "kategori": "Güvenlik ve Trafik",
-    "baslik": "Bedenim Bana Ait: Görünmez Balonumda Kim Var?",
-    "kazanim": "Kişisel sınırlar, 'hayır' diyebilme ve güvendiği büyüğe anlatma",
-    "sarki_1": "Görünmez Balonumun İçinde Ben",
-    "sarki_2": "İstemiyorsan Hayır De, Hemen Anlat",
-    "ana_obje": "Luniş'i saran şeffaf pastel koruma balonu",
-    "thumbnail_metin": "BENİM BALONUM!",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 10,
-    "konu_id": 20,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Sakinleşme Şarkısı: Çiçek Kokla, Mum Üfle!",
-    "kazanim": "Öfke anında nefes egzersiziyle kendini sakinleştirme",
-    "sarki_1": "Şişen Kızgın Balon Patlıyor mu?",
-    "sarki_2": "Çiçek Kokla, Yavaşça Mum Üfle",
-    "ana_obje": "papatya çiçeği ve pastadaki küçük mum",
-    "thumbnail_metin": "ÇİÇEK KOKLA!",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 26,
-    "konu_id": 6,
-    "kategori": "Öz Bakım ve Hijyen",
-    "baslik": "Su İçme Şarkısı: Çiçek Neden Boynunu Büktü?",
-    "kazanim": "Susuzluk sinyallerini tanıma ve düzenli su içme alışkanlığı",
-    "sarki_1": "Susayan Çiçek ve Yorgun Luniş",
-    "sarki_2": "Bir Bardak Su, Enerjim Geri Geldi",
-    "ana_obje": "mavi su bardağı, sulama kabı ve canlanan çiçek",
-    "thumbnail_metin": "SU İÇTİN Mİ?",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 25,
-    "konu_id": 23,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Doktor Korkusu: Stetoskop Neyi Dinliyor?",
-    "kazanim": "Doktor aletlerini oyunlaştırarak muayene kaygısını azaltma",
-    "sarki_1": "Kalbimde 'Tık-Tık' Kim Var?",
-    "sarki_2": "Ağzını Aç, Derin Nefes Al, Cesursun",
-    "ana_obje": "stetoskop, oyuncak kalp ve sevimli yara bandı",
-    "thumbnail_metin": "TIK-TIK KİM VAR?",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 19,
     "konu_id": 16,
     "kategori": "Güvenlik ve Trafik",
@@ -285,66 +237,6 @@
     "sarki_2": "Dokunma, Uzak Dur, Büyüğüne Söyle",
     "ana_obje": "uyarı işaretli priz ve buharlı tencere (yumuşak eğitim çizimi)",
     "thumbnail_metin": "DOKUNMA! DİKKAT",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 21,
-    "konu_id": 5,
-    "kategori": "Öz Bakım ve Hijyen",
-    "baslik": "Hapşırma Şarkısı: Mikroplar Uçtu mu?",
-    "kazanim": "Öksürürken/hapşırırken dirsek içini kullanma ve mendil alışkanlığı",
-    "sarki_1": "Hapşu! Havaya Ne Uçtu?",
-    "sarki_2": "Dirseğine Sakla, Mendili At, Elini Yıka",
-    "ana_obje": "kağıt mendil kutusu ve sevimli minik mikrop baloncukları",
-    "thumbnail_metin": "HAPŞU! DİKKAT",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 24,
-    "konu_id": 17,
-    "kategori": "Güvenlik ve Trafik",
-    "baslik": "Kayıp Olursam: Polis Amca Nerede?",
-    "kazanim": "Kalabalıkta el bırakmama, olduğu yerde durma ve yardım isteme",
-    "sarki_1": "Kalabalıkta Boncuk Nerede?",
-    "sarki_2": "Dur, Bekle, Anne-Baba Adını Söyle",
-    "ana_obje": "güler yüzlü polis şapkası ve park ağacı",
-    "thumbnail_metin": "KAYBOLURSAM?",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 8,
-    "konu_id": 8,
-    "kategori": "Günlük Yaşam ve Sorumluluk",
-    "baslik": "Giyinme Şarkısı: Çoraplar Neden Karıştı?",
-    "kazanim": "Sağ-sol ayakkabı eşleştirme, fermuar/düğme sırası",
-    "sarki_1": "Ters Kazak ve Komik Ayakkabı",
-    "sarki_2": "Önce Çorap, Sonra Ayakkabı, Fermuarı Çek",
-    "ana_obje": "farklı renkli çorap çiftleri, kazak ve ayakkabı",
-    "thumbnail_metin": "ÇORAPLAR KARIŞTI!",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 7,
-    "konu_id": 26,
-    "kategori": "Kavramlar ve Doğa",
-    "baslik": "Şekiller Dedektifi: Odada Kaç Daire Var?",
-    "kazanim": "Daire, kare, üçgen ve dikdörtgeni günlük nesnelerde bulma",
-    "sarki_1": "Şekiller Nereye Saklandı?",
-    "sarki_2": "Yuvarlak Saat, Köşeli Pencere, Sivri Çatı",
-    "ana_obje": "büyüteç, daire, kare, üçgen ve dikdörtgen şekiller",
-    "thumbnail_metin": "KAÇ DAİRE VAR?",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 16,
-    "konu_id": 4,
-    "kategori": "Öz Bakım ve Hijyen",
-    "baslik": "Tabağındaki Gökkuşağı: Havuç Neden Süper Güç Verir?",
-    "kazanim": "Renkli sebze-meyvelerin vücuda faydaları ve dengeli beslenme",
-    "sarki_1": "Boncuk Neden Brokoli Yemiyor?",
-    "sarki_2": "Kırmızı, Yeşil, Turuncu: Güçlü Tabağım",
-    "ana_obje": "havuç, brokoli, domates ve renkli yemek tabağı",
-    "thumbnail_metin": "SÜPER TABAK!",
     "durum": "bekliyor"
   },
   {
@@ -360,6 +252,78 @@
     "durum": "bekliyor"
   },
   {
+    "gun": 21,
+    "konu_id": 5,
+    "kategori": "Öz Bakım ve Hijyen",
+    "baslik": "Hapşırma Şarkısı: Mikroplar Uçtu mu?",
+    "kazanim": "Öksürürken/hapşırırken dirsek içini kullanma ve mendil alışkanlığı",
+    "sarki_1": "Hapşu! Havaya Ne Uçtu?",
+    "sarki_2": "Dirseğine Sakla, Mendili At, Elini Yıka",
+    "ana_obje": "kağıt mendil kutusu ve sevimli minik mikrop baloncukları",
+    "thumbnail_metin": "HAPŞU! DİKKAT",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 22,
+    "konu_id": 29,
+    "kategori": "Kavramlar ve Doğa",
+    "baslik": "Dört Mevsim: Bugün Şemsiye Almalı mıyız?",
+    "kazanim": "Mevsim özellikleri ve hava durumuna göre hazırlık yapma",
+    "sarki_1": "Yapraklar Neden Sararıyor?",
+    "sarki_2": "Güneşte Şapka, Yağmurda Şemsiye",
+    "ana_obje": "şemsiye, güneş şapkası, sonbahar yaprağı ve kar tanesi",
+    "thumbnail_metin": "DÖRT MEVSİM!",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 23,
+    "konu_id": 11,
+    "kategori": "Günlük Yaşam ve Sorumluluk",
+    "baslik": "Sıra Bekleme: Kaydırakta Kim Önce?",
+    "kazanim": "Sabır, ortak oyuncak paylaşma ve iş birliği",
+    "sarki_1": "Aynı Anda Kaymak Olur mu?",
+    "sarki_2": "Sıraya Gir, Bekle, Birlikte Oyna",
+    "ana_obje": "park kaydırağı ve neşeli sıra olmuş karakterler",
+    "thumbnail_metin": "KİM ÖNCE?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 24,
+    "konu_id": 17,
+    "kategori": "Güvenlik ve Trafik",
+    "baslik": "Kayıp Olursam: Polis Amca Nerede?",
+    "kazanim": "Kalabalıkta el bırakmama, olduğu yerde durma ve yardım isteme",
+    "sarki_1": "Kalabalıkta Boncuk Nerede?",
+    "sarki_2": "Dur, Bekle, Anne-Baba Adını Söyle",
+    "ana_obje": "güler yüzlü polis şapkası ve park ağacı",
+    "thumbnail_metin": "KAYBOLURSAM?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 25,
+    "konu_id": 23,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Doktor Korkusu: Stetoskop Neyi Dinliyor?",
+    "kazanim": "Doktor aletlerini oyunlaştırarak muayene kaygısını azaltma",
+    "sarki_1": "Kalbimde 'Tık-Tık' Kim Var?",
+    "sarki_2": "Ağzını Aç, Derin Nefes Al, Cesursun",
+    "ana_obje": "stetoskop, oyuncak kalp ve sevimli yara bandı",
+    "thumbnail_metin": "TIK-TIK KİM VAR?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 26,
+    "konu_id": 6,
+    "kategori": "Öz Bakım ve Hijyen",
+    "baslik": "Su İçme Şarkısı: Çiçek Neden Boynunu Büktü?",
+    "kazanim": "Susuzluk sinyallerini tanıma ve düzenli su içme alışkanlığı",
+    "sarki_1": "Susayan Çiçek ve Yorgun Luniş",
+    "sarki_2": "Bir Bardak Su, Enerjim Geri Geldi",
+    "ana_obje": "mavi su bardağı, sulama kabı ve canlanan çiçek",
+    "thumbnail_metin": "SU İÇTİN Mİ?",
+    "durum": "bekliyor"
+  },
+  {
     "gun": 27,
     "konu_id": 30,
     "kategori": "Kavramlar ve Doğa",
@@ -369,6 +333,42 @@
     "sarki_2": "Kaz, Ek, Sula, Güneşe Bırak",
     "ana_obje": "saksı, minik tohum, filiz ve çiçek açmış bitki",
     "thumbnail_metin": "NASIL BÜYÜDÜ?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 28,
+    "konu_id": 12,
+    "kategori": "Günlük Yaşam ve Sorumluluk",
+    "baslik": "Geri Dönüşüm: Şişe Hangi Kutuya Gider?",
+    "kazanim": "Çevre bilinci ve temel atık ayrıştırma (kâğıt, plastik, cam)",
+    "sarki_1": "Yere Düşen Şişe Üzüldü",
+    "sarki_2": "Maviye Kâğıt, Sarıya Plastik, Yeşile Cam",
+    "ana_obje": "mavi, sarı, yeşil geri dönüşüm kutuları ve plastik şişe",
+    "thumbnail_metin": "HANGİ KUTUYA?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 29,
+    "konu_id": 18,
+    "kategori": "Güvenlik ve Trafik",
+    "baslik": "Bedenim Bana Ait: Görünmez Balonumda Kim Var?",
+    "kazanim": "Kişisel sınırlar, 'hayır' diyebilme ve güvendiği büyüğe anlatma",
+    "sarki_1": "Görünmez Balonumun İçinde Ben",
+    "sarki_2": "İstemiyorsan Hayır De, Hemen Anlat",
+    "ana_obje": "Luniş'i saran şeffaf pastel koruma balonu",
+    "thumbnail_metin": "BENİM BALONUM!",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 30,
+    "konu_id": 24,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Empati Şarkısı: Boncuk Neden Üzgün?",
+    "kazanim": "Arkadaşının duygusunu anlama, teselli ve yardım etme",
+    "sarki_1": "Düşen Dondurma ve Islak Gözler",
+    "sarki_2": "Yanına Otur, Elini Tut, Paylaş",
+    "ana_obje": "paylaşılan iki külah dondurma ve kalp simgesi",
+    "thumbnail_metin": "NEDEN ÜZGÜN?",
     "durum": "bekliyor"
   }
 ]
