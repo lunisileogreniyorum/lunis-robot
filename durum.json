@@ -239,6 +239,43 @@
           "satir": "Maviye kâğıt atalım"
         }
       ]
+    },
+    {
+      "kimlik": "23-geri-donusum",
+      "baslik": "Geri Dönüşüm: Şişe Nereye Gider? | Geri Dönüşüm Zamanı | Luniş ile Öğreniyorum - Çocuk Şarkıları",
+      "video": "https://youtu.be/NKulAjl-60I",
+      "gun": "2026-12-29",
+      "tarih": "2026-12-29 16:13",
+      "gizlilik": "public",
+      "shortlar": [
+        "https://youtu.be/bnhUpid9DJA",
+        "https://youtu.be/sKjS7cBnepU",
+        "https://youtu.be/zQXpOHkEpCc"
+      ],
+      "short": "https://youtu.be/bnhUpid9DJA",
+      "short_detay": [
+        {
+          "id": "bnhUpid9DJA",
+          "bas": 35.62,
+          "son": 79.16,
+          "sarki": "Mavi ve Sarı Kutular",
+          "satir": "Geri dönüşüm çok güzel iş"
+        },
+        {
+          "id": "sKjS7cBnepU",
+          "bas": 108.34,
+          "son": 152.58,
+          "sarki": "Yeşil Kutu ve Temiz Doğa",
+          "satir": "Mavi kutu kâğıtla dolar"
+        },
+        {
+          "id": "zQXpOHkEpCc",
+          "bas": 137.43,
+          "son": 169.92,
+          "sarki": "Yeşil Kutu ve Temiz Doğa",
+          "satir": "Mavi kutu kâğıtla dolar"
+        }
+      ]
     }
   ]
 }
