@@ -96,8 +96,46 @@ def _ilk_oyun(x):
 
 
 def _sahne_duzelt(b, cift):
-    """Ekranda aynı görünen bölüm çiftinden ikincisinin sahnesini (ve gerekirse oyununu)
+    """Ekranda aynı görünen bölüm/beat çiftinden ikincisinin sahnesini (ve gerekirse oyununu)
     değiştirir. Plan yerinde düzeltilir; şarkı önbelleğine dokunulmaz. Değiştiyse True."""
+    # Beat çifti [(sarki, bolum, satir), ...]: ikinci beat'in arka planı (ve gerekirse oyunu) değiştirilir.
+    if cift and len(cift) == 2 and len(cift[0]) == 3:
+        try:
+            si, bi, li = cift[1]
+            x = b["sarkilar"][si]["bolumler"][bi]
+            beat = (x.get("beatler") or [])[li]
+        except Exception:
+            return False
+        duz = [(s2, b2, l2, bt) for s2, q2 in enumerate(b.get("sarkilar") or [])
+               for b2, x2 in enumerate(q2.get("bolumler") or []) for l2, bt in enumerate(x2.get("beatler") or [])]
+        sira = next((k for k, (s2, b2, l2, _) in enumerate(duz) if (s2, b2, l2) == (si, bi, li)), None)
+        komsu = {duz[k][3].get("background") for k in (sira - 1, sira + 1) if sira is not None and 0 <= k < len(duz)}
+        kullanilan = {bt.get("background") for *_, bt in duz}
+        havuz = _havuz(b)
+        aday = next((s for s in havuz if s not in kullanilan and s not in komsu), None)
+        aday = aday or next((s for s in havuz if s != beat.get("background") and s not in komsu), None)
+        degisti = False
+        if aday and aday != beat.get("background"):
+            yaz(f"onar: beat sahne çeşitliliği — arka plan {beat.get('background')} -> {aday} yapıldı")
+            if beat.get("visual_prompt"):
+                beat["visual_prompt"] = beat["visual_prompt"].replace(f"{beat.get('background')} background", f"{aday} background", 1)
+            beat["background"] = aday
+            degisti = True
+        onceki = duz[sira - 1][3] if sira else None
+        if onceki is not None:
+            ad = _ilk_oyun({"oyunlar": [beat.get("oyun") or ""]})
+            if ad and _ilk_oyun({"oyunlar": [onceki.get("oyun") or ""]}) == ad:
+                from . import oyunlar as oyunlar_mod
+
+                alt = next((a2 for a2 in oyunlar_mod.DEGIS.get(ad, ()) if a2 != ad), "")
+                yaz(f"onar: beat sahne çeşitliliği — tekrarlanan oyun {ad} -> {alt or '(sözden bulunacak)'} yapıldı")
+                eski = (beat.get("oyun") or "").split(":")[0]
+                yeni_oyun = (alt + (beat.get("oyun") or "")[len(eski):]) if alt else ""
+                beat["oyun"] = yeni_oyun
+                if isinstance(x.get("oyunlar"), list) and li < len(x["oyunlar"]):
+                    x["oyunlar"][li] = yeni_oyun
+                degisti = True
+        return degisti
     bolumler = [(si, bi, x) for si, q in enumerate(b.get("sarkilar") or []) for bi, x in enumerate(q.get("bolumler") or [])]
     if len(bolumler) < 2:
         return False

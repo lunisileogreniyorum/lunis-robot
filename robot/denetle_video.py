@@ -157,20 +157,40 @@ def denetle():
             ek(not farklar or donuk < max(3, len(farklar) * 3 // 5), "donuk kare",
                f"{donuk}/{len(farklar)} ardışık örnek neredeyse aynı")
 
-    # Sahne çeşitliliği: her bölümün orta karesi örneklenir; iki bölümün arka planı neredeyse aynıysa kapı kalır
+    # Sahne çeşitliliği (beat-by-beat): zamanlı storyboard varsa her beat'in ortası örneklenir ve
+    # ardışık beat renk farkları ölçülür. Aynı arka plan üst üste iki beat'te sürerse kapı kalır
     # (sabit fonlu oyunlar plan ne yazarsa yazsın ekranda aynı sahneyi verir, bu ölçüm onu yakalar).
-    if b_plan is not None and sure:
-        anlar = _bolum_anlari(b_plan, sure)
-        if len(anlar) >= 4:
-            renkler = [_renk_kare(video, t) for _, _, _, t in anlar]
-            okunanlar = [((si, bi), ad, r) for (si, bi, ad, _), r in zip(anlar, renkler) if r is not None]
-            if len(okunanlar) >= 4:
-                fark, i, j = _en_benzer([r for _, _, r in okunanlar])
-                globals()["SON_SAHNE_ESI"] = [okunanlar[i][0], okunanlar[j][0]]
-                ek(fark >= 3.0, "sahne çeşitliliği",
-                   f"{len(okunanlar)} bölüm örneklendi; en benzer çift: {okunanlar[i][1]} / {okunanlar[j][1]} (fark {fark:.1f}, sınır 3.0)")
-            else:
-                ek(False, "sahne çeşitliliği", f"yalnız {len(okunanlar)} bölüm karesi okundu")
+    # Storyboard yoksa (eski kayıtlar) bölüm bazlı eski ölçüm yedek olarak kullanılır.
+    if sure:
+        ornekler = []
+        for bt in bilgi.get("storyboard") or []:
+            bas_z, son_z = float(bt.get("bas") or 0), float(bt.get("son") or 0)
+            if son_z - bas_z < 2.0:
+                continue
+            r = _renk_kare(video, (bas_z + son_z) / 2)
+            if r is not None:
+                ornekler.append((bt, r))
+        if len(ornekler) >= 6:
+            farklar = [sum(abs(a - b) for a, b in zip(ornekler[i][1], ornekler[i + 1][1])) / len(ornekler[i][1]) for i in range(len(ornekler) - 1)]
+            zayif = sum(1 for f in farklar if f < 2.0)
+            en, ci, cj = _en_benzer([r for _, r in ornekler])
+            zi = farklar.index(min(farklar)) if farklar else 0
+            cift = (ornekler[zi][0], ornekler[zi + 1][0]) if zayif else (ornekler[ci][0], ornekler[cj][0])
+            globals()["SON_SAHNE_ESI"] = [(c.get("sarki", 0), c.get("bolum", 0), c.get("satir", 0)) for c in cift]
+            ek(zayif <= max(1, len(farklar) * 0.35) and en >= 1.2, "sahne çeşitliliği",
+               f"{len(ornekler)} beat örneklendi; ardışık zayıf çift {zayif}/{len(farklar)} (sınır <%35), en benzer çift farkı {en:.1f} (sınır 1.2)")
+        elif b_plan is not None:
+            anlar = _bolum_anlari(b_plan, sure)
+            if len(anlar) >= 4:
+                renkler = [_renk_kare(video, t) for _, _, _, t in anlar]
+                okunanlar = [((si, bi), ad, r) for (si, bi, ad, _), r in zip(anlar, renkler) if r is not None]
+                if len(okunanlar) >= 4:
+                    fark, i, j = _en_benzer([r for _, _, r in okunanlar])
+                    globals()["SON_SAHNE_ESI"] = [okunanlar[i][0], okunanlar[j][0]]
+                    ek(fark >= 3.0, "sahne çeşitliliği",
+                       f"{len(okunanlar)} bölüm örneklendi; en benzer çift: {okunanlar[i][1]} / {okunanlar[j][1]} (fark {fark:.1f}, sınır 3.0)")
+                else:
+                    ek(False, "sahne çeşitliliği", f"yalnız {len(okunanlar)} bölüm karesi okundu")
 
     # Uzun sessizlik
     sessiz = _sessizlikler(video)

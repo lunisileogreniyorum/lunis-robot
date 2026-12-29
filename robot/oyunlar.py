@@ -6,6 +6,7 @@ Aynı oyun geri gelince başka bir karakter oynar ya da yakın bir oyuna geçili
 import skia
 
 from . import oyun_gunluk, oyun_temizlik  # noqa: F401  (oyunları kaydeder)
+from .oyun_gunluk import RECYCLING_ALIAS, RECYCLING_MAP, recycling_anahtar, recycling_satirda  # noqa: F401  (tek kaynak eşleşme)
 from .canlandir import OYUNLAR, An, etiket, yumusak
 from .cizim import KARAKTERLER, RENK_HEX, SAYI_RENK, cizgi
 from .sahneler import G, Y
@@ -47,6 +48,9 @@ def coz(yazili, nesne_bul):
     """"ye:elma+muz" -> ("ye", ["elma", "muz"]); tanınmayan oyun -> (None, [...])."""
     ad, _, ek = str(yazili or "").partition(":")
     ad = yalin(ad)
+    if ad == "geridonusumyap":      # adım adı nesne değildir: RECYCLING_MAP anahtarına çöz (plastik->plastik_sise)
+        ns = [k for k in (recycling_anahtar(x.strip()) for x in ek.replace(",", "+").split("+") if x.strip()) if k]
+        return ad, ns
     ns = [n for n in (nesne_bul(x.strip()) for x in ek.replace(",", "+").split("+") if x.strip()) if n]
     return ad if ad in OYUNLAR or ad == "dans" else None, ns
 
@@ -128,7 +132,7 @@ def konu_tipi(konu):
         return "sira"
     if "polis" in k:
         return "polis"
-    if "geri dönüşüm" in k or "dönüşüm" in k:
+    if "geri dönüşüm" in k or "dönüşüm" in k or "geri donusum" in k or "donusum" in k:
         return "geridonusum"
     if "empati" in k:
         return "empati"
@@ -447,14 +451,12 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
                 ad, ns = "doktoroyna", ["iyilesti"]
             else:
                 ad, ns = "doktoroyna", ["dinle"]
-        if tip == "geridonusum":
-            if any(w.startswith(("kâğıt", "kağıt", "gazete")) for w in kel_duz):
-                ad, ns = "geridonusumyap", ["kagit"]      # kâğıt mavi kutuya
-            elif any(w.startswith(("cam", "kavanoz")) for w in kel_duz):
-                ad, ns = "geridonusumyap", ["cam"]        # cam yeşil kutuya
-            elif any(w.startswith(("plastik", "şişe", "pet")) for w in kel_duz):
-                ad, ns = "geridonusumyap", ["plastik"]    # şişe sarı kutuya
-            else:
+        if tip == "geridonusum" or ad == "geridonusumyap":
+            # Tek kaynak RECYCLING_MAP: atık sözü (yoksa cevap satırındaki renk) anahtarı belirler.
+            anahtar = recycling_satirda(kelimeler(metin)) or (recycling_anahtar(ns[0]) if ns else None)
+            if anahtar:
+                ad, ns = "geridonusumyap", [anahtar]
+            elif tip == "geridonusum":
                 ad, ns = "geridonusumyap", []
         if tip == "empati":
             if any(w.startswith(("paylaş", "dondurma", "güldü", "gülümse")) for w in kel_duz):
@@ -657,8 +659,9 @@ ETIKET = {
                  "sor": (3, "Polis amcadan yardım iste!", "#2fb36d")},
     "doktoroyna": {"dinle": (1, "Oyuncak ayıyı stetoskopla dinle!", "#ff5da2"), "bant": (2, "Yara bandını yapıştır!", "#ffb347"),
                    "iyilesti": (3, "Ayıcık iyileşti!", "#2fb36d")},
-    "geridonusumyap": {"kagit": (None, "Kağıt: mavi kutuya!", "#3d95f5"), "plastik": (None, "Plastik şişe: sarı kutuya!", "#e8a81c"),
-                       "cam": (None, "Cam: yeşil kutuya!", "#2fb36d")},
+    "geridonusumyap": {**{k: (None, f"{v['ad']}: {v['renk'].lower()} kutuya!", v["renk_hex"]) for k, v in RECYCLING_MAP.items()},
+                       "plastik": (None, "Plastik şişe: sarı kutuya!", RECYCLING_MAP["plastik_sise"]["renk_hex"]),
+                       "cam": (None, "Cam şişe: yeşil kutuya!", RECYCLING_MAP["cam_sise"]["renk_hex"])},
     "empati": {"uzgun": (1, "Boncuk üzgün... nedenini dinle!", "#5b7cff"), "yaninda": (2, "Yanına otur, elini tut!", "#ff8fb2"),
                "paylas": (3, "Dondurmayı paylaş, gülümsesin!", "#ff5da2")},
     "zitlar": {"buyuk": (None, "Büyük!", "#8a5a34"), "kucuk": (None, "Küçük!", "#39415e"), "hizli": (None, "Hızlı!", "#f5404e"),

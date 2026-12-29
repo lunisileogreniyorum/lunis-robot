@@ -12,6 +12,7 @@ import re
 
 from . import sfx as _sfx
 from .canlandir import OYUNLAR
+from .oyun_gunluk import RECYCLING_MAP, recycling_satirda
 from .sahneler import SAHNELER
 from .sozler import kelime_nesnesi, kelimeler, yalin
 
@@ -34,16 +35,28 @@ def _popup_sec(satir, yazar_etiketi="", ek=None):
     (soru işareti sahneyi doldurur).
     """
     et = str(yazar_etiketi or "").strip()
-    if et:
+    if et and " " not in et:      # çok kelimeli etiket (ekip isimleri vb.) rozeti bozar; otomatik seçime düş
         y = yalin(et)
         if et.isdigit() or y in _SAYI_POPUP:
             return (str(_SAYI_POPUP.get(y, et)), "sayi")
         if y in _RENK_POPUP:
             return (_RENK_POPUP[y], "renk")
-        return (et, "nesne")
+        if kelime_nesnesi(et, ek or {}):
+            return (et.strip(".,!?;:\"").lower(), "nesne")
+        # doğrulanmamış nesne etiketi de reddedilir (boş rozet/çakışma olmasın)
     if "?" in str(satir or ""):
         return ("", "")
-    for w in kelimeler(str(satir or "")):
+    _sozler = kelimeler(str(satir or ""))
+    if any(yalin(w).startswith("kutu") for w in _sozler):
+        # Geri dönüşüm satırı: popup, satırdaki renk sözünden (yoksa RECYCLING_MAP kaydının renginden).
+        _anahtar = recycling_satirda(_sozler)
+        if _anahtar:
+            for w in _sozler:
+                for _k, _gosterim in _RENK_POPUP.items():
+                    if yalin(w).startswith(_k):
+                        return (_gosterim, "renk")
+            return (RECYCLING_MAP[_anahtar]["renk"], "renk")
+    for w in _sozler:
         y = yalin(w)
         if y.isdigit() and 1 <= int(y) <= 10:
             return (y, "sayi")
@@ -126,6 +139,13 @@ def storyboard_uret(b, havuz=None):
     action, visual_prompt (+ oyun, sarki, bolum, satir indeksleri).
     """
     kaynak = [s for s in (havuz or []) if s in SAHNELER] or list(SAHNELER)
+    # Tema filtresi: gündüz/doğa temalı videolarda gece sahneleri yasak (kamp ateşi, çadır, uzay...).
+    _gunduz_yasak = {"gece", "kamp", "uzay"}
+    _ham = " ".join(yalin(w) for w in kelimeler(f"{b.get('konu') or ''} {b.get('baslik') or ''}"))
+    _gunduz = any(k in _ham for k in ("geri donusum", "temiz", "doga", "park", "bahce",
+                                      "sokak", "cevre", "agac", "cicek", "gunduz", "gunes"))
+    if _gunduz:
+        kaynak = [s for s in kaynak if s not in _gunduz_yasak] or kaynak
     toplam_satir = sum(len(x.get("satirlar") or []) for q in b.get("sarkilar") or [] for x in q.get("bolumler") or [])
     az, cok = b.get("hedef") or (120, 180)
     sure_tahmin = (az + cok) / 2
@@ -144,6 +164,8 @@ def storyboard_uret(b, havuz=None):
                 oyun = oyunlar_liste[li] if li < len(oyunlar_liste) else ""
                 ad = (oyun or "").split(":")[0]
                 bg = _anahtar_sahne(satir)
+                if _gunduz and bg in _gunduz_yasak:    # tema dışı sahne (gece/kamp/uzay) seçilemez
+                    bg = None
                 if bg is None:
                     bg = x.get("sahne") if li == 0 and x.get("sahne") in SAHNELER else None
                 if bg is None or bg == onceki_bg:
@@ -183,6 +205,8 @@ def storyboard_uret(b, havuz=None):
                            else _sfx.duygu(satir, efekt, soru=soru_mu, ovgu=ovgu_mu))
                 popup_label, popup_tur = _popup_sec(
                     satir, popup_x[li] if li < len(popup_x) else "", b.get("nesneler") or {})
+                if x.get("tur") == "giris":       # giriş kartı zaten var; rozet çakışmasın
+                    popup_label, popup_tur = "", ""
                 beatler.append(dict(
                     spoken_text=satir, duration=beat_sure, background=bg, camera_angle=kamera,
                     action=action, visual_prompt=visual, oyun=oyun or "", sarki=si, bolum=bi, satir=li,

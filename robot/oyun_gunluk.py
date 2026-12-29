@@ -15,6 +15,54 @@ HAVA = ("ucak", "🚀", "🚁", "🎈", "🛸")
 DENIZ = ("gemi", "⛵", "🚢", "🛶", "🚤")
 SAPKA = ("🎩", "👒", "🧢", "⛑", "👑", "🎓")
 
+# ---------------------------------------------------------------- geri dönüşüm tek kaynak eşleşmesi
+# Atık türü -> görsel + hedef kutu + popup etiketi BURADAN gelir; başka yerde bağımsız
+# seçim yapılmaz (altyazı/popup/uçan nesne/hedef kutu her zaman birebir aynı kayıttan okunur).
+RECYCLING_MAP = {
+    "plastik_sise": dict(ad="Plastik şişe", renk="Sarı", renk_hex="#ffb52e", kutu="Sarı Kutu", kutu_x=1270, bas_x=500),
+    "kagit": dict(ad="Kâğıt", renk="Mavi", renk_hex="#3d95f5", kutu="Mavi Kutu", kutu_x=1040, bas_x=400),
+    "cam_sise": dict(ad="Cam şişe", renk="Yeşil", renk_hex="#2fbf71", kutu="Yeşil Kutu", kutu_x=1500, bas_x=600),
+}
+# Katlanmış (ASCII) sözcük -> kanonik anahtar. Renk sözleri de cevap satırları için anahtara bağlanır.
+RECYCLING_ALIAS = {"plastik": "plastik_sise", "sise": "plastik_sise", "pet": "plastik_sise",
+                   "kagit": "kagit", "gazete": "kagit",
+                   "cam": "cam_sise", "kavanoz": "cam_sise",
+                   "sari": "plastik_sise", "mavi": "kagit", "yesil": "cam_sise"}
+_KATLA_TABLO = str.maketrans("çşğüöıâîûÇŞĞÜÖI", "csguoiaiuCSGUOI")
+_RENK_KATLA = {"sari": "plastik_sise", "mavi": "kagit", "yesil": "cam_sise"}
+
+
+def _katla(s):
+    return str(s or "").lower().replace("i̇", "i").translate(_KATLA_TABLO).strip(".,!?;:\"'()“”")
+
+
+def recycling_anahtar(deger):
+    """Adım adı / takma ad / renk sözü -> kanonik RECYCLING_MAP anahtarı (yoksa None)."""
+    s = _katla(deger)
+    if s in RECYCLING_MAP:
+        return s
+    return RECYCLING_ALIAS.get(s)
+
+
+def recycling_satirda(kelimeler):
+    """Satırdaki ilk atık türü kanonik anahtarını döndürür; atık yoksa renk sözünden türetir.
+
+    Önce atık sözleri (söz sırasıyla), sonra renkler: 'Evet! Sarı kutuya!' cevap satırı da
+    plastik_sise verir; böylece soru-cevap görseli de doğru atığı gösterir.
+    """
+    folded = [_katla(w) for w in kelimeler]
+    for w in folded:
+        for kok, anahtar in (("kagit", "kagit"), ("gazete", "kagit"), ("cam", "cam_sise"),
+                             ("kavanoz", "cam_sise"), ("plastik", "plastik_sise"),
+                             ("sise", "plastik_sise"), ("pet", "plastik_sise")):
+            if w.startswith(kok):
+                return anahtar
+    for w in folded:
+        for kok, anahtar in _RENK_KATLA.items():
+            if w.startswith(kok):
+                return anahtar
+    return None
+
 
 def _zemin(c, x, y, r):
     if r > 1:
@@ -1598,12 +1646,14 @@ def doktoroyna(a):
     c.restore()
 
 
-@oyun("geridonusumyap", "karakter atıkları doğru kutuya ayırır; nesne adım olur: kagit (mavi kutuya kâğıt), plastik (sarı kutuya plastik şişe), cam (yeşil kutuya cam kavanoz)")
+@oyun("geridonusumyap", "karakter atıkları doğru kutuya ayırır; nesne adım olur: plastik_sise (sarı/mavi kapaklı plastik şişe sarı kutuya), kagit (beyaz kâğıt mavi kutuya), cam_sise (yeşil cam şişe yeşil kutuya); atık, hedef kutu ve etiket RECYCLING_MAP kaydından gelir")
 def geridonusumyap(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.06)
     fon(a, o=30)
-    adim = a.n if a.n in ("kagit", "plastik", "cam") else ("kagit", "plastik", "cam")[a.tek % 3]
+    # Tek kaynak: uçan nesne + başlangıç + hedef kutu aynı RECYCLING_MAP kaydından.
+    adim = recycling_anahtar(a.n) or list(RECYCLING_MAP)[a.tek % 3]
+    bilgi = RECYCLING_MAP[adim]
     u = a.u
     zemin_golge(c, 960, 980, 560)
     for fx10 in range(80, 1900, 140):
@@ -1618,37 +1668,39 @@ def geridonusumyap(a):
         c.save()
         c.translate(x, y)
         c.rotate(rot)
-        if ne == "kagit":
+        if ne == "kagit":            # beyaz kâğıt -> mavi kutu
             kutu(c, -27, -35, 54, 70, 6, dolgu("#ffffff"))
             for yy in (-16, 0, 16):
                 c.drawLine(-16, yy, 16, yy, cizgi("#b9c9dd", 5))
-        elif ne == "plastik":
-            kutu(c, -17, -8, 34, 60, 13, dolgu("#a8dcf5"))
-            kutu(c, -9, -26, 18, 20, 5, dolgu("#a8dcf5"))
-            kutu(c, -11, -36, 22, 13, 5, dolgu("#f5404e"))
-            kutu(c, -17, 14, 34, 20, 8, dolgu("#ffffff", 190))
-        else:
-            kutu(c, -25, -16, 50, 64, 11, dolgu("#7ed491", 210))
-            kutu(c, -27, -28, 54, 15, 6, dolgu("#5da9e3"))
+        elif ne == "plastik_sise":   # sarı/mavi kapaklı plastik şişe -> sarı kutu
+            kutu(c, -18, -4, 36, 58, 14, dolgu("#ffc93d"))
+            kutu(c, -10, -22, 20, 20, 5, dolgu("#ffc93d"))
+            kutu(c, -12, -34, 24, 14, 5, dolgu("#3d95f5"))
+            kutu(c, -18, 16, 36, 20, 8, dolgu("#ffffff", 200))
+        else:                        # yeşil cam şişe -> yeşil kutu
+            kutu(c, -19, -2, 38, 56, 13, dolgu("#58c472"))
+            kutu(c, -9, -24, 18, 24, 5, dolgu("#58c472"))
+            kutu(c, -11, -36, 22, 14, 5, dolgu("#2f7d4f"))
+            kutu(c, -12, 4, 9, 38, 4, dolgu("#ffffff", 170))
         c.restore()
-    esya("kagit", 400, 940, 12)
-    esya("plastik", 500, 952, -8)
-    esya("cam", 600, 942, 6)
+    for anahtar, b in RECYCLING_MAP.items():
+        esya(anahtar, b["bas_x"], 940 + (b["bas_x"] % 3) * 6, 12 if anahtar == "kagit" else -8 if anahtar == "plastik_sise" else 6)
     koy(c, "geridonusum", 1270, 795, 2.35, a.t, 0, False)
-    kutu_x = {"kagit": 1270 - 230, "plastik": 1270, "cam": 1270 + 230}[adim]
+    kutu_x = bilgi["kutu_x"]
     q = yumusak(u)
-    bas_x = {"kagit": 400, "plastik": 500, "cam": 600}[adim]
+    bas_x = bilgi["bas_x"]
     ex = bas_x + (kutu_x - bas_x) * q
     ey = 895 + (640 - 895) * q - 260 * sn(pi * q)
     cx = 260
-    aktor(a, a.bas, cx, 1015, 1.15, yon=0.65, goz="acik", tut=yerel(cx, 1015, 1.15, (ex - 20, ey + 30), (cx - 140, 800)) if q < 0.3 else (None, None))
+    # Kol uzatma yok: nesne elden çıkıp parabolik yayla uçar (ey'deki yay), kol doğal duruşta.
+    aktor(a, a.bas, cx, 1015, 1.15, yon=0.65, goz="acik", tut=(None, None))
     esya(adim, ex, ey, 170 * q)
     if u > 0.82:
         isiltilar(c, a.t, kutu_x, 640, 260, 160, 7, 137, 50)
     if a.es:
         fx = 1690
         aktor(a, a.dost(), fx, 1015, 0.98, soyle=False, yon=-0.75, goz="mutlu",
-              tut=yerel(fx, 1015, 0.98, (fx - 170, 720), (fx + 110, 810)) if u < 0.8 else (None, None))
+              tut=(None, None))
     c.restore()
 
 

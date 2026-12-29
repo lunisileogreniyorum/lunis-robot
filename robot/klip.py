@@ -223,8 +223,6 @@ class Klip:
         self.heceler = self._heceler()
         self.olay, self.sayim = self._olaylar()
         self.popuplar = self._popuplar()
-        # Soru satırları: son 2 sn düşünme süresi (parlayan soru işareti + geri sayım noktaları)
-        self.sorular = [(max(s["bas"], s["son"] - 2.0), s["son"] + 0.4) for s in self.s if "?" in (s.get("metin") or "")]
         self.kam = [960.0, 540.0, 1.0]
         self.ilk_soz = satirlar[0]["bas"]
         # sözsüz yerlerde konunun nesneleri arkadan geçit yapar
@@ -233,6 +231,26 @@ class Klip:
             if b - a > 3.5 and (not self.gecit or a - self.gecit[-1] > GECIT):
                 self.gecit.append(a + 0.4)
         self.oyun = self._oyunlar(uc)
+        # Soru bekleme penceresi: soru biter, "?" üst boş alanda görünür; pencere üç sınırdan
+        # en erkeninde kapanır: (1) soru +2,5 sn, (2) cevap satırı -0,2 sn, (3) SORU SAHNESİ
+        # (soru satırının oyunu) bittiği an. Böylece "?" sonraki ara/cevap sahnesinde hiç kalmaz.
+        self.sorular = []
+        _sayac = {}
+        for _i, s in enumerate(self.s):
+            _bi = s.get("bolum", 0)
+            _li = _sayac.get(_bi, 0)
+            _sayac[_bi] = _li + 1
+            if "?" not in (s.get("metin") or ""):
+                continue
+            _son = float(s.get("son") or 0.0)
+            _sonraki = float(self.s[_i + 1].get("bas") or (_son + 2.5)) if _i + 1 < len(self.s) else _son + 2.5
+            _bas_pencere = max(float(s.get("bas") or 0.0), _son - 0.3)
+            _son_pencere = min(_son + 2.5, _sonraki - 0.2)
+            _soru_oyunu = next((x for x in self.oyun if x[2].get("bolum") == _bi and x[2].get("satir") == _li), None)
+            if _soru_oyunu:
+                _son_pencere = min(_son_pencere, _soru_oyunu[1])
+            _son_pencere = max(_bas_pencere + 0.2, _son_pencere)
+            self.sorular.append((_bas_pencere, _son_pencere))
 
     def _nesne_bul(self, k, soz=False):
         """Sözdeki kelime (soz) ya da bölüm dosyasındaki ad -> çizilebilen nesne."""
@@ -295,20 +313,24 @@ class Klip:
         return bt["background"] if bt and bt.get("background") in SAHNELER else self.q["bolumler"][o["bolum"]]["sahne"]
 
     def _kamera_uygula(self, c, kamera, u):
-        """Beat kamerası: ölçek/kaydırma kanvas dönüşümü (u: beat ilerlemesi 0-1)."""
+        """Beat kamerası: yumuşak Ken Burns (u: beat ilerlemesi 0-1).
+
+        Zoom bandı 1.00-1.05 ile sınırlı: karakterler her karede %100 görünür,
+        kenarlardan kesilme olmaz. Sabit crop/scale yok; her şey yavaş interpolasyon.
+        """
         s, dx, dy = 1.0, 0.0, 0.0
-        if kamera == "close-up":
-            s = 1.32
-        elif kamera == "zoom in":        # Ken Burns: yavaşça yaklaş
-            s = 1.04 + 0.28 * yumusak(u)
-        elif kamera == "zoom out":       # Ken Burns: yavaşça uzaklaş
-            s = 1.32 - 0.28 * yumusak(u)
+        if kamera == "close-up":         # hafif yaklaşma (1.01 -> 1.05), sabit crop değil
+            s = 1.01 + 0.04 * yumusak(u)
+        elif kamera == "zoom in":        # Ken Burns: yavaşça yaklaş (1.00 -> 1.05)
+            s = 1.00 + 0.05 * yumusak(u)
+        elif kamera == "zoom out":       # Ken Burns: yavaşça uzaklaş (1.05 -> 1.00)
+            s = 1.05 - 0.05 * yumusak(u)
         elif kamera == "pan left":
-            s, dx = 1.08, 45 - 90 * u
+            s, dx = 1.02, 14 - 28 * u
         elif kamera == "pan right":
-            s, dx = 1.08, -45 + 90 * u
+            s, dx = 1.02, -14 + 28 * u
         elif kamera == "low angle":
-            s, dy = 1.12, 30
+            s, dy = 1.04, 8
         if s != 1.0 or dx or dy:
             c.translate(960, 540)
             c.scale(s, s)
@@ -390,8 +412,11 @@ class Klip:
         return out
 
     def _popup_ciz(self, c, t):
-        """Pop-up etiketi: renkli çerçeveli beyaz rozet; solda ikon/renk topu, sağda büyük kelime. Pop-in ile belirir."""
-        yerler = [(300, 255), (1620, 255), (300, 575), (1620, 575)]
+        """Pop-up etiketi: renkli çerçeveli beyaz rozet; solda ikon/renk topu, sağda büyük kelime. Pop-in ile belirir.
+
+        Rozet daima ÜST köşelerde (gökyüzü alanı): asla karakterin yüzünün üstüne gelmez.
+        """
+        yerler = [(300, 255), (1620, 255)]
         for p in self.popuplar:
             if not (p["bas"] <= t < p["son"]):
                 continue
@@ -399,7 +424,7 @@ class Klip:
             alfa = max(0.0, min(1.0, giris * yumusak((p["son"] - t) / 0.3)))
             if alfa <= 0.01:
                 continue
-            x, y = yerler[p["yer"]]
+            x, y = yerler[p["yer"] % 2]
             c.save()
             c.translate(x, y + 8 * math.sin(t * 2.4 + p["yer"] * 1.7))
             c.scale(max(0.05, giris), max(0.05, giris))
@@ -410,13 +435,22 @@ class Klip:
             c.translate(-94, 0)
             if p["tur"] == "renk":
                 oval(c, 0, 0, 54, 54, dolgu(p["renk"]))
+            elif p["ad"] and "kutu" in str(p["ad"]).lower():
+                rc = p["renk"] or "#3d95f5"      # sade, doğru renkte kutu ikonu
+                kutu(c, -36, -22, 72, 58, 9, dolgu(rc))
+                kutu(c, -41, -37, 82, 18, 8, dolgu(koyu(rc, 0.72)))
+                kutu(c, -7, -37, 14, 73, 6, dolgu("#ffffff", 150))
             else:
                 c.scale(0.72, 0.72)
                 nesne(c, p["ad"], t)
             c.restore()
             etiket = p["etiket"]
             etiket = ("İ" if etiket[:1] == "i" else "I" if etiket[:1] == "ı" else etiket[:1].upper()) + etiket[1:]
-            yazi(c, etiket, 62, 20, 58, "#2b2140", "#ffffff", 7)
+            boy = 58
+            gen = yazi_gen(etiket, boy)
+            if gen > 205:      # uzun etiket kutudan taşmasın
+                boy = max(28, int(boy * 205 / gen))
+            yazi(c, etiket, 62, 20, boy, "#2b2140", "#ffffff", 7)
             c.restore()
             c.restore()
 
@@ -557,11 +591,13 @@ class Klip:
         i = st[0] if st else 0
         hedef = [960, 540, 1.0]
         if not say and st and not nakarat and len(self.oyuncular) > 1:
-            hedef = [[960, 540, 1.0], [self.oyuncular[0].x, 505, 1.26], [900, 530, 1.08], [1010, 530, 1.10]][i % 4]
+            # Safe zone: zoom ≤1.05, merkez banda çekilir (kenar kesilmesi yok).
+            hedef = [[960, 540, 1.0], [min(max(self.oyuncular[0].x, 900), 1020), 520, 1.05],
+                     [920, 535, 1.03], [1000, 535, 1.05]][i % 4]
         elif nakarat and not say:
             hedef = [960 + 26 * math.sin(vn * math.pi / 8), 535, 1.045]
         elif say:
-            hedef = [960, 500, 0.86]                     # üstte sayma ekranına yer aç
+            hedef = [960, 505, 0.90]                     # üstte sayma ekranına yer aç (hafif geniş)
         h = 1 - math.exp(-2.6 / FPS)
         self.kam = [a + (q - a) * h for a, q in zip(self.kam, hedef)]
 
@@ -642,7 +678,11 @@ class Klip:
                 c.restore()
 
     def _soru_ciz(self, c, t):
-        """Soru bekleme anı: büyük parlayan soru işareti (nabız gibi atar) + 3 geri sayım noktası."""
+        """Soru bekleme anı: üst boş alanda parlayan soru işareti (nabız gibi atar) + 3 geri sayım noktası.
+
+        "?" ve noktalar karakter kafalarının üstünde, ekranın üst boş alanında durur;
+        pencere cevap sahnesi başlamadan kapanır (aile yüzü/sahne temiz kalır).
+        """
         aralik = next((a for a in self.sorular if a[0] <= t < a[1]), None)
         if aralik is None:
             return
@@ -650,19 +690,19 @@ class Klip:
         u = (t - bas_z) / max(0.1, son_z - bas_z)
         renkler = ("#ffb52e", "#ff8fb3", "#7df0c8")
         c.save()
-        c.translate(960, 315)
+        c.translate(960, 175)
         c.rotate(5 * math.sin(t * 2.2))
-        for katman, boy in ((0, 330), (1, 292), (2, 254)):
+        for katman, boy in ((0, 265), (1, 235), (2, 205)):
             c.saveLayerAlpha(None, 70 if katman < 2 else 255)
             s = (1 + 0.10 * math.sin(t * 7)) if katman == 2 else 1.0
             c.scale(s, s)
-            yazi(c, "?", 0, 118, boy, renkler[(int(t * 2) + katman) % 3] if katman == 2 else "#ffffff", "#2b2140", boy * 0.09)
+            yazi(c, "?", 0, 110, boy, renkler[(int(t * 2) + katman) % 3] if katman == 2 else "#ffffff", "#2b2140", boy * 0.09)
             c.restore()
         c.restore()
         dolu = int(u * 3.99)
         for k in range(3):
             x = 960 + (k - 1) * 74
-            oval(c, x, 545 + 10 * math.sin(t * 5 + k * 1.3), 17, 17, dolgu("#ffd84a" if k <= dolu else "#ffffff"))
+            oval(c, x, 345 + 10 * math.sin(t * 5 + k * 1.3), 17, 17, dolgu("#ffd84a" if k <= dolu else "#ffffff"))
 
     def _ovgu_ciz(self, c, t, st):
         """Övgü satırı başında karakterlerin çevresinde yıldız patlaması (coşkulu tebrik anı)."""
@@ -689,7 +729,7 @@ class Klip:
             c.restore()
 
     def nesneler(self, c, t, vn):
-        yerler = [(300, 285), (1620, 285), (215, 600), (1705, 600)]
+        yerler = [(300, 285), (1620, 285)]      # daima üst köşeler (yüzlerin üstüne gelmez)
         for o in self.olay:
             if not o["bas"] <= t < o["son"]:
                 continue
@@ -699,7 +739,7 @@ class Klip:
             son = max((q for q in o["vur"] if q <= t), default=o["bas"])
             s *= 1.3 if o["ad"] in self.ek.values() else 1.0
             s *= 1.12 + 0.22 * math.exp(-7 * (t - son)) * (len(o["vur"]) > 1)
-            x, y = yerler[o["yer"]]
+            x, y = yerler[o["yer"] % 2]
             c.save()
             c.translate(x, y + 12 * math.sin(t * 2.6 + o["yer"]))
             c.rotate(5 * math.sin(math.pi * vn))

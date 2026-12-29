@@ -49,6 +49,39 @@ def _wav(yol):
     return np.frombuffer(ham, np.float32).reshape(-1, 2)
 
 
+def _ducking(ses, satirlar):
+    """Soru-cevap beklemesinde müziği kesmeden kısar (sidechain benzeri yumuşak zarf).
+
+    Konuşma anında seviye %85; soru satırından sonra 2.5 sn beklemede %35;
+    diğer yerlerde tam. Müzik kesintisiz akar, hız/ton değişmez. Hata olursa ses aynen kalır.
+    """
+    try:
+        n = len(ses)
+        if n == 0 or not satirlar:
+            return ses
+        zarf = np.ones(n, dtype=np.float32)
+        for i, s in enumerate(satirlar):
+            bas = max(0, int(float(s.get("bas") or 0) * HZ))
+            son = min(n, int(float(s.get("son") or 0) * HZ))
+            if son > bas:
+                zarf[bas:son] = np.minimum(zarf[bas:son], 0.85)
+            if "?" in (s.get("metin") or ""):
+                b1 = max(bas, son - int(0.3 * HZ))     # kısma soru bitmeden yumuşakça başlar
+                b2 = min(n, int((float(s.get("son") or 0) + 2.5) * HZ))
+                if i + 1 < len(satirlar):
+                    b2 = min(b2, int(float(satirlar[i + 1].get("bas") or 0) * HZ) or b2)
+                if b2 > b1:
+                    zarf[b1:b2] = np.minimum(zarf[b1:b2], 0.35)
+        p = max(1, int(0.15 * HZ))           # yumuşak kenarlar (0.15 sn)
+        if p > 1:
+            dolgu = p // 2
+            zarf = np.convolve(np.pad(zarf, dolgu, mode="edge"),
+                               np.ones(p, dtype=np.float32) / p, mode="valid")[:n]
+        return (ses * zarf[:, None]).astype(np.float32)
+    except Exception:
+        return ses
+
+
 def _ekip(bolum):
     ad = [KAHRAMAN] if any(KAHRAMAN in (q["bas"], *q["ekip"]) for q in bolum["sarkilar"]) else []      # kapakta ve açılışta en önde
     for q in bolum["sarkilar"]:
@@ -287,6 +320,7 @@ def video(bolum, klasor):
         hayvan_sesleri.extend(kullanilan)
         ses, sfx_kull = sfx.karistir(ses, q, b["satirlar"])        # beat başlarında sentez efektler (%25)
         sfx_efektleri.extend(sfx_kull)
+        ses = _ducking(ses, b["satirlar"])                          # soru beklemesinde müzik kısık ama kesintisiz
         ekle(yol, ses, sure)
     if ayri:
         sure_v = round(len(_wav(veda_yol)) / HZ * FPS) / FPS

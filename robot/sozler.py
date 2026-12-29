@@ -198,6 +198,54 @@ def firca_nesnesi(kelimeler_, dis_konu=False):
     return "boya_fircasi"
 
 
+# Telaffuz sözlüğü: ses motoruna (ACE) giden metinde özel isimlerin fonetik hâli.
+# Ekrandaki altyazı orijinal metinden (hizalama) geldiği için "Luniş" aynen kalır;
+# sese giden metinde "ş" sesi İngilizce fonetikte "sh" ile doğru okunur.
+PRONUNCIATION_DICT = {
+    "Luniş ile": "Lunish, ile",      # virgül: "ile" edatını net, ayrı okutur (uzun anahtar önce)
+    "Luniş": "Lunish",
+}
+
+_HECE_ISTISNA = {"dede", "baba", "nine", "bebe", "mama", "papa", "kaka", "tete", "lala", "nene"}
+
+
+def _telaffuz(metin):
+    """Seslendirme metnini telaffuz sözlüğünden geçirir (ekrana basılan metin değişmez)."""
+    import re as _re
+    s = str(metin or "")
+    for dogru, sesli in sorted(PRONUNCIATION_DICT.items(), key=lambda kv: -len(kv[0])):
+        s = _re.sub(_re.escape(dogru), sesli, s, flags=_re.IGNORECASE)
+    return s
+
+
+def text_sanitizer(metin):
+    """ACE girdisindeki kelime tekrarları ve bozuk heceleri temizler (sese giden metin).
+
+    - Ardışık aynı kelime tekrarı teklenir ("ve ve" -> "ve").
+    - Kelime içi ardışık hece tekrarı teklenir ("nereyeye" -> "nereye");
+      meşru tekrarlı kelimeler (dede, baba...) istisnadır, dokunulmaz.
+    Ekrandaki yazı değişmez; bu filtre yalnızca ACE girdisine uygulanır.
+    """
+    import re as _re
+    s = str(metin or "")
+    s = _re.sub(r"\b(\w+)( \1\b)+", r"\1", s, flags=_re.IGNORECASE)
+
+    def _duzelt(m):
+        w = m.group(0)
+        if yalin(w) in _HECE_ISTISNA:
+            return w
+        for boy in (3, 2):
+            i = 0
+            while i + 2 * boy <= len(w):
+                if w[i:i + boy].lower() == w[i + boy:i + 2 * boy].lower():
+                    w = w[:i + boy] + w[i + 2 * boy:]
+                else:
+                    i += 1
+        return w
+
+    return _re.sub(r"[A-Za-zÇĞİÖŞÜçğıöşü]+", _duzelt, s)
+
+
 def ace_sozu(sarki, anons_ayri=False):
     """ACE-Step'in beklediği köşeli parantezli söz biçimi. "giris" bölümü [Intro], "veda" bölümü [Outro] olur.
 
@@ -212,7 +260,13 @@ def ace_sozu(sarki, anons_ayri=False):
         girisli |= b["tur"] == "giris"
         vedali |= b["tur"] == "veda"
         etiket = "[Intro]" if b["tur"] == "giris" else "[Outro]" if b["tur"] == "veda" else f"[Verse {n}]" if b["tur"] == "kita" else f"[{ad[b['tur']]}]"
-        parca.append(etiket + "\n" + "\n".join(b["satirlar"]))
+        satirlar_ses = []
+        for _satir in b["satirlar"]:
+            satirlar_ses.append(text_sanitizer(_telaffuz(_satir)))
+            if "?" in _satir:      # soru-cevap arası nefes: boş satırlar (düşünme aralığı ~2.5 sn)
+                satirlar_ses.append("")
+                satirlar_ses.append("")
+        parca.append(etiket + "\n" + "\n".join(satirlar_ses))
     if not girisli and not anons_ayri:
         parca.insert(0, "[Intro]")
     if not vedali and not anons_ayri:
