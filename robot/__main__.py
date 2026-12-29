@@ -110,6 +110,14 @@ def uret(yol=None):
     b = oku(y)
     if giris_veda_ekle(b):     # eski bölüm dosyalarına da sesli giriş/vedayı ekle (dosya güncellenir)
         Path(y).write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Yeniden kullanılan eski planda da sahne kuralları güncel hâliyle uygulanır:
+    # giriş/veda komşu sahneyi miras alıp bitişik tekrar yapamaz, havuz dışı sahne havuza döner.
+    from .yazar import _ayarla
+    onceki_sahne = [x.get("sahne") for q in b["sarkilar"] for x in q["bolumler"]]
+    _ayarla(b, b.get("hedef") or list(VARSAYILAN_SURE))
+    if [x.get("sahne") for q in b["sarkilar"] for x in q["bolumler"]] != onceki_sahne:
+        Path(y).write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        yaz("Sahne planı güncel kurallarla yenilendi.")
     s = denetle(b)
     if s:
         sys.exit("Bölüm dosyasında sorun var:\n- " + "\n- ".join(s))
