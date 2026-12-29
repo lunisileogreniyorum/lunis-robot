@@ -34,7 +34,10 @@ NESNESIZ_OLMAZ = {"besle", "binek", "ye", "ver", "topla", "uzan", "dev", "minik"
 # Aynı oyun şarkıda yeniden gelirse sırayla bunlara geçilir.
 DEGIS = {"sabunla": ("sabunla", "avuc", "kopukler", "elustu"), "avuc": ("avuc", "sabunla", "elustu", "parmak"), "goster": ("goster", "gor", "oku", "sevin", "dusun"),
          "gor": ("gor", "goster", "incele"), "kos": ("kos", "yuruyus"), "uyu": ("uyu",), "sevin": ("sevin", "halka"), "ye": ("ye",), "dusun": ("dusun", "yakin"),
-         "oyna": ("oyna", "kos", "sevin"), "mikrop": ("mikrop", "kovala"), "uc": ("uc",), "ara": ("ara",), "selam": ("selam", "yakin")}
+         "oyna": ("oyna", "kos", "sevin"), "mikrop": ("mikrop", "kovala"), "uc": ("uc",), "ara": ("ara", "incele", "goster"), "selam": ("selam", "yakin"),
+         "geridonusumyap": ("geridonusumyap", "goster", "ver", "topla"), "sayilar": ("sayilar", "goster", "gor"),
+         "saril": ("saril", "sevin", "goster"), "incele": ("incele", "goster", "gor"),
+         "ver": ("ver", "topla", "goster"), "topla": ("topla", "ver", "goster")}
 GECE_BOS = ("yakin", "saril", None)
 BOS = ("yakin", None, "halka", "yuruyus", "sevin", "selam")          # sözden iş çıkmazsa sırayla; None: sahnede dans
 ARA = ("halka", "yuruyus", "sevin", "yakin")                          # sözsüz yerler

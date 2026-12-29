@@ -306,19 +306,29 @@ def farkli_sec(adaylar, adet, kullanilanlar=None):
     """Puanı yüksek ama birbirinin üstüne binmeyen adayları seçer.
 
     Aynı aralığın iki kez Shorts olarak çıkmaması için seçilen (ve daha önce
-    kullanılmış) aralıklarla kesişimi kısa aralığın %30'unu aşan aday atlanır.
+    kullanılmış) aralıklarla kesişimi kısa aralığın %30'unu aşan aday ilk turda
+    atlanır. Adet dolmazsa eşik kademeli gevşetilir (%60, sonra %85): aday
+    pencereleri şarkı bölümlerine kümelendiği için katı %30 filtresi gerçek
+    koşularda 3 yerine 2 kesimde bırakıyordu. Birebir aynı pencere (%85 üstü
+    kesişim) her turda elenir.
     """
+    hedef = max(1, int(adet or 1))
     engeller = [_aralik(x) for x in (kullanilanlar or [])]
-    secilen = []
-    for aday in sorted((a for a in (adaylar or []) if a), key=lambda a: -float(a.get("puan") or 0)):
-        aralik = _aralik(aday)
-        dur = max(1.0, aralik[1] - aralik[0])
-        if any(_ortusme(aralik, e) > 0.30 * min(dur, max(1.0, e[1] - e[0])) for e in engeller):
-            continue
-        secilen.append(aday)
-        engeller.append(aralik)
-        if len(secilen) >= max(1, int(adet or 1)):
-            break
+    secilen, alinanlar = [], set()
+    sirali = sorted((a for a in (adaylar or []) if a), key=lambda a: -float(a.get("puan") or 0))
+    for esik in (0.30, 0.60, 0.85):
+        for aday in sirali:
+            if id(aday) in alinanlar:
+                continue
+            aralik = _aralik(aday)
+            dur = max(1.0, aralik[1] - aralik[0])
+            if any(_ortusme(aralik, e) > esik * min(dur, max(1.0, e[1] - e[0])) for e in engeller):
+                continue
+            secilen.append(aday)
+            alinanlar.add(id(aday))
+            engeller.append(aralik)
+            if len(secilen) >= hedef:
+                return secilen
     return secilen
 
 
@@ -494,6 +504,10 @@ def yukle_sonra(bilgi, uzun_id, ayar, tok=None, adet=1, kullanilanlar=None):
     if not adaylar:
         adaylar = yedek_adaylar(bilgi.get("sure"))
     secilen = farkli_sec(adaylar, adet, kullanilanlar)
+    if len(secilen) < int(adet or 1):
+        # Aday pencereleri yetersiz/çok örtüşen ise yedek pencerelerle adedi tamamla.
+        engeller = list(kullanilanlar or []) + [(a.get("bas"), a.get("son")) for a in secilen]
+        secilen = secilen + farkli_sec(yedek_adaylar(bilgi.get("sure")), int(adet or 1) - len(secilen), engeller)
     kimlik = bilgi.get("kimlik") or "video"
     kok = Path(str(bilgi.get("video") or "")).parent
     sonuc = []

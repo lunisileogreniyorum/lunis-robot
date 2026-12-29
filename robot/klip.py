@@ -444,9 +444,11 @@ class Klip:
         self.yazilar(c, t, st)
 
     def yazilar(self, c, t, st):
-        """Sözler başlamadan şarkının adı, sonra sözler."""
+        """Sözler başlamadan şarkının adı, sonra sözler. Girişte (selamlama) başlık kartı çıkmaz: selamlama altyazısı hemen görünür."""
+        b = bisect.bisect_right(self.bolum, t) - 1
+        giriste = 0 <= b < len(self.q["bolumler"]) and self.q["bolumler"][b]["tur"] == "giris"
         bitis = min(3.2, self.ilk_soz - 0.8)   # şarkı adı kartı uzun durmasın; ilk söz erken ekranda olsun
-        if bitis > 1.2 and t < bitis + 0.4:
+        if not giriste and bitis > 1.2 and t < bitis + 0.4:
             afis(c, self.q["ad"], 985, 92, self.renk, (t - 0.5) / 0.7 if t < bitis else (1 - (t - bitis) / 0.25) * 0.3)
         elif st:
             self.soz(c, t, st)

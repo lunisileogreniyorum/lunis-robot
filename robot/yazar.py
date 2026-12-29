@@ -286,6 +286,29 @@ def _ayarla(b, hedef):
     toplam_bolum = sum(len(q.get("bolumler") or []) for q in b["sarkilar"])
     azami = max(1, -(-toplam_bolum // len(havuz)))   # havuz bölümden büyükse her bölüm farklı sahne alır
     sahne_sayac = {}
+    oyun_sayac = {}
+
+    def _oyun_kap(o, onceki=""):
+        """Aynı oyun bölüm boyunca tekrar tekrar oynatılmaz: sınır dolunca DEGIS alternatifi, yoksa boş (robot sözden bulur)."""
+        temiz = _oyun_temizle(o, ek, onceki)
+        if not temiz:
+            return temiz
+        ad = temiz.split(":")[0]
+        sinir = 3 if ad in ("sayilar", "geridonusumyap") else 2
+        if ad != "selam" and oyun_sayac.get(ad, 0) >= sinir:
+            ekli = temiz[len(ad):]
+            aday = ""
+            for ad2 in oyunlar.DEGIS.get(ad, ()):
+                if ad2 == ad or oyun_sayac.get(ad2, 0) >= (3 if ad2 in ("sayilar", "geridonusumyap") else 2):
+                    continue
+                aday = _oyun_temizle(ad2 + ekli, ek, onceki)
+                if aday:
+                    break
+            temiz = aday
+        if temiz:
+            oyun_sayac[temiz.split(":")[0]] = oyun_sayac.get(temiz.split(":")[0], 0) + 1
+        return temiz
+
     onceki = None
     son_sahneler = []
     for q in b["sarkilar"]:
@@ -316,8 +339,8 @@ def _ayarla(b, hedef):
             sahne_sayac[secilen] = sahne_sayac.get(secilen, 0) + 1
             oy, x["oyunlar"] = x.get("oyunlar") if isinstance(x.get("oyunlar"), list) else [], []
             for o in (oy + [""] * len(x["satirlar"]))[:len(x["satirlar"])]:
-                x["oyunlar"].append(_oyun_temizle(o, ek, x["oyunlar"][-1] if x["oyunlar"] else ""))
-        q["ara"] = [o for o in (_oyun_temizle(o, ek) for o in (q.get("ara") if isinstance(q.get("ara"), list) else [])) if o][:4]
+                x["oyunlar"].append(_oyun_kap(o, x["oyunlar"][-1] if x["oyunlar"] else ""))
+        q["ara"] = [o for o in (_oyun_kap(o) for o in (q.get("ara") if isinstance(q.get("ara"), list) else [])) if o][:4]
         q["bpm"] = min(132, max(72, round(float(q["bpm"]))))
     az, cok = hedef or VARSAYILAN_SURE
     # Sözler istenen süreye sığmıyorsa önce en yavaş şarkı hızlanır.

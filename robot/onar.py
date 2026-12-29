@@ -2,14 +2,18 @@
 
 robot.yml'deki "Üret, denetle, gerekirse düzelt" adımı her denemede bunu çağırır:
 bulgulara göre düzeltmeler uygulanır, sonra üretim+denetim yeniden denenir
-(en çok 3 deneme). Düzeltmeler:
+(en çok 3 deneme). Düzeltmeler hatanın olduğu yerde, en ucuzundan başlar:
+- sahne çeşitliliği kaldıysa bölüm planı yerinde düzeltilir (bölümün sahnesi
+  havuzdan kullanılmayan bir sahneye çevrilir; oyun aynısıysa DEGIS alternatifi
+  gelir) — şarkılar silinmez, kareler yeniden çizilir,
+- bölüm denetlemesi (söz/plan) kaldıysa önce plan güncel kurallarla yeniden
+  ayarlanır (_ayarla); temizleniyorsa dosya yazılır, söz kaynaklıysa dosya
+  silinir ve sonraki denemede yazdir yeni sözler yazar,
 - süre bant dışındaysa video hızlandırılıp/yavaşlatılıp bandın içine çekilir,
-- bölüm denetlemesi (söz/plan) kaldıysa bölüm dosyası silinir; sonraki denemede
-  yazdir yeni sözler yazar,
 - şarkı puanı, sessizlik, donuk/tekdüze kare, kapak gibi kalanlarda şarkı ses
   önbelleği temizlenir; şarkılar sonraki denemede yeni çekimlerle üretilir,
 - üretim hiç tamamlanmadıysa yarım önbellek temizlenir, deneme temiz başlar.
-Üç denemede de geçilemezse video qa_ok=false ile onayda bekler (önceki davranış).
+Üç denemede de geçilemezse video qa_ok=false ile onayda bekler (son çare).
 """
 import json
 import shutil
@@ -18,7 +22,7 @@ from pathlib import Path
 
 from . import denetle_video as dv
 from .ortam import CALISMA, FFMPEG, yaz
-from .sozler import denetle as sozler_denetle, oku
+from .sozler import VARSAYILAN_SURE, denetle as sozler_denetle, giris_veda_ekle, oku
 
 # Bunlardan biri kalırsa şarkı sesleri yeni çekimlerle yeniden üretilir.
 TAZE = {"şarkı anlaşılırlığı", "sessizlik", "donuk kare", "tekdüze kare", "siyah kare",
@@ -58,6 +62,115 @@ def _bolum_sil(bolum_yol, neden):
     yaz(f"onar: bölüm dosyası silindi ({neden}) — sonraki denemede yeniden yazılacak")
 
 
+def _isaret_temizle():
+    """is.json'daki bölüm işaretini kaldırır; yoksa sonraki üretim silinmiş dosyayı arar."""
+    is_yol = CALISMA / "is.json"
+    if is_yol.exists():
+        try:
+            is_ = json.loads(is_yol.read_text(encoding="utf-8"))
+            if is_.get("bolum"):
+                is_["bolum"] = None
+                is_yol.write_text(json.dumps(is_, ensure_ascii=False, indent=2), encoding="utf-8")
+        except Exception:
+            pass
+
+
+def _plan_yaz(yol, b):
+    yol.write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _havuz(b):
+    """Konu tipinin sahne havuzu (yoksa varsayılan havuz)."""
+    try:
+        from .oyunlar import konu_tipi
+        from .yazar import SAHNE_HAVUZ, SAHNE_HAVUZ_VARSAYILAN
+
+        tip = konu_tipi((b.get("konu") or "") + " " + (b.get("baslik") or ""))
+        return list(SAHNE_HAVUZ.get(tip) or SAHNE_HAVUZ_VARSAYILAN)
+    except Exception:
+        return []
+
+
+def _ilk_oyun(x):
+    return next((o.split(":")[0] for o in (x.get("oyunlar") or []) if o), "")
+
+
+def _sahne_duzelt(b, cift):
+    """Ekranda aynı görünen bölüm çiftinden ikincisinin sahnesini (ve gerekirse oyununu)
+    değiştirir. Plan yerinde düzeltilir; şarkı önbelleğine dokunulmaz. Değiştiyse True."""
+    bolumler = [(si, bi, x) for si, q in enumerate(b.get("sarkilar") or []) for bi, x in enumerate(q.get("bolumler") or [])]
+    if len(bolumler) < 2:
+        return False
+    kaynak = hedef = None
+    if cift and len(cift) == 2:
+        try:
+            kaynak = b["sarkilar"][cift[0][0]]["bolumler"][cift[0][1]]
+            hedef = b["sarkilar"][cift[1][0]]["bolumler"][cift[1][1]]
+        except Exception:
+            kaynak = hedef = None
+    if hedef is None:      # çift bilinmiyor: planda aynı sahneyi paylaşan ilk çifti bul
+        for i in range(len(bolumler)):
+            for j in range(i + 1, len(bolumler)):
+                if bolumler[i][2].get("sahne") == bolumler[j][2].get("sahne"):
+                    kaynak, hedef = bolumler[i][2], bolumler[j][2]
+                    break
+            if hedef is not None:
+                break
+    if hedef is None:
+        return False
+    degisti = False
+    kullanilan = {x.get("sahne") for _, _, x in bolumler}
+    sira = next((k for k, (_, _, x) in enumerate(bolumler) if x is hedef), None)
+    komsu = {bolumler[k][2].get("sahne") for k in (sira - 1, sira + 1) if sira is not None and 0 <= k < len(bolumler)}
+    havuz = _havuz(b)
+    aday = next((s for s in havuz if s not in kullanilan and s not in komsu), None)
+    aday = aday or next((s for s in havuz if s != hedef.get("sahne") and s not in komsu), None)
+    if aday and aday != hedef.get("sahne"):
+        yaz(f"onar: sahne çeşitliliği — bölüm sahnesi {hedef.get('sahne')} -> {aday} yapıldı")
+        hedef["sahne"] = aday
+        degisti = True
+    # İki bölümde aynı oyun varsa ikincisini DEGIS alternatifine çevir (ekran yinelemesi oyun kaynaklıysa).
+    ad = _ilk_oyun(hedef)
+    if ad and kaynak is not None and _ilk_oyun(kaynak) == ad:
+        from . import oyunlar as oyunlar_mod
+
+        alt = next((a for a in oyunlar_mod.DEGIS.get(ad, ()) if a != ad), "")
+        yaz(f"onar: sahne çeşitliliği — tekrarlanan oyun {ad} -> {alt or '(sözden bulunacak)'} yapıldı")
+        hedef["oyunlar"] = [((alt + o[len(ad):]) if o.split(":")[0] == ad else o) for o in (hedef.get("oyunlar") or [])]
+        degisti = True
+    return degisti
+
+
+def _bolum_duzelt_veya_sil(bolum_yol):
+    """Bölüm denetlemesi kaldıysa önce planı güncel kurallarla düzeltmeyi dener;
+    söz kaynaklıysa dosyayı silip işaretini temizler (sonraki deneme yeniden yazar)."""
+    try:
+        b = oku(bolum_yol)
+        sorunlar = sozler_denetle(b)
+    except Exception:
+        sorunlar = ["dosya okunamadı"]
+        b = None
+    if not sorunlar:
+        return False
+    if b is not None:
+        try:
+            from .yazar import _ayarla
+
+            c = json.loads(json.dumps(b, ensure_ascii=False))
+            giris_veda_ekle(c)
+            _ayarla(c, c.get("hedef") or list(VARSAYILAN_SURE))
+            if not sozler_denetle(c):
+                _plan_yaz(bolum_yol, c)
+                yaz(f"onar: bölüm planı güncel kurallarla düzeltildi ({'; '.join(sorunlar[:2])}) — şarkılar korunarak yeniden üretilecek")
+                return True
+        except Exception as e:
+            yaz(f"onar: plan düzeltmesi denenemedi ({type(e).__name__}: {e})")
+    _bolum_sil(bolum_yol, "; ".join(sorunlar[:3]))
+    _isaret_temizle()
+    _cache_temizle(bolum_yol.stem)
+    return True
+
+
 def _sure_duzelt(video, sure):
     """Süreyi bandın içine çeker (perde korunarak hız ayarı). Yeni süreyi döner."""
     if sure > dv.SURE_MAX:
@@ -91,15 +204,9 @@ def onar():
             bilgi = {}
     kimlik = bilgi.get("kimlik") or (bolum_yol.stem if bolum_yol else "")
 
-    # Bölüm dosyası yoksa sonraki denemede yazdırılır; denetlemeden geçmiyorsa silinir.
+    # Bölüm dosyası denetlemeden geçmiyorsa önce planı yerinde düzelt; söz kaynaklıysa sil.
     if bolum_yol is not None and bolum_yol.exists():
-        try:
-            sorunlar = sozler_denetle(oku(bolum_yol))
-        except Exception:
-            sorunlar = ["dosya okunamadı"]
-        if sorunlar:
-            _bolum_sil(bolum_yol, "; ".join(sorunlar[:3]))
-            degisti = True
+        degisti = _bolum_duzelt_veya_sil(bolum_yol) or degisti
 
     if not kimlik:
         yaz("onar: kimlik bulunamadı, düzeltilecek bir şey yok")

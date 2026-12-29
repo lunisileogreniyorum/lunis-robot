@@ -19,6 +19,7 @@ from .sozler import denetle as sozler_denetle, oku
 
 SURE_MIN, SURE_MAX = 118, 185          # son video süresi aralığı (sn); hedef 120-180
 SESSIZ_SURE = 4.0                      # bundan uzun sessizlik şüphelidir
+SON_SAHNE_ESI = []                     # son denetimde en benzer bulunan bölüm çifti [(sarki_idx, bolum_idx), ...]; onar düzeltmede kullanır
 
 
 def _ffmpeg_yazisi(args):
@@ -46,6 +47,47 @@ def _kare(video, t, w, h):
     if a.size < w * h * 0.9:
         return None
     return float(a.mean()), float(a.std())
+
+
+def _renk_kare(video, t, w=96, h=54):
+    """t anındaki karenin dört köşe ortalaması (12 değer, RGB) ya da None. Sahne çeşitliliği ölçümü içindir."""
+    import numpy as np
+
+    r = subprocess.run([str(FFMPEG), "-v", "error", "-ss", f"{t:.1f}", "-i", str(video),
+                        "-frames:v", "1", "-vf", f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    a = np.frombuffer(r.stdout, dtype=np.uint8)
+    if a.size < w * h * 3 * 0.9:
+        return None
+    a = a[:w * h * 3].reshape(h, w, 3).astype(float)
+    return [float(x) for y in (a[:h // 2, :w // 2], a[:h // 2, w // 2:], a[h // 2:, :w // 2], a[h // 2:, w // 2:])
+            for x in y.mean(axis=(0, 1))]
+
+
+def _bolum_anlari(b, sure):
+    """Bölüm planına göre her bölümün orta anı (sarki_idx, bolum_idx, etiket, t). Satır sayısına orantılı yaklaşık zamanlama."""
+    anlar, toplam, dolu = [], 0, 0.0
+    for si, q in enumerate(b.get("sarkilar") or []):
+        for bi, x in enumerate(q.get("bolumler") or []):
+            n = len(x.get("satirlar") or [])
+            if n:
+                anlar.append((si, bi, f"{si + 1}.{bi + 1} {x.get('tur')}/{x.get('sahne')}", dolu, n))
+                toplam += n
+                dolu += n
+    if not toplam or not sure:
+        return []
+    return [(si, bi, ad, sure * (o + n / 2) / toplam) for si, bi, ad, o, n in anlar]
+
+
+def _en_benzer(vektorler):
+    """Kare renk vektörleri arasında en küçük ortalama mutlak farkı ve çiftini döner."""
+    en, ci, cj = None, 0, 1
+    for i in range(len(vektorler)):
+        for j in range(i + 1, len(vektorler)):
+            fark = sum(abs(a - b) for a, b in zip(vektorler[i], vektorler[j])) / len(vektorler[i])
+            if en is None or fark < en:
+                en, ci, cj = fark, i, j
+    return en, ci, cj
 
 
 def _sessizlikler(video):
@@ -84,8 +126,9 @@ def denetle():
 
     # Bölüm denetlemesi: sözler, süre ve plan kapıları (tür uyumu, Luniş bitişleri, fırça bağlamı...)
     bolum_yol = KOK / "bolumler" / f"{kimlik}.json"
-    if bolum_yol.exists():
-        sorunlar = sozler_denetle(oku(bolum_yol))
+    b_plan = oku(bolum_yol) if bolum_yol.exists() else None
+    if b_plan is not None:
+        sorunlar = sozler_denetle(b_plan)
         ek(not sorunlar, "bölüm denetlemesi", "temiz" if not sorunlar else "; ".join(sorunlar[:3]))
     else:
         ek(False, "bölüm denetlemesi", f"{bolum_yol.name} yok")
@@ -113,6 +156,21 @@ def denetle():
             donuk = sum(1 for f in farklar if f < 1.0)
             ek(not farklar or donuk < max(3, len(farklar) * 3 // 5), "donuk kare",
                f"{donuk}/{len(farklar)} ardışık örnek neredeyse aynı")
+
+    # Sahne çeşitliliği: her bölümün orta karesi örneklenir; iki bölümün arka planı neredeyse aynıysa kapı kalır
+    # (sabit fonlu oyunlar plan ne yazarsa yazsın ekranda aynı sahneyi verir, bu ölçüm onu yakalar).
+    if b_plan is not None and sure:
+        anlar = _bolum_anlari(b_plan, sure)
+        if len(anlar) >= 4:
+            renkler = [_renk_kare(video, t) for _, _, _, t in anlar]
+            okunanlar = [((si, bi), ad, r) for (si, bi, ad, _), r in zip(anlar, renkler) if r is not None]
+            if len(okunanlar) >= 4:
+                fark, i, j = _en_benzer([r for _, _, r in okunanlar])
+                globals()["SON_SAHNE_ESI"] = [okunanlar[i][0], okunanlar[j][0]]
+                ek(fark >= 3.0, "sahne çeşitliliği",
+                   f"{len(okunanlar)} bölüm örneklendi; en benzer çift: {okunanlar[i][1]} / {okunanlar[j][1]} (fark {fark:.1f}, sınır 3.0)")
+            else:
+                ek(False, "sahne çeşitliliği", f"yalnız {len(okunanlar)} bölüm karesi okundu")
 
     # Uzun sessizlik
     sessiz = _sessizlikler(video)

@@ -438,7 +438,7 @@ def _yatak_sahnesi(c, a, adim, renkler):
 def yatakyap(a):
     c = a.c
     kamera(a, 960, 560, 1.0, 1.07)
-    fon(a, "oda", o=115)
+    fon(a, o=115)
     adim = a.n if a.n in ("carsaf", "yorgan", "yastik", "yatak") else ("carsaf", "yorgan", "yastik", "yatak")[a.tek % 4]
     renkler = (("#8fd8ff", "#4aa8ff"), ("#ffc2dd", "#ff6fa5"), ("#b5f2cf", "#2fbf71"), ("#ffe29a", "#ff9f1c"))[a.varyant % 4]
     px, py = _yatak_sahnesi(c, a, adim, renkler)
@@ -601,7 +601,7 @@ def duygular(a):
 def sekiller(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.06)
-    fon(a, "oda", o=35)
+    fon(a, o=35)
     adim = a.n if a.n in ("daire", "kare", "ucgen", "dikdortgen") else ("daire", "kare", "ucgen", "dikdortgen")[a.tek % 4]
     u = a.u
     oval(c, 960, 985, 560, 70, dolgu("#ffd9ec", 120))
@@ -722,7 +722,7 @@ def yayagecidi(a):
 def oyuncaktopla(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
-    fon(a, "oda", o=35)
+    fon(a, o=35)
     adim = a.n if a.n in ("bul", "koy", "diz") else ("bul", "koy", "diz")[a.tek % 3]
     u, w = a.u, a.t * 6
     oval(c, 760, 970, 520, 64, dolgu("#ffe3b3", 150))
@@ -993,7 +993,7 @@ def mevsimler(a):
 def suici(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
-    fon(a, "bahce", o=35)
+    fon(a, o=35)
     adim = a.n if a.n in ("solgun", "ic", "cicek") else ("solgun", "ic", "cicek")[a.tek % 3]
     u = a.u
     for fx6 in range(50, 1920, 170):
@@ -1060,7 +1060,7 @@ def suici(a):
 def sihirlikelime(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.06)
-    fon(a, "oda", o=30)
+    fon(a, o=30)
     adim = a.n if a.n in ("lutfen", "tesekkur", "ozur", "gunaydin") else ("lutfen", "tesekkur", "ozur", "gunaydin")[a.tek % 4]
     sira_ = ("lutfen", "tesekkur", "ozur", "gunaydin").index(adim)
     aci = min(1.0, 0.42 + sira_ * 0.16 + 0.16 * yumusak(a.u))
@@ -1146,7 +1146,7 @@ def sihirlikelime(a):
 def evguvenligi(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
-    fon(a, "oda", o=40)
+    fon(a, o=40)
     adim = a.n if a.n in ("priz", "tencere", "ilac", "kaygan") else ("priz", "tencere", "ilac", "kaygan")[a.tek % 4]
     u, w = a.u, a.t * 6
     cx = 620
@@ -1239,7 +1239,7 @@ def evguvenligi(a):
 def kuleyik(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
-    fon(a, "oda", o=25)
+    fon(a, o=25)
     adim = a.n if a.n in ("kur", "yikil", "tekrar") else ("kur", "yikil", "tekrar")[a.tek % 3]
     u = a.u
     zemin_golge(c, 960, 985, 440)
@@ -1314,7 +1314,7 @@ def kuleyik(a):
 def hapsir(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
-    fon(a, "banyo" if (a.n == "yika") else "oda", o=30)
+    fon(a, "banyo" if a.n == "yika" else None, o=30)
     adim = a.n if a.n in ("hapsu", "dirsek", "mendil", "yika") else ("hapsu", "dirsek", "mendil", "yika")[a.tek % 4]
     u, w = a.u, a.t * 6
     cx, cy, s = 800, 1025, 1.3
@@ -1404,7 +1404,7 @@ def hapsir(a):
 def sirabekle(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.06)
-    fon(a, "cayir", o=25)
+    fon(a, o=25)
     for tx9, ty9, ts9 in ((210, 620, 1.0), (560, 660, 0.8)):
         kutu(c, tx9 - 16 * ts9, ty9, 32 * ts9, 150 * ts9, 12, dolgu("#8a5a34"))
         oval(c, tx9, ty9 - 110 * ts9, 110 * ts9, 95 * ts9, dolgu("#7ed491"))
@@ -1493,7 +1493,7 @@ def sirabekle(a):
 def polisbul(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.06)
-    fon(a, "cayir", o=35)
+    fon(a, o=35)
     adim = a.n if a.n in ("dur", "polis", "sor") else ("dur", "polis", "sor")[a.tek % 3]
     u = a.u
     gap = (90 * yumusak(u) if adim == "polis" else 175 * yumusak(u) if adim == "sor" else 0)
@@ -1542,7 +1542,7 @@ def polisbul(a):
 def doktoroyna(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
-    fon(a, "oda", o=35)
+    fon(a, o=35)
     oval(c, 300, 300, 92, 92, dolgu("#ffffff"))
     kutu(c, 272, 262, 56, 76, 8, dolgu("#f5404e"))
     kutu(c, 260, 286, 80, 28, 8, dolgu("#f5404e"))
@@ -1602,7 +1602,7 @@ def doktoroyna(a):
 def geridonusumyap(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.06)
-    fon(a, "bahce", o=30)
+    fon(a, o=30)
     adim = a.n if a.n in ("kagit", "plastik", "cam") else ("kagit", "plastik", "cam")[a.tek % 3]
     u = a.u
     zemin_golge(c, 960, 980, 560)
@@ -1656,7 +1656,7 @@ def geridonusumyap(a):
 def empati(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
-    fon(a, "cayir", o=25)
+    fon(a, o=25)
     adim = a.n if a.n in ("uzgun", "yaninda", "paylas") else ("uzgun", "yaninda", "paylas")[a.tek % 3]
     u = a.u
     bx = 1300
@@ -1912,7 +1912,7 @@ def sayilar(a):
 def renklitabak(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
-    fon(a, "oda", o=25)
+    fon(a, o=25)
     adim = a.n if a.n in ("ekle", "ye", "guc") else ("ekle", "ye", "guc")[a.tek % 3]
     u, w = a.u, a.t * 6
     zemin_golge(c, 960, 990, 520)
@@ -2082,7 +2082,7 @@ def aksamrutini(a):
 def trafikisik(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.05)
-    fon(a, "sehir", o=35)
+    fon(a, o=35)
     oval(c, 280, 150, 54, 54, dolgu("#ffd94a"))
     for k in range(8):
         ang = k * pi / 4 + a.t * 0.1
@@ -2201,7 +2201,7 @@ def trafikisik(a):
 def banyoyap(a):
     c = a.c
     kamera(a, 960, 560, 1.0, 1.08)
-    fon(a, "banyo", o=30)
+    fon(a, o=30)
     adim = a.n if a.n in ("su", "kopuk", "goz", "durula", "kurula") else ("su", "kopuk", "goz", "durula", "kurula")[a.tek % 5]
     u, w = a.u, a.t * 7
     x, y, s = (1290, 1075, 1.22) if adim == "kurula" else (800, 1075, 1.22)
@@ -2245,7 +2245,7 @@ def banyoyap(a):
 def tuvaletyap(a):
     c = a.c
     kamera(a, 960, 560, 1.0, 1.08)
-    fon(a, "banyo", o=30)
+    fon(a, o=30)
     adim = a.n if a.n in ("sinyal", "otur", "sifon", "yika") else ("sinyal", "otur", "sifon", "yika")[a.tek % 4]
     u, w = a.u, a.t * 6
     lx = 720
@@ -2365,7 +2365,7 @@ def kemertak(a):
 def renkkaristir(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.06)
-    fon(a, "oda", o=25)
+    fon(a, o=25)
     hedef = a.n if a.n in ("yesil", "turuncu", "mor") else ("yesil", "turuncu", "mor")[a.tek % 3]
     kaynak = {"yesil": ("#ffd22e", "#3d95f5"), "turuncu": ("#f5404e", "#ffd22e"), "mor": ("#f5404e", "#3d95f5")}[hedef]
     sira = {"yesil": (0, 1), "turuncu": (2, 0), "mor": (2, 1)}[hedef]
@@ -2419,7 +2419,7 @@ def renkkaristir(a):
 def sakinles(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.07)
-    fon(a, "oda", o=25)
+    fon(a, o=25)
     adim = a.n if a.n in ("cicek", "nefes", "mum") else ("cicek", "nefes", "mum")[a.tek % 3]
     u = a.u
     zemin_golge(c, 960, 930, 560)
@@ -2455,7 +2455,7 @@ def sakinles(a):
 def balonkoruma(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.06)
-    fon(a, "oda", o=25)
+    fon(a, o=25)
     adim = a.n if a.n in ("balon", "dur", "kalp") else ("balon", "dur", "kalp")[a.tek % 3]
     u = a.u
     zemin_golge(c, 960, 1015, 330)
@@ -2546,7 +2546,7 @@ def golge(a):
 def giyin(a):
     c = a.c
     kamera(a, 960, 600, 1.0, 1.08)
-    fon(a, "oda", o=20)
+    fon(a, o=20)
     adim = a.n if a.n in ("corap", "ayakkabi", "fermuar", "dugme") else ("corap", "ayakkabi", "fermuar", "dugme")[a.tek % 4]
     u, w = a.u, a.t * 6
     zemin_golge(c, 960, 990, 420)
@@ -3012,7 +3012,7 @@ def oku_(a):
 def giy(a):
     c = a.c
     kamera(a, 960, 520, 1.0, 1.10)
-    fon(a, "oda", o=10)
+    fon(a, o=10)
     q, n = yumusak((a.u - 0.15) / 0.3), a.n or "yildiz"
     hy = -520 if n in SAPKA else -205
     x, bitti = 900, q >= 1
@@ -3029,7 +3029,7 @@ def giy(a):
 def pisir(a):
     c = a.c
     kamera(a, 960, 540, 1.0, 1.08)
-    fon(a, "oda", o=20)
+    fon(a, o=20)
     x, y, s, w = 960, 940, 1.16, a.t * 5
     k = (x + 120 * cs(w), 660 + 16 * sn(w))
     p = aktor(a, a.bas, x, y, s, goz="mutlu", bak=(0, 0.8), yat=0, bas=0, ezil=0, tut=yerel(x, y, s, (x - 230, 740), k))
