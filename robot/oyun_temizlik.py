@@ -65,7 +65,7 @@ def lavabo_on(c, dolu=0.0, t=0.0):
 def _lavabo_plani(a, sol, sag, dolu=0.0, **k):
     # Varyant: arkadaşın yeri/ölçeği ve zemin tonu bölümden bölüme değişir; aynı lavabo sahnesi birebir tekrarlanmaz.
     x, y, s = 800, 1010, vsec(a, (1.25, 1.16, 1.32, 1.20))
-    fon(a, "banyo", vsec(a, ("#ffffff", "#ffeef7", "#eaf6ff", "#fff6e0")), 30)
+    fon(a, None, vsec(a, ("#ffffff", "#ffeef7", "#eaf6ff", "#fff6e0")), 30)
     if a.es:
         solda = a.varyant % 2 == 0
         aktor(a, a.dost(a.tek), 330 if solda else 1590, 905, 0.86, soyle=False, yon=0.8 if solda else -0.8, goz="mutlu" if a.u > 0.6 else "acik")
@@ -232,7 +232,7 @@ def _havlu(c, x, w, renkler=("#8fd8ff", "#4aa8ff")):
 def kurula(a):
     c = a.c
     kamera(a, 960, 540, 1.0, 1.08)
-    fon(a, "banyo", o=20)
+    fon(a, o=20)
     if a.es:
         aktor(a, a.dost(a.tek), 1560, 900, 0.88, soyle=False, yon=-0.8, goz="mutlu")
     x, y, s = 860, 1030, 1.32
@@ -327,7 +327,7 @@ def el_yikama(a):
 def yuzsil(a):
     c = a.c
     kamera(a, 960, 540, 1.0, 1.09)
-    fon(a, "banyo", o=22)
+    fon(a, o=22)
     if a.es:
         solda = (a.varyant + a.tek) % 2 == 0
         aktor(a, a.dost(a.tek), 300 if solda else 1620, 920, 0.92, soyle=False, yon=0.8 if solda else -0.8, goz="mutlu")
@@ -581,7 +581,7 @@ def macunsik(a):
 def aynabak(a):
     c = a.c
     kamera(a, 960, 540, 1.0, 1.08)
-    fon(a, "banyo", o=26)
+    fon(a, o=26)
     x, y, s = 540, 1030, 1.22
     aktor(a, a.bas, x, y, s, yon=0.95, bas=3, yat=0, goz="saskin" if a.u < 0.55 else "mutlu",
           tut=((120, -300), (230, -330 + 12 * sn(a.t * 7))))
@@ -630,7 +630,7 @@ def fircala(a):
     renk = _sahne_rengi(a)                                  # söz "pembe fırça" dediyse fırça pembe, "mavi" dediyse mavi
     if a.tek % 2:                                           # ikinci gelişte: ayna karşısında hep birlikte
         kamera(a, 960, 520, 1.0, vsec(a, (1.10, 1.16, 1.06)))
-        fon(a, "banyo", vsec(a, ("#ffffff", "#ffeef7", "#eaf6ff")), 26)
+        fon(a, None, vsec(a, ("#ffffff", "#ffeef7", "#eaf6ff")), 26)
         for i, ad in enumerate([a.bas, *a.es][:3]):
             x, y, s = [(960, 1050, 1.34), (400, 1020, 1.12), (1520, 1020, 1.12)][i]
             u = 34 * sn(a.t * 13 + i)
@@ -640,7 +640,7 @@ def fircala(a):
         c.restore()
         return
     kamera(a, 960, 560, 1.0, 1.08)
-    fon(a, "banyo", o=40)
+    fon(a, o=40)
     aktor(a, a.bas, 960, 1590, 2.9, False, soyle=False, bas=0, yat=0, ezil=0, goz="mutlu" if a.u > 0.5 else "acik", kol=[10, 10, 10, 10])
     p = skia.Path()
     p.moveTo(690, 600)
@@ -680,7 +680,7 @@ def fircala(a):
 def yikan(a):
     c = a.c
     kamera(a, 960, 560, 1.0, 1.10)
-    fon(a, "banyo", o=26)
+    fon(a, o=26)
     x, y, s = 860, 1090, 1.22
     w = a.t * 8
     aktor(a, a.bas, x, y, s, False, yat=3 * sn(a.t * 2), goz="mutlu", tut=((-168 - 10 * sn(w), -430 + 26 * cs(w)), (168 + 10 * cs(w), -430 + 26 * sn(w))))
