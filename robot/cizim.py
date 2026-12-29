@@ -116,11 +116,11 @@ def yazi_font(boy):
 
 
 def yazi_gen(m, boy):
-        return yazi_font(boy).measureText(m or "")
+    return yazi_font(boy).measureText(m or "")
 
 
 def yazi(c, m, x, y, boy, renk="#ffffff", kontur=None, kk=0, orta=True, golge=True):
-        if not m:
+    if not m:
         return
     f = yazi_font(boy)
     if orta:
@@ -131,7 +131,6 @@ def yazi(c, m, x, y, boy, renk="#ffffff", kontur=None, kk=0, orta=True, golge=Tr
             c.drawString(m, x, y + boy * 0.07, f, g)
         c.drawString(m, x, y, f, cizgi(kontur, kk))
     c.drawString(m, x, y, f, dolgu(renk))
-       
 
 
 # ----------------------------------------------------------------- karakterler
@@ -1741,8 +1740,6 @@ def _emoji_kod(ad):
     """Tek parça emojinin karakteri; değilse None. Birleşik (aile, bayrak, ten rengi) emojiler çizilmez."""
     a = str(ad).replace("\ufe0f", "")
     return a if len(a) == 1 and ord(a) > 0x2000 and _emojitipi.unicharToGlyph(ord(a)) else None
-        if e is None:
-        return
 
 
 def cizilir(ad):
@@ -1751,6 +1748,8 @@ def cizilir(ad):
 
 def _emoji(c, ad, t):
     e = _emoji_kod(ad)
+    if e is None:      # birleşik/aile/bayrak emojisi çizilmez (measureText(None) hatasını önler)
+        return
     if e not in _emoji_resim:                       # vektör çizim pahalı; bir kez büyük boyda çizilip saklanır
         s = skia.Surface(640, 640)
         f = skia.Font(_emojitipi, 460)
