@@ -1,0 +1,229 @@
+{
+  "kimlik": "21-geri-donusum",
+  "baslik": "Geri Dönüşüm Şarkısı: Şişe Hangi Kutuya Gider?",
+  "kanca": "Yerde duran bu plastik şişe nereye gider?",
+  "kapak_yazi": "GERİ DÖNÜŞÜM",
+  "kapak_sahne": "geri",
+  "kapak_nesneler": [
+    "geridonusum",
+    "sise"
+  ],
+  "aciklama": "Luniş bahçede yere düşen plastik bir şişe buluyor. Boncuk ve Tonton ile geri dönüşüm kutularını öğreniyor: maviye kâğıt, sarıya plastik, yeşile cam atılır. Çocuklar atıkları ayrıştırmayı ve doğayı korumayı neşeyle öğreniyor.",
+  "etiketler": [
+    "geri dönüşüm şarkısı",
+    "geri dönüşüm kutuları",
+    "plastik şişe hangi kutuya",
+    "çevre bilinci çocuklar",
+    "mavi sarı yeşil kutu",
+    "çocuk şarkıları",
+    "luniş geri dönüşüm",
+    "atık ayrıştırma",
+    "okul öncesi geri dönüşüm"
+  ],
+  "nesneler": {
+    "sise": "🍾",
+    "kavanoz": "🫙",
+    "gazete": "📰"
+  },
+  "sarkilar": [
+    {
+      "ad": "Yere Düşen Şişe Üzüldü",
+      "bpm": 122,
+      "ton": "C major",
+      "sure": 87,
+      "tarz": "Turkish children's song, gentle acoustic guitar, soft shaker, cute playful beat, sweet gentle young female singing voice, soft innocent tone, clear vocals",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk",
+        "karamel"
+      ],
+      "ara": [
+        "gor:sise",
+        "incele:sise",
+        "dusun:sise"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "geri",
+          "satirlar": [
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Geri dönüşüm zamanı."
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "park",
+          "satirlar": [
+            "Yerde durur plastik şişe",
+            "Çimenlerin arasında",
+            "Boynu bükük üzülüyor",
+            "Çöp değildir aslında"
+          ],
+          "oyunlar": [
+            "gor:sise",
+            "incele:sise",
+            "uzgun",
+            "dusun:sise"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Ağlama sen plastik şişe",
+            "Yerin toprak değil senin",
+            "Gel bulalım kutunu bak",
+            "Hangi kutu senin evin"
+          ],
+          "oyunlar": [
+            "saril",
+            "gor:sise",
+            "ara:sise",
+            "dusun:sise"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "sehir",
+          "satirlar": [
+            "Tuttu şişeyi Luniş",
+            "Ağaçlar hep gülümsedi",
+            "Şişe sordu neşeyle",
+            "Kutuma götür beni"
+          ],
+          "oyunlar": [
+            "ver:sise",
+            "gor:agac",
+            "dusun:sise",
+            "geridonusumyap"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "pazar",
+          "satirlar": [
+            "Ağlama sen plastik şişe",
+            "Yerin toprak değil senin",
+            "Gel bulalım kutunu bak",
+            "Hangi kutu senin evin"
+          ],
+          "oyunlar": [
+            "saril",
+            "gor:sise",
+            "ara:sise",
+            "dusun:geridonusum"
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Maviye Kâğıt Sarıya Plastik Yeşile Cam",
+      "bpm": 122,
+      "ton": "G major",
+      "sure": 87,
+      "tarz": "Turkish children's song, energetic cheerful march, xylophone, catchy drums, sweet gentle young female singing voice, soft innocent tone, clear vocals",
+      "bas": "lunis",
+      "ekip": [
+        "tonton",
+        "sincap"
+      ],
+      "ara": [
+        "geridonusumyap",
+        "geridonusumyap",
+        "geridonusumyap"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "cayir",
+          "satirlar": [
+            "Mavi kutu kâğıt ister",
+            "Eski gazete dergi koy",
+            "Kâğıtlar hep yenilensin",
+            "Kutular dolsun boy boy"
+          ],
+          "oyunlar": [
+            "geridonusumyap",
+            "ver:gazete",
+            "geridonusumyap",
+            "topla:gazete"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "piknik",
+          "satirlar": [
+            "Maviye kâğıt atalım",
+            "Sarıya plastik koyalım",
+            "Yeşile cam kavanozu",
+            "Doğamızı koruyalım"
+          ],
+          "oyunlar": [
+            "geridonusumyap",
+            "",
+            "geridonusumyap",
+            "sevin:geridonusum"
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "tren",
+          "satirlar": [
+            "Sarı kutu plastik bekler",
+            "Şişeyi attı Luniş",
+            "Kavanozu yeşile at",
+            "Ne güzeldir böyle iş"
+          ],
+          "oyunlar": [
+            "geridonusumyap",
+            "ver:sise",
+            "geridonusumyap",
+            "goster:geridonusum"
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "deniz",
+          "satirlar": [
+            "Maviye kâğıt atalım",
+            "Sarıya plastik koyalım",
+            "Yeşile cam kavanozu",
+            "Doğamızı koruyalım"
+          ],
+          "oyunlar": [
+            "geridonusumyap",
+            "",
+            "geridonusumyap",
+            "sevin:geridonusum"
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "kamp",
+          "satirlar": [
+            "Kendine iyi bak tatlı arkadaşım.",
+            "Yeni videoda buluşalım.",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "Geri Dönüşüm: Şişe Hangi Kutuya Gider?",
+  "hedef": [
+    124,
+    174
+  ]
+}
