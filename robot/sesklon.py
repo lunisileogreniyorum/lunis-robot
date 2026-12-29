@@ -37,9 +37,17 @@ def _model():
 
 
 def _soyle(metin, yol):
-    """Metni klon sesle okur; yol ^= 48kHz stereo wav, şarkıyla aynı ses düzeyine eşitlenir."""
+    """Metni klon sesle okur; Q6: her TTS girdisi sanitizer+telaffuz sözlüğünden geçer."""
     import torchaudio
+    from .sozler import _telaffuz, text_sanitizer
 
+    # Ses fonetiği değişir; ekran/altyazı kaynağı olan orijinal metin değişmez.
+    orijinal = str(metin or "")
+    metin = text_sanitizer(_telaffuz(metin))
+    from .kalite_kurallari import tts_metni_kontrolu
+    tts_hatalar = tts_metni_kontrolu(orijinal, metin)
+    if tts_hatalar:
+        raise ValueError("Ses klonu TTS ön-kontrolü: " + " | ".join(tts_hatalar))
     wav = _model().generate(metin, language_id="tr", audio_prompt_path=str(ORNEK), exaggeration=0.4)
     ham = yol.with_suffix(".ham.wav")
     torchaudio.save(str(ham), wav.cpu(), 24000)
@@ -75,18 +83,65 @@ def hazirla(bolum, klasor):
     try:
         not_yol = klasor / "anons.json"
         onceki = json.loads(not_yol.read_text(encoding="utf-8")) if not_yol.exists() else {}
+        # Cache v3: klon metni artık yalnızca bir kez telaffuz+sanitizer'den
+        # geçer. Eski çift dönüştürülmüş WAV'ları kullanmayız.
+        if onceki.get("cache_version") != 3:
+            onceki = {}
         sonuc = {}
+        from .sozler import _telaffuz, text_sanitizer
         for ad, bol in (("giris", giris_b), ("veda", veda_b)):
-            metin = " ".join(" ".join(bol["satirlar"]).split())
+            orijinal_metin = " ".join(" ".join(bol["satirlar"]).split())
+            # Önbellek anahtarı da sanitize edilmiş ses metnini kullanır; eski
+            # ham metinle üretilmiş bir anons sessizce yeniden kullanılmaz.
+            metin = text_sanitizer(_telaffuz(orijinal_metin))
             iz = hashlib.md5(metin.encode()).hexdigest()
             yol = klasor / f"anons_{ad}.wav"
             if onceki.get(ad) != iz or not yol.exists():
                 yaz(f"Ses klonuyla {ad} anonsu üretiliyor...")
-                _soyle(metin, yol)
+                # Metni bir kez orijinalden dönüştür; çift telaffuz/sanitizer
+                # uygulanmasın ve ekran kaynağı orijinal metin kalsın.
+                _soyle(orijinal_metin, yol)
                 onceki[ad] = iz
+            from .altyazi import kelime_timestamp_gecerli
+            satirlar = (onceki.get(f"{ad}_satirlar") or []
+                        if onceki.get(f"{ad}_timestamp_kaynagi") == "whisper_word" else [])
+            if satirlar and not all(kelime_timestamp_gecerli(s) for s in satirlar):
+                satirlar = []                 # eski/tahminli sidecar kabul edilmez
+            if not satirlar:
+                # Klon anonsunda da oransal/tahmini altyazı yok. Whisper
+                # word-level hizalama başarısız olursa hazirla() None döner ve
+                # montaj normal şarkı yoluna (gerçek hizalamalı) döner.
+                from .hizala import dinle_hizala, sagir, ses_oku
+                from .ortam import ayarlar
+                sure = len(ses_oku(yol, 8000)) / 8000
+                model = ayarlar().get("sarki", {}).get("dinleme_modeli", "small")
+                _, bulunan, satirlar = dinle_hizala(dict(bolumler=[bol]), yol, sure, model, 0.0)
+                sagir()
+                if bulunan < 0.999 or not all(kelime_timestamp_gecerli(s) for s in satirlar):
+                    raise ValueError(f"Q6: {ad} klon anonsunda tam word-level timestamp alınamadı")
+                onceki[f"{ad}_satirlar"] = satirlar
+                onceki[f"{ad}_timestamp_kaynagi"] = "whisper_word"
+            if not all(kelime_timestamp_gecerli(s) for s in satirlar):
+                raise ValueError(f"Q6: {ad} klon anonsu gerçek timestamp kanıtı taşımıyor")
             sonuc[ad] = yol
-        not_yol.write_text(json.dumps(onceki), encoding="utf-8")
+        onceki["cache_version"] = 3
+        not_yol.write_text(json.dumps(onceki, ensure_ascii=False), encoding="utf-8")
         return sonuc["giris"], sonuc["veda"], giris_b, veda_b
     except Exception as e:  # klon kurulu değilse/indirmediyse eski yol çalışsın, video yine çıksın
         yaz(f"Ses klonu anonsu üretilemedi ({type(e).__name__}: {e}); giriş/vedayı şarkı sesi söyleyecek.")
         return None
+
+
+def anons_satirlari(klasor, tur):
+    """Klon anonsunun gerçek word-level hizalamasını sidecar JSON'dan verir."""
+    try:
+        veri = json.loads((Path(klasor) / "anons.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if veri.get(f"{tur}_timestamp_kaynagi") != "whisper_word":
+        return []
+    from .altyazi import kelime_timestamp_gecerli
+    satirlar = veri.get(f"{tur}_satirlar") or []
+    if not satirlar or not all(kelime_timestamp_gecerli(s) for s in satirlar):
+        return []
+    return satirlar

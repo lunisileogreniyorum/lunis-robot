@@ -133,6 +133,20 @@ def denetle():
     else:
         ek(False, "bölüm denetlemesi", f"{bolum_yol.name} yok")
 
+    # Yeni üretimlerde zamanlı storyboard ve gerçek ses satırları varsa 7 kalıcı
+    # kuralı render sonrası yeniden denetle ve kanıt raporunu yaz. Eski kayıtlarda
+    # bu metadata bulunmadığı için legacy QA sonucu değiştirilmez.
+    sb = bilgi.get("storyboard") or []
+    if sb and any(isinstance(bt, dict) and bt.get("spoken_text") for bt in sb):
+        from .kalite_kurallari import rapor_yaz
+
+        rapor_bolum = dict(b_plan or {}, toplam_sure_sn=bilgi.get("sure"))
+        rapor = rapor_yaz(CALISMA / "kalite-raporu.json", sb, rapor_bolum,
+                          bilgi.get("ses_satirlar"), toplam_sure=bilgi.get("sure"))
+        for kod, sonuc in rapor["rules"].items():
+            ek(sonuc["ok"], f"kalite {kod} · {sonuc['ad']}",
+               "geçti" if sonuc["ok"] else "; ".join(sonuc["errors"][:3]))
+
     # Şarkı puanları (üretimde dinlenip seçilen denemelerin puanları)
     en_az = float(ayarlar()["sarki"]["en_az_puan"])
     puanlar = bilgi.get("puanlar") or []

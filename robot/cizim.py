@@ -466,17 +466,46 @@ def _yuz_ciz(c, k, poz):
                 c.drawLine(s * 78, -344 + dy, s * 150, -348 + dy + e, cizgi("#ffffff", 4, 200))
 
 
-def _kol(c, k, s, a, b, poz):
+def kol_noktalari(k, s, a, b, poz):
+    """Sabit iki kol segmentinin omuz/dirsek/el noktalarını döndürür.
+
+    Hem çizim hem de Q7 elden-uçuşa başlangıç noktası bu aynı geometriyi
+    kullanır; böylece nesne elden ayrılırken kol uzamaz.
+    """
+    from .kalite_kurallari import MAX_ARM_REACH
     x0, y0 = s * 76, -262
     a1, a2 = math.radians(a), math.radians(a + b)
-    uz = 1 + 0.5 * max(0, min(1, (a - 80) / 50))   # kalkan kol biraz uzar, yüzü kapatmaz
-    x1, y1 = x0 + s * 66 * uz * math.sin(a1), y0 + 66 * uz * math.cos(a1)
-    x2, y2 = x1 + s * 60 * uz * math.sin(a2), y1 + 60 * uz * math.cos(a2)
+    x1, y1 = x0 + s * 66 * math.sin(a1), y0 + 66 * math.cos(a1)
+    x2, y2 = x1 + s * 60 * math.sin(a2), y1 + 60 * math.cos(a2)
     hedef = poz.tut[0 if s < 0 else 1]
     if hedef:
         x2, y2 = hedef
-        buk = max(0.0, 1 - math.hypot(x2 - x0, y2 - y0) / 190)
-        x1, y1 = (x0 + x2) / 2 + s * 62 * buk, (y0 + y2) / 2 + 56 * buk
+        dx, dy = x2 - x0, y2 - y0
+        mesafe = math.hypot(dx, dy)
+        if mesafe > MAX_ARM_REACH and mesafe > 0:
+            x2, y2 = x0 + dx / mesafe * MAX_ARM_REACH, y0 + dy / mesafe * MAX_ARM_REACH
+            dx, dy, mesafe = x2 - x0, y2 - y0, MAX_ARM_REACH
+        buk = max(0.0, 1 - mesafe / MAX_ARM_REACH)
+        x1, y1 = (x0 + x2) / 2 + s * 18 * buk, (y0 + y2) / 2 + 16 * buk
+    return x0, y0, x1, y1, x2, y2
+
+
+def karakter_eli_noktasi(ad, x, y, olcek, poz, sag=True):
+    """Karakterin ekrandaki (kamera öncesi dünya) el merkezini hesaplar."""
+    s = 1 if sag else -1
+    a, b = (poz.kol[2], poz.kol[3]) if sag else (poz.kol[0], poz.kol[1])
+    _x0, _y0, _x1, _y1, px, py = kol_noktalari(KARAKTERLER[ad], s, a, b, poz)
+    # karakter_ciz içindeki translate/scale/rotate sırasını aynen uygula.
+    r = math.radians(poz.yat)
+    px, py = px * math.cos(r) - py * math.sin(r), px * math.sin(r) + py * math.cos(r)
+    px *= 1 + 0.10 * poz.ezil
+    py *= 1 - 0.10 * poz.ezil
+    py -= poz.zipla
+    return x + olcek * px, y + olcek * py
+
+
+def _kol(c, k, s, a, b, poz):
+    x0, y0, x1, y1, x2, y2 = kol_noktalari(k, s, a, b, poz)
     renk = k["ana"] if k["tur"] != "koyun" else "#f3f4fc"
     p = skia.Path()
     p.moveTo(x0, y0)

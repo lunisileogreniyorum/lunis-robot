@@ -121,6 +121,27 @@ def uret(yol=None):
     s = denetle(b)
     if s:
         sys.exit("Bölüm dosyasında sorun var:\n- " + "\n- ".join(s))
+
+    # Q1–Q7 render öncesi kapısı. TTS/ffmpeg başlamadan önce plan ve beat
+    # JSON'unu denetler; hatada önce deterministic onarım denenir.
+    from .kalite_kurallari import KaliteKuraliHatasi, kalite_raporu, onar_metadata, rapor_yaz
+    from .storyboard import storyboard_uret
+
+    kalite_klasor = CALISMA / b["kimlik"]
+    kalite_klasor.mkdir(parents=True, exist_ok=True)
+    if not any(x.get("beatler") for q in b.get("sarkilar") or [] for x in q.get("bolumler") or []):
+        storyboard_uret(b)
+    rapor = kalite_raporu(b, b)
+    rapor_yaz(kalite_klasor / "kalite-on-render.json", b, b)
+    if not rapor["ok"]:
+        # Kullanıcı onayı beklenmez: sahne/popup metadata'sı yeniden üretilir.
+        _ayarla(b, b.get("hedef") or list(VARSAYILAN_SURE))
+        onar_metadata(b)
+        rapor = kalite_raporu(b, b)
+        rapor_yaz(kalite_klasor / "kalite-on-render.json", b, b)
+    if not rapor["ok"]:
+        raise KaliteKuraliHatasi("Render öncesi kalite kapısı: " + " | ".join(rapor["errors"][:12]))
+    yaz(f"Kalite ön-kontrolü: {rapor['passed']}/7 kural geçti")
     yaz(f"Bölüm: {b['baslik']}")
     from .montaj import video
     from .sarki import SarkiHatasi

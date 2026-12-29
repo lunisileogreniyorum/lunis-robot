@@ -6,7 +6,7 @@ import skia
 
 from .canlandir import (aktor, buyutec, cs, dusunce, el_rengi, esnek, fon, isiltilar, kalpler, kamera, kopuk, kayan, konfeti, kosan, koy, oyun, pati, pi, poz,
                         sn, toz, yerel, yumruk, yumusak, zemin_golge)
-from .cizim import (_bulut, acik, cizgi, cokgen, dolgu, gecis, isik, karakter_ciz, karistir, kollari_ciz, koyu, kutu, nesne, oval, yazi, yildiz_yolu, yumru)
+from .cizim import (_bulut, acik, cizgi, cokgen, dolgu, gecis, isik, karakter_ciz, karakter_eli_noktasi, karistir, kollari_ciz, koyu, kutu, nesne, oval, yazi, yildiz_yolu, yumru)
 from .oyun_temizlik import mikrop_koy
 from .sahneler import G, PX, Y, sahne
 
@@ -19,9 +19,12 @@ SAPKA = ("🎩", "👒", "🧢", "⛑", "👑", "🎓")
 # Atık türü -> görsel + hedef kutu + popup etiketi BURADAN gelir; başka yerde bağımsız
 # seçim yapılmaz (altyazı/popup/uçan nesne/hedef kutu her zaman birebir aynı kayıttan okunur).
 RECYCLING_MAP = {
-    "plastik_sise": dict(ad="Plastik şişe", renk="Sarı", renk_hex="#ffb52e", kutu="Sarı Kutu", kutu_x=1270, bas_x=500),
-    "kagit": dict(ad="Kâğıt", renk="Mavi", renk_hex="#3d95f5", kutu="Mavi Kutu", kutu_x=1040, bas_x=400),
-    "cam_sise": dict(ad="Cam şişe", renk="Yeşil", renk_hex="#2fbf71", kutu="Yeşil Kutu", kutu_x=1500, bas_x=600),
+    "plastik_sise": dict(ad="Plastik şişe", renk="Sarı", renk_hex="#ffb52e", kutu="Sarı Kutu", kutu_x=1270, hedef_y=670, bas_x=500,
+                         nesne_renk="#ffc93d", kapak_renk="#3d95f5"),
+    "kagit": dict(ad="Kâğıt", renk="Mavi", renk_hex="#3d95f5", kutu="Mavi Kutu", kutu_x=1040, hedef_y=670, bas_x=400,
+                  nesne_renk="#ffffff"),
+    "cam_sise": dict(ad="Cam şişe", renk="Yeşil", renk_hex="#2fbf71", kutu="Yeşil Kutu", kutu_x=1500, hedef_y=670, bas_x=600,
+                     nesne_renk="#58c472", kapak_renk="#2f7d4f"),
 }
 # Katlanmış (ASCII) sözcük -> kanonik anahtar. Renk sözleri de cevap satırları için anahtara bağlanır.
 RECYCLING_ALIAS = {"plastik": "plastik_sise", "sise": "plastik_sise", "pet": "plastik_sise",
@@ -44,24 +47,70 @@ def recycling_anahtar(deger):
     return RECYCLING_ALIAS.get(s)
 
 
-def recycling_satirda(kelimeler):
-    """Satırdaki ilk atık türü kanonik anahtarını döndürür; atık yoksa renk sözünden türetir.
+def recycling_metin_anahtarlari(kelimeler):
+    """Metindeki atık kayıtlarını sırayla ve tekrarsız döndürür.
 
-    Önce atık sözleri (söz sırasıyla), sonra renkler: 'Evet! Sarı kutuya!' cevap satırı da
-    plastik_sise verir; böylece soru-cevap görseli de doğru atığı gösterir.
+    ``cam şişe`` ve ``plastik şişe`` iki ayrı atık değildir. Önce malzeme+nitelik
+    çiftini okumak, daha sonra tek başına ``şişe``yi plastik varsaymak gerekir;
+    aksi halde aynı cümle hem cam hem plastik kaydı üretir. Birden fazla farklı
+    atık bulunursa liste iki kayıt verir; çağıran kod bunu belirsizlik olarak
+    reddeder, rastgele ilk kaydı seçmez.
     """
     folded = [_katla(w) for w in kelimeler]
-    for w in folded:
-        for kok, anahtar in (("kagit", "kagit"), ("gazete", "kagit"), ("cam", "cam_sise"),
-                             ("kavanoz", "cam_sise"), ("plastik", "plastik_sise"),
-                             ("sise", "plastik_sise"), ("pet", "plastik_sise")):
-            if w.startswith(kok):
-                return anahtar
+    bulunan = []
+    i = 0
+    while i < len(folded):
+        w = folded[i]
+        nxt = folded[i + 1] if i + 1 < len(folded) else ""
+        anahtar = None
+        tuket = 1
+        cam_sozu = w == "cam" or w.startswith(("cami", "camin", "camina"))
+        if nxt.startswith("sise") and cam_sozu:
+            anahtar, tuket = "cam_sise", 2
+        elif nxt.startswith("sise") and w.startswith("plastik"):
+            anahtar, tuket = "plastik_sise", 2
+        elif w.startswith(("kagit", "gazete")):
+            anahtar = "kagit"
+        elif cam_sozu or w.startswith("kavanoz"):
+            anahtar = "cam_sise"
+        elif w.startswith(("plastik", "sise", "pet")):
+            anahtar = "plastik_sise"
+        if anahtar and anahtar not in bulunan:
+            bulunan.append(anahtar)
+        i += tuket
+    return bulunan
+
+
+def recycling_renk_anahtarlari(kelimeler):
+    """Metindeki geri dönüşüm hedef renklerini kanonik atık anahtarlarına çevirir.
+
+    Renk kökünün ön eki her kelimeye uygulanmaz: ``yeşillikler`` bir yeşil
+    popup'ı değildir. Yalın renk ve yaygın isim ekleri tanınır.
+    """
+    folded = [_katla(w) for w in kelimeler]
+    ekler = ("", "i", "si", "e", "ye", "ya", "de", "da", "den", "dan", "dir")
+    bulunan = []
     for w in folded:
         for kok, anahtar in _RENK_KATLA.items():
-            if w.startswith(kok):
-                return anahtar
-    return None
+            if any(w == kok + ek for ek in ekler) and anahtar not in bulunan:
+                bulunan.append(anahtar)
+    return bulunan
+
+
+def recycling_satirda(kelimeler):
+    """Tek ve çözülebilir atık/kutu kaydını döndürür; belirsizlikte ``None``.
+
+    Önce atık sözleri, yoksa renk sözleri kullanılır. ``Evet! Sarı kutuya!``
+    cevap satırı plastik_sise verir; birden çok farklı atık veya renk varsa
+    rastgele bir kayıt seçmez.
+    """
+    atiklar = recycling_metin_anahtarlari(kelimeler)
+    if len(atiklar) == 1:
+        return atiklar[0]
+    if len(atiklar) > 1:
+        return None
+    renkler = recycling_renk_anahtarlari(kelimeler)
+    return renkler[0] if len(renkler) == 1 else None
 
 
 def _zemin(c, x, y, r):
@@ -84,7 +133,7 @@ def _isirik(c, ad, n):
 @oyun("ye", "karakter nesneyi iki eliyle tutup ısıra ısıra yer", True)
 def ye(a):
     c = a.c
-    kamera(a, 960, 520, 1.0, 1.12)
+    kamera(a, 960, 520, 1, 1.05)
     fon(a, o=0)
     x, y, s = 960, 1050, 1.44
     d = max(0.7, a.sure / 4.2)
@@ -110,7 +159,7 @@ def ye(a):
 @oyun("ic", "karakter bardaktan su ya da süt içer", True)
 def ic(a):
     c = a.c
-    kamera(a, 960, 520, 1.0, 1.10)
+    kamera(a, 960, 520, 1, 1.05)
     fon(a, o=0)
     q = yumusak((a.u - 0.15) / 0.2) * (1 - yumusak((a.u - 0.8) / 0.12))
     renk = "#fffaf0" if a.n in ("sut", "🥛") else "#ffb347" if a.n in ("portakal", "🧃") else "#8fd6fb"
@@ -134,7 +183,7 @@ def ic(a):
 @oyun("gor", "karakter yürürken nesneyi fark eder, ona hayranlıkla bakar", True)
 def gor(a):
     c = a.c
-    kamera(a, 1040, 560, 1.0, 1.14)
+    kamera(a, 1040, 560, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     g = yumusak(a.y / 1.0)
     x = -160 + 780 * g
@@ -164,7 +213,7 @@ def gor(a):
 @oyun("goster", "nesneler sırayla ortada büyüyerek belirir, karakterler onları tanıtır", True)
 def goster(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.06)
+    kamera(a, 960, 540, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     ns = a.ns[:3] or ["yildiz"]
     c.save()
@@ -187,7 +236,7 @@ def goster(a):
 @oyun("incele", "karakter büyüteçle nesneye yakından bakar; ikinci nesne varsa merceğin içinde çevresinde dolaşır", True)
 def incele(a):
     c = a.c
-    kamera(a, 960, 520, 1.0, 1.10)
+    kamera(a, 960, 520, 1, 1.05)
     fon(a, o=0)
     n, gizli = a.n or "cicek", a.ns[1] if len(a.ns) > 1 else None
     ox, oy = 1270, 620
@@ -216,7 +265,7 @@ def incele(a):
 @oyun("dusun", "karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar", True)
 def dusun(a):
     c = a.c
-    kamera(a, 960, 520, 1.0, 1.08)
+    kamera(a, 960, 520, 1, 1.05)
     fon(a, o=0)
     aktor(a, a.bas, 640, 1030, 1.34, yon=0.6, yat=0, bas=8 + 3 * sn(a.t * 2), bak=(0.8, -1.2), tut=((-50, -150), (72, -262)))
     q = dusunce(c, 1330, 390, 290, 830, 470, a.y / 0.9)
@@ -231,7 +280,7 @@ def dusun(a):
 @oyun("ara", "karakterler kayıp nesneyi ya da saklanan arkadaşı arar; o, çalının arkasından bir görünüp bir kaybolur", True)
 def ara(a):
     c = a.c
-    kamera(a, 1000, 560, 1.0, 1.08)
+    kamera(a, 1000, 560, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     bx, cik = 1330, abs(sn(a.t * 1.5)) ** 0.6
     if a.n:
@@ -253,7 +302,7 @@ def ara(a):
 @oyun("topla", "karakter düşen nesneleri sepetiyle koşup yakalar", True)
 def topla(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.04)
+    kamera(a, 960, 560, 1, 1.04)
     a.sh.ciz(c, a.t, a.v)
     n, adet = a.n or "elma", 5
     ara_ = max(0.45, (a.sure - 0.8) / adet)
@@ -285,7 +334,7 @@ def topla(a):
 @oyun("ver", "karakter nesneyi arkadaşına verir, paylaşırlar, sevinirler", True)
 def ver(a):
     c = a.c
-    kamera(a, 960, 560, 1.02, 1.14)
+    kamera(a, 960, 560, 1.02, 1.05)
     a.sh.ciz(c, a.t, a.v)
     q = yumusak((a.u - 0.25) / 0.35)
     ox, oy = 790 + 340 * q, 660 - 130 * sn(pi * q)
@@ -303,7 +352,7 @@ def ver(a):
 @oyun("uzan", "karakter yüksekteki nesneye zıplayarak uzanır ve yakalar", True)
 def uzan(a):
     c = a.c
-    kamera(a, 960, 480, 1.0, 1.10)
+    kamera(a, 960, 480, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     al, q = a.u > 0.72, abs(sn(pi * a.vn))
     zip_, x, ex = (60 if al else 120) * q, 960, 1190
@@ -326,7 +375,7 @@ def uzan(a):
 @oyun("oyna", "karakterler nesneyi (top, balon...) birbirine atıp tutar", True)
 def oyna(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.05)
+    kamera(a, 960, 540, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     kim = [a.bas, a.dost()] + ([a.dost(1)] if len(a.es) > 1 else [])
     yer = [(430, 905, 1.05), (1490, 905, 1.0), (960, 850, 0.8)][:len(kim)]
@@ -347,7 +396,7 @@ def oyna(a):
 @oyun("yap", "karakterler blokları üst üste dizip kule yapar, tepeye nesneyi koyar", True)
 def yap(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.08)
+    kamera(a, 960, 540, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     renk = ["#ff5d6c", "#ffb52e", "#3ecf8e", "#4aa8ff", "#a97bff"]
     d = max(0.35, a.sure * 0.14)
@@ -485,7 +534,7 @@ def _yatak_sahnesi(c, a, adim, renkler):
 @oyun("yatakyap", "karakter yatağı toplar: adıma göre çarşafı düzeltir, yorganı üstüne çeker, yastığı başına koyar; nesne adım olur: carsaf/yorgan/yastik/yatak")
 def yatakyap(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.07)
+    kamera(a, 960, 560, 1, 1.05)
     fon(a, o=115)
     adim = a.n if a.n in ("carsaf", "yorgan", "yastik", "yatak") else ("carsaf", "yorgan", "yastik", "yatak")[a.tek % 4]
     renkler = (("#8fd8ff", "#4aa8ff"), ("#ffc2dd", "#ff6fa5"), ("#b5f2cf", "#2fbf71"), ("#ffe29a", "#ff9f1c"))[a.varyant % 4]
@@ -523,7 +572,7 @@ def yatakyap(a):
 @oyun("duygular", "kocaman Luniş yüzü duyguyu gösterir; nesne adım olur: mutlu, uzgun, kizgin, saskin, korkmus")
 def duygular(a):
     c = a.c
-    kamera(a, 960, 580, 1.0, 1.04)
+    kamera(a, 960, 580, 1, 1.04)
     adim = a.n if a.n in ("mutlu", "uzgun", "kizgin", "saskin", "korkmus") else ("mutlu", "uzgun", "kizgin", "saskin", "korkmus")[a.tek % 5]
     _gok = {"mutlu": ("#fff3c9", "#ffe3f0"), "uzgun": ("#b9cfe8", "#dbe9f7"), "kizgin": ("#ffd9b0", "#ffe9d9"), "saskin": ("#e3d9ff", "#f2ecff"), "korkmus": ("#aebfd9", "#d3e2f2")}[adim]
     c.drawRect(skia.Rect.MakeXYWH(0, 0, 1920, 1080), gecis(_gok[0], _gok[1], 0, 1080))
@@ -648,7 +697,7 @@ def duygular(a):
 @oyun("sekiller", "karakter odadaki şekli bulur; nesne adım olur: daire (yuvarlak saat), kare (köşeli pencere), ucgen (sivri çatı), dikdortgen (uzun kitap)")
 def sekiller(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.06)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=35)
     adim = a.n if a.n in ("daire", "kare", "ucgen", "dikdortgen") else ("daire", "kare", "ucgen", "dikdortgen")[a.tek % 4]
     u = a.u
@@ -701,7 +750,7 @@ def sekiller(a):
 @oyun("yayagecidi", "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)")
 def yayagecidi(a):
     c = a.c
-    kamera(a, 960, 580, 1.0, 1.05)
+    kamera(a, 960, 580, 1, 1.05)
     c.drawRect(skia.Rect.MakeXYWH(0, 0, 1920, 1080), gecis("#aee2ff", "#e8f7ff", 0, 700))
     for bx, bw, bh, renk in ((60, 220, 420, "#ffd9c2"), (330, 180, 540, "#c2e4ff"), (1420, 200, 480, "#ffe9b3"), (1690, 170, 380, "#d9f2d5")):
         kutu(c, bx, 700 - bh, bw, bh, 14, dolgu(renk))
@@ -769,7 +818,7 @@ def yayagecidi(a):
 @oyun("oyuncaktopla", "karakter odadaki oyuncakları adım adım toplar; nesne adım olur: bul (kayıp oyuncağı bulur), koy (kutuya koyar), diz (rafa dizer, oda tertemiz)")
 def oyuncaktopla(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.07)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=35)
     adim = a.n if a.n in ("bul", "koy", "diz") else ("bul", "koy", "diz")[a.tek % 3]
     u, w = a.u, a.t * 6
@@ -851,7 +900,7 @@ def oyuncaktopla(a):
 @oyun("tohum", "karakter tohumdan çiçeğe büyümeyi gösterir; nesne adım olur: tohum (tohumu toprağa eker), filiz (filiz çıkar, sulanır), cicek (çiçek açar, arı gelir)")
 def tohum(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.05)
+    kamera(a, 960, 600, 1, 1.05)
     c.drawRect(skia.Rect.MakeXYWH(0, 0, 1920, 1080), gecis("#bde8ff", "#eaf9ff", 0, 640))
     gx, gy = 1640, 165
     for k in range(8):
@@ -940,7 +989,7 @@ def tohum(a):
 @oyun("mevsimler", "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis")
 def mevsimler(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.05)
+    kamera(a, 960, 600, 1, 1.05)
     adim = a.n if a.n in ("ilkbahar", "yaz", "sonbahar", "kis") else ("ilkbahar", "yaz", "sonbahar", "kis")[a.tek % 4]
     u = a.u
     gok = {"ilkbahar": ("#a8dcff", "#e3f6ff"), "yaz": ("#8fd4ff", "#d8f4ff"), "sonbahar": ("#ffc98f", "#ffe9c9"), "kis": ("#b9c9dd", "#e8f2fa")}[adim]
@@ -1040,7 +1089,7 @@ def mevsimler(a):
 @oyun("suici", "çiçek susuzluktan boynunu büker, Luniş su içer ve çiçeğe su verir; nesne adım olur: solgun (çiçeğin boynu bükük), ic (su içer), cicek (çiçeğe su verir, çiçek canlanır)")
 def suici(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.07)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=35)
     adim = a.n if a.n in ("solgun", "ic", "cicek") else ("solgun", "ic", "cicek")[a.tek % 3]
     u = a.u
@@ -1107,7 +1156,7 @@ def suici(a):
 @oyun("sihirlikelime", "sihirli kapı doğru sözle açılır; nesne adım olur: lutfen, tesekkur, ozur, gunaydin (doğru söz söylendikçe kapı biraz daha açılır)")
 def sihirlikelime(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.06)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=30)
     adim = a.n if a.n in ("lutfen", "tesekkur", "ozur", "gunaydin") else ("lutfen", "tesekkur", "ozur", "gunaydin")[a.tek % 4]
     sira_ = ("lutfen", "tesekkur", "ozur", "gunaydin").index(adim)
@@ -1193,7 +1242,7 @@ def sihirlikelime(a):
 @oyun("evguvenligi", "evdeki tehlikelerden uzak durma; nesne adım olur: priz (prize dokunma), tencere (sıcak tencereye dokunma), ilac (ilaçlardan uzak dur), kaygan (kaygan zemine dikkat et)")
 def evguvenligi(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.07)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=40)
     adim = a.n if a.n in ("priz", "tencere", "ilac", "kaygan") else ("priz", "tencere", "ilac", "kaygan")[a.tek % 4]
     u, w = a.u, a.t * 6
@@ -1286,7 +1335,7 @@ def evguvenligi(a):
 @oyun("kuleyik", "karakter blok kule kurar, kule yıkılır, tekrar dener; nesne adım olur: kur (kuleyi kurar), yikil (kule devrilir), tekrar (sil baştan daha büyük kurar)")
 def kuleyik(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.07)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=25)
     adim = a.n if a.n in ("kur", "yikil", "tekrar") else ("kur", "yikil", "tekrar")[a.tek % 3]
     u = a.u
@@ -1361,7 +1410,7 @@ def kuleyik(a):
 @oyun("hapsir", "karakter hapşırırken doğru davranır; nesne adım olur: hapsu (mendili tutar), dirsek (dirseğine saklar), mendil (mendili çöpe atar), yika (ellerini yıkar)")
 def hapsir(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.07)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, "banyo" if a.n == "yika" else None, o=30)
     adim = a.n if a.n in ("hapsu", "dirsek", "mendil", "yika") else ("hapsu", "dirsek", "mendil", "yika")[a.tek % 4]
     u, w = a.u, a.t * 6
@@ -1451,7 +1500,7 @@ def hapsir(a):
 @oyun("sirabekle", "çocuklar kaydırak sırasında bekler; nesne adım olur: bekle (sırada sabırla bekler), kay (öndeki kayar), on (sıra Lunise gelir)")
 def sirabekle(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.06)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=25)
     for tx9, ty9, ts9 in ((210, 620, 1.0), (560, 660, 0.8)):
         kutu(c, tx9 - 16 * ts9, ty9, 32 * ts9, 150 * ts9, 12, dolgu("#8a5a34"))
@@ -1540,7 +1589,7 @@ def sirabekle(a):
 @oyun("polisbul", "kalabalıkta kaybolan çocuk durur, polisi bulur, yardım ister; nesne adım olur: dur (olduğu yerde durur bakar), polis (polis amcayı bulur), sor (yardım ister)")
 def polisbul(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.06)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=35)
     adim = a.n if a.n in ("dur", "polis", "sor") else ("dur", "polis", "sor")[a.tek % 3]
     u = a.u
@@ -1589,7 +1638,7 @@ def polisbul(a):
 @oyun("doktoroyna", "çocuk oyun oynayarak doktorculuk yapar; nesne adım olur: dinle (stetoskopla ayıcığı dinler), bant (yara bandı yapıştırır), iyilesti (ayıcık iyileşir)")
 def doktoroyna(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.07)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=35)
     oval(c, 300, 300, 92, 92, dolgu("#ffffff"))
     kutu(c, 272, 262, 56, 76, 8, dolgu("#f5404e"))
@@ -1649,11 +1698,13 @@ def doktoroyna(a):
 @oyun("geridonusumyap", "karakter atıkları doğru kutuya ayırır; nesne adım olur: plastik_sise (sarı/mavi kapaklı plastik şişe sarı kutuya), kagit (beyaz kâğıt mavi kutuya), cam_sise (yeşil cam şişe yeşil kutuya); atık, hedef kutu ve etiket RECYCLING_MAP kaydından gelir")
 def geridonusumyap(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.06)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=30)
     # Tek kaynak: uçan nesne + başlangıç + hedef kutu aynı RECYCLING_MAP kaydından.
-    adim = recycling_anahtar(a.n) or list(RECYCLING_MAP)[a.tek % 3]
-    bilgi = RECYCLING_MAP[adim]
+    # Genel soru henüz atık seçmemişse rastgele bir atık/kutu seçmeyiz;
+    # üç atık ve üç kutu nötr olarak kalır, uçuş yalnız kanonik kayıtla yapılır.
+    adim = recycling_anahtar(a.n)
+    bilgi = RECYCLING_MAP.get(adim) if adim else None
     u = a.u
     zemin_golge(c, 960, 980, 560)
     for fx10 in range(80, 1900, 140):
@@ -1669,36 +1720,62 @@ def geridonusumyap(a):
         c.translate(x, y)
         c.rotate(rot)
         if ne == "kagit":            # beyaz kâğıt -> mavi kutu
-            kutu(c, -27, -35, 54, 70, 6, dolgu("#ffffff"))
+            kutu(c, -27, -35, 54, 70, 6, dolgu(RECYCLING_MAP[ne]["nesne_renk"]))
             for yy in (-16, 0, 16):
                 c.drawLine(-16, yy, 16, yy, cizgi("#b9c9dd", 5))
         elif ne == "plastik_sise":   # sarı/mavi kapaklı plastik şişe -> sarı kutu
-            kutu(c, -18, -4, 36, 58, 14, dolgu("#ffc93d"))
-            kutu(c, -10, -22, 20, 20, 5, dolgu("#ffc93d"))
-            kutu(c, -12, -34, 24, 14, 5, dolgu("#3d95f5"))
+            kutu(c, -18, -4, 36, 58, 14, dolgu(RECYCLING_MAP[ne]["nesne_renk"]))
+            kutu(c, -10, -22, 20, 20, 5, dolgu(RECYCLING_MAP[ne]["nesne_renk"]))
+            kutu(c, -12, -34, 24, 14, 5, dolgu(RECYCLING_MAP[ne]["kapak_renk"]))
             kutu(c, -18, 16, 36, 20, 8, dolgu("#ffffff", 200))
         else:                        # yeşil cam şişe -> yeşil kutu
-            kutu(c, -19, -2, 38, 56, 13, dolgu("#58c472"))
-            kutu(c, -9, -24, 18, 24, 5, dolgu("#58c472"))
-            kutu(c, -11, -36, 22, 14, 5, dolgu("#2f7d4f"))
+            kutu(c, -19, -2, 38, 56, 13, dolgu(RECYCLING_MAP[ne]["nesne_renk"]))
+            kutu(c, -9, -24, 18, 24, 5, dolgu(RECYCLING_MAP[ne]["nesne_renk"]))
+            kutu(c, -11, -36, 22, 14, 5, dolgu(RECYCLING_MAP[ne]["kapak_renk"]))
             kutu(c, -12, 4, 9, 38, 4, dolgu("#ffffff", 170))
         c.restore()
     for anahtar, b in RECYCLING_MAP.items():
         esya(anahtar, b["bas_x"], 940 + (b["bas_x"] % 3) * 6, 12 if anahtar == "kagit" else -8 if anahtar == "plastik_sise" else 6)
-    koy(c, "geridonusum", 1270, 795, 2.35, a.t, 0, False)
-    kutu_x = bilgi["kutu_x"]
-    q = yumusak(u)
-    bas_x = bilgi["bas_x"]
-    ex = bas_x + (kutu_x - bas_x) * q
-    ey = 895 + (640 - 895) * q - 260 * sn(pi * q)
-    cx = 260
-    # Kol uzatma yok: nesne elden çıkıp parabolik yayla uçar (ey'deki yay), kol doğal duruşta.
-    aktor(a, a.bas, cx, 1015, 1.15, yon=0.65, goz="acik", tut=(None, None))
-    esya(adim, ex, ey, 170 * q)
-    if u > 0.82:
-        isiltilar(c, a.t, kutu_x, 640, 260, 160, 7, 137, 50)
+    # Q2: üç hedef kutu da bağımsız renk/konum sabitleri yerine
+    # RECYCLING_MAP'in kutu_x ve renk_hex alanlarından çizilir.
+    c.save()
+    c.translate(1270, 795)
+    c.scale(2.35, 2.35)
+    oval(c, 0, 0, 175, 175, isik("#ffffff", "#ffffff", 0, 0, 175, 200, 0))
+    for anahtar, hedef in RECYCLING_MAP.items():
+        hx = (hedef["kutu_x"] - 1270) / 2.35
+        rc = hedef["renk_hex"]
+        kutu(c, hx - 40, -34, 80, 122, 14, dolgu(rc))
+        kutu(c, hx - 47, -56, 94, 24, 11, dolgu(koyu(rc, 0.18)))
+        if anahtar == "kagit":
+            kutu(c, hx - 17, 6, 34, 44, 4, dolgu("#ffffff"))
+        elif anahtar == "plastik_sise":
+            kutu(c, hx - 8, -14, 16, 16, 4, dolgu("#ffffff"))
+            kutu(c, hx - 14, 2, 28, 52, 9, dolgu("#ffffff"))
+        else:
+            kutu(c, hx - 15, 0, 30, 54, 8, dolgu("#ffffff"))
+            kutu(c, hx - 10, -12, 20, 13, 4, dolgu("#ffffff"))
+    c.restore()
+    cx, cy, cs = 450, 1015, 1.15
+    p = aktor(a, a.bas, cx, cy, cs, yon=0.65, goz="acik", tut=(None, None))
+    if bilgi is not None:
+        kutu_x = bilgi["kutu_x"]
+        hedef_y = bilgi.get("hedef_y", 670)
+        # Q7: başlangıç bağımsız ``bas_x`` sabiti değildir. Nesne, çizilen
+        # karakterin gerçek el noktasından ayrılır; hedef de aynı RECYCLING_MAP
+        # kaydındaki kutu koordinatından okunur.
+        sag = kutu_x >= cx
+        el_x, el_y = karakter_eli_noktasi(a.bas, cx, cy, cs, p, sag=sag)
+        q = yumusak(max(0.0, min(1.0, (u - 0.08) / 0.84)))
+        from .kalite_kurallari import parabolic_arc
+        ex, ey = parabolic_arc(el_x, kutu_x, q, bas_y=el_y, hedef_y=hedef_y, yukseklik=260.0)
+        # Kol doğal duruşta kalır; yalnızca nesne sabit segmentli elden
+        # parabolik yayla hedef kutunun ağzına gider.
+        esya(adim, ex, ey, 170 * q)
+        if u > 0.92:
+            isiltilar(c, a.t, kutu_x, hedef_y, 260, 160, 7, 137, 50)
     if a.es:
-        fx = 1690
+        fx = 1450
         aktor(a, a.dost(), fx, 1015, 0.98, soyle=False, yon=-0.75, goz="mutlu",
               tut=(None, None))
     c.restore()
@@ -1707,7 +1784,7 @@ def geridonusumyap(a):
 @oyun("empati", "arkadaşı üzülünce yanında oturur, dondurma paylaşır; nesne adım olur: uzgun (Boncuk üzgün, dondurması erimiş), yaninda (yanına oturur elini tutar), paylas (dondurma paylaşırlar)")
 def empati(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.07)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=25)
     adim = a.n if a.n in ("uzgun", "yaninda", "paylas") else ("uzgun", "yaninda", "paylas")[a.tek % 3]
     u = a.u
@@ -1753,7 +1830,7 @@ def empati(a):
 @oyun("zitlar", "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)")
 def zitlar(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.06)
+    kamera(a, 960, 600, 1, 1.05)
     c.drawRect(skia.Rect.MakeXYWH(0, 0, 1920, 1080), gecis("#cfeeff", "#eefaff", 0, 860))
     c.drawRect(skia.Rect.MakeXYWH(0, 860, 1920, 220), dolgu("#a5ddb0"))
     for bx11, by11, br11 in ((350, 150, 66), (1150, 110, 54), (1700, 190, 60)):
@@ -1908,7 +1985,7 @@ def zitlar(a):
 @oyun("sayilar", "sepetteki çilekler tek tek sayılır; nesne adım olur: 1..10 (o kadar çilek sepetin üstünde sırayla belirir, her çilekte sıra numarası rozeti çıkar, parmak elleri üst ortada ve büyük sayı balonu gösterilir), eksik (boş yuvalar soru işaretli kalır), fazla (sepetin yanında taşan çilekler)")
 def sayilar(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.06)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=18)   # bölümün sahnesi: sahne değişince fon da değişir (eskiden hep bahçeydi, ekran hep aynı görünürdü)
     if a.n in ("eksik", "fazla"):
         adim = a.n
@@ -1963,7 +2040,7 @@ def sayilar(a):
 @oyun("renklitabak", "renkli tabak hazırlanır, yenir, güç olunur; nesne adım olur: ekle (tabağa renkli yiyecekler ekler), ye (yemeğini yer), guc (sağlıklı yiyince güçlenir; havuç için göz, çilek için kalp, elma için yıldız simgesi belirir)")
 def renklitabak(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.07)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=25)
     adim = a.n if a.n in ("ekle", "ye", "guc") else ("ekle", "ye", "guc")[a.tek % 3]
     u, w = a.u, a.t * 6
@@ -2047,7 +2124,7 @@ def renklitabak(a):
 @oyun("aksamrutini", "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)")
 def aksamrutini(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.06)
+    kamera(a, 960, 600, 1, 1.05)
     adim = a.n if a.n in ("pijama", "isik", "yat") else ("pijama", "isik", "yat")[a.tek % 3]
     u = a.u
     karanlik = {"pijama": 0.12, "isik": yumusak(u), "yat": 1.0}[adim]
@@ -2133,7 +2210,7 @@ def aksamrutini(a):
 @oyun("trafikisik", "kavşakta trafik ışığı yanar; nesne adım olur: kirmizi (kırmızı yanar arabalar geçer Luniş bekler), sari (sarı yanar arabalar durur), yesil (yeşil yanar arabalar durur Luniş el ele geçer)")
 def trafikisik(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.05)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=35)
     oval(c, 280, 150, 54, 54, dolgu("#ffd94a"))
     for k in range(8):
@@ -2252,7 +2329,7 @@ def trafikisik(a):
 @oyun("banyoyap", "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)")
 def banyoyap(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.08)
+    kamera(a, 960, 560, 1, 1.05)
     fon(a, o=30)
     adim = a.n if a.n in ("su", "kopuk", "goz", "durula", "kurula") else ("su", "kopuk", "goz", "durula", "kurula")[a.tek % 5]
     u, w = a.u, a.t * 7
@@ -2296,7 +2373,7 @@ def banyoyap(a):
 @oyun("tuvaletyap", "karakter adım adım tuvalet rutinini yapar; nesne adım olur: sinyal (vücudunun sinyalini fark eder: tuvaletim geldi, karnını tutar hızlıca tuvalete yönelir), otur (klozete oturur), sifon (sifonu çeker), yika (lavaboda ellerini yıkar)")
 def tuvaletyap(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.08)
+    kamera(a, 960, 560, 1, 1.05)
     fon(a, o=30)
     adim = a.n if a.n in ("sinyal", "otur", "sifon", "yika") else ("sinyal", "otur", "sifon", "yika")[a.tek % 4]
     u, w = a.u, a.t * 6
@@ -2367,7 +2444,7 @@ def tuvaletyap(a):
 @oyun("kemertak", "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)")
 def kemertak(a):
     c = a.c
-    kamera(a, 960, 580, 1.0, 1.05)
+    kamera(a, 960, 580, 1, 1.05)
     c.drawRect(skia.Rect.MakeXYWH(0, 0, 1920, 1080), gecis("#ffe3ee", "#ffd0e2", 0, 1080))
     adim = a.n if a.n in ("otur", "tak", "klik") else ("otur", "tak", "klik")[a.tek % 3]
     u = a.u
@@ -2416,7 +2493,7 @@ def kemertak(a):
 @oyun("renkkaristir", "karakter iki ana rengi kâseye döküp karıştırır, ara renk çıkar; nesne hedef renk olur: yesil (sarı+mavi), turuncu (kırmızı+sarı), mor (kırmızı+mavi)")
 def renkkaristir(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.06)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=25)
     hedef = a.n if a.n in ("yesil", "turuncu", "mor") else ("yesil", "turuncu", "mor")[a.tek % 3]
     kaynak = {"yesil": ("#ffd22e", "#3d95f5"), "turuncu": ("#f5404e", "#ffd22e"), "mor": ("#f5404e", "#3d95f5")}[hedef]
@@ -2470,7 +2547,7 @@ def renkkaristir(a):
 @oyun("sakinles", "karakter nefes egzersizi yapar; nesne adım olur: cicek (çiçeği koklar), nefes (gözleri kapalı derin nefes alır, nefes halkası büyür, 1-2-3 sayılır), mum (mumu üfler)")
 def sakinles(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.07)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=25)
     adim = a.n if a.n in ("cicek", "nefes", "mum") else ("cicek", "nefes", "mum")[a.tek % 3]
     u = a.u
@@ -2506,7 +2583,7 @@ def sakinles(a):
 @oyun("balonkoruma", "karakterin etrafında koruma balonu belirir; nesne adım olur: balon (balon büyüyüp sarar), dur (hayır eli kalkar), kalp (balonun içinde sevgiyle durur, kalpler çıkar)")
 def balonkoruma(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.06)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=25)
     adim = a.n if a.n in ("balon", "dur", "kalp") else ("balon", "dur", "kalp")[a.tek % 3]
     u = a.u
@@ -2537,7 +2614,7 @@ def balonkoruma(a):
 @oyun("golge", "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)")
 def golge(a):
     c = a.c
-    kamera(a, 960, 580, 1.0, 1.06)
+    kamera(a, 960, 580, 1, 1.05)
     adim = a.n if a.n in ("golge", "nasil", "isik") else ("golge", "nasil", "isik")[a.tek % 3]
     u = a.u
     aydin = yumusak(u) if adim == "isik" else (0.55 if adim == "nasil" else 0.1)
@@ -2597,7 +2674,7 @@ def golge(a):
 @oyun("giyin", "karakter adım adım giyinir; nesne adım olur: corap (çorap çiftinin sağını ve solunu ayağına giyer), ayakkabi (ayakkabısını giyer, bağcıklarını bağlar), fermuar (ceketin fermuarını çeker), dugme (gömleğin düğmelerini tek tek ilikler)")
 def giyin(a):
     c = a.c
-    kamera(a, 960, 600, 1.0, 1.08)
+    kamera(a, 960, 600, 1, 1.05)
     fon(a, o=20)
     adim = a.n if a.n in ("corap", "ayakkabi", "fermuar", "dugme") else ("corap", "ayakkabi", "fermuar", "dugme")[a.tek % 4]
     u, w = a.u, a.t * 6
@@ -2687,7 +2764,7 @@ def giyin(a):
 @oyun("cal", "karakterler çalgı çalar: davul, gitar, zil; notalar uçuşur")
 def cal(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.06)
+    kamera(a, 960, 540, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     vur = abs(sn(2 * pi * a.vn))
     for i, k in enumerate(a.es[:2]):
@@ -2719,7 +2796,7 @@ def cal(a):
 @oyun("kos", "karakterler koşar, manzara arkadan akar; nesne varsa ona doğru koşarlar", True)
 def kos(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.06)
+    kamera(a, 960, 560, 1, 1.05)
     kayan(a, 720)
     for i, k in enumerate(a.es[:2]):
         toz(c, 360 - i * 270, 870, a.t + i)
@@ -2739,7 +2816,7 @@ def kos(a):
 @oyun("yuruyus", "bütün karakterler sıra olup yürür, manzara akar")
 def yuruyus(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.05)
+    kamera(a, 960, 560, 1, 1.05)
     kayan(a, 260)
     hep = [a.bas, *a.es][:4]
     for i, k in reversed(list(enumerate(hep))):
@@ -2752,7 +2829,7 @@ def yuruyus(a):
 @oyun("bin", "karakterler araca binip yola çıkar (araba, otobüs, tren, uçak, gemi...); nesne araç olmalı", True)
 def bin_(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.06)
+    kamera(a, 960, 560, 1, 1.05)
     n = a.n or "araba"
     hava, deniz = n in HAVA, n in DENIZ
     sola = n not in ("araba", "otobus", "ucak", "gemi")               # tren ve emoji araçlar sola bakar
@@ -2815,7 +2892,7 @@ def _dalga(c, y, boy, faz, j, o):
 @oyun("uc", "karakter balonlarla bulutların arasında uçar", True)
 def uc(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.06)
+    kamera(a, 960, 540, 1, 1.05)
     c.drawPaint(gecis("#3f4a9c", "#8f86d0", 0, 1080) if a.sn in ("gece", "uzay") else gecis("#4fb7f7", "#d6f3ff", 0, 1080))
     z = random.Random(8)
     for i in range(9):
@@ -2839,7 +2916,7 @@ def uc(a):
 @oyun("yuz", "karakter simitle denizde yüzer, balıklar geçer", True)
 def yuz(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.05)
+    kamera(a, 960, 560, 1, 1.05)
     _acik_deniz(a)
     q = sn(a.t * 2.4)
     for i, k in enumerate(a.es[:2]):
@@ -2860,7 +2937,7 @@ def yuz(a):
 def yagis(a):
     c = a.c
     kar = a.n in ("kar", "kardanadam") or a.sn == "kis"
-    kamera(a, 960, 540, 1.0, 1.07)
+    kamera(a, 960, 540, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     c.drawPaint(dolgu("#5a6f9a", 26 if kar else 80))
     for i in range(6):
@@ -2900,7 +2977,7 @@ def yagis(a):
 @oyun("buyu", "karakter tohumu sular; bitki ya da nesne topraktan büyür", True)
 def buyu(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.08)
+    kamera(a, 960, 560, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     ox = 1220
     c.drawPath(yumru(ox, 880, 250, 62), dolgu("#8a5a36"))
@@ -2945,7 +3022,7 @@ def dev(a):
     c = a.c
     q = max(0.0, esnek((a.y - 0.2) / 0.9))
     vur = math.exp(-4 * (a.vn % 1))
-    kamera(a, 960, 540, 1.0, 1.05)
+    kamera(a, 960, 540, 1, 1.05)
     c.translate(0, 9 * sn(a.t * 40) * vur * (q > 0.9))
     a.sh.ciz(c, a.t, a.v)
     zemin_golge(c, 1240, 900, 420 * q)
@@ -2960,7 +3037,7 @@ def dev(a):
 @oyun("minik", "nesne minicik görünür, karakter eğilip sevgiyle bakar", True)
 def minik(a):
     c = a.c
-    kamera(a, 1000, 640, 1.0, 1.35)
+    kamera(a, 1000, 640, 1, 1.05)
     fon(a, o=0)
     zemin_golge(c, 1260, 850, 60)
     koy(c, a.n or "ari", 1260, 800 - 34 * abs(sn(2 * pi * a.vn)), 0.52, a.t, 10 * sn(a.t * 5))
@@ -2980,7 +3057,7 @@ def _yildizi(x, y, r):
 @oyun("uyu", "karakter yatağında yorganın altında uyur; nesne varsa rüyasında onu görür", True)
 def uyu(a):
     c = a.c
-    kamera(a, 960, 520, 1.0, 1.08)
+    kamera(a, 960, 520, 1, 1.05)
     c.drawPaint(gecis("#3b3f86", "#5b5fae", 0, 1080))
     for i in range(26):
         oval(c, (i * 397) % G, (i * 211) % 420, 5, 5, dolgu("#fff3a8", int(120 + 120 * abs(sn(a.t * 1.5 + i)))))
@@ -3020,7 +3097,7 @@ def uyu(a):
 @oyun("uyan", "karakter yatağında gerinip uyanır, güneş doğar")
 def uyan(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.08)
+    kamera(a, 960, 540, 1, 1.05)
     q = yumusak(a.u * 1.6)
     c.drawPaint(gecis(karistir("#5b5fae", "#7fd0ff", q), karistir("#8f86d0", "#ffe9b8", q), 0, 900))
     koy(c, "gunes", 1560, 760 - 500 * q, 1.7, a.t)
@@ -3039,7 +3116,7 @@ def uyan(a):
 @oyun("oku", "karakter kitap açar, nesneler sayfalardan fırlar", True)
 def oku_(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.09)
+    kamera(a, 960, 540, 1, 1.05)
     fon(a, o=0)
     q = max(0.05, yumusak(a.y / 0.6))
     c.drawPath(cokgen((700, 760), (1220, 760), (1740, -100), (180, -100)), gecis("#ffffff", "#ffe98a", 0, 760, int(120 * q)))
@@ -3063,7 +3140,7 @@ def oku_(a):
 @oyun("giy", "karakter nesneyi (şapka, atkı, mont, eldiven...) giyer, arkadaşı alkışlar", True)
 def giy(a):
     c = a.c
-    kamera(a, 960, 520, 1.0, 1.10)
+    kamera(a, 960, 520, 1, 1.05)
     fon(a, o=10)
     q, n = yumusak((a.u - 0.15) / 0.3), a.n or "yildiz"
     hy = -520 if n in SAPKA else -205
@@ -3080,7 +3157,7 @@ def giy(a):
 @oyun("pisir", "karakter şef şapkasıyla tencereyi karıştırır, nesneler içine düşer", True)
 def pisir(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.08)
+    kamera(a, 960, 540, 1, 1.05)
     fon(a, o=20)
     x, y, s, w = 960, 940, 1.16, a.t * 5
     k = (x + 120 * cs(w), 660 + 16 * sn(w))
@@ -3112,7 +3189,7 @@ def pisir(a):
 @oyun("boya", "karakter fırçayla tuvale nesnenin resmini boyar", True)
 def boya_(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.07)
+    kamera(a, 960, 540, 1, 1.05)
     fon(a, o=10)
     for x0, x1 in ((1010, 930), (1530, 1610)):
         c.drawLine(x0, 740, x1, 1080, cizgi("#a5703f", 30))
@@ -3144,7 +3221,7 @@ def boya_(a):
 @oyun("dur", "arkadaşı elini kaldırıp durdurur: tehlike ya da yanlış davranış uyarısı; nesne karakterin elindedir", True)
 def dur(a):
     c = a.c
-    kamera(a, 960, 540, 1.02, 1.12)
+    kamera(a, 960, 540, 1.02, 1.05)
     a.sh.ciz(c, a.t, a.v)
     q = yumusak(a.y / 0.55)
     k = (1290, 905, 1.12)
@@ -3174,7 +3251,7 @@ def dur(a):
 @oyun("uzgun", "karakter üzülür, üstünde bulut dolaşır; sonra arkadaşı gelip teselli eder", True)
 def uzgun(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.10)
+    kamera(a, 960, 540, 1, 1.05)
     fon(a, ton="#7f8fc0", o=70)
     x, y, s = 900, 1010, 1.36
     aktor(a, a.bas, x, y, s, goz="uzgun", bas=8 + 3 * sn(a.t * 1.6), yat=0, bak=(0, 1), kulak=-22, kol=[14, 8, 14, 8], ezil=0.2, **({} if a.acik > 0.4 else {"agiz": "uzgun"}))
@@ -3204,7 +3281,7 @@ def uzgun(a):
 @oyun("saril", "iki karakter birbirine sarılır, kalpler uçar")
 def saril(a):
     c = a.c
-    kamera(a, 960, 560, 1.02, 1.18)
+    kamera(a, 960, 560, 1.02, 1.05)
     a.sh.ciz(c, a.t, a.v)
     q = yumusak(a.u / 0.35)
     d, b = 300 - 165 * q, 5 * sn(pi * a.vn)
@@ -3219,7 +3296,7 @@ def saril(a):
 @oyun("selam", "karakterler sırayla öne çıkıp ekrana el sallar")
 def selam(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.06)
+    kamera(a, 960, 540, 1, 1.05)
     fon(a, o=0)
     yer = [(960, 1040, 1.34), (430, 1010, 1.12), (1490, 1010, 1.12)]
     for i, k in sorted(enumerate([a.bas, *a.es][:3]), key=lambda q: yer[q[0]][1]):
@@ -3232,7 +3309,7 @@ def selam(a):
 @oyun("sevin", "karakter konfetiler içinde sevinçle zıplar; nesne varsa başının üstünde kaldırır", True)
 def sevin(a):
     c = a.c
-    kamera(a, 960, 520, 1.0, 1.06)
+    kamera(a, 960, 520, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     c.save()
     c.translate(960, 560)
@@ -3255,7 +3332,7 @@ def sevin(a):
 @oyun("halka", "bütün karakterler halka olup dönerek dans eder")
 def halka(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.04)
+    kamera(a, 960, 560, 1, 1.04)
     a.sh.ciz(c, a.t, a.v)
     hep = [a.bas, *a.es][:5]
     yer = [(sn(2 * pi * i / len(hep) + a.y * 0.95), cs(2 * pi * i / len(hep) + a.y * 0.95), k, i) for i, k in enumerate(hep)]
@@ -3270,7 +3347,7 @@ def halka(a):
 @oyun("yakin", "yakın plan: karakterin yüzü, şarkıyı doğrudan izleyiciye söyler; notalar uçar", True)
 def yakin(a):
     c = a.c
-    kamera(a, 960, 520, 1.0, 1.08)
+    kamera(a, 960, 520, 1, 1.05)
     fon(a, o=0)
     q = sn(pi * a.vn)
     for i in range(4):
@@ -3285,7 +3362,7 @@ def yakin(a):
 @oyun("besle", "karakter hayvanı besler; ilk nesne hayvan, ikincisi yiyecek (\"besle:tavşan+havuç\")", True)
 def besle(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.10)
+    kamera(a, 960, 560, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     hayvan, yem = a.n or "bas_tavsan", a.ns[1] if len(a.ns) > 1 else "elma"
     d = max(0.8, a.sure / 4)
@@ -3317,7 +3394,7 @@ def besle(a):
 @oyun("binek", "karakter büyük hayvanın (dinozor, at, fil...) sırtına binip gezer", True)
 def binek(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.06)
+    kamera(a, 960, 540, 1, 1.05)
     kayan(a, -300)
     q = sn(2 * pi * a.vn / 2)
     x, y = 960, 560 - 16 * abs(q)
@@ -3332,7 +3409,7 @@ def binek(a):
 @oyun("trafik", "trafik ışığı: kırmızıda beklerler, araba geçer; yeşilde yaya geçidinden geçerler. Nesne renk_kirmizi, renk_sari ya da renk_yesil olabilir", True)
 def trafik(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.05)
+    kamera(a, 960, 540, 1, 1.05)
     sahne("sehir").ciz(c, a.t, a.v)
     tek_renk = a.n if len([n for n in a.ns if n.startswith("renk_")]) == 1 else None
     renk = {"renk_kirmizi": 0, "renk_sari": 1, "renk_yesil": 2}.get(tek_renk, 0 if a.u < 0.45 else 1 if a.u < 0.58 else 2)

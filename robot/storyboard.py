@@ -14,7 +14,7 @@ from . import sfx as _sfx
 from .canlandir import OYUNLAR
 from .oyun_gunluk import RECYCLING_MAP, recycling_satirda
 from .sahneler import SAHNELER
-from .sozler import kelime_nesnesi, kelimeler, yalin
+from .sozler import kelime_nesnesi, kelimeler, sayi_oku, yalin
 
 # Övgü satırı tespiti (sfx/duygu seçimi için): övgü beat'inde alkış + mutlu duygu.
 _OVGU_KELIMELERI = ("evet", "harikasin", "aferin", "bravo", "super", "cok guzel", "mukemmel", "yasasin")
@@ -26,6 +26,24 @@ _RENK_POPUP = {"kirmizi": "kırmızı", "mavi": "mavi", "sari": "sarı", "yesil"
                "siyah": "siyah", "kahverengi": "kahverengi"}
 _SAYI_POPUP = {"bir": "1", "iki": "2", "uc": "3", "dort": "4", "bes": "5",
                "alti": "6", "yedi": "7", "sekiz": "8", "dokuz": "9", "on": "10"}
+
+
+def _popup_nesne_kaynagi(kelime, ek=None):
+    """Popup için yalnız gerçek bir nesne kaydı döndürür.
+
+    Renk köküne benzeyen ``yeşillikler`` gibi sözcükler renk nesnesi değildir;
+    büyük harfli karakter adları da sıradan nesneyle karıştırılmaz.
+    """
+    from .cizim import KARAKTERLER
+    from .sozler import karakter_adi
+
+    nesne = kelime_nesnesi(kelime, ek or {})
+    karakter = karakter_adi(kelime)
+    if karakter:
+        tur = KARAKTERLER.get(karakter, {}).get("tur")
+        if nesne != (f"bas_{tur}" if tur else None):
+            return None
+    return nesne if nesne and not nesne.startswith("renk_") else None
 
 
 def _popup_sec(satir, yazar_etiketi="", ek=None):
@@ -41,8 +59,8 @@ def _popup_sec(satir, yazar_etiketi="", ek=None):
             return (str(_SAYI_POPUP.get(y, et)), "sayi")
         if y in _RENK_POPUP:
             return (_RENK_POPUP[y], "renk")
-        if kelime_nesnesi(et, ek or {}):
-            return (et.strip(".,!?;:\"").lower(), "nesne")
+        if _popup_nesne_kaynagi(et, ek or {}):
+            return (et.strip(".,!?;:\"'"), "nesne")
         # doğrulanmamış nesne etiketi de reddedilir (boş rozet/çakışma olmasın)
     if "?" in str(satir or ""):
         return ("", "")
@@ -56,16 +74,17 @@ def _popup_sec(satir, yazar_etiketi="", ek=None):
                     if yalin(w).startswith(_k):
                         return (_gosterim, "renk")
             return (RECYCLING_MAP[_anahtar]["renk"], "renk")
-    for w in _sozler:
+    for j, w in enumerate(_sozler):
         y = yalin(w)
         if y.isdigit() and 1 <= int(y) <= 10:
             return (y, "sayi")
-        if y in _SAYI_POPUP:
-            return (_SAYI_POPUP[y], "sayi")
+        sayi = sayi_oku(_sozler, j, ek or {})
+        if sayi:
+            return (str(sayi[0]), "sayi")
         if y in _RENK_POPUP:
             return (_RENK_POPUP[y], "renk")
-        if kelime_nesnesi(w, ek or {}):
-            return (w.strip(".,!?;:\"").lower(), "nesne")
+        if _popup_nesne_kaynagi(w, ek or {}):
+            return (w.strip(".,!?;:\"'"), "nesne")
     return ("", "")
 _DUYGU_ESLEME = {yalin(d): d for d in _sfx.DUYGULAR}
 
@@ -138,14 +157,12 @@ def storyboard_uret(b, havuz=None):
     Her beat: duration (tahmini sn), spoken_text, background, camera_angle,
     action, visual_prompt (+ oyun, sarki, bolum, satir indeksleri).
     """
+    from .kalite_kurallari import gunduz_tema, sahne_temaya_uygun, temaya_gore_havuz
+
     kaynak = [s for s in (havuz or []) if s in SAHNELER] or list(SAHNELER)
-    # Tema filtresi: gündüz/doğa temalı videolarda gece sahneleri yasak (kamp ateşi, çadır, uzay...).
-    _gunduz_yasak = {"gece", "kamp", "uzay"}
-    _ham = " ".join(yalin(w) for w in kelimeler(f"{b.get('konu') or ''} {b.get('baslik') or ''}"))
-    _gunduz = any(k in _ham for k in ("geri donusum", "temiz", "doga", "park", "bahce",
-                                      "sokak", "cevre", "agac", "cicek", "gunduz", "gunes"))
-    if _gunduz:
-        kaynak = [s for s in kaynak if s not in _gunduz_yasak] or kaynak
+    # Q5 tek kaynak: bölüm havuzu ve beat arka planı aynı tema filtresinden geçer.
+    _gunduz = gunduz_tema(b)
+    kaynak = temaya_gore_havuz(b, kaynak)
     toplam_satir = sum(len(x.get("satirlar") or []) for q in b.get("sarkilar") or [] for x in q.get("bolumler") or [])
     az, cok = b.get("hedef") or (120, 180)
     sure_tahmin = (az + cok) / 2
@@ -164,13 +181,16 @@ def storyboard_uret(b, havuz=None):
                 oyun = oyunlar_liste[li] if li < len(oyunlar_liste) else ""
                 ad = (oyun or "").split(":")[0]
                 bg = _anahtar_sahne(satir)
-                if _gunduz and bg in _gunduz_yasak:    # tema dışı sahne (gece/kamp/uzay) seçilemez
+                if _gunduz and not sahne_temaya_uygun(b, bg):  # tema dışı sahne seçilemez
                     bg = None
                 if bg is None:
-                    bg = x.get("sahne") if li == 0 and x.get("sahne") in SAHNELER else None
-                if bg is None or bg == onceki_bg:
-                    adaylar = sorted((s for s in kaynak if s != onceki_bg), key=lambda s: (sayac.get(s, 0), kaynak.index(s)))
-                    bg = adaylar[0] if adaylar else (x.get("sahne") or kaynak[0])
+                    aday_sahne = x.get("sahne") if li == 0 else None
+                    bg = aday_sahne if aday_sahne in SAHNELER and sahne_temaya_uygun(b, aday_sahne) else None
+                if bg is None or bg == onceki_bg or not sahne_temaya_uygun(b, bg):
+                    adaylar = sorted((s for s in kaynak if s != onceki_bg and sahne_temaya_uygun(b, s)),
+                                     key=lambda s: (sayac.get(s, 0), kaynak.index(s)))
+                    yedek = next((s for s in kaynak if sahne_temaya_uygun(b, s)), None)
+                    bg = adaylar[0] if adaylar else (yedek or "park")
                 # Kamera: tohumlu rastgele seçim (aynı videoda aynı sıra tekrar etmez), ardışık tekrar yok.
                 ki = int(hashlib.md5(f"{b.get('kimlik') or ''}-{sira}".encode()).hexdigest()[:4], 16) % len(KAMERALAR)
                 if ki == onceki_kamera:
@@ -207,11 +227,53 @@ def storyboard_uret(b, havuz=None):
                     satir, popup_x[li] if li < len(popup_x) else "", b.get("nesneler") or {})
                 if x.get("tur") == "giris":       # giriş kartı zaten var; rozet çakışmasın
                     popup_label, popup_tur = "", ""
-                beatler.append(dict(
+                # Q2: etiket ve görsel aynı kanonik kavram kaydından okunsun.
+                from .kalite_kurallari import QUESTION_MARK_POS, QUESTION_PAUSE, POPUP_POSITIONS, kavram_bagla
+                try:
+                    bagla = kavram_bagla(satir, oyun or "", popup_label, b.get("nesneler") or {})
+                except Exception as e:
+                    bagla = {"error": f"kavram bağ çözülemedi: {type(e).__name__}"}
+                if bagla and not soru_mu and not bagla.get("error") and (popup_label or bagla.get("kind") in {"recycling", "color", "number"}):
+                    # Metinde açık etiket olmasa bile kanonik renk/sayı/
+                    # geri dönüşüm bağından etiket üretilebilir. Nesne bağında
+                    # ise sessiz beat'e zorunlu rozet eklenmez.
+                    kanonik_etiket = bagla.get("popup_label")
+                    # Renk/sayı/hedef kanonik kayıttan gelir. Nesne etiketinde
+                    # yalnız aynı kavramın Unicode/büyük-küçük harf varyantı
+                    # düzeltilir; farklı bir nesne sessizce uydurulmaz.
+                    if kanonik_etiket and (bagla.get("kind") in {"recycling", "color", "number"}
+                                           or yalin(popup_label) == yalin(kanonik_etiket)):
+                        popup_label = str(kanonik_etiket)
+                        popup_tur = ("renk" if bagla.get("kind") in {"recycling", "color"}
+                                     else "sayi" if bagla.get("kind") == "number" else "nesne")
+                beat = dict(
                     spoken_text=satir, duration=beat_sure, background=bg, camera_angle=kamera,
                     action=action, visual_prompt=visual, oyun=oyun or "", sarki=si, bolum=bi, satir=li,
                     sfx=efekt, sfx_varyant=hv or "", emotion=emotion,
-                    popup_label=popup_label, popup_tur=popup_tur))
+                    popup_label=popup_label, popup_tur=popup_tur, safe_zone="center_80")
+                if bagla:
+                    beat["quality_binding"] = bagla
+                    if bagla.get("object_key"):
+                        beat["object_key"] = bagla["object_key"]
+                    if bagla.get("object_keys"):
+                        beat["object_keys"] = list(bagla["object_keys"])
+                if bagla.get("kind") == "recycling":
+                    beat["object_key"] = bagla.get("object_key")
+                    beat["target_key"] = bagla.get("target_key")
+                    beat["object_label"] = bagla.get("object_key")
+                    beat["target_label"] = bagla.get("target_key")
+                    beat["target_x"] = bagla.get("target_x")
+                    beat["target_y"] = bagla.get("target_y")
+                    beat["object_motion"] = "parabolic_arc"
+                    beat["motion_source"] = "RECYCLING_MAP"
+                if popup_label:
+                    beat["popup_zone"] = "top"
+                    beat["popup_pos"] = list(POPUP_POSITIONS[sira % 2])
+                if soru_mu:
+                    beat["question_wait_seconds"] = QUESTION_PAUSE
+                    beat["question_marker_zone"] = "top_center"
+                    beat["question_marker_pos"] = list(QUESTION_MARK_POS)
+                beatler.append(beat)
                 sayac[bg] = sayac.get(bg, 0) + 1
                 onceki_bg = bg
                 sira += 1
@@ -254,6 +316,20 @@ def zamanli(b, sarki_sonuclari, baslangiclar):
             if "popup_label" not in temel:
                 temel["popup_label"], temel["popup_tur"] = _popup_sec(
                     str(s.get("metin") or ""), "", b.get("nesneler") or {})
+            # Q3/Q6: gerçek satır metni ve gerçek ses timestamp'i zamanlı JSON'a kilitlenir.
+            temel["spoken_text"] = str(s.get("metin") or temel.get("spoken_text") or "")
+            if "?" in temel["spoken_text"]:
+                from .kalite_kurallari import QUESTION_MARK_POS, QUESTION_PAUSE
+                temel["question_wait_seconds"] = QUESTION_PAUSE
+                temel["question_marker_zone"] = "top_center"
+                temel["question_marker_pos"] = list(QUESTION_MARK_POS)
+                temel["question_wait"] = {"bas": temel["son"], "son": round(temel["son"] + QUESTION_PAUSE, 2)}
+            else:
+                temel.pop("question_wait", None)
+            if temel.get("popup_label"):
+                from .kalite_kurallari import POPUP_POSITIONS
+                temel["popup_zone"] = "top"
+                temel.setdefault("popup_pos", list(POPUP_POSITIONS[sira % 2]))
             cikis.append(temel)
             sira += 1
     return cikis

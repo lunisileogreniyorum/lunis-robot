@@ -1,4 +1,5 @@
 """Bölümü tek videoda birleştirir: açılış + şarkılar + kapanış, kapak ve YouTube metinleri."""
+import copy
 import hashlib
 import json
 import re
@@ -65,11 +66,15 @@ def _ducking(ses, satirlar):
             son = min(n, int(float(s.get("son") or 0) * HZ))
             if son > bas:
                 zarf[bas:son] = np.minimum(zarf[bas:son], 0.85)
-            if "?" in (s.get("metin") or ""):
-                b1 = max(bas, son - int(0.3 * HZ))     # kısma soru bitmeden yumuşakça başlar
-                b2 = min(n, int((float(s.get("son") or 0) + 2.5) * HZ))
-                if i + 1 < len(satirlar):
-                    b2 = min(b2, int(float(satirlar[i + 1].get("bas") or 0) * HZ) or b2)
+            if "?" in str(s.get("metin") or s.get("spoken_text") or ""):
+                from .kalite_kurallari import QUESTION_PAUSE
+                q = s.get("question_wait") if isinstance(s.get("question_wait"), dict) else {}
+                qb = float(q.get("bas") if q.get("bas") is not None else (s.get("son") or 0))
+                qs = float(q.get("son") if q.get("son") is not None else qb + QUESTION_PAUSE)
+                b1 = max(0, min(n, int(max(0, qb - 0.15) * HZ)))
+                b2 = max(0, min(n, int(qs * HZ)))
+                if i + 1 < len(satirlar) and satirlar[i + 1].get("bas") is not None:
+                    b2 = min(b2, max(0, min(n, int(float(satirlar[i + 1]["bas"]) * HZ))))
                 if b2 > b1:
                     zarf[b1:b2] = np.minimum(zarf[b1:b2], 0.35)
         p = max(1, int(0.15 * HZ))           # yumuşak kenarlar (0.15 sn)
@@ -111,14 +116,29 @@ def _kapak_nesneleri(bolum):
 def kapak(bolum, yol, varyant="a"):
     """Kapak çizer. varyant: a=klasik, b=büyük yazı/uzun karakterler, c=yakın plan (Test & Compare için)."""
     parametre = {
-        "a": dict(zoom=1.12, yazi=1.0, karakter=1.0, unlem=""),
-        "b": dict(zoom=1.0, yazi=1.25, karakter=1.18, unlem="!"),
-        "c": dict(zoom=1.30, yazi=0.92, karakter=0.92, unlem="!"),
+        # Kapak da yeni üretimin bir parçasıdır: Q1 kamera bandı buraya
+        # da uygulanır; karakterler ayrıca merkez %80 safe zone içinde kalır.
+        "a": dict(zoom=1.00, yazi=1.0, karakter=1.0, unlem=""),
+        "b": dict(zoom=1.00, yazi=1.25, karakter=1.08, unlem="!"),
+        "c": dict(zoom=1.05, yazi=0.92, karakter=0.92, unlem="!"),
     }
     p = parametre.get(str(varyant or "a").lower(), parametre["a"])
+    sn = bolum.get("kapak_sahne") or bolum["sarkilar"][0]["bolumler"][-1]["sahne"]
+    # Kapak da video renderının parçasıdır: yüzey/ffmpeg açılmadan önce tema,
+    # kamera bandı ve nesne/ikon anahtarları aynı kalite kapısından geçer.
+    from .kalite_kurallari import (MAX_ZOOM, MIN_ZOOM, SAFE_ZONE_PX,
+                                   KaliteKuraliHatasi, beat_hatalari)
+    if any(not (MIN_ZOOM <= float(p["zoom"]) <= MAX_ZOOM) for p in parametre.values()):
+        raise KaliteKuraliHatasi("Q1 kapak: kamera zoom bandı 1.00–1.05 dışına çıkamaz")
+    kapak_hatalari = beat_hatalari(
+        dict(spoken_text="", background=sn, camera_angle="wide shot",
+             safe_zone="center_80", zoom=p["zoom"],
+             object_keys=[nesne_adi(bolum, ad) for ad in _kapak_nesneleri(bolum)]),
+        bolum)
+    if kapak_hatalari:
+        raise KaliteKuraliHatasi("Kapak render öncesi: " + " | ".join(kapak_hatalari[:8]))
     s = skia.Surface(G, Y)
     c = s.getCanvas()
-    sn = bolum.get("kapak_sahne") or bolum["sarkilar"][0]["bolumler"][-1]["sahne"]
     sh = sahne(sn)
     c.save()
     c.translate(G / 2, Y / 2)
@@ -129,7 +149,14 @@ def kapak(bolum, yol, varyant="a"):
     e = _ekip(bolum)
     pz = [Poz(kol=[128, 12, 40, 100], goz="acik", agiz="a", acik=1.0, bas=-4), Poz(kol=[36, 40, 126, 14], goz="mutlu", agiz="a", acik=0.9, bas=6),
           Poz(kol=[40, 100, 40, 100], goz="mutlu", agiz="e", acik=0.9)]
-    yer = [(480, 1130, 1.42), (1450, 1130, 1.36), (965, 1070, 1.0)][: max(1, len(e))]
+    # Ayak ortası y=900; karakterin alt gölgesi de safe zone altına
+    # taşmaz. Büyük kapak varyantında bile kulak/uçlar çerçeve dışına
+    # çıkmayacak kadar konservatif ölçek kullanılır.
+    yer = [(500, 900, 0.95), (1420, 900, 0.90), (960, 880, 0.80)][: max(1, len(e))]
+    # Kapak varyantları sonradan değiştirilse bile Q1 sessizce gevşetilemez.
+    sx0, sy0, sx1, sy1 = SAFE_ZONE_PX
+    if any(not (sx0 <= x <= sx1 and sy0 <= y <= sy1 - 40) for x, y, _ in yer):
+        raise KaliteKuraliHatasi("Q1 kapak: karakter yerleşimi merkez %80 safe zone dışına taşamaz")
     for i in sorted(range(len(yer[: len(e)])), key=lambda i: yer[i][2]):
         kx, ky, ks = yer[i]
         karakter_ciz(c, e[i], kx, ky, ks * p["karakter"], pz[i])
@@ -252,23 +279,38 @@ def _sahte_hizala(satirlar, sure):
         kt, ktop, klist = t, sum(kw), []
         for k, w2 in zip(kel, kw):
             kd = d * w2 / ktop
-            klist.append([k, round(kt, 3), round(kt + kd, 3)])
+            klist.append([k, round(kt, 3), round(kt + kd, 3), False])  # Q6: tahmin, gerçek timestamp değil
             kt += kd
-        cikan.append(dict(metin=satir, bolum=0, bas=round(t, 3), son=round(t + d, 3), k=klist))
+        cikan.append(dict(metin=satir, bolum=0, bas=round(t, 3), son=round(t + d, 3), k=klist,
+                          timestamp_kaynagi="tahmin"))
         t += d
     return cikan
 
 
-def _anons_klip(yol, bolum, sarki, kesim, sure, renk, konuklar, varyant, konu):
-    """Klon anonsun üstüne selam sahnesi çizer (kesim = şarkının giris ya da veda bölümü)."""
+def _anons_klip(yol, bolum, sarki, kesim, sure, renk, konuklar, varyant, konu, satirlar=None):
+    """Klon anonsun üstüne gerçek word-level hizalamayla sahne çizer."""
+    if not satirlar:
+        raise ValueError("Q6: klon anons için gerçek word-level timestamp kaydı yok")
     q2 = dict(sarki, bolumler=[kesim])
     vurus = [i * 0.55 for i in range(int(sure / 0.55) + 2)]
-    Klip(q2, _sahte_hizala(kesim["satirlar"], sure), vurus, sure, renk, bolum.get("nesneler"),
+    Klip(q2, satirlar, vurus, sure, renk, bolum.get("nesneler"),
          konuklar, varyant=varyant, konu=konu).yaz(yol)
 
 
 def video(bolum, klasor):
     """Bölümün tamamını üretir, bilgilerini döner."""
+    from .kalite_kurallari import (KaliteKuraliHatasi, altyazi_kontrolu, on_render_kontrol,
+                                   onar_metadata, rapor_yaz, soru_zamanlama_kontrolu)
+
+    # Doğrudan montaj.video çağrısı da aynı render öncesi kapıdan geçmelidir.
+    if not any(x.get("beatler") for q in bolum.get("sarkilar") or [] for x in q.get("bolumler") or []):
+        from .storyboard import storyboard_uret
+        storyboard_uret(bolum)
+    try:
+        on_render_kontrol(bolum, bolum)
+    except KaliteKuraliHatasi:
+        onar_metadata(bolum)
+        on_render_kontrol(bolum, bolum)
     ayar = ayarlar()
     klasor = Path(klasor)
     klasor.mkdir(parents=True, exist_ok=True)
@@ -286,6 +328,11 @@ def video(bolum, klasor):
     from . import hayvanses, sesklon, sfx
 
     anons = sesklon.hazirla(bolum, klasor)   # giriş/veda kendi sesinle; olmazsa şarkılar anonsları da söyler
+    if anons is not None:
+        # Sidecar bozuk/tahminli ise şarkıları klonsuz modda üretmeden önce
+        # normal yola dön; aksi halde giriş/veda sesleri eksik kalabilir.
+        if not sesklon.anons_satirlari(klasor, "giris") or not sesklon.anons_satirlari(klasor, "veda"):
+            anons = None
     ayri = anons is not None
     if ayri:
         yaz("Giriş/veda anonsları kendi sesinle geliyor; şarkılar kadın sesiyle kalıyor.")
@@ -293,19 +340,27 @@ def video(bolum, klasor):
     for i, q in enumerate(bolum["sarkilar"]):
         yaz(f"Şarkı {i + 1}/{len(bolum['sarkilar'])}: {q['ad']}")
         sarkilar.append(yap(q, klasor, i + 1, ayar["sarki"], anons_ayri=ayri))
+        # Q3/Q6: gerçek ses ve kelime timestamp'leri geldi; animasyon karesi/ffmpeg
+        # açılmadan önce soru boşluğu ve altyazı zamanlaması denetlenir.
+        ses_satirlar = sarkilar[-1].get("satirlar") or []
+        ses_hatalar = soru_zamanlama_kontrolu(ses_satirlar, sarkilar[-1].get("sure")) + altyazi_kontrolu(ses_satirlar)
+        if ses_hatalar:
+            raise KaliteKuraliHatasi(f"Şarkı {i + 1} gerçek ses denetimi: " + " | ".join(ses_hatalar[:8]))
     yaz("Açılış çiziliyor")
     konuklar = [nesne_adi(bolum, n) for n in _kapak_nesneleri(bolum)]
     # Bölüme özgü varyant tohumu: aynı oyun başka videoda başka türlü çizilir (ayna yön, renk, yer, çekim).
     # Luniş, arkadaşlar ve ses aynı kalır; animasyon her videoda değişir (YouTube tekrarlı içerik cezası olmasın).
     varyant = int(hashlib.md5(f"{bolum['kimlik']}|{bolum.get('konu', '')}|{bolum['baslik']}".encode()).hexdigest()[:8], 16)
     konu_etiketi = f"{bolum['kimlik']} {bolum['baslik']} {bolum.get('konu', '')}"
-    acilis(klasor / "k0.mp4", bolum.get("kanca") or bolum["baslik"], _ekip(bolum), ACILIS, ust=ayar["kanal_adi"], nesneler=konuklar)
+    acilis(klasor / "k0.mp4", bolum.get("kanca") or bolum["baslik"], _ekip(bolum), ACILIS,
+           ust=ayar["kanal_adi"], nesneler=konuklar, konu=bolum.get("konu") or bolum.get("baslik") or "")
     ekle(klasor / "k0.mp4", cingil(ACILIS), ACILIS)
     if ayri:
         giris_yol, veda_yol, giris_b, veda_b = anons
         sure_g = round(len(_wav(giris_yol)) / HZ * FPS) / FPS
         yaz(f"Klon giriş anonsu çiziliyor ({sure_g:.0f} sn)")
-        _anons_klip(klasor / "kg0.mp4", bolum, bolum["sarkilar"][0], giris_b, sure_g, RENK[0], konuklar, varyant, konu_etiketi)
+        _anons_klip(klasor / "kg0.mp4", bolum, bolum["sarkilar"][0], giris_b, sure_g, RENK[0], konuklar, varyant, konu_etiketi,
+                    satirlar=sesklon.anons_satirlari(klasor, "giris"))
         ekle(klasor / "kg0.mp4", _wav(giris_yol), sure_g)
     for i, (q, b) in enumerate(zip(bolum["sarkilar"], sarkilar)):
         sarki_baslari.append(t)    # Shorts kesiminin uzun videodaki yeri buradan hesaplanır
@@ -325,10 +380,12 @@ def video(bolum, klasor):
     if ayri:
         sure_v = round(len(_wav(veda_yol)) / HZ * FPS) / FPS
         yaz(f"Klon veda anonsu çiziliyor ({sure_v:.0f} sn)")
-        _anons_klip(klasor / "kg9.mp4", bolum, bolum["sarkilar"][-1], veda_b, sure_v, RENK[len(sarkilar) % len(RENK)], konuklar, varyant, konu_etiketi)
+        _anons_klip(klasor / "kg9.mp4", bolum, bolum["sarkilar"][-1], veda_b, sure_v, RENK[len(sarkilar) % len(RENK)], konuklar, varyant, konu_etiketi,
+                    satirlar=sesklon.anons_satirlari(klasor, "veda"))
         ekle(klasor / "kg9.mp4", _wav(veda_yol), sure_v)
     son_sahne = "gece" if bolum["sarkilar"][-1]["bolumler"][-1]["sahne"] == "gece" else "disko"
-    acilis(klasor / "k9.mp4", ayar["kapanis_yazi"], _ekip(bolum), KAPANIS, son_sahne, ust=ayar["kanal_adi"])
+    acilis(klasor / "k9.mp4", ayar["kapanis_yazi"], _ekip(bolum), KAPANIS, son_sahne,
+           ust=ayar["kanal_adi"], konu=bolum.get("konu") or bolum.get("baslik") or "")
     ekle(klasor / "k9.mp4", cingil(KAPANIS, True), KAPANIS)
 
     tum = np.concatenate(sesler)
@@ -369,6 +426,32 @@ def video(bolum, klasor):
     bilgi["thumbnail_prompt"] = tp
     bilgi["storyboard"] = _sb.zamanli(bolum, sarkilar, sarki_baslari)
     (klasor / "storyboard.json").write_text(json.dumps(bilgi["storyboard"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Q1–Q7 render sonrası kanıtı: zamanlı beat JSON'u + gerçek ses satırları.
+    global_satirlar = []
+    for q, b_s, bas0 in zip(bolum["sarkilar"], sarkilar, sarki_baslari):
+        for s in b_s.get("satirlar") or []:
+            g = copy.deepcopy(s)
+            for alan in ("bas", "son"):
+                if g.get(alan) is not None:
+                    g[alan] = round(float(g[alan]) + float(bas0), 4)
+            for k in g.get("k") or []:
+                if len(k) >= 3 and k[1] is not None and k[2] is not None:
+                    k[1] = round(float(k[1]) + float(bas0), 4)
+                    k[2] = round(float(k[2]) + float(bas0), 4)
+            pencere = g.get("question_wait")
+            if isinstance(pencere, dict):
+                for alan in ("bas", "son"):
+                    if pencere.get(alan) is not None:
+                        pencere[alan] = round(float(pencere[alan]) + float(bas0), 4)
+            global_satirlar.append(g)
+    rapor_bolum = dict(bolum, toplam_sure_sn=round(t, 4))
+    kalite = rapor_yaz(klasor / "kalite-raporu.json", bilgi["storyboard"], rapor_bolum,
+                       global_satirlar, toplam_sure=round(t, 4))
+    bilgi["kalite_raporu"] = kalite
+    bilgi["ses_satirlar"] = global_satirlar
+    if not kalite["ok"]:
+        raise KaliteKuraliHatasi("Render sonrası kalite raporu başarısız: " + " | ".join(kalite["errors"][:12]))
     if sfx_efektleri:
         bilgi["sfx_kullanilan"] = sorted(set(sfx_efektleri))
     if hayvan_sesleri:
@@ -398,8 +481,11 @@ def video(bolum, klasor):
         srt_yol = klasor / "altyazi.srt"
         if _altyazi.yaz(srt_yol, sarkilar, sarki_baslari):
             bilgi["altyazi"] = str(srt_yol)
+        ass_yol = klasor / "altyazi.ass"
+        if _altyazi.yaz_ass(ass_yol, sarkilar, sarki_baslari):
+            bilgi["altyazi_ass"] = str(ass_yol)       # alt güvenli bölge margin'li kanıt kopyası
     except Exception as e:
-        yaz(f"Altyazı üretilemedi (video sürüyor): {e}")
+        raise KaliteKuraliHatasi(f"Q6 altyazı üretimi başarısız: {e}") from e
     try:
         from .ceviri import yerellestir
 

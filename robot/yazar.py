@@ -276,10 +276,14 @@ def _ayarla(b, hedef):
     """Aritmetiği ve küçük kusurları modele sordurmadan düzeltir: tempo, süre, çizilemeyen nesne, bilinmeyen karakter ve sahne."""
     ek = b["nesneler"] = {k: v for k, v in (b.get("nesneler") or {}).items() if len(k.strip("= ")) > 1 and isinstance(v, str) and cizilir(v)}
     b["kapak_nesneler"] = [n for n in b.get("kapak_nesneler") or [] if cizilir(ek.get(n, n))]
-    if b.get("kapak_sahne") not in SAHNELER:
+    from .kalite_kurallari import sahne_temaya_uygun, temaya_gore_havuz
+
+    if b.get("kapak_sahne") not in SAHNELER or not sahne_temaya_uygun(b, b.get("kapak_sahne")):
         b.pop("kapak_sahne", None)
     tip = oyunlar.konu_tipi(b.get("konu") or "")
-    havuz = SAHNE_HAVUZ.get(tip, SAHNE_HAVUZ_VARSAYILAN)
+    havuz = temaya_gore_havuz(b, SAHNE_HAVUZ.get(tip, SAHNE_HAVUZ_VARSAYILAN))
+    if not havuz:
+        havuz = list(SAHNE_HAVUZ_VARSAYILAN)
     ipucu = havuz[0]
     if b.get("sarkilar"):     # sahnesiz ilk/son içerik kıta ipucunu alır; giriş/veda da onu miras alır
         def _icerik(q):
@@ -327,13 +331,16 @@ def _ayarla(b, hedef):
             q.pop("say")
         for x in q["bolumler"]:
             secilen = x.get("sahne") if x.get("sahne") in SAHNELER else None
+            if secilen is not None and not sahne_temaya_uygun(b, secilen):
+                secilen = None      # Q5: gündüz temasında yasak sahne havuza geri döner
             if havuzlu and secilen is not None and secilen not in havuz:
                 secilen = None      # havuz dışı sahne havuza döner (yeni sahneler gerçekten kullanılır)
             if secilen is not None and (secilen == onceki or secilen in son_sahneler[-2:]
                                         or sahne_sayac.get(secilen, 0) >= azami):
                 secilen = None      # üst üste tekrar: başka sahne seçilir
             if secilen is None:
-                kaynak = havuz if havuzlu else SAHNE_HAVUZ_VARSAYILAN
+                # Q5: tema filtresi her yol için zorunlu; ham varsayılan havuza dönmeyin.
+                kaynak = havuz
                 adaylar = sorted(kaynak, key=lambda s: (sahne_sayac.get(s, 0), kaynak.index(s)))
                 for kosul in (lambda s: s != onceki and s not in son_sahneler[-2:] and sahne_sayac.get(s, 0) < azami,
                               lambda s: s != onceki and s not in son_sahneler[-2:],

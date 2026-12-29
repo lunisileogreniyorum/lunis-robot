@@ -9,6 +9,7 @@ import skia
 
 from .cizim import (KARAKTERLER, Poz, cizgi, dolgu, gecis, isik, kalp_yolu, karakter_ciz, koyu, kutu, nesne, oval, yazi, yazi_gen, yildiz_yolu, yumru)
 from .sahneler import G, PX, PY, Y, bulanik, sahne
+from .kalite_kurallari import MAX_ZOOM, MIN_ZOOM, kamera_merkezi_kilitle
 
 sn, cs, pi = math.sin, math.cos, math.pi
 OYUNLAR = {}                    # ad -> (çizen işlev, yazar için açıklama, nesne alır mı)
@@ -91,14 +92,19 @@ def yumruk(c, x, y, r, ad):
     oval(c, x, y, r, r - 1, dolgu(el_rengi(ad)))
 
 
-def kamera(a, x=960, y=540, z0=1.0, z1=1.06):
-    """Sahneyi yavaşça yaklaşan kamerayla açar; çağıran c.restore() yapar."""
-    z = z0 + (z1 - z0) * a.u
+def kamera(a, x=960, y=540, z0=1.0, z1=MAX_ZOOM):
+    """Q1: bütün oyun kameraları ortak 1.00–1.05 safe-zone bandına kilitlidir.
+
+    Eski oyun çağrılarında 1.06/1.07/1.12 yazsa bile render sırasında daha
+    yüksek ölçek uygulanmaz; sabit crop da yapılmaz.
+    """
+    z0 = min(MAX_ZOOM, max(MIN_ZOOM, float(z0)))
+    z1 = min(MAX_ZOOM, max(MIN_ZOOM, float(z1)))
+    z = min(MAX_ZOOM, max(MIN_ZOOM, z0 + (z1 - z0) * a.u))
+    x, y, z = kamera_merkezi_kilitle(x, y, z)
     a.c.save()
     a.c.translate(G / 2, Y / 2)
     a.c.scale(z, z)
-    x = max(G / 2 / z - PX, min(G + PX - G / 2 / z, G / 2 + (x - G / 2) * min(1, (z - 1) * 6)))
-    y = max(Y / 2 / z - PY, min(Y + PY - Y / 2 / z, Y / 2 + (y - Y / 2) * min(1, (z - 1) * 6)))
     a.c.translate(-x, -y)
 
 
@@ -229,6 +235,11 @@ def etiket(c, metin, no=None, renk="#ff5d8f", x=960, y=72):
     """Adım etiketi: ekranın üstünde numaralı hap; çocuk sesi kapatsa bile hangi adımda olduğunu görür."""
     boy = 42
     gen = yazi_gen(metin, boy) + (98 if no is not None else 52)
+    # Uzun adım etiketleri üst köşelerdeki popup'larla çakışmasın;
+    # metin küçülür, kutu merkezde en fazla 900 px kalır.
+    if gen > 900:
+        boy = max(20, boy * 900 / gen)
+        gen = yazi_gen(metin, boy) + (98 if no is not None else 52)
     yuk = 76
     x0, y0 = x - gen / 2, y - yuk / 2
     kutu(c, x0 + 4, y0 + 8, gen, yuk, 38, dolgu("#2b2140", 65))

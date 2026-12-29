@@ -16,7 +16,7 @@ TUR_KELIME = {"köpek": "kopek", "kedi": "kedi", "eşek": "esek", "tavuk": "tavu
 # (nesne, kökler) -- "=" ile başlayan kök yalnızca tam kelimeyle eşleşir ("sarı" var, "sarıldı" yok).
 NESNE_KOK = [
     ("bas_ayi", "=ayı =ayıcık =ayılar"),
-    ("bas_sincap", "=sincap =sincabı =sincaplar"), ("ekmek", "ekmek"), ("findik", "fındık"), ("ot", "=otu =otları =otunu =otlar"), ("ay", "=ay =aydede =ay'a"), ("gunes", "güneş"), ("yildiz", "yıldız"), ("bulut", "bulut"),
+    ("bas_sincap", "=sincap =sincabı =sincaplar"), ("ekmek", "ekmek ekmeğ"), ("findik", "fındık"), ("ot", "=otu =otları =otunu =otlar"), ("ay", "=ay =aydede =ay'a"), ("gunes", "güneş"), ("yildiz", "yıldız"), ("bulut", "bulut"),
     ("cicek", "çiçe"), ("kalp", "kalp kalb sevgi"), ("elma", "elma"), ("portakal", "portakal"), ("muz", "=muz =muzlar =muzu"),
     ("cilek", "çile"), ("havuc", "havu"), ("karpuz", "karpuz"), ("balon", "=balon =balonlar =balonum =balonu"),
     ("top", "=top =topu =topum =toplar"), ("araba", "araba"), ("otobus", "otobüs"), ("tren", "tren"), ("ucak", "uçak uçağ"),
@@ -69,6 +69,21 @@ def kelimeler(satir):
     return [k for k in satir.split() if yalin(k)]
 
 
+def karakter_adi(kelime):
+    """Kelimenin bir karakterin görünen adı olup olmadığını döndürür.
+
+    ``Bulut`` gibi bir özel ad, sıradan ``bulut`` nesnesiyle karıştırılmaz;
+    ``Sincap`` gibi tür ve karakter adı aynıysa hayvan kaydı korunur.
+    """
+    ham = str(kelime or "").strip(".,!?;:\"'“”")
+    if not ham[:1].isupper():
+        return None
+    for ad, gosterim in KARAKTER_ADI.items():
+        if yalin(ham) == yalin(gosterim):
+            return ad
+    return None
+
+
 def hecele(kelime):
     k = re.sub(r"[^a-zçğıöşüâîû]", "", kucuk(kelime))
     yer = [i for i, h in enumerate(k) if h in UNLU]
@@ -105,38 +120,136 @@ def _bul(kelime, tablo):
 _ISIM_EKI = re.compile(r"(l[ae]r.*|[ıiuü](m|n|mız|miz|muz|müz|nın|nin|nun|nün|mı|mi|nı|ni)?|n[ıiuü]n|y[ıiuü]|d[ae]|s[ıiuü]|'.*)?")
 
 
+# ``_bul`` yerleşik kökleri önek olarak da kabul eder; bu, isim eklerini
+# yakalamak için gereklidir. Ancak bazı fiil/sıfat kökleri aynı öneki paylaşır:
+# ``fırçala`` -> fırça, ``dairesel`` -> daire, ``köpürsün`` -> köpük gibi.
+# Bu sözcükler nesne değil eylem/niteliktir; popup ve oyun nesnesine dönmez.
+_NESNE_OLMAYAN_ONEKLERI = ("fircal", "dairesel", "kopursun", "kopur", "kopuklu", "yesillik")
+
+
+def _nesne_olmayan(kelime):
+    return any(yalin(kelime).startswith(kok) for kok in _NESNE_OLMAYAN_ONEKLERI)
+
+
 def ozel_nesne(kelime, ek):
-    """Bölümün kendi "nesneler" tablosu: kelime kökü -> emoji."""
+    """Bölümün kendi "nesneler" tablosu: kelime kökü -> emoji.
+
+    Bölümlere özgü ASCII kökler (``ayicik``, ``firca``) Türkçe ekli
+    biçimlerle de eşleşir; böylece metin ve açık oyun kaydı aynı nesneye
+    farklı emoji anahtarları üretmez. Açık bölüm kaydı fiil olsa bile
+    yerleşik nesne öneki onu nesne yapmaz.
+    """
+    if _nesne_olmayan(kelime):
+        return None
     k = _duz(kelime)
+    k_yalin = yalin(kelime)
     for kok, em in sorted((ek or {}).items(), key=lambda x: -len(x[0])):
         kok = kucuk(kok).strip("= ")
+        kok_yalin = yalin(kok).lstrip("=")
+        if len(kok_yalin) > 3 and k_yalin.startswith(kok_yalin):
+            return em
         if k.startswith(kok) and (len(kok) > 3 or _ISIM_EKI.fullmatch(k[len(kok):])):
             return em
     return None
 
 
-def sayi_oku(kel, j, ek=None):
-    """j. kelime bir sayıysa (n, saydığı nesne ya da None, nesne kelimesinin yeri); değilse None.
+# Sayı sözcüğünden sonra sayılan şeyin kendisi (elma) veya sayılabilir bir
+# birim (tane, dakika, kez...) gerekir. ``Bir sonraki videoda`` ifadesindeki
+# "bir" article/sıfat; sayma rozeti değildir.
+_SAYI_BIRIMLERI = (
+    "tane", "adet", "dakika", "saniye", "kez", "dost", "yavru", "kavanoz",
+    "çizgi", "renk", "kol", "gün", "hafta", "ay", "yıl", "parça", "tanesi",
+)
+_SAYI_REDDET = {"sonraki", "sonra", "video", "videoda", "videonun", "aciklama", "açıklanan"}
+_SAYI_SIFATLARI = {
+    "buyuk", "kucuk", "taze", "guzel", "tatli", "yeni", "yepyeni", "eski",
+    "kirmizi", "mavi", "sari", "yesil", "turuncu", "mor", "pembe", "beyaz",
+    "siyah", "kahverengi", "gri",
+}
 
-    "Üç elma" -> (3, "elma", j+1). "Dört, beş dilim" -> ikisi de dilim sayar.
+
+def _sayi_birim_mi(kelime):
+    k = yalin(kelime)
+    return any(k.startswith(yalin(birim)) for birim in _SAYI_BIRIMLERI)
+
+
+def sayi_oku(kel, j, ek=None):
+    """j. kelime bir sayıysa ``(sayı, nesne, nesne_indeksi)`` döndürür.
+
+    Sayı tek başına yeterli değildir. ``Üç elma`` nesnesiyle, ``iki kez``
+    sayılabilir bir birimle, ``Bir iki üç`` ise açık sayma dizisiyle geçer.
+    ``Bir sonraki videoda``, ``Vakvak yedi`` ve soyut ``bir renk doğar``
+    ifadeleri sayı popup'ı üretmez. Birim yalnızca sayıyı bağlamlandırır;
+    kendisi rastgele bir nesne anahtarı olarak geri verilmez.
     """
-    oku = lambda k: SAYILAR.get(kucuk(k).strip(".,!?;:"))
+    oku = lambda k: SAYILAR.get(kucuk(str(k)).strip(".,!?;:'’\""))
     n = oku(kel[j])
-    if not n or (n == 7 and not (j and oku(kel[j - 1])) and j == len(kel) - 1):     # "elmayı yedi" sayı değil
+    if not n:
         return None
+
+    # Ardışık sayılar açık bir sayma dizisidir. Dizinin ardından gelen fiil
+    # ("Bir iki üç sayalım") bu kanıtı bozmaz.
     i = j + 1
     while i < len(kel) and oku(kel[i]):
         i += 1
-    ad = kelime_nesnesi(kel[i], ek) if i < len(kel) else None
-    return n, ad, i if ad else None
+    ardisik_sayi = i > j + 1
+    if ardisik_sayi:
+        return n, None, None
+    if i >= len(kel):
+        return None
+
+    # Tek sayı için sayılan nesneye/birime kadar sınırlı bir pencere
+    # bakılır; renk ve nicelik sıfatları atlanabilir.
+    ad, ad_indeks = None, None
+    birim_gorus = False
+    for k in range(i, min(len(kel), i + 3)):
+        ham = kel[k]
+        düz = _duz(ham)
+        sade = yalin(ham)
+        if sade in {yalin(x) for x in _SAYI_REDDET} or düz in _SAYI_REDDET:
+            return None
+        nesne = kelime_nesnesi(ham, ek)
+        if nesne and not nesne.startswith("renk_"):
+            ad, ad_indeks = nesne, k
+            break
+        # Soyut ``renk`` bir sayılabilir birim değildir; ``bir renk
+        # doğar`` ifadesindeki belirsiz artikel gibi kullanılır.
+        if sade == "renk":
+            return None
+        if _sayi_birim_mi(ham):
+            birim_gorus = True
+            # ``tane/adet`` sayılan nesneyi sonra alabilir; ``kez``,
+            # ``kavanoz``, ``çizgi`` gibi birimler ise tek başına yeterlidir.
+            if sade in {"tane", "adet", "tanesi"} and k + 1 < len(kel):
+                sonraki = kelime_nesnesi(kel[k + 1], ek)
+                if sonraki and not sonraki.startswith("renk_"):
+                    ad, ad_indeks = sonraki, k + 1
+            break
+        if sade in _SAYI_SIFATLARI or (nesne and nesne.startswith("renk_")):
+            continue
+        return None
+
+    # Birim görüldü ama nesne bulunamadıysa sayı yine geçerlidir. Nesne
+    # görüldüyse de birim şartı aranmaz; ``üç elma`` doğrudan geçerlidir.
+    if ad is None and not birim_gorus:
+        return None
+    return n, ad, ad_indeks
 
 
 def kelime_nesnesi(kelime, ek=None):
     from .cizim import NESNELER
-    yerlesik = _bul(kelime, NESNE_KOK)
+    ek = ek or {}
+    yerlesik = None if _nesne_olmayan(kelime) else _bul(kelime, NESNE_KOK)
+    ozel = ozel_nesne(kelime, ek)
     if yerlesik in NESNELER:      # robotun kendi çizimi var: bölümün emoji tablosu onu ezmesin (yorgan, uyuyan insan değildir)
+        # Karakter başı yerine bölümün açıkça tanımladığı oyuncak/boya
+        # fırçası kullanılıyorsa özel kayıt korunur. Diğer yerleşik nesneler
+        # (ör. yorgan) bölüm emoji tablosunun altına ezilmez.
+        boya_baglami = any(k in ek for k in ("boya", "renk", "tuval", "kase"))
+        if ozel and (yerlesik.startswith("bas_") or (yerlesik == "disfircasi" and boya_baglami)):
+            return ozel
         return yerlesik
-    return ozel_nesne(kelime, ek) or yerlesik
+    return ozel or yerlesik
 
 
 def nesne_adi(bolum, ad):
@@ -196,6 +309,46 @@ def firca_nesnesi(kelimeler_, dis_konu=False):
         if n and n.startswith("renk_"):
             return "boya_fircasi_" + n[5:]
     return "boya_fircasi"
+
+
+def firca_koku(key):
+    """Fırça anahtarını ``(temel, renk)`` biçiminde ayırır."""
+    if not key:
+        return None, None
+    for kök in ("disfircasi", "boya_fircasi"):
+        if key == kök:
+            return kök, ""
+        if key.startswith(kök + "_"):
+            return kök, key[len(kök) + 1:]
+    return None, None
+
+
+def kanonik_nesne_listesi(keys):
+    """Nesne listesini tekil ve fırça temel/varyant çiftleri kanonik yapar.
+
+    ``disfircasi`` ile ``disfircasi_pembe`` aynı nesnenin temel ve renkli
+    kaydıdır; ikisi birlikte listeye giremez. Boya fırçasıyla diş fırçası
+    ise farklı kökler olduğu için ayrıştırılır. Sıra ve diğer nesneler korunur.
+    """
+    keys = list(dict.fromkeys(k for k in keys if k))
+    gruplar = {}
+    for key in keys:
+        kök, _ = firca_koku(key)
+        if kök:
+            gruplar.setdefault(kök, []).append(key)
+    out, görülen = [], set()
+    for key in keys:
+        kök, _ = firca_koku(key)
+        if not kök:
+            if key not in out:
+                out.append(key)
+            continue
+        if kök in görülen:
+            continue
+        görülen.add(kök)
+        varyantlar = [k for k in gruplar[kök] if k != kök]
+        out.extend(varyantlar or [kök])
+    return out
 
 
 # Telaffuz sözlüğü: ses motoruna (ACE) giden metinde özel isimlerin fonetik hâli.

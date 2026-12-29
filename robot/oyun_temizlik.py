@@ -77,7 +77,7 @@ def _lavabo_plani(a, sol, sag, dolu=0.0, **k):
 @oyun("musluk", "karakter lavaboda musluğu açar, su akar, ellerini ıslatır")
 def musluk(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.10)
+    kamera(a, 960, 560, 1, 1.05)
     o = yumusak((a.y - 0.35) / 0.5)
     ak = yumusak((a.y - 0.75) / 0.3)
     q = yumusak((a.y - 1.2) / 0.5)                          # eller suya girer
@@ -95,7 +95,7 @@ def musluk(a):
 @oyun("sabunla", "karakter lavaboda sabunu alıp ellerini köpürtür, kafasına köpük konar")
 def sabunla(a):
     c = a.c
-    kamera(a, 940, 580, 1.04, 1.16)
+    kamera(a, 940, 580, 1.04, 1.05)
     w, x, y = a.t * 8.5, 985, 716
     al = yumusak(a.y / 0.45)
     p, yer = _lavabo_plani(a, (x - 48 + 22 * sn(w), y + 14 * cs(w)), (x + 48 - 22 * sn(w), y - 10 * cs(w)), goz="mutlu" if a.u > 0.35 else "acik")
@@ -112,7 +112,7 @@ def sabunla(a):
 
 def _yakin(a, sahne_="banyo", renk=None):
     """Bulanık zemin. renk verilirse her adımın zemini ayrı renkte olur, büyük yumuşak daireler yükselir."""
-    kamera(a, 960, 520, 1.0, 1.08)
+    kamera(a, 960, 520, 1, 1.05)
     # Renk verilmezse bölümün varyant tonu basar: yakın planlar her videoda aynı renkte çıkmaz.
     fon(a, sahne_, renk or vsec(a, ("#e9fbff", "#ffeef7", "#fff3d9", "#eef7ff")), 205 if renk else 96)
     if renk:
@@ -231,7 +231,7 @@ def _havlu(c, x, w, renkler=("#8fd8ff", "#4aa8ff")):
 @oyun("kurula", "karakter havluyla ellerini kurular, eller pırıl pırıl olur")
 def kurula(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.08)
+    kamera(a, 960, 540, 1, 1.05)
     fon(a, o=20)
     if a.es:
         aktor(a, a.dost(a.tek), 1560, 900, 0.88, soyle=False, yon=-0.8, goz="mutlu")
@@ -273,7 +273,7 @@ def _sahne_rengi(a):
 @oyun("el_yikama", "el yıkamanın bütün zinciri adım adım, nesne adım olur: kirli (mikroplu kirli eller), islat (eller musluk suyunda ıslanır), sabun (sabun alınır), kopurt (20 saniye halkası sayarken köpürtülür), durula (köpük suyla akar), kurula (havluyla kurulanır)")
 def el_yikama(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.08)
+    kamera(a, 960, 560, 1, 1.05)
     adim = a.n if a.n in ("kirli", "islat", "sabun", "kopurt", "durula", "kurula") else ("kirli", "islat", "sabun", "kopurt", "durula", "kurula")[a.tek % 6]
     u, w = a.u, a.t * 8.5
     if adim == "kirli":
@@ -326,7 +326,7 @@ def el_yikama(a):
 @oyun("yuzsil", "karakter havluyla YÜZÜNÜ siler: havlu yüzünde sağa sola gezer, su damlaları kurur, sonunda yüzü pırıl pırıl parlar")
 def yuzsil(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.09)
+    kamera(a, 960, 540, 1, 1.05)
     fon(a, o=22)
     if a.es:
         solda = (a.varyant + a.tek) % 2 == 0
@@ -363,7 +363,7 @@ def yuzsil(a):
 @oyun("kirli", "karakter çamurlu, kirli ellerine bakıp şaşırır")
 def kirli(a):
     c = a.c
-    kamera(a, 960, 500, 1.02, 1.16)
+    kamera(a, 960, 500, 1.02, 1.05)
     fon(a, o=0)
     x, y, s = 960, 1060, 1.42
     o = yumusak(a.y / 0.5)
@@ -412,7 +412,7 @@ def mikroplar(a):
 @oyun("kovala", "köpük dalgası mikropları önüne katıp kaçırır")
 def kovala(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.04)
+    kamera(a, 960, 540, 1, 1.04)
     sahne("banyo").ciz(c, a.t, a.v)
     ters = a.varyant % 2 == 1                                     # varyant: köpük dalgası bazen sağdan sola süpürür
     on = 2120 - 1250 * yumusak(a.u * 0.9) if ters else -200 + 1250 * yumusak(a.u * 0.9)
@@ -439,7 +439,7 @@ def kovala(a):
 @oyun("kopukler", "karakter baloncuk üfler, kocaman baloncuklar uçar, içlerinde arkadaşları görünür")
 def kopukler(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.05)
+    kamera(a, 960, 540, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     yon_ = -1 if a.varyant % 2 else 1                            # varyant: üfleyen bazen sağda, baloncuklar sola uçar
     x, y, s = 480 if yon_ > 0 else 1440, 930, 1.2
@@ -580,7 +580,7 @@ def macunsik(a):
 @oyun("aynabak", "karakter aynaya bakıp dişlerindeki lekeleri görür; aynada kocaman gülüş ve parlayan dişler görünür")
 def aynabak(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.08)
+    kamera(a, 960, 540, 1, 1.05)
     fon(a, o=26)
     x, y, s = 540, 1030, 1.22
     aktor(a, a.bas, x, y, s, yon=0.95, bas=3, yat=0, goz="saskin" if a.u < 0.55 else "mutlu",
@@ -629,7 +629,7 @@ def fircala(a):
     c = a.c
     renk = _sahne_rengi(a)                                  # söz "pembe fırça" dediyse fırça pembe, "mavi" dediyse mavi
     if a.tek % 2:                                           # ikinci gelişte: ayna karşısında hep birlikte
-        kamera(a, 960, 520, 1.0, vsec(a, (1.10, 1.16, 1.06)))
+        kamera(a, 960, 520, 1.0, vsec(a, (1.02, 1.05, 1.03)))
         fon(a, None, vsec(a, ("#ffffff", "#ffeef7", "#eaf6ff")), 26)
         for i, ad in enumerate([a.bas, *a.es][:3]):
             x, y, s = [(960, 1050, 1.34), (400, 1020, 1.12), (1520, 1020, 1.12)][i]
@@ -639,7 +639,7 @@ def fircala(a):
         ucusan(c, a.t, 960, 760, 800, 700, 20, 22)
         c.restore()
         return
-    kamera(a, 960, 560, 1.0, 1.08)
+    kamera(a, 960, 560, 1, 1.05)
     fon(a, o=40)
     aktor(a, a.bas, 960, 1590, 2.9, False, soyle=False, bas=0, yat=0, ezil=0, goz="mutlu" if a.u > 0.5 else "acik", kol=[10, 10, 10, 10])
     p = skia.Path()
@@ -679,7 +679,7 @@ def fircala(a):
 @oyun("yikan", "karakter köpüklü küvette yıkanır, başında köpük, ördek yüzer")
 def yikan(a):
     c = a.c
-    kamera(a, 960, 560, 1.0, 1.10)
+    kamera(a, 960, 560, 1, 1.05)
     fon(a, o=26)
     x, y, s = 860, 1090, 1.22
     w = a.t * 8
@@ -703,7 +703,7 @@ def yikan(a):
 @oyun("hasta", "karakterin karnı ağrır; yandaki dairede midesindeki mikroplar görünür", True)
 def hasta(a):
     c = a.c
-    kamera(a, 960, 540, 1.0, 1.10)
+    kamera(a, 960, 540, 1, 1.05)
     fon(a, ton="#dff0d8", o=50)
     x, y, s = 640, 1010, 1.3
     aktor(a, a.bas, x + 5 * sn(a.t * 11), y, s, soyle=a.acik > 0.5, goz="uzgun", yat=4 * sn(a.t * 2.4), bas=9, tut=((-40, -150), (50, -150)), kulak=-16, **({} if a.acik > 0.5 else {"agiz": "uzgun"}))

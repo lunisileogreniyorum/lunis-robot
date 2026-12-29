@@ -48,9 +48,12 @@ def dinle_hizala(sarki, yol, sure, model, yeter):
     en = None
     for kaydir in (0.0, 5.0, 11.0):
         s = hizala(sarki, dinle(yol, model, kaydir), sure)
-        if en is None or s[0] > en[0]:
+        # Tam word-level gözlemi olan aday, yalnızca metin puanından önce gelir.
+        aday_anahtari = (s[1] >= 0.999, s[0], s[1])
+        en_anahtari = (en[1] >= 0.999, en[0], en[1]) if en is not None else None
+        if en is None or aday_anahtari > en_anahtari:
             en = s
-        if en[0] >= yeter:
+        if en[0] >= yeter and en[1] >= 0.999:
             break
     return en
 
@@ -155,7 +158,9 @@ def hizala(sarki, duyulan, sure):
 
 
 def _yerlestir(sarki, sira, duyulan, sure):
-    satirlar = [dict(metin=s, bolum=b, k=[[k, None, None] for k in kelimeler(s)])
+    # Dördüncü alan timestamp kaynağını işaretler: True = Whisper word-level
+    # gözlemi, False = sonradan üretilmiş tahmin. Q6 yalnız True kayıtları kabul eder.
+    satirlar = [dict(metin=s, bolum=b, k=[[k, None, None, False] for k in kelimeler(s)])
                 for b in sira for s in sarki["bolumler"][b]["satirlar"]]
     tum = [k for s in satirlar for k in s["k"]]
     L = [h for k in tum for h in yalin(k[0])]
@@ -169,9 +174,11 @@ def _yerlestir(sarki, sira, duyulan, sure):
             k[1], k[2] = bas[t[0]], son[t[-1]]
             if k[2] - k[1] > 0.55 * u:              # eşleşme iki uzak yere bölünmüşse güvenme
                 k[1] = k[2] = None
+            else:
+                k[3] = True                         # gerçek Whisper word-level gözlemi
         p += u
     puan = sum(e >= 0 for e in es) / max(1, len(L))
-    bulunan = sum(k[1] is not None for k in tum) / len(tum)
+    bulunan = sum(len(k) >= 4 and k[3] is True for k in tum) / max(1, len(tum))
 
     # Duyulmayan kelimeleri komşularının arasına hece sayısına göre yerleştir
     hece = [max(1, len(hecele(k[0]))) for k in tum]
@@ -201,7 +208,19 @@ def _yerlestir(sarki, sira, duyulan, sure):
         onceki = k[1] + 0.08
     for k, s in zip(tum, tum[1:]):
         k[2] = min(k[2], max(s[1], k[1] + 0.08))
-    return puan, bulunan, toparla(satirlar)
+    sonuc = toparla(satirlar)
+    # Üst düzey etiket kelime kanıtının özeti olabilir; tek başına gerçek
+    # timestamp kanıtı sayılmaz. Eksik gözlem olan satır açıkça ``tahmin``
+    # olarak işaretlenir ve Q6 altyazı kapısından reddedilir.
+    for s in sonuc:
+        kel = str(s.get("metin") or "").split()
+        ham = s.get("k") or []
+        gercek = (len(ham) >= len(kel) and bool(kel) and all(
+            len(k) >= 4 and k[3] is True and k[1] is not None and k[2] is not None
+            for k in ham[:len(kel)]
+        ))
+        s["timestamp_kaynagi"] = "whisper_word" if gercek else "tahmin"
+    return puan, bulunan, sonuc
 
 
 def toparla(satirlar):

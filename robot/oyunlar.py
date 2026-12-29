@@ -6,11 +6,14 @@ Aynı oyun geri gelince başka bir karakter oynar ya da yakın bir oyuna geçili
 import skia
 
 from . import oyun_gunluk, oyun_temizlik  # noqa: F401  (oyunları kaydeder)
-from .oyun_gunluk import RECYCLING_ALIAS, RECYCLING_MAP, recycling_anahtar, recycling_satirda  # noqa: F401  (tek kaynak eşleşme)
+from .oyun_gunluk import (RECYCLING_ALIAS, RECYCLING_MAP, recycling_anahtar, recycling_satirda,  # noqa: F401
+                          recycling_metin_anahtarlari, recycling_renk_anahtarlari)  # noqa: F401  (tek kaynak eşleşme)
 from .canlandir import OYUNLAR, An, etiket, yumusak
 from .cizim import KARAKTERLER, RENK_HEX, SAYI_RENK, cizgi
 from .sahneler import G, Y
-from .sozler import KARAKTER_ADI, SAYILAR, TUR_KELIME, _duz, dis_baglam, firca_nesnesi, kelime_hareketi, kelimeler, renkli_firca, satir_firca_rengi, yalin
+from .sozler import (KARAKTER_ADI, SAYILAR, TUR_KELIME, _duz, dis_baglam,
+                     firca_nesnesi, kanonik_nesne_listesi, kelime_hareketi,
+                     kelimeler, karakter_adi, renkli_firca, satir_firca_rengi, yalin)
 
 ARAC = ("araba", "otobus", "tren", "ucak", "gemi", "🚀", "🚁", "🚂", "🚒", "🚓", "🚑", "🚲", "🛵", "🚜", "🚚", "⛵", "🚢", "🚤", "🎈", "🛸", "🛶")
 
@@ -180,9 +183,19 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
         metin = " ".join(k[0] for k in s["k"])
         yazili = bolumler[b].get("oyunlar") or []
         ad, ns = coz(yazili[j], nesne_bul) if j < len(yazili) else (None, [])
-        soz_ns = list(dict.fromkeys(n for n in (nesne_bul(k, True) for k in kelimeler(metin)) if n))
-        if any(_duz(KARAKTER_ADI[k].lower()) in _duz(metin.lower()) for k in hep):
-            soz_ns = [n for n in soz_ns if not n.startswith("bas_")]      # "tavşan Luniş": tavşan zaten kendisi
+        # Karakterin özel adı nesne listesiyle karışmasın; tür/karakter adı
+        # aynıysa (Sincap) hayvan kaydı korunur. Bu, kalite bağının da kullandığı
+        # aynı metin->nesne kuralıdır.
+        soz_ns = []
+        for kelime in kelimeler(metin):
+            nesne = nesne_bul(kelime, True)
+            karakter = karakter_adi(kelime)
+            if karakter:
+                tur = KARAKTERLER.get(karakter, {}).get("tur")
+                if nesne != (f"bas_{tur}" if tur else None):
+                    continue
+            if nesne and nesne not in soz_ns:
+                soz_ns.append(nesne)
         soz_ns.sort(key=lambda n: n.startswith("renk_"))    # "mavi balon": önce balon, sonra renk
         if ad is None:                                      # elle yazılmamış: sözden bulunur
             ad = sozden(metin, soz_ns, konu_nesneleri)
@@ -452,11 +465,19 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
             else:
                 ad, ns = "doktoroyna", ["dinle"]
         if tip == "geridonusum" or ad == "geridonusumyap":
-            # Tek kaynak RECYCLING_MAP: atık sözü (yoksa cevap satırındaki renk) anahtarı belirler.
-            anahtar = recycling_satirda(kelimeler(metin)) or (recycling_anahtar(ns[0]) if ns else None)
+            # Tek kaynak RECYCLING_MAP: metindeki atık, yoksa cevap rengi;
+            # hiçbiri belirsizse açık oyun kaydı da kullanılmaz/rastgele seçilmez.
+            metin_kel = kelimeler(metin)
+            metin_atiklar = recycling_metin_anahtarlari(metin_kel)
+            metin_renkler = recycling_renk_anahtarlari(metin_kel)
+            anahtar = recycling_satirda(metin_kel)
+            if not anahtar and not metin_atiklar and not metin_renkler and ns:
+                anahtar = recycling_anahtar(ns[0])
             if anahtar:
                 ad, ns = "geridonusumyap", [anahtar]
-            elif tip == "geridonusum":
+            else:
+                # Belirsiz/çelişkili metin veya genel soru nötr oyunla kalır;
+                # geridonusumyap render'ı artık a.tek üzerinden atık seçmez.
                 ad, ns = "geridonusumyap", []
         if tip == "empati":
             if any(w.startswith(("paylaş", "dondurma", "güldü", "gülümse")) for w in kel_duz):
@@ -595,6 +616,28 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
             else:
                 oy = hep[(n - 1) % len(hep)]
             dost = [k for k in hep if k != oy]
+        # Nesne gerektiren oyunlarda açık oyun adı/eylem korunur; fakat
+        # nesne listesi metindeki kanonik kayıtlarla birleştirilir. Böylece
+        # ``oku:dino+yildiz`` gibi eski/yanlış suffix, sözdeki kitabı
+        # sessizce görmezden gelemez. Adım oyunları (el_yikama, yatakyap...)
+        # ``OYUNLAR[ad][2] == False`` olduğu için buraya girmez.
+        if ad in OYUNLAR and OYUNLAR[ad][2] and soz_ns:
+            metin_ns = [n for n in soz_ns if ad == "trafik" or not n.startswith("renk_")]
+            if ad == "bin":
+                metin_ns = [n for n in metin_ns if n in ARAC]
+            if metin_ns:
+                if ad == "besle":
+                    hayvan = list(dict.fromkeys(n for n in [*ns, *metin_ns]
+                                                if n.startswith("bas_") or n in HAYVAN))
+                    if not hayvan:
+                        hayvan = ["bas_tavsan"]
+                    diger = list(dict.fromkeys(n for n in [*metin_ns, *ns]
+                                               if n not in hayvan and not n.startswith("renk_")))
+                    renk_ns = [n for n in [*metin_ns, *ns] if n.startswith("renk_")]
+                    ns = list(dict.fromkeys([*hayvan, *diger, *renk_ns]))
+                else:
+                    ns = list(dict.fromkeys([*metin_ns, *ns]))
+        ns = kanonik_nesne_listesi(ns)
         out.append(dict(ad=ad, ns=ns, bas=oy, es=dost, tek=n - 1, renk=renk, varyant=varyant))
         onceki = ad
     return out
@@ -659,9 +702,9 @@ ETIKET = {
                  "sor": (3, "Polis amcadan yardım iste!", "#2fb36d")},
     "doktoroyna": {"dinle": (1, "Oyuncak ayıyı stetoskopla dinle!", "#ff5da2"), "bant": (2, "Yara bandını yapıştır!", "#ffb347"),
                    "iyilesti": (3, "Ayıcık iyileşti!", "#2fb36d")},
-    "geridonusumyap": {**{k: (None, f"{v['ad']}: {v['renk'].lower()} kutuya!", v["renk_hex"]) for k, v in RECYCLING_MAP.items()},
-                       "plastik": (None, "Plastik şişe: sarı kutuya!", RECYCLING_MAP["plastik_sise"]["renk_hex"]),
-                       "cam": (None, "Cam şişe: yeşil kutuya!", RECYCLING_MAP["cam_sise"]["renk_hex"])},
+    "geridonusumyap": {**{k: (None, v["renk"].lower(), v["renk_hex"]) for k, v in RECYCLING_MAP.items()},
+                       "plastik": (None, "sarı", RECYCLING_MAP["plastik_sise"]["renk_hex"]),
+                       "cam": (None, "yeşil", RECYCLING_MAP["cam_sise"]["renk_hex"])},
     "empati": {"uzgun": (1, "Boncuk üzgün... nedenini dinle!", "#5b7cff"), "yaninda": (2, "Yanına otur, elini tut!", "#ff8fb2"),
                "paylas": (3, "Dondurmayı paylaş, gülümsesin!", "#ff5da2")},
     "zitlar": {"buyuk": (None, "Büyük!", "#8a5a34"), "kucuk": (None, "Küçük!", "#39415e"), "hizli": (None, "Hızlı!", "#f5404e"),
@@ -689,6 +732,10 @@ ETIKET = {
 
 def _etiket(c, o):
     ad = o["ad"]
+    # Geri dönüşümde tek kaynak popup Klip._popup_ciz içindeki canonical
+    # kayıttır. Burada ikinci bir renk etiketi çizmek Q2/Q4'i ihlal eder.
+    if ad == "geridonusumyap":
+        return
     n = str(o["ns"][0]) if o["ns"] else ""
     if ad == "sayilar":
         if n == "eksik":
@@ -723,12 +770,9 @@ def ciz(o, c, t, y, sure, vn, v, agiz, acik, sahne_adi):
             c.drawLine(640 * i, -20, 640 * i, Y + 20, cizgi("#ffffff", 16))
         _etiket(c, o)
         return
-    q = 1 + 0.06 * (1 - yumusak(y / 0.22))
-    c.save()
-    c.translate(G / 2, Y / 2)
-    c.scale(q, q)
-    c.translate(-G / 2, -Y / 2)
+    # Q1: oyunun kendi kamera fonksiyonu dışında ek zoom/krop uygulanmaz.
+    # Eski 1.05 giriş ölçeği, zaten 1.05 olan kamera ile birleşip 1.1025'e
+    # çıkıyordu; artık tek ve denetlenebilir kamera dönüşümü kullanılır.
     OYUNLAR[o["ad"]][0](An(c, t, y, sure, vn, v, agiz, acik, o["bas"], o["es"], sahne_adi, o["ns"], o["tek"], o.get("renk", ""), o.get("varyant", 0)))
-    c.restore()
     if not o.get("panel"):
         _etiket(c, o)

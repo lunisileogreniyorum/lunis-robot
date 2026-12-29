@@ -1,14 +1,19 @@
 """Sözlerden şarkı üretir (ACE-Step 1.5), dinleyip en anlaşılır denemeyi seçer."""
+import copy
 import json
 import os
 import random
 import subprocess
 import time
+import wave
 from pathlib import Path
+
+import numpy as np
 
 from .hizala import ad_sirasi, dinle_hizala, sagir, ses_oku, vuruslar
 from .ortam import FFMPEG, KOK, yaz
 from .sozler import ace_sozu
+from .kalite_kurallari import QUESTION_PAUSE
 
 ACE = Path(os.environ.get("ACE_KLASOR", KOK / "motor" / "acestep.cpp" / "build"))
 MODEL = Path(os.environ.get("ACE_MODEL", KOK / "motor" / "models"))
@@ -19,13 +24,18 @@ class SarkiHatasi(RuntimeError):
 
 
 def istek(q, tohum, ayar, anons_ayri=False):
-    caption = q["tarz"] + ", sweet gentle young female singing voice, soft innocent tone"
+    caption = q["tarz"] + ", sweet gentle young female singing voice, soft innocent tone, exactly 2.5 seconds of instrumental pause after every question, continuous music"
     if not anons_ayri and any(x.get("tur") in ("giris", "veda") for x in q["bolumler"]):
         caption += (", with a smooth fluent sung greeting intro and farewell outro in the same sweet gentle young female singing voice, "
                     "gentle legato melody with small natural pitch movement, calm flowing pace, warm smiling friendly tone, "
                     "soft pauses between sentences and clear gentle emphasis on the final words of each sentence with a soft falling melody at sentence ends")
+    lyrics = ace_sozu(q, anons_ayri)
+    from .kalite_kurallari import tts_girdi_kontrolu
+    tts_hatalar = tts_girdi_kontrolu(q, lyrics, anons_ayri)
+    if tts_hatalar:
+        raise ValueError("ACE/TTS ön-kontrolü: " + " | ".join(tts_hatalar[:4]))
     return {
-        "lm_model": ayar["lm"], "synth_model": ayar["dit"], "caption": caption, "lyrics": ace_sozu(q, anons_ayri),
+        "lm_model": ayar["lm"], "synth_model": ayar["dit"], "caption": caption, "lyrics": lyrics,
         "duration": q["sure"], "bpm": q["bpm"], "keyscale": q["ton"], "timesignature": "4", "vocal_language": "tr",
         "seed": tohum, "inference_steps": 8, "guidance_scale": 1.0, "shift": 3.0, "output_format": "wav16",
     }
@@ -48,6 +58,184 @@ def uret_ses(q, klasor, ad, tohum, ayar, anons_ayri=False):
     _calistir([ACE / "ace-synth", "--models", MODEL, "--request", f"{ad}0.json",
                "--vae-chunk", ayar["vae_parca"], "--vae-overlap", ayar["vae_ortusme"]], klasor)
     return next(klasor.glob(f"{ad}0*.wav"))
+
+
+def _wav_oku(yol):
+    """PCM WAV'ı float stereo/mono diziye ve formatına çevirir."""
+    with wave.open(str(yol), "rb") as w:
+        kanal, genislik, hz = w.getnchannels(), w.getsampwidth(), w.getframerate()
+        ham = w.readframes(w.getnframes())
+    if genislik != 2:
+        raise ValueError(f"yalnız PCM16 WAV destekleniyor: {yol} ({genislik * 8}-bit)")
+    x = np.frombuffer(ham, dtype="<i2").astype(np.float32) / 32768.0
+    if kanal > 1:
+        x = x.reshape(-1, kanal)
+    return x, hz, kanal
+
+
+def _wav_yaz(yol, x, hz, kanal):
+    """PCM16 WAV yazar; ses taşmasını önler."""
+    x = np.clip(x, -1.0, 1.0)
+    if kanal > 1 and x.ndim == 1:
+        x = np.repeat(x[:, None], kanal, axis=1)
+    ham = (x * 32767.0).round().astype("<i2").tobytes()
+    with wave.open(str(yol), "wb") as w:
+        w.setnchannels(kanal)
+        w.setsampwidth(2)
+        w.setframerate(hz)
+        w.writeframes(ham)
+
+
+def _pause_bed(x, hz, kanal, ilk_soz=0.0, sure=QUESTION_PAUSE):
+    """Soru beklemesi için ses içermeyen müzik dolgusu üretir.
+
+    İlk sözden önceki enstrümantal giriş kullanılır. Giriş yoksa düşük seviyeli
+    yumuşak akor bandı üretilir; böylece beklemede BGM kesintisi/voice sızması
+    oluşmaz.
+    """
+    n = max(1, int(round(sure * hz)))
+    kaynak = None
+    if ilk_soz > 0.25:
+        kaynak = x[:min(len(x), max(1, int((ilk_soz - 0.08) * hz)))]
+    if kaynak is not None and len(kaynak) >= int(0.25 * hz):
+        if kanal > 1 and kaynak.ndim == 1:
+            kaynak = np.repeat(kaynak[:, None], kanal, axis=1)
+        tek = kaynak[:, 0] if kaynak.ndim > 1 else kaynak
+        # Kısa girişi çapraz geçişle döngü yap; ses değil enstrümantal band.
+        tekrar = int(np.ceil(n / max(1, len(tek))))
+        bed = np.tile(tek, tekrar)[:n]
+        if kanal > 1:
+            bed = np.repeat(bed[:, None], kanal, axis=1)
+    else:
+        t = np.arange(n, dtype=np.float32) / max(1, hz)
+        bed1 = (np.sin(2 * np.pi * 220 * t) + 0.65 * np.sin(2 * np.pi * 277.18 * t)
+                + 0.45 * np.sin(2 * np.pi * 329.63 * t)) * 0.018
+        if kanal > 1:
+            bed = np.repeat(bed1[:, None], kanal, axis=1)
+        else:
+            bed = bed1
+    # Dolgunun kenarları click yapmasın.
+    kenar = min(n // 2, max(1, int(0.08 * hz)))
+    if kenar > 1:
+        bed[:kenar] *= np.linspace(0, 1, kenar)[:, None] if bed.ndim > 1 else np.linspace(0, 1, kenar)
+        bed[-kenar:] *= np.linspace(1, 0, kenar)[:, None] if bed.ndim > 1 else np.linspace(1, 0, kenar)
+    return bed.astype(np.float32)
+
+
+def _zaman_kaydir(satir, fark):
+    for alan in ("bas", "son"):
+        if satir.get(alan) is not None:
+            satir[alan] = round(float(satir[alan]) + fark, 4)
+    for k in satir.get("k") or []:
+        if len(k) >= 3 and k[1] is not None and k[2] is not None:
+            k[1] = round(float(k[1]) + fark, 4)
+            k[2] = round(float(k[2]) + fark, 4)
+    pencere = satir.get("question_wait")
+    if isinstance(pencere, dict):
+        for alan in ("bas", "son"):
+            if pencere.get(alan) is not None:
+                pencere[alan] = round(float(pencere[alan]) + fark, 4)
+
+
+def soru_pause_uygula(yol, satirlar, sure=None):
+    """Her soru sonrası gerçek WAV'da **tam 2.5 sn** müzikli bekleme kurar.
+
+    Soru ile sonraki konuşma arasındaki aralık, konuşma içermeyen müzik
+    bandıyla değiştirilir; böylece eski konuşma kuyruğu pencerede kalmaz.
+    Eksik aralık eklenir, fazlalık kısaltılır ve bütün sonraki satır/
+    kelime/question_wait timestamp'leri sesle aynı miktarda kaydırılır.
+    Döner: ``(yeni_satirlar, yeni_sure, net_eklenen_sure)``.
+    """
+    from .kalite_kurallari import QUESTION_PAUSE as PAUSE
+
+    satirlar = copy.deepcopy(list(satirlar or []))
+    if not any("?" in str(s.get("metin") or s.get("spoken_text") or "") for s in satirlar):
+        return satirlar, float(sure or 0.0), 0.0
+    x, hz, kanal = _wav_oku(yol)
+    ilk_soz = min((float(s.get("bas") or 0) for s in satirlar if s.get("bas") is not None), default=0.0)
+    net_degisim = 0.0
+    degisti = False
+
+    def bed(sure):
+        return _pause_bed(x, hz, kanal, ilk_soz=ilk_soz, sure=sure)
+
+    for i, s in enumerate(satirlar):
+        metin = str(s.get("metin") or s.get("spoken_text") or "")
+        if "?" not in metin:
+            s.pop("question_wait", None)
+            continue
+        son = float(s.get("son") or 0.0)
+        kelime_sonu = max((float(k[2]) for k in s.get("k") or [] if len(k) >= 3 and k[2] is not None), default=son)
+        son = max(son, kelime_sonu)
+        s["son"] = round(son, 4)
+        sonraki = satirlar[i + 1] if i + 1 < len(satirlar) else None
+        sinir = (float(sonraki["bas"]) if sonraki and sonraki.get("bas") is not None
+                 else len(x) / hz)
+        bosluk = sinir - son
+        if sonraki is not None and bosluk < -0.03:
+            # Üst üste binen konuşmayı uydurmayız; Q3 kapısı bunu reddeder.
+            s["question_wait_seconds"] = PAUSE
+            s["question_marker_zone"] = "top_center"
+            s["question_wait"] = {"bas": round(son, 4), "son": round(son + PAUSE, 4)}
+            continue
+
+        # Son soruda outro müziği korunabilir; ilk 2.5 sn müzik bandı
+        # yeterliysa geri kalan tail'i kesmeyiz. Sonraki satır varsa aralık
+        # kesinlikle tam PAUSE olur.
+        if sonraki is None and bosluk >= PAUSE - 0.001:
+            basla = max(0, min(len(x), int(round(son * hz))))
+            bitis = max(basla, min(len(x), int(round((son + PAUSE) * hz))))
+            if bitis > basla:
+                yeni_bed = bed(PAUSE)
+                x = np.concatenate([x[:basla], yeni_bed, x[bitis:]], axis=0)
+                degisti = True
+        else:
+            # Sonraki konuşmaya kadar olan aralığı (veya son soruda eksik
+            # kalan kuyruğu) tam 2.5 sn'lik müzik bandıyla değiştir.
+            basla = max(0, min(len(x), int(round(son * hz))))
+            bitis = max(basla, min(len(x), int(round(sinir * hz))))
+            eski_aralik = (bitis - basla) / hz
+            yeni_bed = bed(PAUSE)
+            x = np.concatenate([x[:basla], yeni_bed, x[bitis:]], axis=0)
+            fark = PAUSE - eski_aralik
+            if abs(fark) > 0.0005:
+                for sonraki_satir in satirlar[i + 1:]:
+                    _zaman_kaydir(sonraki_satir, fark)
+                net_degisim += fark
+            degisti = True
+
+        s["question_wait_seconds"] = PAUSE
+        s["question_marker_zone"] = "top_center"
+        s["question_wait"] = {"bas": round(son, 4), "son": round(son + PAUSE, 4)}
+    if degisti:
+        _wav_yaz(yol, x, hz, kanal)
+    return satirlar, round(len(x) / hz, 4), round(net_degisim, 4)
+
+
+def _pause_kayit(b):
+    """Şarkı sonucu/kaydı için Q3 pause uygulamasını idempotent hâle getirir."""
+    # Eski önbellekler "en az 2.5 sn" mantığıyla yazılmış olabilir; yeni
+    # tam-pencere kuralını eski kayıt üzerinde körlemesine kabul etmeyelim.
+    if b.get("question_pause_applied") and b.get("question_pause_version") == 2:
+        from .altyazi import kelime_timestamp_gecerli
+        if not all(kelime_timestamp_gecerli(s) for s in b.get("satirlar") or []):
+            raise SarkiHatasi("Q6: önbellekteki soru kaydı gerçek word-level timestamp taşımıyor")
+        return b
+    if not any("?" in str(s.get("metin") or "") for s in b.get("satirlar") or []):
+        b["question_pause_applied"] = True
+        b["question_pause_version"] = 2
+        return b
+    if not b.get("wav"):
+        raise SarkiHatasi("Q3: soru içeren şarkının WAV dosyası yok; render durduruldu")
+    satirlar, sure, eklenen = soru_pause_uygula(b["wav"], b.get("satirlar") or [], b.get("sure"))
+    # WAV yalnızca eksik süre varsa soru_pause_uygula içinde değiştirilir;
+    # metadata her zaman gerçek zamanlamayla güncellenir.
+    b["satirlar"] = satirlar
+    b["sure"] = round(float(sure), 4)
+    b["question_pause_applied"] = True
+    b["question_pause_version"] = 2
+    b["question_pause_added"] = float(eklenen)
+    return b
 
 
 def _bitir(q, en, son, anons_ayri=False):
@@ -73,7 +261,15 @@ def yap(q, klasor, no, ayar, anons_ayri=False):
     bilgi = klasor / f"sarki{no}.json"
     if bilgi.exists():
         b = json.loads(bilgi.read_text(encoding="utf-8"))
-        if b["sozler"] == ace_sozu(q, anons_ayri):
+        from .altyazi import kelime_timestamp_gecerli
+        satirlar = b.get("satirlar") or []
+        # Üst düzey ``whisper_word`` etiketi eski önbellekte tek başına yeterli
+        # değildir; her kelimenin dördüncü alanını da kontrol ederiz.
+        if (b.get("sozler") == ace_sozu(q, anons_ayri)
+                and b.get("timestamp_kaynagi") == "whisper_word"
+                and satirlar and all(kelime_timestamp_gecerli(s) for s in satirlar)):
+            b = _pause_kayit(b)
+            bilgi.write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
             return b
     en, ad_icin = None, 0
     for d in range(ayar["deneme"]):
@@ -81,20 +277,24 @@ def yap(q, klasor, no, ayar, anons_ayri=False):
         wav = uret_ses(q, klasor / "ham", f"s{no}d{d}", random.randrange(1, 2**31), ayar, anons_ayri)
         sure = len(ses_oku(wav, 8000)) / 8000
         puan, bulunan, satirlar = dinle_hizala(q, wav, sure, ayar["dinleme_modeli"], ayar["iyi_puan"])
-        iyi = puan >= ayar["iyi_puan"]
+        iyi = puan >= ayar["iyi_puan"] and bulunan >= 0.999
         ad = ad_sirasi(wav, satirlar, ayar["dinleme_modeli"]) if iyi else 0
         sagir()
         yaz(f"  {q['ad']} | deneme {d + 1}: söz doğruluğu %{puan * 100:.0f}, kelime %{bulunan * 100:.0f}"
             f"{f', Luniş adının netliği {ad}. sıra' if ad else ''}, {time.time() - t:.0f} sn")
         deger = (iyi, -max(ad, ayar["iyi_ad"]) if iyi else 0, puan)        # önce sözler, sonra adın netliği
         if en is None or deger > en["deger"]:
-            en = dict(deger=deger, ham=str(wav), puan=round(puan, 3), bulunan=round(bulunan, 3), satirlar=satirlar, sure=sure, sozler=ace_sozu(q, anons_ayri))
+            en = dict(deger=deger, ham=str(wav), puan=round(puan, 3), bulunan=round(bulunan, 3), satirlar=satirlar, sure=sure,
+                      timestamp_kaynagi="whisper_word" if bulunan >= 0.999 else "tahmin", sozler=ace_sozu(q, anons_ayri))
         if en["deger"][0]:
             if -en["deger"][1] <= ayar["iyi_ad"] or ad_icin >= ayar["ad_deneme"]:
                 break
             ad_icin += 1                                                  # sözler iyi, yalnızca ad için bir daha
+    if en is None or en.get("bulunan", 0) < 0.999:
+        raise SarkiHatasi("Q6: şarkının bütün kelimeleri için gerçek word-level timestamp alınamadı; TTS yeniden üretilecek")
     if en["puan"] < ayar["en_az_puan"]:
         raise SarkiHatasi(f"'{q['ad']}' şarkısı anlaşılır çıkmadı (en iyi %{en['puan'] * 100:.0f}). Bölüm yayınlanmadı.")
     _bitir(q, en, klasor / f"sarki{no}.wav", anons_ayri)
+    en = _pause_kayit(en)
     bilgi.write_text(json.dumps(en, ensure_ascii=False), encoding="utf-8")
     return en
