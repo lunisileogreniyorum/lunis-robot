@@ -153,10 +153,28 @@ def kapak_varyantlari(bolum, klasor, adet=3):
 
 def metinler(bolum, zaman, ayar):
     """YouTube başlık, açıklama ve etiketleri. YouTube sınırlarına uyar (100 / 5000 / 500)."""
-    ekler = [f" | {ayar['kanal_adi']} - {ayar['baslik_eki']}", f" | {ayar['kanal_adi']}", ""]
-    baslik = bolum["baslik"] + next(e for e in ekler if len(bolum["baslik"] + e) <= 100)
-    # Aramada ve videonun altında yalnızca ilk satırlar görünür: önce kanca, sonra konu.
-    sat = [*([bolum["kanca"], ""] if bolum.get("kanca") else []), bolum["aciklama"], "", "Bu videodaki şarkılar:"]
+    from .yazar import _kategori_turet
+    kategori = str(bolum.get("kategori") or "").strip() or _kategori_turet(bolum.get("konu", ""), bolum.get("baslik", ""))
+    kanal_tam = f"{ayar['kanal_adi']} - {ayar['baslik_eki']}"
+    # Başlık biçimi: Konu | Kategori | Kanal (100 karaktere sığdığı kadarıyla kademeli kısalır).
+    adaylar = ([f"{bolum['baslik']} | {kategori} | {kanal_tam}",
+                f"{bolum['baslik']} | {kategori} | Luniş İle {ayar['baslik_eki']}",
+                f"{bolum['baslik']} | {kategori} | {ayar['kanal_adi']}"] if kategori else []) \
+        + [f"{bolum['baslik']} | {kanal_tam}", f"{bolum['baslik']} | {ayar['kanal_adi']}", bolum["baslik"]]
+    baslik = next(a for a in adaylar if len(a) <= 100)
+    # Açıklamanın ilk satırları: eğitici kazanım + oynatma listesi (YouTube önizlemesinde görünür).
+    ac0 = str(bolum.get("aciklama") or "").strip()
+    kzt = str(bolum.get("kazanim") or "").strip()
+    if kzt and kzt[:30] not in ac0[:80]:
+        ac0 = kzt + ("\n" + ac0 if ac0 else "")
+    if kategori and "oynatma listesi" not in kucuk(ac0):
+        parc = ac0.split("\n")
+        if len(parc) > 1:      # kazanım ilk satırda; playlist ikinci satıra girer
+            parc.insert(1, f"Oynatma listesi: {kategori}")
+        else:                  # tek satır: kazanım satırı kalır, playlist altına eklenir
+            parc.append(f"Oynatma listesi: {kategori}")
+        ac0 = "\n".join(parc)
+    sat = [ac0, "", *([bolum["kanca"], ""] if bolum.get("kanca") else []), "Bu videodaki şarkılar:"]
     for t, ad in zaman:
         sat.append(f"{int(t // 60):02d}:{int(t % 60):02d} {ad}")
     sat += ["", "Şarkı sözleri", ""]
@@ -222,7 +240,7 @@ def video(bolum, klasor):
     klasor = Path(klasor)
     klasor.mkdir(parents=True, exist_ok=True)
     parca, sesler, zaman, t = [], [], [], 0.0
-    hayvan_sesleri, sarki_baslari = [], []
+    hayvan_sesleri, sarki_baslari, sfx_efektleri = [], [], []
 
     def ekle(yol, ses, sure):
         nonlocal t
@@ -232,7 +250,7 @@ def video(bolum, klasor):
         sesler.append(ses)
         t += n / HZ
 
-    from . import hayvanses, sesklon
+    from . import hayvanses, sesklon, sfx
 
     anons = sesklon.hazirla(bolum, klasor)   # giriş/veda kendi sesinle; olmazsa şarkılar anonsları da söyler
     ayri = anons is not None
@@ -267,6 +285,8 @@ def video(bolum, klasor):
         ses = _wav(b["wav"])
         ses, kullanilan = hayvanses.karistir(ses, b["satirlar"])   # satır başlarında gerçek hayvan sesleri
         hayvan_sesleri.extend(kullanilan)
+        ses, sfx_kull = sfx.karistir(ses, q, b["satirlar"])        # beat başlarında sentez efektler (%25)
+        sfx_efektleri.extend(sfx_kull)
         ekle(yol, ses, sure)
     if ayri:
         sure_v = round(len(_wav(veda_yol)) / HZ * FPS) / FPS
@@ -304,6 +324,19 @@ def video(bolum, klasor):
     yaz(f"Kapak varyantları hazır: {', '.join(varyantlar)} (b/c, Test & Compare için saklanır)")
     bilgi = dict(video=str(cikti), kapak=str(varyantlar.get("a") or next(iter(varyantlar.values()))), sure=round(t, 1), kimlik=bolum["kimlik"],
                  puanlar=[b["puan"] for b in sarkilar], **metinler(bolum, zaman, ayar))
+    # Beat-by-beat storyboard (gerçek satır zamanlarıyla): denetim sahne çeşitliliğini beat beat ölçer.
+    from . import storyboard as _sb
+
+    # Kapak tarifi: yazarın thumbnail_prompt'u; yoksa şablondan (sol Luniş, sağ dev odak, pastel).
+    tp = str(bolum.get("thumbnail_prompt") or "").strip()
+    if len(tp) < 40:
+        from .yazar import _thumbnail_sablonu
+        tp = _thumbnail_sablonu(bolum)
+    bilgi["thumbnail_prompt"] = tp
+    bilgi["storyboard"] = _sb.zamanli(bolum, sarkilar, sarki_baslari)
+    (klasor / "storyboard.json").write_text(json.dumps(bilgi["storyboard"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if sfx_efektleri:
+        bilgi["sfx_kullanilan"] = sorted(set(sfx_efektleri))
     if hayvan_sesleri:
         bilgi["hayvan_sesleri"] = sorted(set(hayvan_sesleri))
         kaynak = hayvanses.kaynak_metni(bilgi["hayvan_sesleri"])

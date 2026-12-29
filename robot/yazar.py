@@ -166,6 +166,12 @@ Görüntü:
 - Her satır gözle görülen bir iş ya da olay anlatsın: karakter bir şey yapar, bulur, yer, taşır, onarır, denemeye girişir. Duygu ve öğüt satırı şarkı başına en fazla 2.
 - "oyunlar" alanı: her "bolumler" öğesinde, "satirlar" ile aynı sayıda. Satır söylenirken ekranda canlandırılacak küçük sahnedir: "oyun" ya da "oyun:nesne" ya da "oyun:nesne+nesne" (ör. "ye:elma", "dusun:yildiz+ay"). Nesne listedeki adlardan ya da "nesneler" köklerindendir.
 - "sahne" alanı: her kıtanın arka planı; şunlardan biri: cayir (çayır), oda (çocuk odası), oyuncak (oyuncak odası), mutfak, sinif (sınıf tahtası), banyo, bahce (çiçekli bahçe), ciftlik, orman, deniz, sehir (cadde ve trafik ışığı), kavsak (kavşak, büyük trafik ışığı, arabalar), yaya (yaya geçidi ve kaldırım), trafik (büyük trafik ışığı yakın planı), park (oyun parkı: salıncak, kaydırak), araba (araba içi, emniyet kemeri), klinik (doktor odası), kutuphane (kütüphane), piknik, sonbahar, sera (bitki serası), lamba (loş oda, gölge oyunları), mikrop (mikrop dünyası), geri (geri dönüşüm kutuları), polis (polis merkezi ve arabası), kamp (kamp ateşi), pazar (pazar tezgâhı), kis, gece, disko (yalnız nakarat/dans kıtalarında), uzay. Sahneyi konunun geçtiği yere göre seç: oyuncak toplama→oyuncak; yemek ve mutfak işleri→mutfak; sayılar, renkler, şekiller ve duygular→sinif; trafik ışıkları→kavsak ya da trafik; yaya geçidi→yaya; sıra bekleme ve oyun parkı işleri→park; emniyet kemeri→araba; doktor→klinik; sakinleşme ve kitap→kutuphane ya da kamp; paylaşma ve empati→park ya da kamp; diş ve banyo işleri→banyo; uyku ve akşam rutini→lamba, oda ya da gece; hayvanlar→ciftlik, bahce ya da orman; karanlık korkusu ve gölge oyunları→lamba; hapşırma ve mikroplar→mikrop; tohum ve bitki→sera; geri dönüşüm→geri; kaybolma ve polis→polis; mevsimler→bahce, sonbahar ya da kis; tabak ve sayılar için pazar tezgâhı da olur; kış→kis; uzay→uzay. Bitişik kıtalarda sahneyi değiştir; bölümde en az 4 farklı sahne kullan, aynı arka planı üst üste tekrarlama. Trafik konusunda karıştırma: trafik ışığı dikey kutuda üstte kırmızı, ortada sarı, altta yeşil olur; dur satırında kırmızı, bekle satırında sarı, geç satırında yeşil yansın; karakterler kırmızıdayken kaldırımda beklesin, yola adım atmasın, yeşilde yaya geçidinden geçsin; aynı sahneyi art arda iki kıta kullanma, kavşak/yaya/trafik/şehir/polis arasında döndür.
+- Beat storyboard (robot satırları tek tek böler ve her birini 3-5 saniyelik kendi sahnesi yapar; her beat kendi arka planını sözdeki anahtar kelimeye göre, kendi kamerasını alır): İsteğe bağlı olarak her bölümde "gorseller" alanı yazabilirsin; "satirlar" ile aynı sayıda, her satırda ekranda tam olarak ne görünmesi gerektiğini anlatan kısa İngilizce bir görsel tanım (ör. "close-up of a shiny red bottle dropping into the blue recycling bin"). Görsel tanım genel konuyu değil, o satırın sözünü aynen görselleştirsin.
+- "sesler" alanı (isteğe bağlı, "satirlar" ile aynı sayıda): her satırda çalacak ses efekti anahtarı: pop (nesne belirme/sayı), boing (zıplama/dans), sparkle (parlama/renk gösterimi), applause (övgü/alkış), giggle (komik an), animal_sound (hayvan satırı), whoosh (yeni konuya/bölüme geçiş), chime (soru sorulurken). Soru satırına chime, övgü satırına applause yaz. Yazmazsan robot satırın olayına göre otomatik seçer.
+- "duygular" alanı (isteğe bağlı, "satirlar" ile aynı sayıda): her beat'in duygusu: neşeli, mutlu, meraklı, heyecanlı, sakin, şaşkın. Soru satırına meraklı, övgü satırına mutlu yaz. Yazmazsan robot otomatik seçer.
+- İnteraktif öğretmen formatı (aktif hatırlama): Her 20-25 saniyede bir (yaklaşık her 5-6 satırda bir) çocuğa doğrudan soru sor; soru satırı soru işaretiyle bitsin (ör. "Peki sence bu elma hangi renk?"). Hemen sonraki satırda coşkuyla cevabı söyleyip öv (ör. "Evet! Kırmızı! Harikasın!"); cevap satırı övgü kelimesi içersin (Evet! / Harikasın! / Aferin! / Bravo! / Süper!). Her şarkıda en az bir soru-cevap çifti olsun.
+- Ana kavram tekrarı: Konunun ana kavramı (renk, sayı, hayvan, nesne ya da beceri adı) video boyunca en az 3 farklı satırda ve farklı örneklerle geçsin (ör. kırmızı elma, kırmızı araba, kırmızı çanta). Kavramı bir kez söyleyip geçme.
+- Yaş filtresi (2-6 yaş): Her satır en fazla 7 kelime olsun; kısa, basit cümleler, gündelik kelimeler, bol tekrar, neşeli ve pozitif dil. Korkutucu, cezalandırıcı ya da olumsuz ifade yok; yasaklamak yerine doğrusunu söyle ("sakın koşma" yerine "yavaş yavaş yürü"). Soyut kavram ve uzun açıklamalı satır yazma.
 - Oyun, satırda söylenen işin aynısını göstersin. Konunun asıl işi (ör. diş fırçalama, araca binme, hayvan besleme) adım adım ve en az 3 satırda canlandırılsın.
 - Konu adım adım bir beceriyse (yatak toplama, diş fırçalama, el yıkama, oyuncak toplama gibi) her adımın sözünü o işi gerçekten gösteren oyuna bağla. Yatakta: "çarşafı düzelt" -> yatakyap:carsaf, "yorganı ört/çek" -> yatakyap:yorgan, "yastığı koy" -> yatakyap:yastik, son düzen -> yatakyap:yatak. Adım sözüne alakasız oyun yazma: çarşaflı satırda blok kulesi (yap), yastıklı satırda sepete toplama (topla) olmaz; çocuk adımı ekranda görerek öğrenir.
 - Konu şu becerilerden biriyse adım sahneleri zorunludur, adım sözüne genel oyun (blok/sepet/dans) yazma: banyo -> banyoyap (su/kopuk/goz/durula/kurula), tuvalet -> tuvaletyap (sinyal/otur/sifon/yika), emniyet kemeri -> kemertak (otur/tak/klik), renk karıştırma -> renkkaristir (yesil=sarı+mavi, turuncu=kırmızı+sarı, mor=kırmızı+mavi), sakinleşme -> sakinles (cicek=çiçeği kokla, nefes=derin nefes al 1-2-3 say, mum=mumu üfle), karanlık korkusu -> golge (golge/nasil/isik), bedenim/balon -> balonkoruma (balon/dur/kalp), giyinme -> giyin (corap/ayakkabi/fermuar/dugme). Yeni konular: duygu -> duygular (mutlu/uzgun/kizgin/saskin/korkmus), şekil -> sekiller (daire/kare/ucgen/dikdortgen), yaya geçidi -> yayagecidi (bak/tut/gec), trafik ışıkları -> trafikisik (kirmizi/sari/yesil), oyuncak toplama -> oyuncaktopla (bul/koy/diz), tohum/bitki -> tohum (tohum/filiz/cicek), mevsimler -> mevsimler (ilkbahar/yaz/sonbahar/kis), su içme -> suici (solgun/ic/cicek), sihirli kelimeler -> sihirlikelime (lutfen/tesekkur/ozur/gunaydin), evde güvenlik -> evguvenligi (priz/tencere/ilac/kaygan), kule yıkılması/hata -> kuleyik (kur/yikil/tekrar), hapşırma -> hapsir (hapsu/dirsek/mendil/yika), sıra bekleme -> sirabekle (bekle/kay/on), kaybolma/polis -> polisbul (dur/polis/sor), geri dönüşüm -> geridonusumyap (kagit/plastik/cam), empati -> empati (uzgun/yaninda/paylas), zıt kavramlar -> zitlar (buyuk/kucuk/hizli/yavas/sicak/soguk/agir/hafif), tabaktaki gökkuşağı/yemek -> renklitabak (ekle/ye/guc), uyku akşam rutini -> aksamrutini (pijama/isik/yat), el yıkama -> el_yikama (kirli/islat/sabun/kopurt/durula/kurula), sayılar -> sayilar (nesne adım yerine 1..10 çilek sayısı ya da eksik/fazla), doktor/stetoskop -> doktoroyna (dinle/bant/iyilesti).
@@ -189,10 +195,14 @@ Söz kuralları:
 - kimlik küçük harf, rakam ve tire.
 
 YouTube metinleri (anne babalar arar ve tıklar, çocuk izler):
-- baslik: en fazla 45 karakter. Ailelerin arayacağı kelimeyle başlar, merak uyandıran kısa bir soru ya da vaatle biter. Örnek: "Dinozor Şarkısı: Yumurtadan Kim Çıktı?". Kanal adını yazma, robot ekliyor.
+- baslik: en fazla 45 karakter. Ailelerin arayacağı kelimeyle başlar, merak uyandıran kısa bir soru ya da vaatle biter. Örnek: "Dinozor Şarkısı: Yumurtadan Kim Çıktı?". Kanal adını ve kategori adını yazma; robot başlığı "Konu | Kategori | Luniş İle Eğitici Çocuk Şarkıları" biçiminde kurar.
+- kategori: konunun eğitici kategorisi, en fazla 35 karakter. Örn. "Renkleri Öğreniyorum", "Sayıları Öğreniyorum", "Hayvanları Tanıyorum", "Şekilleri Öğreniyorum", "Günlük Rutinler", "Geri Dönüşüm Zamanı", "Trafikte Güvenlik", "Mevsimleri Öğreniyorum".
+- kazanim: tek satırlık eğitici kazanım cümlesi; çocuğun ne öğreneceği açıkça söylenir (örn. "Çocuğunuz sarı ve mavi karışınca yeşil olduğunu öğrenecek."). Bu cümle açıklamanın İLK satırında aynen geçer.
+- thumbnail_prompt: İngilizce, 16:9 YouTube kapak görseli tarifi. Kural: karmaşık sahne yok; SOLDA Luniş (sevimli beyaz tavşan, şaşkın/mutlu yüz, yakın plan), SAĞDA konunun DEV tek odak objesi, arkasında sade ve parlak pastel arka plan, büyük boş yazı alanı. Örn. "16:9 YouTube thumbnail: on the left Lunis the cute white bunny close-up with a surprised happy face, on the right a giant shiny green apple, plain bright pastel background, ultra vibrant colors, clean composition, much empty space, no text".
+- popup_etiketleri: her bölümde isteğe bağlı, "satirlar" ile aynı sayıda; ekranda büyük rozet belirecek kelime ya da sayı (örn. "Kırmızı", "3", "elma"). Kavram olmayan satırda boş bırak; yazmazsan robot satırdan otomatik seçer.
 - kanca: videonun ilk saniyelerinde ekranda duran ve açıklamanın ilk satırı olan merak cümlesi, en fazla 45 karakter, soru ya da küçük bir meydan okuma. Cevabı bölümün içinde bulunur, başlığı tekrarlamaz. Örnek: "Tık tık! Yumurtanın içinde kim var?"
 - kapak_yazi: en fazla 2 kelime, büyük harf, konunun kendisi. Başlığın aynısı olmasın.
-- aciklama: 2-3 cümle, 200-400 karakter. İlk cümlede konu ve Luniş geçer, sonra çocuğun ne öğreneceği söylenir. Abartı, boş övgü ve emoji yok.
+- aciklama: 200-400 karakter. İLK SATIR eğitici kazanım olsun ("kazanim" alanındaki cümle; "öğrenecek/gelişecek/kazanacak" kelimesi ve Luniş adı geçsin). İKİNCİ SATIR: "Oynatma listesi: kategoriadın" yaz (ör. "Oynatma listesi: Renkleri Öğreniyorum"). Sonra 1-2 cümle genel açıklama. Abartı, boş övgü ve emoji yok.
 - etiketler: 8-12 adet, küçük harf; ailelerin YouTube'da yazacağı aramalar (konu + "şarkısı", konu + "çizgi film", "... öğreniyorum" gibi). Konuyla ilgisiz etiket ve başka kanal adı yok.
 - Yanıltıcı başlık ya da videoda olmayan bir şeyin vaadi yok.
 
@@ -352,6 +362,95 @@ def _ayarla(b, hedef):
     fark = max(0, min(cok, az + (cok - az) // 2 if hedef else az) - sum(gerek))
     for i, (q, g) in enumerate(zip(b["sarkilar"], gerek)):
         q["sure"] = min(150, max(50, g + min(fark // len(gerek) + (i < fark % len(gerek)), round(g * 0.25))))
+    # Beat-by-beat storyboard: her satır kendi sahnesi (background + kamera + aksiyon + visual_prompt).
+    from .storyboard import storyboard_uret
+
+    storyboard_uret(b, havuz)
+
+
+RENK_KELIMELERI = ("kırmızı", "mavi", "sarı", "yeşil", "turuncu", "mor", "pembe", "beyaz", "siyah", "kahverengi", "gri")
+SAYI_KELIMELERI = ("bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on")
+HAYVAN_KELIMELERI = ("kedi", "köpek", "inek", "koyun", "keçi", "at", "ayı", "aslan", "kaplan", "tavuk", "horoz",
+                     "kuş", "arı", "kelebek", "tavşan", "ördek", "balık", "fil", "zebra", "maymun", "tilki", "kurt",
+                     "penguen", "sincap", "kirpi", "göbeği")
+OVGU_KELIMELERI = ("evet", "harika", "aferin", "bravo", "süper", "doğru", "yaşasın", "çok güzel")
+_OLUMSUZ_KELIMELER = ("korkunç", "canavar", "ceza", "sakın", "asla")
+_DURDURMA = {"şarkı", "şarkısı", "için", "ile", "ve", "bir", "bu", "nasıl", "neden", "gibi", "çok", "en", "da", "de", "ki", "oyun", "zamanı", "günü"}
+
+
+def _ana_kavram(b):
+    """Konunun ana kavramı (renk/sayı/hayvan sözlüğünden, yoksa konu başlığındaki ilk içerik kelimesi)
+    ve satırlarda kaç kez geçtiği: (kelime, satır sayısı). Bulunamazsa (None, 0)."""
+    ham = f"{b.get('konu') or ''} {b.get('baslik') or ''}"
+    kelimeler_konu = [yalin(w) for w in kelimeler(ham) if len(yalin(w)) >= 3]
+    satirlar = [x for q in b.get("sarkilar") or [] for y in q.get("bolumler") or []
+                if y.get("tur") not in ("giris", "veda") for x in y.get("satirlar") or []]
+
+    def _say(govde):
+        return sum(1 for x in satirlar if any(yalin(w).startswith(govde) for w in kelimeler(x)))
+
+    for grup in (RENK_KELIMELERI, SAYI_KELIMELERI, HAYVAN_KELIMELERI):
+        for w in grup:
+            if any(k.startswith(yalin(w)) for k in kelimeler_konu):
+                return w, _say(yalin(w)[:5])
+    durdurma = {yalin(w) for w in _DURDURMA}
+    adaylar = [w for w in kelimeler_konu if len(w) >= 4 and w not in durdurma][:4]
+    if not adaylar:
+        return None, 0
+    en_iyi = max(adaylar, key=lambda w: _say(w[:5] if len(w) > 6 else w[:4]))
+    return en_iyi, _say(en_iyi[:5] if len(en_iyi) > 6 else en_iyi[:4])
+
+
+def _kategori_turet(konu, baslik=""):
+    """Konu/başlıktan eğitici kategori türetir (yazar kategori yazmadıysa başlık için)."""
+    y = " ".join(yalin(w) for w in kelimeler(f"{konu or ''} {baslik or ''}"))
+    esleme = (
+        (("renk", "karis", "gokkusagi", "kirmizi", "sari", "mavi", "yesil", "turuncu"), "Renkleri Öğreniyorum"),
+        (("sayi", "sayma", "kac tane", "bir iki uc", "nesne say"), "Sayıları Öğreniyorum"),
+        (("hayvan", "dinozor", "kopek", "kedi", "tavuk", "ordek", "kurbaga", "inek", "koyun", "sincap", "kus"), "Hayvanları Tanıyorum"),
+        (("sekil", "daire", "kare", "ucgen", "dikdortgen", "yildiz sekli"), "Şekilleri Öğreniyorum"),
+        (("mevsim", "ilkbahar", "sonbahar"), "Mevsimleri Öğreniyorum"),
+        (("duygu", "mutlu", "uzgun ol", "empati"), "Duygularımı Öğreniyorum"),
+        (("geri donusum", "donusum kutusu"), "Geri Dönüşüm Zamanı"),
+        (("trafik", "yaya gecidi", "emniyet kemeri"), "Trafikte Güvenlik"),
+        (("banyo", "tuvalet", "uyku", "giyinme", "dis fircala", "el yika", "su icme"), "Günlük Rutinler"),
+        (("lutfen", "tesekkur", "ozur", "gunaydin", "sihirli kelime"), "Sihirli Kelimeler"),
+        (("sakin", "nefes", "hata yap"), "Sakinleşmeyi Öğreniyorum"),
+    )
+    for anahtarlar, ad in esleme:
+        if any(a in y for a in anahtarlar):
+            return ad
+    return "Luniş İle Öğreniyorum"
+
+
+def _odak_kelimesi(b):
+    """Satırlarda en baskın somut kavram (renk/sayı/hayvan sözlüğü); yoksa ana kavram."""
+    satirlar = [x for q in b.get("sarkilar") or [] for y in q.get("bolumler") or []
+                if y.get("tur") not in ("giris", "veda") for x in y.get("satirlar") or []]
+    en_iyi, en_sayi = "", 0
+    for grup in (RENK_KELIMELERI, SAYI_KELIMELERI, HAYVAN_KELIMELERI):
+        for w in grup:
+            y = yalin(w)
+            n = sum(1 for x in satirlar if any(yalin(t).startswith(y) for t in kelimeler(x)))
+            if n > en_sayi:
+                en_iyi, en_sayi = w, n
+    if en_iyi:
+        return en_iyi
+    kavram, _sayi = _ana_kavram(b)
+    return kavram or ""
+
+
+def _thumbnail_sablonu(b):
+    """Yazar thumbnail_prompt yazmadıysa şablondan 16:9 kapak tarifi üretir.
+
+    Kural: solda Luniş yakın plan (şaşkın/mutlu), sağda konunun dev tek odak objesi,
+    sade parlak pastel arka plan.
+    """
+    odak = _odak_kelimesi(b) or (b.get("konu") or "konunun ana objesi").strip()
+    return ("16:9 YouTube thumbnail: on the left Lunis the cute white bunny with long pink ears, "
+            "close-up, surprised happy face looking at the camera; on the right a giant shiny "
+            f"{odak.lower()} filling half of the frame; plain bright pastel background, "
+            "ultra vibrant colors, clean uncluttered composition, much empty space, no text")
 
 
 def _metin_sorunlari(b):
@@ -374,6 +473,31 @@ def _metin_sorunlari(b):
         k = [yalin(w) for w in kelimeler(x)]
         if len(k) < 2 or k[-1] != yalin("Luniş") or k.count(yalin("Luniş")) > 1:
             s.append(f"'{x}': Luniş adı satırda bir kez, son kelime olarak ve eksiz geçmeli")
+    # Yaş filtresi (2-6 yaş): uzun satırlar ve olumsuz/yasaklayıcı dil kusur sayılır.
+    uzun_var, olumsuz_var = False, False
+    for q in b.get("sarkilar") or []:
+        for y in q.get("bolumler") or []:
+            if y.get("tur") in ("giris", "veda"):
+                continue
+            for x in y.get("satirlar") or []:
+                tok = [yalin(w) for w in kelimeler(x)]
+                if len(tok) > 9:
+                    uzun_var = True
+                if any(t == yalin(o) for o in _OLUMSUZ_KELIMELER for t in tok):
+                    olumsuz_var = True
+    if uzun_var:
+        s.append("yaş filtresi: 2-6 yaş için satırlar en fazla 7-9 kelime olmalı (uzun satır var)")
+    if olumsuz_var:
+        s.append("yaş filtresi: korkutucu/yasaklayıcı dil yerine pozitif yönlendirme kullan (sakın/asla/ceza yok)")
+    # SEO + kapak: kategori, kazanım, oynatma listesi ve thumbnail_prompt zorunlu içerik.
+    if not str(b.get("kategori") or "").strip():
+        s.append("kategori: konunun eğitici kategorisini yaz (başlık Konu | Kategori | Kanal biçiminde kurulur)")
+    if not str(b.get("kazanim") or "").strip():
+        s.append("kazanim: tek satırlık eğitici kazanım cümlesi yaz (açıklamanın ilk satırı)")
+    if "oynatma listesi" not in kucuk(b["aciklama"]):
+        s.append("aciklama: ilk satırların birinde 'Oynatma listesi: ...' geçmeli")
+    if len(str(b.get("thumbnail_prompt") or "").strip()) < 40:
+        s.append("thumbnail_prompt: 16:9 kapak tarifi yaz (solda Luniş yakın plan, sağda dev odak objesi, sade pastel arka plan)")
     return s
 
 
@@ -407,6 +531,16 @@ def _sorunlar(b, eski_satirlar, hedef=None, eski_oyunlar=()):
             oy = [o.split(":")[0] for y in q["bolumler"] for o in y["oyunlar"] if o]
             if not q.get("say") and (len(oy) < 0.6 * sum(len(y["satirlar"]) for y in q["bolumler"]) or len(set(oy)) < 6):
                 s.append(f"{i}. şarkı: \"oyunlar\" her satır için listeden bir oyun taşısın, en az 9'u birbirinden farklı olsun; şimdi {len(oy)} geçerli, {len(set(oy))} farklı")
+        # İnteraktif öğretmen formatı: ana kavram en az 3 bağlamda + soru-bekleme-övgü döngüsü.
+        kavram, ksayi = _ana_kavram(b)
+        if kavram and ksayi < 3:
+            s.append(f"ana kavram '{kavram}' en az 3 farklı satırda/bağlamda geçmeli, şimdi {ksayi} kez")
+        tum_satirlar = [x for q in b["sarkilar"] for y in q["bolumler"] if y["tur"] not in ("giris", "veda") for x in y["satirlar"]]
+        soru_idx = [i for i, x in enumerate(tum_satirlar) if "?" in x]
+        if not soru_idx:
+            s.append("çocuğa doğrudan soru soran interaktif satır yok (ör. \"Peki sence ...?\")")
+        elif not any(i + 1 < len(tum_satirlar) and any(w in kucuk(tum_satirlar[i + 1]) for w in OVGU_KELIMELERI) for i in soru_idx):
+            s.append("soru satırından hemen sonra cevap + övgü satırı gelmeli (ör. \"Evet! ... Harikasın!\")")
         # Giriş/veda satırları her bölümde bilerek aynıdır (kanal adı, selamlama, "Hoşça kal!"); tekrar sayılmazlar.
         yeni = [yalin(x) for q in b["sarkilar"] for y in q["bolumler"] if y["tur"] not in ("giris", "veda") for x in y["satirlar"]]
         tekrar = sum(x in eski_satirlar for x in yeni) / len(yeni) if yeni else 0
