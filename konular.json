@@ -240,18 +240,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 26,
-    "konu_id": 6,
-    "kategori": "Öz Bakım ve Hijyen",
-    "baslik": "Su İçme Şarkısı: Çiçek Neden Boynunu Büktü?",
-    "kazanim": "Susuzluk sinyallerini tanıma ve düzenli su içme alışkanlığı",
-    "sarki_1": "Susayan Çiçek ve Yorgun Luniş",
-    "sarki_2": "Bir Bardak Su, Enerjim Geri Geldi",
-    "ana_obje": "mavi su bardağı, sulama kabı ve canlanan çiçek",
-    "thumbnail_metin": "SU İÇTİN Mİ?",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 10,
     "konu_id": 20,
     "kategori": "Duygular ve Sosyal",
@@ -261,6 +249,18 @@
     "sarki_2": "Çiçek Kokla, Yavaşça Mum Üfle",
     "ana_obje": "papatya çiçeği ve pastadaki küçük mum",
     "thumbnail_metin": "ÇİÇEK KOKLA!",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 26,
+    "konu_id": 6,
+    "kategori": "Öz Bakım ve Hijyen",
+    "baslik": "Su İçme Şarkısı: Çiçek Neden Boynunu Büktü?",
+    "kazanim": "Susuzluk sinyallerini tanıma ve düzenli su içme alışkanlığı",
+    "sarki_1": "Susayan Çiçek ve Yorgun Luniş",
+    "sarki_2": "Bir Bardak Su, Enerjim Geri Geldi",
+    "ana_obje": "mavi su bardağı, sulama kabı ve canlanan çiçek",
+    "thumbnail_metin": "SU İÇTİN Mİ?",
     "durum": "bekliyor"
   },
   {
