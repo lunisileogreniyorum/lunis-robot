@@ -1,0 +1,46 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.venv/
+venv/
+
+# --- Üretim çalışma alanı (robotun geçici çıktıları) ---
+# calisma/: WAV/MP4/ara dosyalar. ROBOT_CALISMA ile başka yere alınabilir.
+/calisma/
+# Workflow'un ürettiği geçici klasör/dosyalar
+/onay-paketi/
+/alinan/
+/kalite.txt
+/qa.json
+# Analitik: Studio'dan indirilen ham CSV'ler repoya girmez; üretilen rapor
+# (veri/analitik-rapor.md ve veri/analitik.json) workflow tarafından commit edilir.
+/veri/*.csv
+
+# --- Ses/video üretim motoru ---
+# kurulum/motor.sh bu klasörleri oluşturur: acestep.cpp kaynak + derleme çıktısı
+# ve GB'larca GGUF model. Depoya asla girmemeli.
+/motor/
+# Elle indirilen ACE-Step modelleri
+/models/
+*.gguf
+*.wav
+*.mp3
+*.mp4
+*.mkv
+*.webm
+
+# Üretilen ses/video dışında, repoda tutulan tek istisna örnek sestir.
+!/ses/lunis/ornek.wav
+
+# --- Yerel ayar/sır dosyaları ---
+.env
+.env.*
+cookies.txt
+yt-cookies.txt
+
+# --- İşletim sistemi ---
+.DS_Store
+Thumbs.db
