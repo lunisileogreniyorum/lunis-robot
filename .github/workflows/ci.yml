@@ -33,12 +33,13 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      # Testler yalnız bu üç paketi kullanır; faster-whisper/requests test
+      # Testlerin gerçekten import ettiği paketler. `requests` şart:
+      # storyboard -> yazar -> requests zinciri var. faster-whisper test
       # yolunda import edilmiyor, kurulum süresini boşa harcamayalım.
       - name: Bağımlılıkları kur
         run: |
           python -m pip install --upgrade pip
-          python -m pip install skia-python==144.1 numpy==2.5.5 imageio-ffmpeg==0.8.2 ruff
+          python -m pip install skia-python==144.1 numpy==2.5.5 imageio-ffmpeg==0.8.2 requests==2.32.5 ruff
 
       - name: Sözdizimi (derleme) kontrolü
         run: python -m compileall -q robot tests
