@@ -33,6 +33,16 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
+      # skia-python'ın Linux tekerleği doğrudan libEGL.so.1 ve libGL.so.1'e
+      # bağlı. Runner imajında bunlar gelmediği için `import skia` şu hatayla
+      # düşüyordu: ImportError: libEGL.so.1: cannot open shared object file.
+      # Video üretmediğimiz için GL sürücüsü/sunucusu gerekmiyor; sadece bu iki
+      # paylaşılan kütüphane yeterli.
+      - name: Sistem kütüphaneleri (skia için EGL/GL)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libgl1
+
       # Testlerin gerçekten import ettiği paketler. `requests` şart:
       # storyboard -> yazar -> requests zinciri var. faster-whisper test
       # yolunda import edilmiyor, kurulum süresini boşa harcamayalım.
