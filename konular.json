@@ -57,7 +57,7 @@
     "sarki_2": "Güneşte Şapka, Yağmurda Şemsiye",
     "ana_obje": "şemsiye, güneş şapkası, sonbahar yaprağı ve kar tanesi",
     "thumbnail_metin": "DÖRT MEVSİM!",
-    "durum": "bekliyor"
+    "durum": "tamamlandi"
   },
   {
     "gun": 4,
@@ -252,6 +252,18 @@
     "durum": "bekliyor"
   },
   {
+    "gun": 26,
+    "konu_id": 6,
+    "kategori": "Öz Bakım ve Hijyen",
+    "baslik": "Su İçme Şarkısı: Çiçek Neden Boynunu Büktü?",
+    "kazanim": "Susuzluk sinyallerini tanıma ve düzenli su içme alışkanlığı",
+    "sarki_1": "Susayan Çiçek ve Yorgun Luniş",
+    "sarki_2": "Bir Bardak Su, Enerjim Geri Geldi",
+    "ana_obje": "mavi su bardağı, sulama kabı ve canlanan çiçek",
+    "thumbnail_metin": "SU İÇTİN Mİ?",
+    "durum": "bekliyor"
+  },
+  {
     "gun": 19,
     "konu_id": 16,
     "kategori": "Güvenlik ve Trafik",
@@ -273,18 +285,6 @@
     "sarki_2": "Dirseğine Sakla, Mendili At, Elini Yıka",
     "ana_obje": "kağıt mendil kutusu ve sevimli minik mikrop baloncukları",
     "thumbnail_metin": "HAPŞU! DİKKAT",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 26,
-    "konu_id": 6,
-    "kategori": "Öz Bakım ve Hijyen",
-    "baslik": "Su İçme Şarkısı: Çiçek Neden Boynunu Büktü?",
-    "kazanim": "Susuzluk sinyallerini tanıma ve düzenli su içme alışkanlığı",
-    "sarki_1": "Susayan Çiçek ve Yorgun Luniş",
-    "sarki_2": "Bir Bardak Su, Enerjim Geri Geldi",
-    "ana_obje": "mavi su bardağı, sulama kabı ve canlanan çiçek",
-    "thumbnail_metin": "SU İÇTİN Mİ?",
     "durum": "bekliyor"
   },
   {
