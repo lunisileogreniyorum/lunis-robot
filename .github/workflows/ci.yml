@@ -1,0 +1,50 @@
+# Kalite kapısı: her push ve pull request'te Q1–Q7 kurallarını ve plan
+# testlerini çalıştırır. Video üretmez, YouTube'a bağlanmaz, gizli anahtar
+# kullanmaz; yalnızca depodaki bölüm planlarını ve kalite kurallarını denetler.
+#
+# Testler ağsız çalışır (skia + numpy + imageio-ffmpeg yeterli).
+name: Kalite testleri
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Aynı dalda yeni push gelirse eskisini iptal et (kota/runner israfı olmasın).
+concurrency:
+  group: testler-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testler:
+    name: Q1–Q7 + plan testleri
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      # Testler yalnız bu üç paketi kullanır; faster-whisper/requests test
+      # yolunda import edilmiyor, kurulum süresini boşa harcamayalım.
+      - name: Bağımlılıkları kur
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install skia-python==144.1 numpy==2.5.5 imageio-ffmpeg==0.8.2 ruff
+
+      - name: Sözdizimi (derleme) kontrolü
+        run: python -m compileall -q robot tests
+
+      - name: Statik kontrol (tanımsız isim / kullanılmayan import)
+        run: ruff check --select F,E9 robot tests
+
+      - name: Kalite kapısı testleri
+        run: python -m unittest discover -s tests -v
