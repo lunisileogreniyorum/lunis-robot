@@ -4,7 +4,7 @@ import random
 
 import skia
 
-from .cizim import (acik, cizgi, cokgen, dolgu, gecis, isik, karistir, koyu, kutu, nesne, oval, yazi, yildiz_yolu, yumru,
+from .cizim import (acik, cizgi, cokgen, dolgu, gecis, isik, koyu, kutu, nesne, oval, yazi, yildiz_yolu, yumru,
                     yuvarlat, _ay, _bulut, _gunes)
 
 G, Y = 1920, 1080
@@ -810,7 +810,6 @@ class Orman(Sahne):
     def arka(self, c):
         c.drawPaint(gecis("#aee2f5", "#e6f7df", 0, 560))
         c.drawPath(tepe([(0, 560), (480, 470), (960, 550), (1440, 460), (1920, 545)]), gecis("#7fc98a", "#6db877", 460, 700))
-        z = random.Random(4)
         for x in range(-80, G + 160, 150):
             y = 640 + ((x * 37) % 60)
             s = 0.85 + ((x * 13) % 40) / 100

@@ -34,7 +34,10 @@ Kanalı açtığın Google hesabıyla yap. Kart istemez, "Free Trial" teklifini 
 ### 3. Yenileme anahtarı
 1. developers.google.com/oauthplayground adresini aç.
 2. Sağ üstteki dişliye tıkla, **Use your own OAuth credentials** kutusunu işaretle, Client ID ve secret'ı yapıştır.
-3. Soldaki **Input your own scopes** kutusuna yapıştır: `https://www.googleapis.com/auth/youtube.upload`
+3. Soldaki **Input your own scopes** kutusuna iki kapsamı birlikte yapıştır:
+   `https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl`
+   (`youtube.force-ssl` altyazı yüklemek için gerekir. Yalnız `youtube.upload` ile video yüklenir ama
+   Türkçe altyazı adımı her seferinde reddedilir; o adım videoyu etkilemez, sadece altyazısız kalır.)
 4. **Authorize APIs** de, kanalın olduğu hesabı seç ve izin ver. "Google bu uygulamayı doğrulamadı" uyarısı çıkarsa **Advanced** ile devam et; uygulama senin.
 5. **Exchange authorization code for tokens** de, **Refresh token** değerini kopyala.
 

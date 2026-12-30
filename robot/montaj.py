@@ -10,7 +10,7 @@ import numpy as np
 import skia
 
 from .cizim import KAHRAMAN, NESNELER, SAYI_RENK, Poz, isik, karakter_ciz, nesne, oval, yazi, yazi_gen
-from .klip import FPS, SOZ_RENK, Klip, acilis
+from .klip import FPS, Klip, acilis
 from .ortam import FFMPEG, ayarlar, yaz
 from .sahneler import G, Y, sahne
 from .sarki import yap

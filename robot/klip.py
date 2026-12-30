@@ -12,8 +12,7 @@ from .ortam import FFMPEG
 from .sahneler import G, SAHNELER, Y, ZEMIN, sahne
 from .sozler import _duz, dis_baglam, firca_nesnesi, hece_agzi, hecele, kelime_hareketi, kelime_nesnesi, renkli_firca, satir_firca_rengi, sayi_oku
 from .kalite_kurallari import (MAX_ZOOM, MIN_ZOOM, POPUP_POSITIONS, POPUP_WIDTH, POPUP_HEIGHT, QUESTION_MARK_POS, QUESTION_PAUSE,
-                               KaliteKuraliHatasi, altyazi_kontrolu, kamera_merkezi_kilitle, klip_render_kontrolu,
-                               soru_zamanlama_kontrolu)
+                               KaliteKuraliHatasi, kamera_merkezi_kilitle, klip_render_kontrolu)
 
 FPS = 25
 SAYI_AD = ["", "BİR", "İKİ", "ÜÇ", "DÖRT", "BEŞ", "ALTI", "YEDİ", "SEKİZ", "DOKUZ", "ON"]
@@ -426,8 +425,6 @@ class Klip:
             self._gecis_sfc = skia.Surface.MakeRasterN32Premul(G, Y)
         pc = self._gecis_sfc.getCanvas()
         pc.clear(skia.ColorSetARGB(0, 0, 0, 0))
-        bt = self._beat(o)
-        kamera = bt["camera_angle"] if bt else "wide shot"
         # Oyunun kendi `kamera(...)` dönüşümü uygulanır; burada ikinci kez
         # kamera dönüşümü yapmayız (çifte zoom safe zone'u bozuyordu).
         oyunlar.ciz(o, pc, max(a, b - 0.02), b - a, b - a, self.vurus_no(b - 0.02),
@@ -732,8 +729,6 @@ class Klip:
         if oyun:                                         # söz canlandırılıyor: dans yok, sahne oyunundur
             o = oyun[2]
             bt = self._beat(o)
-            kamera = bt["camera_angle"] if bt else "wide shot"
-            u = (t - oyun[0]) / max(0.1, oyun[1] - oyun[0])
             # `oyunlar.ciz` oyun içi kamera dönüşümünü zaten uygular.
             # Dışarıdan ikinci dönüşüm eklenmez; böylece zoom üst sınırı
             # ve merkez safe zone tek dönüşümle korunur.
@@ -1084,7 +1079,7 @@ def acilis(yol, metin, ekip, sure, sn="disko", ust=None, nesneler=(), konu=""):
     # Doğrudan bu yardımcı çağrılsa bile ffmpeg yüzeyi açılmadan Q1/Q2/Q4/Q5
     # metadata'sı denetlenir. Giriş/kapanış kartı konuşma içermediği için Q3/Q6
     # ses satırı istemez; şarkı kliplerinde aynı kapı Klip.yaz içinde çalışır.
-    from .kalite_kurallari import KaliteKuraliHatasi, beat_hatalari
+    from .kalite_kurallari import beat_hatalari
 
     kart = dict(spoken_text="", background=sn, camera_angle="wide shot",
                 safe_zone="center_80", zoom=1.0,

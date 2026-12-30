@@ -1,5 +1,4 @@
 """Q1–Q7 kalıcı kalite sözleşmesi regresyon testleri (ağsız)."""
-import copy
 import json
 import sys
 import unittest

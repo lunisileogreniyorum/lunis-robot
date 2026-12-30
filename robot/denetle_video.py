@@ -91,7 +91,7 @@ def _en_benzer(vektorler):
 
 
 def _sessizlikler(video):
-    yazi = _ffmpeg_yazisi(["-i", str(video), "-af", f"silencedetect=noise=-45dB:d=3", "-f", "null", "-"])
+    yazi = _ffmpeg_yazisi(["-i", str(video), "-af", "silencedetect=noise=-45dB:d=3", "-f", "null", "-"])
     return [float(x) for x in re.findall(r"silence_duration:\s*([\d.]+)", yazi) if float(x) > SESSIZ_SURE]
 
 

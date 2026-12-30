@@ -13,7 +13,7 @@ from robot.canlandir import An  # noqa: E402
 from robot.klip import Klip  # noqa: E402
 from robot.oyun_gunluk import _giy_nesnesi, mevsimler  # noqa: E402
 from robot.sahneler import G, Y  # noqa: E402
-from robot.sozler import (_nesne_bulucu, kanonik_oyunlar, nesne_adi,  # noqa: E402
+from robot.sozler import (_nesne_bulucu, nesne_adi,  # noqa: E402
                           oyun_metni)
 from robot.storyboard import storyboard_uret  # noqa: E402
 

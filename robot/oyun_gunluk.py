@@ -4,11 +4,10 @@ import random
 
 import skia
 
-from .canlandir import (aktor, buyutec, cs, dusunce, el_rengi, esnek, fon, isiltilar, kalpler, kamera, kopuk, kayan, konfeti, kosan, koy, oyun, pati, pi, poz,
-                        sn, toz, yerel, yumruk, yumusak, zemin_golge)
-from .cizim import (_bulut, acik, cizgi, cokgen, dolgu, gecis, isik, karakter_ciz, karakter_eli_noktasi, karistir, kollari_ciz, koyu, kutu, nesne, oval, yazi, yildiz_yolu, yumru)
+from .canlandir import (aktor, buyutec, cs, dusunce, esnek, fon, isiltilar, kalpler, kamera, kopuk, kayan, konfeti, kosan, koy, oyun, pati, pi, sn, toz, yerel, yumruk, yumusak, zemin_golge)
+from .cizim import (_bulut, acik, cizgi, cokgen, dolgu, gecis, isik, karakter_eli_noktasi, karistir, kollari_ciz, koyu, kutu, nesne, oval, yazi, yildiz_yolu, yumru)
 from .oyun_temizlik import mikrop_koy
-from .sahneler import G, PX, Y, sahne
+from .sahneler import G, sahne
 
 ALKIS = lambda a: dict(kol=[22, -58 - 46 * max(0, cs(2 * pi * a.vn))] * 2)
 HAVA = ("ucak", "🚀", "🚁", "🎈", "🛸")
@@ -843,7 +842,7 @@ def oyuncaktopla(a):
     kamera(a, 960, 600, 1, 1.05)
     fon(a, o=35)
     adim = a.n if a.n in ("bul", "koy", "diz") else ("bul", "koy", "diz")[a.tek % 3]
-    u, w = a.u, a.t * 6
+    u = a.u
     oval(c, 760, 970, 520, 64, dolgu("#ffe3b3", 150))
     oval(c, 760, 970, 400, 44, dolgu("#ffd9ec", 120))
     daginik = adim != "diz"
@@ -1019,7 +1018,6 @@ def mevsimler(a):
     mevsim_ns = [n for n in (a.ns or []) if n not in ("ilkbahar", "yaz", "sonbahar", "kis")]
     def mevsim_esya(varsayilan):
         return mevsim_ns[0] if mevsim_ns else varsayilan
-    u = a.u
     gok = {"ilkbahar": ("#a8dcff", "#e3f6ff"), "yaz": ("#8fd4ff", "#d8f4ff"), "sonbahar": ("#ffc98f", "#ffe9c9"), "kis": ("#b9c9dd", "#e8f2fa")}[adim]
     zemin = {"ilkbahar": "#8fe3a8", "yaz": "#6fd36b", "sonbahar": "#d99a5a", "kis": "#f2f8ff"}[adim]
     c.drawRect(skia.Rect.MakeXYWH(0, 0, 1920, 1080), gecis(gok[0], gok[1], 0, 820))
@@ -1277,7 +1275,7 @@ def evguvenligi(a):
     kamera(a, 960, 600, 1, 1.05)
     fon(a, o=40)
     adim = a.n if a.n in ("priz", "tencere", "ilac", "kaygan") else ("priz", "tencere", "ilac", "kaygan")[a.tek % 4]
-    u, w = a.u, a.t * 6
+    _u, _w = a.u, a.t * 6
     cx = 620
     if adim == "priz":
         kutu(c, 1120, 420, 320, 340, 36, dolgu("#ffffff", 235))
@@ -1684,7 +1682,7 @@ def doktoroyna(a):
     kutu(c, 1656, 476, 78, 38, 10, dolgu("#f5404e"))
     oval(c, 1355, 920, 120, 26, dolgu("#ffd9ec", 180))
     adim = a.n if a.n in ("dinle", "bant", "iyilesti") else ("dinle", "bant", "iyilesti")[a.tek % 3]
-    u, w = a.u, a.t * 6
+    u = a.u
     zemin_golge(c, 960, 960, 520)
     mx, my = 960, 845
     aktor(a, "tonton", mx, my, 0.92, soyle=False, yon=-0.2, goz="mutlu" if adim == "iyilesti" else "acik",

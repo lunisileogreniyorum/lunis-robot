@@ -212,9 +212,10 @@ def _recycling_bagla(metin, oyun="", popup_label=""):
         if recycling_anahtar(r) in metin_renk_keys and r not in renkler:
             renkler.append(r)
 
-    etkilesim_sozu = any(_ifade_var(normal, x) for x in
-                         ("kutuya", "kutuyu", "atiga", "atik", "atip", "atiyor"))
-    hedef_sozu = etkilesim_sozu or any(_ifade_var(normal, x) for x in ("geri donusum", "donusum"))
+    # "Kutuyu getir" tek başına geri dönüşüm bağlamı değildir: oyuncak kutusu,
+    # raf ya da sepet de aynı kelimeyi kullanır. Geri dönüşüm bağlamı ya geri
+    # dönüşüm oyunundan ya da açık bir geri dönüşüm/atık sözünden gelir.
+    hedef_sozu = any(_ifade_var(normal, x) for x in ("geri donusum", "donusum", "atik", "cop"))
     # Atık kelimesi tek başına geri dönüşüm değildir: ``şişe süt`` veya
     # ``camdan`` gibi cümleler ilgisiz nesne/eylem sahnesidir. Açık oyun ya
     # da kutuya/atığa/geri dönüşüme ilişkin bir bağlam gerekir.
@@ -238,10 +239,18 @@ def _recycling_bagla(metin, oyun="", popup_label=""):
                 renk_keys.append(key)
         keys = list(dict.fromkeys(renk_keys))
     if not keys and not renkler:
-        if "?" in metin or (oyun_ad != "geridonusumyap" and not etkilesim_sozu):
-            return None
+        # Bağlanacak atık/renk yok: beat nötrdür. Render tarafı da
+        # (``oyun_gunluk.geridonusumyap``) atık seçmeden üç atığı/üç kutuyu
+        # nötr çizer; rastgele atık seçilmez. Bu yüzden "kutuya at" gibi bir
+        # eylem sözü tek başına çelişki değildir.
+        return None
     if len(keys) != 1:
         if not keys and "?" in metin:
+            return None
+        if not oyun_keys:
+            # Satır birden çok atığı birlikte anıyorsa (ör. "Cam ve kâğıt
+            # yerinde") ve açık oyun kaydı tek bir atık istemiyorsa beat
+            # nötrdür: tek bir atık uydurulmaz, üçü de yerinde çizilir.
             return None
         return {"kind": "recycling", "error": "tek atık/kutu kaydı belirsiz veya metin/oyun çelişiyor"}
 
@@ -975,7 +984,7 @@ def onar_metadata(bolum: dict) -> dict:
             for bt in x.get("beatler") or []:
                 metin = str(bt.get("spoken_text") or bt.get("metin") or "")
                 soru = "?" in metin
-                from .storyboard import apply_semantic_lock, semantic_prompt, semantic_lock
+                from .storyboard import apply_semantic_lock, semantic_prompt
                 sem = apply_semantic_lock(bt, bolum.get("nesneler") or {})
                 # Q1: metadata'da sayısal zoom/crop izini temizle.
                 for alan in ("zoom", "camera_zoom", "scale", "z0", "z1"):

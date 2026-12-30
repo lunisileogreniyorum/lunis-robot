@@ -12,7 +12,7 @@ import numpy as np
 
 from .hizala import ad_sirasi, dinle_hizala, sagir, ses_oku, vuruslar
 from .ortam import FFMPEG, KOK, yaz
-from .sozler import PRONUNCIATION_FIXES, ace_sozu, tts_metni_duzenle
+from .sozler import ace_sozu, tts_metni_duzenle
 from .kalite_kurallari import QUESTION_PAUSE
 
 ACE = Path(os.environ.get("ACE_KLASOR", KOK / "motor" / "acestep.cpp" / "build"))

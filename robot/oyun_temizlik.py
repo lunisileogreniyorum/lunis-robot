@@ -3,9 +3,9 @@ import math
 
 import skia
 
-from .canlandir import (aktor, buyutec, cs, dusunce, el_rengi, esnek, fon, isiltilar, kabarcik, kalpler, kamera, kopuk, koy, lekeler, oyun, pati, pi, sn, su,
+from .canlandir import (aktor, buyutec, cs, el_rengi, esnek, fon, isiltilar, kabarcik, kamera, kopuk, koy, lekeler, oyun, pati, pi, sn, su,
                         ucusan, yerel, vsec, yumusak)
-from .cizim import (RENK_HEX, KARAKTERLER, Poz, acik, cizgi, dolgu, gecis, isik, karakter_ciz, karistir, kollari_ciz, koyu, kutu, mikrop, nesne, oval, yazi)
+from .cizim import (RENK_HEX, Poz, acik, cizgi, dolgu, gecis, isik, karakter_ciz, karistir, kollari_ciz, koyu, kutu, mikrop, oval, yazi)
 from .sahneler import sahne
 
 MIKROP_RENK = ["#6fd36b", "#b57bff", "#ff9f5a", "#5bc8e8", "#ff7fb8"]

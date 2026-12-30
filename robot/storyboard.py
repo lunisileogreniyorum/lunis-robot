@@ -28,6 +28,19 @@ _SAYI_POPUP = {"bir": "1", "iki": "2", "uc": "3", "dort": "4", "bes": "5",
                "alti": "6", "yedi": "7", "sekiz": "8", "dokuz": "9", "on": "10"}
 
 
+def _ayni_kavram(a, b):
+    """İki etiket aynı kavramın çekimli hâli mi (``Sepet`` / ``Sepetlerle``)?
+
+    Yalnız anlamlı gövde paylaşımını kabul eder: kısa olan en az dört harf
+    olmalı ve uzun olanın başında birebir görünmelidir. Böylece ``Top``/
+    ``Topaç`` gibi farklı nesneler eşitlenmez; ek/çoğul farkı eşitlenir ve
+    rozet kanonik kaydın yazımını kullanır.
+    """
+    x, y = yalin(a), yalin(b)
+    kisa, uzun = (x, y) if len(x) <= len(y) else (y, x)
+    return len(kisa) >= 4 and uzun.startswith(kisa)
+
+
 def _popup_nesne_kaynagi(kelime, ek=None):
     """Popup için yalnız gerçek bir nesne kaydı döndürür.
 
@@ -52,6 +65,10 @@ def _popup_sec(satir, yazar_etiketi="", ek=None):
     Tur: "renk" | "sayi" | "nesne" | "" (etiket yok). Soru satırında etiket konmaz
     (soru işareti sahneyi doldurur).
     """
+    # Soru satırında rozet konmaz; yazarın verdiği etiket de bu kuralın
+    # dışında değildir (soru işareti sahneyi doldurur).
+    if "?" in str(satir or ""):
+        return ("", "")
     et = str(yazar_etiketi or "").strip()
     if et and " " not in et:      # çok kelimeli etiket (ekip isimleri vb.) rozeti bozar; otomatik seçime düş
         y = yalin(et)
@@ -62,8 +79,6 @@ def _popup_sec(satir, yazar_etiketi="", ek=None):
         if _popup_nesne_kaynagi(et, ek or {}):
             return (et.strip(".,!?;:\"'"), "nesne")
         # doğrulanmamış nesne etiketi de reddedilir (boş rozet/çakışma olmasın)
-    if "?" in str(satir or ""):
-        return ("", "")
     _sozler = kelimeler(str(satir or ""))
     if any(yalin(w).startswith("kutu") for w in _sozler):
         # Geri dönüşüm satırı: popup, satırdaki renk sözünden (yoksa RECYCLING_MAP kaydının renginden).
@@ -345,7 +360,6 @@ def storyboard_uret(b, havuz=None):
     sure_tahmin = (az + cok) / 2
     beat_sure = round(max(2.0, min(6.0, sure_tahmin / toplam_satir)), 2) if toplam_satir else 4.0
     sayac, onceki_bg, onceki_kamera, sira = {}, None, -1, 0
-    onceki_tema = ""
     son_efektler = []
     for si, q in enumerate(b.get("sarkilar") or []):
         for bi, x in enumerate(q.get("bolumler") or []):
@@ -431,7 +445,8 @@ def storyboard_uret(b, havuz=None):
                     # yalnız aynı kavramın Unicode/büyük-küçük harf varyantı
                     # düzeltilir; farklı bir nesne sessizce uydurulmaz.
                     if kanonik_etiket and (bagla.get("kind") in {"recycling", "color", "number"}
-                                           or yalin(popup_label) == yalin(kanonik_etiket)):
+                                           or yalin(popup_label) == yalin(kanonik_etiket)
+                                           or _ayni_kavram(popup_label, kanonik_etiket)):
                         popup_label = str(kanonik_etiket)
                         popup_tur = ("renk" if bagla.get("kind") in {"recycling", "color"}
                                      else "sayi" if bagla.get("kind") == "number" else "nesne")
