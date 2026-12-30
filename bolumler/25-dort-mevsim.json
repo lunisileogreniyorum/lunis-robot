@@ -1,0 +1,2465 @@
+{
+  "kimlik": "25-dort-mevsim",
+  "baslik": "Dört Mevsim Şarkısı: Yapraklar Nereye Gitti?",
+  "kategori": "Mevsimleri Öğreniyorum",
+  "kazanim": "Çocuğunuz Luniş ile ilkbahar, yaz, sonbahar ve kış mevsimlerinin özelliklerini öğrenecek.",
+  "kanca": "Ağaçtaki yapraklar nereye gitti?",
+  "kapak_yazi": "DÖRT MEVSİM",
+  "kapak_sahne": "bahce",
+  "kapak_nesneler": [
+    "cicek",
+    "kar"
+  ],
+  "aciklama": "Çocuğunuz Luniş ile ilkbahar, yaz, sonbahar ve kış mevsimlerinin özelliklerini öğrenecek.\nOynatma listesi: Mevsimleri Öğreniyorum\nLuniş ve arkadaşları çiçeklerin açtığı ilkbaharı, sıcacık yazı, sarı yapraklı sonbaharı ve karlı kış mevsimini şarkılarla keşfediyor.",
+  "etiketler": [
+    "dört mevsim şarkısı",
+    "mevsimler şarkısı",
+    "mevsimleri öğreniyorum",
+    "dört mevsim çocuk",
+    "ilkbahar yaz sonbahar kış",
+    "okul öncesi mevsimler",
+    "luniş şarkıları",
+    "eğitici çocuk şarkıları",
+    "çocuk şarkısı"
+  ],
+  "nesneler": {
+    "yapra": "🍂"
+  },
+  "thumbnail_prompt": "16:9 YouTube thumbnail: on the left Lunis the cute white bunny close-up with a surprised happy face, on the right a giant four seasons tree divided into four colorful sections, plain bright pastel background, ultra vibrant colors, clean composition, much empty space, no text",
+  "sarkilar": [
+    {
+      "ad": "İlkbahar ve Yaz Geldi",
+      "bpm": 120,
+      "ton": "C major",
+      "sure": 88,
+      "tarz": "Turkish children's song, upbeat joyful nursery pop, sweet gentle young female singing voice, soft innocent tone, playful glockenspiel, acoustic guitar, cheerful hand claps, bright marimba",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk",
+        "karamel"
+      ],
+      "ara": [
+        "yuruyus",
+        "sevin:cicek",
+        "oyna:balon"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "sonbahar",
+          "satirlar": [
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Dört mevsim zamanı."
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2429302052
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Merhaba canım arkadaşım.",
+              "duration": 3.92,
+              "background": "sonbahar",
+              "camera_angle": "pan right",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sonbahar background, pan right: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Semantic lock: spoken_text='Merhaba canım arkadaşım.'; background=sonbahar; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Luniş ile Öğreniyorum.",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "wide shot",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, wide shot: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Semantic lock: spoken_text='Luniş ile Öğreniyorum.'; background=bahce; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Dört mevsim zamanı.",
+              "duration": 3.92,
+              "background": "kis",
+              "camera_angle": "low angle",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kis background, low angle: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Dört mevsim zamanı.\" | Semantic lock: spoken_text='Dört mevsim zamanı.'; background=kis; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Bahçeye neşeyle baktı Luniş",
+            "Rengarenk açmış her bir çiçek",
+            "Çiçekler hangi mevsimde açar?",
+            "Evet! İlkbahar geldi harika!"
+          ],
+          "oyunlar": [
+            "gor:cicek",
+            "mevsimler:ilkbahar",
+            "dusun:cicek",
+            "sevin:cicek"
+          ],
+          "gorseller": [
+            "Lunis walking happily in a blooming garden admiring colorful flowers",
+            "close-up of vibrant flowers blooming on lush green tree branches in spring",
+            "Lunis looking curious with hand on chin and a floating question mark",
+            "Lunis jumping joyfully among spring flowers with sparkling stars around"
+          ],
+          "sesler": [
+            "pop",
+            "sparkle",
+            "chime",
+            "applause"
+          ],
+          "duygular": [
+            "mutlu",
+            "neşeli",
+            "meraklı",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Luniş",
+            "İlkbahar",
+            "Hangi Mevsim?",
+            "Harika!"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "gor",
+              "ns": [
+                "cicek"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "ilkbahar"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "dusun",
+              "ns": [
+                "cicek"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "ilkbahar"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2429302052
+            }
+          ],
+          "oyunlar_kanonik": [
+            "gor:cicek",
+            "mevsimler:ilkbahar",
+            "dusun:cicek",
+            "mevsimler:ilkbahar"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Bahçeye neşeyle baktı Luniş",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "zoom in",
+              "action": "karakter yürürken nesneyi fark eder, ona hayranlıkla bakar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, zoom in: karakter yürürken nesneyi fark eder, ona hayranlıkla bakar. Lunis walking happily in a blooming garden admiring colorful flowers | Semantic lock: spoken_text='Bahçeye neşeyle baktı Luniş'; background=bahce; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "gor:cicek",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "gor",
+              "oyun_nesneleri": [
+                "cicek"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "cicek",
+                "object_key": "cicek",
+                "popup_label": "",
+                "object_keys": [
+                  "cicek"
+                ]
+              },
+              "object_key": "cicek",
+              "object_keys": [
+                "cicek"
+              ]
+            },
+            {
+              "spoken_text": "Rengarenk açmış her bir çiçek",
+              "duration": 3.92,
+              "background": "spring_flower",
+              "camera_angle": "zoom out",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | spring_flower background, zoom out: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis. close-up of vibrant flowers blooming on lush green tree branches in spring | Semantic lock: spoken_text='Rengarenk açmış her bir çiçek'; background=spring_flower; held_prop=cicek. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:ilkbahar",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "cicek",
+              "props": [
+                "cicek"
+              ],
+              "semantic_theme": "spring_flower",
+              "section_type": "kita",
+              "popup_label": "1",
+              "popup_tur": "sayi",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "ilkbahar"
+              ],
+              "quality_binding": {
+                "kind": "number",
+                "concept_key": "1",
+                "popup_label": "1",
+                "object_key": "cicek",
+                "object_keys": [
+                  "cicek"
+                ]
+              },
+              "object_key": "cicek",
+              "object_keys": [
+                "cicek"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Çiçekler hangi mevsimde açar?",
+              "duration": 3.92,
+              "background": "spring_flower",
+              "camera_angle": "close-up",
+              "action": "karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | spring_flower background, close-up: karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler. Lunis looking curious with hand on chin and a floating question mark | Semantic lock: spoken_text='Çiçekler hangi mevsimde açar?'; background=spring_flower; held_prop=cicek. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dusun:cicek",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "cicek",
+              "props": [
+                "cicek"
+              ],
+              "semantic_theme": "spring_flower",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "dusun",
+              "oyun_nesneleri": [
+                "cicek"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "cicek",
+                "object_key": "cicek",
+                "popup_label": "Çiçekler",
+                "object_keys": [
+                  "cicek"
+                ]
+              },
+              "object_key": "cicek",
+              "object_keys": [
+                "cicek"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Evet! İlkbahar geldi harika!",
+              "duration": 3.92,
+              "background": "spring_flower",
+              "camera_angle": "pan left",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | spring_flower background, pan left: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis. Lunis jumping joyfully among spring flowers with sparkling stars around | Semantic lock: spoken_text='Evet! İlkbahar geldi harika!'; background=spring_flower; held_prop=cicek. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:ilkbahar",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "cicek",
+              "props": [
+                "cicek"
+              ],
+              "semantic_theme": "spring_flower",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "ilkbahar"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "cayir",
+          "satirlar": [
+            "Dört mevsim gelir geçer",
+            "Ağaçlar yeşil giyer",
+            "Gökyüzünde parlar güneş",
+            "Çember olup dönelim"
+          ],
+          "oyunlar": [
+            "goster:gunes",
+            "incele:agac",
+            "oyna:balon",
+            "halka"
+          ],
+          "gorseller": [
+            "a smiling sun shining brightly in the clear sky above green fields",
+            "friends observing a vibrant leafy green tree in full foliage",
+            "characters happily playing together with a warm yellow balloon",
+            "all animal friends holding hands and dancing in a cheerful circle"
+          ],
+          "sesler": [
+            "sparkle",
+            "sparkle",
+            "boing",
+            "applause"
+          ],
+          "duygular": [
+            "neşeli",
+            "mutlu",
+            "neşeli",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Dört Mevsim",
+            "Yeşil Ağaç",
+            "Güneş",
+            "Dans"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "goster",
+              "ns": [
+                "gunes"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "incele",
+              "ns": [
+                "agac"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "oyna",
+              "ns": [
+                "gunes",
+                "balon"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "halka",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            }
+          ],
+          "oyunlar_kanonik": [
+            "goster:gunes",
+            "incele:agac",
+            "oyna:gunes+balon",
+            "halka"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Dört mevsim gelir geçer",
+              "duration": 3.92,
+              "background": "cayir",
+              "camera_angle": "close-up",
+              "action": "nesneler sırayla ortada büyüyerek belirir, karakterler onları tanıtır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, close-up: nesneler sırayla ortada büyüyerek belirir, karakterler onları tanıtır. a smiling sun shining brightly in the clear sky above green fields | Semantic lock: spoken_text='Dört mevsim gelir geçer'; background=cayir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "goster:gunes",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "goster",
+              "oyun_nesneleri": [
+                "gunes"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "gunes",
+                "object_key": "gunes",
+                "popup_label": "",
+                "object_keys": [
+                  "gunes"
+                ]
+              },
+              "object_key": "gunes",
+              "object_keys": [
+                "gunes"
+              ]
+            },
+            {
+              "spoken_text": "Ağaçlar yeşil giyer",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "low angle",
+              "action": "karakter büyüteçle nesneye yakından bakar; ikinci nesne varsa merceğin içinde çevresinde dolaşır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, low angle: karakter büyüteçle nesneye yakından bakar; ikinci nesne varsa merceğin içinde çevresinde dolaşır. friends observing a vibrant leafy green tree in full foliage | Semantic lock: spoken_text='Ağaçlar yeşil giyer'; background=bahce; held_prop=agac. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "incele:agac",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "agac",
+              "props": [
+                "agac"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "yeşil",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "incele",
+              "oyun_nesneleri": [
+                "agac"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "yeşil",
+                "popup_label": "yeşil",
+                "color": "#2fbf71",
+                "object_key": "agac",
+                "object_keys": [
+                  "agac"
+                ]
+              },
+              "object_key": "agac",
+              "object_keys": [
+                "agac"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Gökyüzünde parlar güneş",
+              "duration": 3.92,
+              "background": "summer_sun",
+              "camera_angle": "pan right",
+              "action": "karakterler nesneyi (top, balon...) birbirine atıp tutar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | summer_sun background, pan right: karakterler nesneyi (top, balon...) birbirine atıp tutar. characters happily playing together with a warm yellow balloon | Semantic lock: spoken_text='Gökyüzünde parlar güneş'; background=summer_sun; held_prop=gunes. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "oyna:gunes+balon",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "gunes",
+              "props": [
+                "gunes"
+              ],
+              "semantic_theme": "summer_sun",
+              "section_type": "nakarat",
+              "popup_label": "güneş",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "oyna",
+              "oyun_nesneleri": [
+                "gunes",
+                "balon"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "gunes",
+                "object_key": "gunes",
+                "popup_label": "güneş",
+                "object_keys": [
+                  "gunes",
+                  "balon"
+                ]
+              },
+              "object_key": "gunes",
+              "object_keys": [
+                "gunes",
+                "balon"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Çember olup dönelim",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "zoom in",
+              "action": "bütün karakterler halka olup dönerek dans eder",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, zoom in: bütün karakterler halka olup dönerek dans eder. all animal friends holding hands and dancing in a cheerful circle | Semantic lock: spoken_text='Çember olup dönelim'; background=park; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "halka",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "halka",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "deniz",
+          "satirlar": [
+            "Sımsıcak oldu koca güneş",
+            "Yaz geldi denize koştu herkes",
+            "Soğuk karpuz yendi kıyıda",
+            "Peki yapraklar ne zaman uçar?"
+          ],
+          "oyunlar": [
+            "gor:gunes",
+            "mevsimler:yaz",
+            "ye:karpuz",
+            "dusun:yapra"
+          ],
+          "gorseller": [
+            "close-up of a giant golden sun beaming brightly over sandy beach",
+            "Lunis and friends running towards the blue sea with swim rings in summer",
+            "characters happily nibbling sweet juicy watermelon slices by the seaside",
+            "Lunis looking curiously at a drifting leaf with a floating question mark"
+          ],
+          "sesler": [
+            "sparkle",
+            "boing",
+            "pop",
+            "chime"
+          ],
+          "duygular": [
+            "neşeli",
+            "heyecanlı",
+            "mutlu",
+            "meraklı"
+          ],
+          "popup_etiketleri": [
+            "Sıcak Güneş",
+            "Yaz",
+            "Karpuz",
+            "Ne Zaman?"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "gor",
+              "ns": [
+                "gunes"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "yaz"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "ye",
+              "ns": [
+                "kar",
+                "karpuz"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "sonbahar",
+                "🍂"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 2429302052
+            }
+          ],
+          "oyunlar_kanonik": [
+            "gor:gunes",
+            "mevsimler:yaz",
+            "ye:kar+karpuz",
+            "mevsimler:sonbahar+yapra"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Sımsıcak oldu koca güneş",
+              "duration": 3.92,
+              "background": "summer_sun",
+              "camera_angle": "close-up",
+              "action": "karakter yürürken nesneyi fark eder, ona hayranlıkla bakar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | summer_sun background, close-up: karakter yürürken nesneyi fark eder, ona hayranlıkla bakar. close-up of a giant golden sun beaming brightly over sandy beach | Semantic lock: spoken_text='Sımsıcak oldu koca güneş'; background=summer_sun; held_prop=gunes. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "gor:gunes",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "gunes",
+              "props": [
+                "gunes"
+              ],
+              "semantic_theme": "summer_sun",
+              "section_type": "kita",
+              "popup_label": "güneş",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "gor",
+              "oyun_nesneleri": [
+                "gunes"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "gunes",
+                "object_key": "gunes",
+                "popup_label": "güneş",
+                "object_keys": [
+                  "gunes"
+                ]
+              },
+              "object_key": "gunes",
+              "object_keys": [
+                "gunes"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Yaz geldi denize koştu herkes",
+              "duration": 3.92,
+              "background": "summer_sun",
+              "camera_angle": "pan left",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | summer_sun background, pan left: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis. Lunis and friends running towards the blue sea with swim rings in summer | Semantic lock: spoken_text='Yaz geldi denize koştu herkes'; background=summer_sun; held_prop=gunes. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:yaz",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "gunes",
+              "props": [
+                "gunes"
+              ],
+              "semantic_theme": "summer_sun",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "yaz"
+              ]
+            },
+            {
+              "spoken_text": "Soğuk karpuz yendi kıyıda",
+              "duration": 3.92,
+              "background": "winter_snow",
+              "camera_angle": "zoom in",
+              "action": "karakter nesneyi iki eliyle tutup ısıra ısıra yer",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | winter_snow background, zoom in: karakter nesneyi iki eliyle tutup ısıra ısıra yer. characters happily nibbling sweet juicy watermelon slices by the seaside | Semantic lock: spoken_text='Soğuk karpuz yendi kıyıda'; background=winter_snow; held_prop=kar. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "ye:kar+karpuz",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "kar",
+              "props": [
+                "kar",
+                "karpuz"
+              ],
+              "semantic_theme": "winter_snow",
+              "section_type": "kita",
+              "popup_label": "karpuz",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "ye",
+              "oyun_nesneleri": [
+                "kar",
+                "karpuz"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "karpuz",
+                "object_key": "karpuz",
+                "popup_label": "karpuz",
+                "object_keys": [
+                  "karpuz",
+                  "kar"
+                ]
+              },
+              "object_key": "karpuz",
+              "object_keys": [
+                "karpuz",
+                "kar"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Peki yapraklar ne zaman uçar?",
+              "duration": 3.92,
+              "background": "autumn_leaves",
+              "camera_angle": "close-up",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis; çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | autumn_leaves background, close-up: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis; çocuğa soruyu sorar, cevabı bekler. Lunis looking curiously at a drifting leaf with a floating question mark | Semantic lock: spoken_text='Peki yapraklar ne zaman uçar?'; background=autumn_leaves; held_prop=🍂. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:sonbahar+yapra",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "🍂",
+              "props": [
+                "🍂"
+              ],
+              "semantic_theme": "autumn_leaves",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "sonbahar",
+                "🍂"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🍂",
+                "object_key": "🍂",
+                "popup_label": "yapraklar",
+                "object_keys": [
+                  "🍂"
+                ]
+              },
+              "object_key": "🍂",
+              "object_keys": [
+                "🍂"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "park",
+          "satirlar": [
+            "Dört mevsim gelir geçer",
+            "Ağaçlar yeşil giyer",
+            "Gökyüzünde parlar güneş",
+            "Çember olup dönelim"
+          ],
+          "oyunlar": [
+            "yakin:gunes",
+            "buyu:agac",
+            "uc:balon",
+            "dans"
+          ],
+          "gorseller": [
+            "close-up of Lunis singing happily under the bright golden sun in the park",
+            "a lush green tree growing tall and leafy in the colorful playground",
+            "friends floating gently with bright yellow balloons under the sunny sky",
+            "all animal friends dancing and jumping joyfully together in the park"
+          ],
+          "sesler": [
+            "sparkle",
+            "sparkle",
+            "boing",
+            "applause"
+          ],
+          "duygular": [
+            "neşeli",
+            "mutlu",
+            "neşeli",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Dört Mevsim",
+            "Yeşil Ağaç",
+            "Güneş",
+            "Dans"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yakin",
+              "ns": [
+                "gunes"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "buyu",
+              "ns": [
+                "agac"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "uc",
+              "ns": [
+                "gunes",
+                "balon"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            null
+          ],
+          "oyunlar_kanonik": [
+            "yakin:gunes",
+            "buyu:agac",
+            "uc:gunes+balon",
+            "dans"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Dört mevsim gelir geçer",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "low angle",
+              "action": "yakın plan: karakterin yüzü, şarkıyı doğrudan izleyiciye söyler; notalar uçar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, low angle: yakın plan: karakterin yüzü, şarkıyı doğrudan izleyiciye söyler; notalar uçar. close-up of Lunis singing happily under the bright golden sun in the park | Semantic lock: spoken_text='Dört mevsim gelir geçer'; background=park; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yakin:gunes",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yakin",
+              "oyun_nesneleri": [
+                "gunes"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "gunes",
+                "object_key": "gunes",
+                "popup_label": "",
+                "object_keys": [
+                  "gunes"
+                ]
+              },
+              "object_key": "gunes",
+              "object_keys": [
+                "gunes"
+              ]
+            },
+            {
+              "spoken_text": "Ağaçlar yeşil giyer",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "zoom in",
+              "action": "karakter tohumu sular; bitki ya da nesne topraktan büyür",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, zoom in: karakter tohumu sular; bitki ya da nesne topraktan büyür. a lush green tree growing tall and leafy in the colorful playground | Semantic lock: spoken_text='Ağaçlar yeşil giyer'; background=bahce; held_prop=agac. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "buyu:agac",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "agac",
+              "props": [
+                "agac"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "yeşil",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "buyu",
+              "oyun_nesneleri": [
+                "agac"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "yeşil",
+                "popup_label": "yeşil",
+                "color": "#2fbf71",
+                "object_key": "agac",
+                "object_keys": [
+                  "agac"
+                ]
+              },
+              "object_key": "agac",
+              "object_keys": [
+                "agac"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Gökyüzünde parlar güneş",
+              "duration": 3.92,
+              "background": "summer_sun",
+              "camera_angle": "pan right",
+              "action": "karakter balonlarla bulutların arasında uçar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | summer_sun background, pan right: karakter balonlarla bulutların arasında uçar. friends floating gently with bright yellow balloons under the sunny sky | Semantic lock: spoken_text='Gökyüzünde parlar güneş'; background=summer_sun; held_prop=gunes. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "uc:gunes+balon",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "gunes",
+              "props": [
+                "gunes"
+              ],
+              "semantic_theme": "summer_sun",
+              "section_type": "nakarat",
+              "popup_label": "güneş",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "uc",
+              "oyun_nesneleri": [
+                "gunes",
+                "balon"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "gunes",
+                "object_key": "gunes",
+                "popup_label": "güneş",
+                "object_keys": [
+                  "gunes",
+                  "balon"
+                ]
+              },
+              "object_key": "gunes",
+              "object_keys": [
+                "gunes",
+                "balon"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Çember olup dönelim",
+              "duration": 3.92,
+              "background": "orman",
+              "camera_angle": "pan left",
+              "action": "dans eder ve şarkıya ritimle eşlik eder",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | orman background, pan left: dans eder ve şarkıya ritimle eşlik eder. all animal friends dancing and jumping joyfully together in the park | Semantic lock: spoken_text='Çember olup dönelim'; background=orman; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dans",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "",
+              "oyun_nesneleri": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Sonbahar ve Kış Geldi",
+      "bpm": 126,
+      "ton": "G major",
+      "sure": 85,
+      "tarz": "Turkish children's song, lively folk nursery bounce, sweet gentle young female singing voice, soft innocent tone, upbeat ukulele, accordion, woodblock clacks, crisp percussion",
+      "bas": "lunis",
+      "ekip": [
+        "tonton",
+        "zipzip"
+      ],
+      "ara": [
+        "topla:yapra",
+        "yap:kardanadam"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "kis",
+          "satirlar": [
+            "Rüzgar esti yaprak savruldu",
+            "Ağaçlar sarı renge büründü",
+            "Sarı yapraklar hangi mevsim?",
+            "Bravo! Sonbahar geldi süper!"
+          ],
+          "oyunlar": [
+            "topla:yapra",
+            "goster:agac+renk_sari",
+            "yakin:yapra",
+            ""
+          ],
+          "gorseller": [
+            "Lunis catching swirling golden autumn leaves in a small basket",
+            "a tall tree with beautiful golden yellow foliage in autumn landscape",
+            "Lunis holding a yellow leaf thinking with a friendly questioning look",
+            "Lunis standing proudly beside the autumn tree as golden leaves gently fall"
+          ],
+          "sesler": [
+            "whoosh",
+            "sparkle",
+            "chime",
+            "applause"
+          ],
+          "duygular": [
+            "şaşkın",
+            "sakin",
+            "meraklı",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Yaprak",
+            "Sarı",
+            "Hangi Mevsim?",
+            "Sonbahar"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "sonbahar",
+                "🍂"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "goster",
+              "ns": [
+                "agac",
+                "renk_sari"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "sonbahar",
+                "🍂",
+                "renk_sari"
+              ],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "zipzip"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "sonbahar"
+              ],
+              "bas": "zipzip",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2429302052
+            }
+          ],
+          "oyunlar_kanonik": [
+            "mevsimler:sonbahar+yapra",
+            "goster:agac+renk_sari",
+            "mevsimler:sonbahar+yapra+renk_sari",
+            "mevsimler:sonbahar"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Rüzgar esti yaprak savruldu",
+              "duration": 3.92,
+              "background": "autumn_leaves",
+              "camera_angle": "pan right",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | autumn_leaves background, pan right: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis. Lunis catching swirling golden autumn leaves in a small basket | Semantic lock: spoken_text='Rüzgar esti yaprak savruldu'; background=autumn_leaves; held_prop=🍂. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:sonbahar+yapra",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "🍂",
+              "props": [
+                "🍂"
+              ],
+              "semantic_theme": "autumn_leaves",
+              "section_type": "kita",
+              "popup_label": "yaprak",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "sonbahar",
+                "🍂"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🍂",
+                "object_key": "🍂",
+                "popup_label": "yaprak",
+                "object_keys": [
+                  "🍂"
+                ]
+              },
+              "object_key": "🍂",
+              "object_keys": [
+                "🍂"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Ağaçlar sarı renge büründü",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "zoom in",
+              "action": "nesneler sırayla ortada büyüyerek belirir, karakterler onları tanıtır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, zoom in: nesneler sırayla ortada büyüyerek belirir, karakterler onları tanıtır. a tall tree with beautiful golden yellow foliage in autumn landscape | Semantic lock: spoken_text='Ağaçlar sarı renge büründü'; background=bahce; held_prop=agac. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "goster:agac+renk_sari",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "agac",
+              "props": [
+                "agac"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "sarı",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "goster",
+              "oyun_nesneleri": [
+                "agac",
+                "renk_sari"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "sarı",
+                "popup_label": "sarı",
+                "color": "#ffb52e",
+                "object_key": "agac",
+                "object_keys": [
+                  "agac"
+                ]
+              },
+              "object_key": "agac",
+              "object_keys": [
+                "agac"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Sarı yapraklar hangi mevsim?",
+              "duration": 3.92,
+              "background": "autumn_leaves",
+              "camera_angle": "close-up",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis; çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | autumn_leaves background, close-up: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis; çocuğa soruyu sorar, cevabı bekler. Lunis holding a yellow leaf thinking with a friendly questioning look | Semantic lock: spoken_text='Sarı yapraklar hangi mevsim?'; background=autumn_leaves; held_prop=🍂. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:sonbahar+yapra+renk_sari",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "🍂",
+              "props": [
+                "🍂"
+              ],
+              "semantic_theme": "autumn_leaves",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "sonbahar",
+                "🍂",
+                "renk_sari"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "sarı",
+                "popup_label": "sarı",
+                "color": "#ffb52e",
+                "object_key": "🍂",
+                "object_keys": [
+                  "🍂"
+                ]
+              },
+              "object_key": "🍂",
+              "object_keys": [
+                "🍂"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Bravo! Sonbahar geldi süper!",
+              "duration": 3.92,
+              "background": "autumn_leaves",
+              "camera_angle": "zoom in",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | autumn_leaves background, zoom in: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis. Lunis standing proudly beside the autumn tree as golden leaves gently fall | Semantic lock: spoken_text='Bravo! Sonbahar geldi süper!'; background=autumn_leaves; held_prop=🍂. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:sonbahar",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "🍂",
+              "props": [
+                "🍂"
+              ],
+              "semantic_theme": "autumn_leaves",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "sonbahar"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "orman",
+          "satirlar": [
+            "Dört mevsim tamamlandı",
+            "Sevgiyle kucaklaştı",
+            "Yağmur yağar karlar yağar",
+            "Şarkımız bitti alkışlar"
+          ],
+          "oyunlar": [
+            "cal",
+            "saril",
+            "yagis:kar",
+            "halka:el"
+          ],
+          "gorseller": [
+            "characters cheerfully playing small colorful musical drums and rattles",
+            "Lunis and friends giving each other a warm loving group hug",
+            "gentle white snowflakes floating softly down around happy characters",
+            "all animal friends clapping hands and jumping joyfully under confetti"
+          ],
+          "sesler": [
+            "boing",
+            "sparkle",
+            "sparkle",
+            "applause"
+          ],
+          "duygular": [
+            "neşeli",
+            "mutlu",
+            "neşeli",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Dört Mevsim",
+            "Sevgi",
+            "Kar",
+            "Alkışlar"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "cal",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "saril",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "kis",
+                "semsiye",
+                "kar"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "halka",
+              "ns": [
+                "el"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            }
+          ],
+          "oyunlar_kanonik": [
+            "cal",
+            "saril",
+            "mevsimler:kis+semsiye+kar",
+            "halka:el"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Dört mevsim tamamlandı",
+              "duration": 3.92,
+              "background": "orman",
+              "camera_angle": "zoom out",
+              "action": "karakterler çalgı çalar: davul, gitar, zil; notalar uçuşur",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | orman background, zoom out: karakterler çalgı çalar: davul, gitar, zil; notalar uçuşur. characters cheerfully playing small colorful musical drums and rattles | Semantic lock: spoken_text='Dört mevsim tamamlandı'; background=orman; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "cal",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "cal",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Sevgiyle kucaklaştı",
+              "duration": 3.92,
+              "background": "ciftlik",
+              "camera_angle": "zoom in",
+              "action": "iki karakter birbirine sarılır, kalpler uçar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | ciftlik background, zoom in: iki karakter birbirine sarılır, kalpler uçar. Lunis and friends giving each other a warm loving group hug | Semantic lock: spoken_text='Sevgiyle kucaklaştı'; background=ciftlik; held_prop=kalp. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "saril",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "kalp",
+              "props": [
+                "kalp"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Sevgi",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "saril",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kalp",
+                "object_key": "kalp",
+                "popup_label": "Sevgiyle",
+                "object_keys": [
+                  "kalp"
+                ]
+              },
+              "object_key": "kalp",
+              "object_keys": [
+                "kalp"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Yağmur yağar karlar yağar",
+              "duration": 3.92,
+              "background": "winter_snow",
+              "camera_angle": "zoom out",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | winter_snow background, zoom out: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis. gentle white snowflakes floating softly down around happy characters | Semantic lock: spoken_text='Yağmur yağar karlar yağar'; background=winter_snow; held_prop=kar. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:kis+semsiye+kar",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "kar",
+              "props": [
+                "kar",
+                "semsiye"
+              ],
+              "semantic_theme": "winter_snow",
+              "section_type": "nakarat",
+              "popup_label": "karlar",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "kis",
+                "semsiye",
+                "kar"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kar",
+                "object_key": "kar",
+                "popup_label": "karlar",
+                "object_keys": [
+                  "kar",
+                  "semsiye"
+                ]
+              },
+              "object_key": "kar",
+              "object_keys": [
+                "kar",
+                "semsiye"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Şarkımız bitti alkışlar",
+              "duration": 3.92,
+              "background": "piknik",
+              "camera_angle": "pan right",
+              "action": "bütün karakterler halka olup dönerek dans eder",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, pan right: bütün karakterler halka olup dönerek dans eder. all animal friends clapping hands and jumping joyfully under confetti | Semantic lock: spoken_text='Şarkımız bitti alkışlar'; background=piknik; held_prop=nota. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "halka:el",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "nota",
+              "props": [
+                "nota",
+                "el"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "alkışlar",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "halka",
+              "oyun_nesneleri": [
+                "el"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "el",
+                "object_key": "el",
+                "popup_label": "alkışlar",
+                "object_keys": [
+                  "el",
+                  "nota"
+                ]
+              },
+              "object_key": "el",
+              "object_keys": [
+                "el",
+                "nota"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "ciftlik",
+          "satirlar": [
+            "Lapa lapa bembeyaz kar yağdı",
+            "Kış mevsimi her yeri kapladı",
+            "Bahçede kardan adam yaptık",
+            "Dört mevsimi öğrendi Luniş"
+          ],
+          "oyunlar": [
+            "incele:kar",
+            "",
+            "yap:kardanadam",
+            ""
+          ],
+          "gorseller": [
+            "Lunis looking closely with a magnifying glass at a sparkling white snowflake",
+            "a snowy winter tree and cozy snow-covered garden scene",
+            "characters happily placing a carrot nose on a cute round snowman",
+            "Lunis and friends holding hands and spinning happily in the winter snow"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "boing",
+            "applause"
+          ],
+          "duygular": [
+            "neşeli",
+            "mutlu",
+            "heyecanlı",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Beyaz Kar",
+            "Kış",
+            "Kardan Adam",
+            "Luniş"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "kis",
+                "kar"
+              ],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "zipzip"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "kis"
+              ],
+              "bas": "zipzip",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "yap",
+              "ns": [
+                "kardanadam"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "halka",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2429302052
+            }
+          ],
+          "oyunlar_kanonik": [
+            "mevsimler:kis+kar",
+            "mevsimler:kis",
+            "yap:kardanadam",
+            "halka"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Lapa lapa bembeyaz kar yağdı",
+              "duration": 3.92,
+              "background": "winter_snow",
+              "camera_angle": "low angle",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | winter_snow background, low angle: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis. Lunis looking closely with a magnifying glass at a sparkling white snowflake | Semantic lock: spoken_text='Lapa lapa bembeyaz kar yağdı'; background=winter_snow; held_prop=kar. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:kis+kar",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "kar",
+              "props": [
+                "kar"
+              ],
+              "semantic_theme": "winter_snow",
+              "section_type": "kita",
+              "popup_label": "kar",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "kis",
+                "kar"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kar",
+                "object_key": "kar",
+                "popup_label": "kar",
+                "object_keys": [
+                  "kar"
+                ]
+              },
+              "object_key": "kar",
+              "object_keys": [
+                "kar"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Kış mevsimi her yeri kapladı",
+              "duration": 3.92,
+              "background": "winter_snow",
+              "camera_angle": "close-up",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | winter_snow background, close-up: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis. a snowy winter tree and cozy snow-covered garden scene | Semantic lock: spoken_text='Kış mevsimi her yeri kapladı'; background=winter_snow; held_prop=kar. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:kis",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "kar",
+              "props": [
+                "kar"
+              ],
+              "semantic_theme": "winter_snow",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "kis"
+              ]
+            },
+            {
+              "spoken_text": "Bahçede kardan adam yaptık",
+              "duration": 3.92,
+              "background": "winter_snow",
+              "camera_angle": "pan left",
+              "action": "karakterler blokları üst üste dizip kule yapar, tepeye nesneyi koyar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | winter_snow background, pan left: karakterler blokları üst üste dizip kule yapar, tepeye nesneyi koyar. characters happily placing a carrot nose on a cute round snowman | Semantic lock: spoken_text='Bahçede kardan adam yaptık'; background=winter_snow; held_prop=kardanadam. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yap:kardanadam",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "kardanadam",
+              "props": [
+                "kardanadam",
+                "kar"
+              ],
+              "semantic_theme": "winter_snow",
+              "section_type": "kita",
+              "popup_label": "kardan",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yap",
+              "oyun_nesneleri": [
+                "kardanadam"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kardanadam",
+                "object_key": "kardanadam",
+                "popup_label": "kardan",
+                "object_keys": [
+                  "kardanadam"
+                ]
+              },
+              "object_key": "kardanadam",
+              "object_keys": [
+                "kardanadam"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Dört mevsimi öğrendi Luniş",
+              "duration": 3.92,
+              "background": "deniz",
+              "camera_angle": "close-up",
+              "action": "bütün karakterler halka olup dönerek dans eder",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | deniz background, close-up: bütün karakterler halka olup dönerek dans eder. Lunis and friends holding hands and spinning happily in the winter snow | Semantic lock: spoken_text='Dört mevsimi öğrendi Luniş'; background=deniz; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "halka",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "halka",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "piknik",
+          "satirlar": [
+            "Dört mevsim tamamlandı",
+            "Sevgiyle kucaklaştı",
+            "Yağmur yağar karlar yağar",
+            "Şarkımız bitti alkışlar"
+          ],
+          "oyunlar": [
+            "yuruyus",
+            "",
+            "",
+            "dans"
+          ],
+          "gorseller": [
+            "Lunis and friends marching happily in a cheerful line across the meadow",
+            "close-up of smiling Lunis singing warmly with floating red hearts",
+            "friends spotting a colorful open umbrella ready for rainy days",
+            "all animal friends smiling and dancing joyfully together to celebrate"
+          ],
+          "sesler": [
+            "boing",
+            "sparkle",
+            "pop",
+            "applause"
+          ],
+          "duygular": [
+            "neşeli",
+            "mutlu",
+            "neşeli",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Dört Mevsim",
+            "Sevgi",
+            "Şemsiye",
+            "Alkışlar"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yuruyus",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "sevin",
+              "ns": [
+                "kalp"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "mevsimler",
+              "ns": [
+                "kis",
+                "semsiye",
+                "kar"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            null
+          ],
+          "oyunlar_kanonik": [
+            "yuruyus",
+            "sevin:kalp",
+            "mevsimler:kis+semsiye+kar",
+            "dans"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Dört mevsim tamamlandı",
+              "duration": 3.92,
+              "background": "piknik",
+              "camera_angle": "pan left",
+              "action": "bütün karakterler sıra olup yürür, manzara akar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, pan left: bütün karakterler sıra olup yürür, manzara akar. Lunis and friends marching happily in a cheerful line across the meadow | Semantic lock: spoken_text='Dört mevsim tamamlandı'; background=piknik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yuruyus",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yuruyus",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Sevgiyle kucaklaştı",
+              "duration": 3.92,
+              "background": "pazar",
+              "camera_angle": "zoom out",
+              "action": "karakter konfetiler içinde sevinçle zıplar; nesne varsa başının üstünde kaldırır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, zoom out: karakter konfetiler içinde sevinçle zıplar; nesne varsa başının üstünde kaldırır. close-up of smiling Lunis singing warmly with floating red hearts | Semantic lock: spoken_text='Sevgiyle kucaklaştı'; background=pazar; held_prop=kalp. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "sevin:kalp",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "kalp",
+              "props": [
+                "kalp"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Sevgi",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "sevin",
+              "oyun_nesneleri": [
+                "kalp"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kalp",
+                "object_key": "kalp",
+                "popup_label": "Sevgiyle",
+                "object_keys": [
+                  "kalp"
+                ]
+              },
+              "object_key": "kalp",
+              "object_keys": [
+                "kalp"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Yağmur yağar karlar yağar",
+              "duration": 3.92,
+              "background": "winter_snow",
+              "camera_angle": "close-up",
+              "action": "ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | winter_snow background, close-up: ağaç dört mevsimde değişir, karakter mevsim eşyasını taşır; nesne adım olur: ilkbahar, yaz, sonbahar, kis. friends spotting a colorful open umbrella ready for rainy days | Semantic lock: spoken_text='Yağmur yağar karlar yağar'; background=winter_snow; held_prop=kar. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "mevsimler:kis+semsiye+kar",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "kar",
+              "props": [
+                "kar",
+                "semsiye"
+              ],
+              "semantic_theme": "winter_snow",
+              "section_type": "nakarat",
+              "popup_label": "karlar",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "mevsimler",
+              "oyun_nesneleri": [
+                "kis",
+                "semsiye",
+                "kar"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kar",
+                "object_key": "kar",
+                "popup_label": "karlar",
+                "object_keys": [
+                  "kar",
+                  "semsiye"
+                ]
+              },
+              "object_key": "kar",
+              "object_keys": [
+                "kar",
+                "semsiye"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Şarkımız bitti alkışlar",
+              "duration": 3.92,
+              "background": "sera",
+              "camera_angle": "zoom out",
+              "action": "dans eder ve şarkıya ritimle eşlik eder",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sera background, zoom out: dans eder ve şarkıya ritimle eşlik eder. all animal friends smiling and dancing joyfully together to celebrate | Semantic lock: spoken_text='Şarkımız bitti alkışlar'; background=sera; held_prop=nota. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dans",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "nota",
+              "props": [
+                "nota",
+                "el"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "alkışlar",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "el",
+                "object_key": "el",
+                "popup_label": "alkışlar",
+                "object_keys": [
+                  "el",
+                  "nota"
+                ]
+              },
+              "object_key": "el",
+              "object_keys": [
+                "el",
+                "nota"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "pazar",
+          "satirlar": [
+            "Görüşmek üzere canım arkadaşım.",
+            "Bir sonraki videoda görüşelim.",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2429302052
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "zipzip"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 2429302052
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Görüşmek üzere canım arkadaşım.",
+              "duration": 3.92,
+              "background": "pazar",
+              "camera_angle": "pan right",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, pan right: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Görüşmek üzere canım arkadaşım.\" | Semantic lock: spoken_text='Görüşmek üzere canım arkadaşım.'; background=pazar; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Bir sonraki videoda görüşelim.",
+              "duration": 3.92,
+              "background": "sehir",
+              "camera_angle": "low angle",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, low angle: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Bir sonraki videoda görüşelim.\" | Semantic lock: spoken_text='Bir sonraki videoda görüşelim.'; background=sehir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Hoşça kal!",
+              "duration": 3.92,
+              "background": "gokkusagi",
+              "camera_angle": "zoom out",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gokkusagi background, zoom out: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Hoşça kal!\" | Semantic lock: spoken_text='Hoşça kal!'; background=gokkusagi; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "dört mevsim",
+  "hedef": [
+    124,
+    174
+  ]
+}
