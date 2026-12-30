@@ -41,6 +41,43 @@
       "gun": "2026-12-26",
       "tarih": "2026-12-26 06:53",
       "gizlilik": "public"
+    },
+    {
+      "kimlik": "25-dort-mevsim",
+      "baslik": "Dört Mevsim Şarkısı: Yapraklar Nereye Gitti? | Mevsimleri Öğreniyorum | Luniş İle Çocuk Şarkıları",
+      "video": "https://youtu.be/GSRrI-tB2xE",
+      "gun": "2026-12-30",
+      "tarih": "2026-12-30 12:42",
+      "gizlilik": "public",
+      "shortlar": [
+        "https://youtu.be/JE71p7cYqZI",
+        "https://youtu.be/jvRB_xE1c2M",
+        "https://youtu.be/wYQieCmJPu4"
+      ],
+      "short": "https://youtu.be/JE71p7cYqZI",
+      "short_detay": [
+        {
+          "id": "JE71p7cYqZI",
+          "bas": 35.41,
+          "son": 80.08,
+          "sarki": "İlkbahar ve Yaz Geldi",
+          "satir": "Dört mevsim gelir geçer"
+        },
+        {
+          "id": "jvRB_xE1c2M",
+          "bas": 118.78,
+          "son": 165.54,
+          "sarki": "Sonbahar ve Kış Geldi",
+          "satir": "Dört mevsim tamamlandı"
+        },
+        {
+          "id": "wYQieCmJPu4",
+          "bas": 71.94,
+          "son": 91.94,
+          "sarki": "İlkbahar ve Yaz Geldi",
+          "satir": "Dört mevsim gelir geçer"
+        }
+      ]
     }
   ]
 }
