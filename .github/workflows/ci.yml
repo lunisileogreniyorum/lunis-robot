@@ -47,5 +47,38 @@ jobs:
       - name: Statik kontrol (tanımsız isim / kullanılmayan import)
         run: ruff check --select F,E9 robot tests
 
+      # Test çıktısı hem log'a hem $RUNNER_TEMP/testler.log dosyasına yazılır:
+      # kırmızı olduğunda aşağıdaki özet adımı hangi testin düştüğünü ve hata
+      # satırını run sayfasında gösterir. `set -o pipefail` olmadan `| tee`
+      # hata kodunu yutardı.
       - name: Kalite kapısı testleri
-        run: python -m unittest discover -s tests -v
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/testler.log"
+
+      # Kırmızıyı okunur kılar: run sayfasında "Summary" (tam ayrıntı) ve
+      # anotasyon (düşen test adı + hata satırı) olarak görünür.
+      - name: Kırmızı testi özetle
+        if: failure()
+        shell: bash
+        env:
+          LOG: ${{ runner.temp }}/testler.log
+        run: |
+          test -f "$LOG" || { echo "::error title=Test ciktisi::testler.log olusmadi (adim hic baslamamis olabilir)"; exit 0; }
+          {
+            echo '### Kalite kapisi kirmizi'
+            echo '```'
+            grep -E '^(FAIL|ERROR):' "$LOG" | head -10 || true
+            echo '--- hata satirlari ---'
+            grep -E '^(AssertionError|[A-Za-z_.]*(Error|Exception):)' "$LOG" | head -10 || true
+            echo '--- son 30 satir ---'
+            tail -30 "$LOG" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          {
+            grep -E '^(FAIL|ERROR):' "$LOG" | head -5
+            grep -E '^(AssertionError|[A-Za-z_.]*(Error|Exception):)' "$LOG" | head -5
+          } | while IFS= read -r satir; do
+            echo "::error title=Kirmizi::${satir}"
+          done
