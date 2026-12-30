@@ -2314,6 +2314,28 @@ class Gokkusagi(Sahne):
             r = 12 + 6 * abs(math.sin(t * 3 + i * 1.7))
             _parilti(c, x, top - 36, r, "#ffffff", 200)
 
+class Yagmurlu(Sahne):
+    """Yağmurlu gün: gri bulutlar, ıslak zemin ve düşen yağmur çizgileri."""
+    def arka(self, c):
+        boyali(c, "#718a9e", "#d7e3ea")
+        c.drawPath(tepe([(0, 610), (420, 540), (900, 620), (1420, 530), (1920, 600)]), gecis("#7893a0", "#5f7d89", 520, 780))
+        for x, y, s in ((130, 790, 1.1), (420, 750, 0.8), (1570, 770, 0.9), (1810, 800, 1.2)):
+            agac(c, x, y, s, "#426f62")
+        c.drawPath(tepe([(0, 800), (600, 760), (1240, 810), (1920, 770)]), gecis("#667f83", "#4f686e", 760, 1080))
+        cim(c, "#527b68", 41, cicek=False)
+        for x, y, r in ((310, 940, 110), (960, 1000, 150), (1590, 930, 120)):
+            oval(c, x, y, r, 22, dolgu("#a9c7d2", 150))
+            oval(c, x, y - 3, r * 0.65, 10, dolgu("#d7edf2", 120))
+
+    def canli(self, c, t, v):
+        bulutlar(c, t, 73, 7, y0=60, y1=270, renk="#667785")
+        z = random.Random(74)
+        for i in range(95):
+            x = (z.uniform(0, G) + t * 95) % (G + 180) - 90
+            y = (z.uniform(0, Y) + t * z.uniform(420, 650)) % (Y + 100) - 50
+            c.drawLine(x, y, x - 16, y + 48, cizgi("#d9efff", 4, 175))
+
+
 SAHNELER = {"cayir": Cayir, "oda": Oda, "banyo": Banyo, "bahce": Bahce, "gece": Gece, "ciftlik": Ciftlik, "deniz": Deniz,
             "sehir": Sehir, "kis": Kis, "disko": Disko, "uzay": Uzay,
             "oyuncak": Oyuncak, "mutfak": Mutfak, "orman": Orman, "sinif": Sinif,
@@ -2321,7 +2343,10 @@ SAHNELER = {"cayir": Cayir, "oda": Oda, "banyo": Banyo, "bahce": Bahce, "gece": 
             "sonbahar": Sonbahar, "sera": Sera, "lamba": Lamba, "mikrop": Mikrop, "geri": Geri,
             "polis": Polis, "kamp": Kamp, "pazar": Pazar,
             "kavsak": Kavsak, "yaya": Yaya, "trafik": Trafik,
-            "cilek": Cilek, "balon": Balon, "tren": Tren, "gokkusagi": Gokkusagi}
+            "cilek": Cilek, "balon": Balon, "tren": Tren, "gokkusagi": Gokkusagi,
+            # Semantic-lock adları: mevcut sahnelerin kalıcı renderer karşılıkları.
+            "winter_snow": Kis, "autumn_leaves": Sonbahar, "rainy_day": Yagmurlu,
+            "spring_flower": Bahce, "summer_sun": Cayir}
 _bellek = {}
 
 

@@ -359,6 +359,31 @@ PRONUNCIATION_DICT = {
     "Luniş": "Lunish",
 }
 
+# ACE/TTS için hece ve nefes düzeltmeleri. Bu metin yalnız ses girdisidir;
+# altyazı ve hizalama her zaman orijinal satırları kullanır. Harf sıralaması
+# değiştirilmez, böylece Whisper hizalaması da korunur.
+PRONUNCIATION_FIXES = {
+    "bir sonraki macerada": "bir, sonraki, macera da",
+    "sonraki macerada": "sonraki, macera da",
+    "alalım": "a la lım",
+    "alıyoruz": "a lı yo ruz",
+    "sararır": "sa ra rır",
+    "sararıyor": "sa ra rı yor",
+    "görüşürüz": "gö rü şü rüz",
+    "hoşça kal": "hoş ça kal",
+}
+
+
+def tts_metni_duzenle(metin):
+    """Hece/vurgu ve nefes düzeltmesini sanitizer'dan önce uygular."""
+    s = str(metin or "")
+    for dogru, sesli in sorted(PRONUNCIATION_FIXES.items(), key=lambda kv: -len(kv[0])):
+        s = re.sub(rf"(?<![\w']){re.escape(dogru)}(?![\w'])", sesli, s, flags=re.IGNORECASE)
+    s = re.sub(r"(?<!,)\s+(?=sonra\s)", ", ", s, flags=re.IGNORECASE)
+    s = re.sub(r"(?<!,)\s+(?=sonraki\s)", ", ", s, flags=re.IGNORECASE)
+    return s
+
+
 _HECE_ISTISNA = {"dede", "baba", "nine", "bebe", "mama", "papa", "kaka", "tete", "lala", "nene"}
 
 
@@ -415,7 +440,7 @@ def ace_sozu(sarki, anons_ayri=False):
         etiket = "[Intro]" if b["tur"] == "giris" else "[Outro]" if b["tur"] == "veda" else f"[Verse {n}]" if b["tur"] == "kita" else f"[{ad[b['tur']]}]"
         satirlar_ses = []
         for _satir in b["satirlar"]:
-            satirlar_ses.append(text_sanitizer(_telaffuz(_satir)))
+            satirlar_ses.append(text_sanitizer(tts_metni_duzenle(_telaffuz(_satir))))
             if "?" in _satir:      # soru-cevap arası nefes: boş satırlar (düşünme aralığı ~2.5 sn)
                 satirlar_ses.append("")
                 satirlar_ses.append("")

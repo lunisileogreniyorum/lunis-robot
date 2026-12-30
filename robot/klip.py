@@ -274,6 +274,13 @@ class Klip:
         for i, (s, o) in enumerate(zip(self.s, p)):
             li = sayaclar.get(s["bolum"], 0)
             sayaclar[s["bolum"]] = li + 1
+            bt = self.beatler.get((s.get("bolum", 0), li))
+            if o and bt and bt.get("prop") and oyunlar.OYUNLAR.get(o.get("ad"), (None, None, False))[2]:
+                # Oyunun nesne listesi de söz kilidindeki nesneyi içermek zorunda.
+                ns = list(o.get("ns") or [])
+                if bt["prop"] not in ns:
+                    ns.insert(0, bt["prop"])
+                o = dict(o, ns=ns)
             if o:
                 soru = "?" in (s.get("metin") or "")
                 sonraki_bas = self.s[i + 1]["bas"] if i + 1 < len(self.s) else self.sure
@@ -330,6 +337,26 @@ class Klip:
     def _beat_sahne(self, o):
         bt = self._beat(o)
         return bt["background"] if bt and bt.get("background") in SAHNELER else self.q["bolumler"][o["bolum"]]["sahne"]
+
+    def _beat_for_st(self, st):
+        """Güncel ses satırının beat metadata'sını döndürür."""
+        if not st:
+            return None
+        i, s = st[0], st[1]
+        bi = s.get("bolum", 0)
+        li = sum(1 for onceki in self.s[:i] if onceki.get("bolum", 0) == bi)
+        return self.beatler.get((bi, li))
+
+    def _prop_ciz(self, c, t, bt):
+        """Semantic lock'taki elde tutulan nesneyi safe zone içinde çizer."""
+        if not bt or not bt.get("prop") or self.soru_an(t) or not cizilir(bt["prop"]):
+            return
+        c.save()
+        c.translate(1260, 610 + 10 * math.sin(t * 2.4))
+        c.rotate(7 * math.sin(t * 1.8))
+        c.scale(0.72, 0.72)
+        nesne(c, bt["prop"], t)
+        c.restore()
 
     def _kamera_uygula(self, c, kamera, u):
         """Beat kamerası: yumuşak Ken Burns (u: beat ilerlemesi 0-1).
@@ -680,6 +707,8 @@ class Klip:
             # Dışarıdan ikinci dönüşüm eklenmez; böylece zoom üst sınırı
             # ve merkez safe zone tek dönüşümle korunur.
             oyunlar.ciz(o, c, t, t - oyun[0], oyun[1] - oyun[0], vn, v, tur, acik, self._beat_sahne(o))
+            if bt and bt.get("prop") and not o.get("ns"):
+                self._prop_ciz(c, t, bt)
             # Q3: cevap/beat başında önceki karenin yarı saydam kopyası
             # çizilmez. Katman tamamen temizlenir; double-exposure yok.
             self._popup_ciz(c, t)
@@ -702,7 +731,9 @@ class Klip:
         self.kam[2] = min(MAX_ZOOM, max(MIN_ZOOM, self.kam[2]))
 
         def cizdir(bn):
-            sh = sahne(self.q["bolumler"][bn]["sahne"])
+            bt = self._beat_for_st(st) if bn == b else None
+            bg = bt.get("background") if bt and bt.get("background") in SAHNELER else self.q["bolumler"][bn]["sahne"]
+            sh = sahne(bg)
             c.save()
             kx, ky, z = self.kam
             kx, ky, z = kamera_merkezi_kilitle(kx, ky, z)
@@ -760,6 +791,7 @@ class Klip:
             self.say_ciz(c, t, say)
         else:
             self.nesneler(c, t, vn)
+            self._prop_ciz(c, t, self._beat_for_st(st))
             self._popup_ciz(c, t)
             self._soru_ciz(c, t)
             self._ovgu_ciz(c, t, st)

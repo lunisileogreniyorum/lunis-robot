@@ -12,11 +12,23 @@ import numpy as np
 
 from .hizala import ad_sirasi, dinle_hizala, sagir, ses_oku, vuruslar
 from .ortam import FFMPEG, KOK, yaz
-from .sozler import ace_sozu
+from .sozler import PRONUNCIATION_FIXES, ace_sozu, tts_metni_duzenle
 from .kalite_kurallari import QUESTION_PAUSE
 
 ACE = Path(os.environ.get("ACE_KLASOR", KOK / "motor" / "acestep.cpp" / "build"))
 MODEL = Path(os.environ.get("ACE_MODEL", KOK / "motor" / "models"))
+
+# Altyazı ve hizalama her zaman q["bolumler"][...]["satirlar"] orijinal metnini kullanır.
+TTS_RATE = 0.90
+TTS_MIN_RATE, TTS_MAX_RATE = 0.88, 0.92
+
+
+def _tts_rate(ayar=None):
+    try:
+        rate = float((ayar or {}).get("speed", TTS_RATE))
+    except (TypeError, ValueError):
+        rate = TTS_RATE
+    return min(TTS_MAX_RATE, max(TTS_MIN_RATE, rate))
 
 
 class SarkiHatasi(RuntimeError):
@@ -29,7 +41,7 @@ def istek(q, tohum, ayar, anons_ayri=False):
         caption += (", with a smooth fluent sung greeting intro and farewell outro in the same sweet gentle young female singing voice, "
                     "gentle legato melody with small natural pitch movement, calm flowing pace, warm smiling friendly tone, "
                     "soft pauses between sentences and clear gentle emphasis on the final words of each sentence with a soft falling melody at sentence ends")
-    lyrics = ace_sozu(q, anons_ayri)
+    lyrics = tts_metni_duzenle(ace_sozu(q, anons_ayri))
     from .kalite_kurallari import tts_girdi_kontrolu
     tts_hatalar = tts_girdi_kontrolu(q, lyrics, anons_ayri)
     if tts_hatalar:
@@ -37,6 +49,7 @@ def istek(q, tohum, ayar, anons_ayri=False):
     return {
         "lm_model": ayar["lm"], "synth_model": ayar["dit"], "caption": caption, "lyrics": lyrics,
         "duration": q["sure"], "bpm": q["bpm"], "keyscale": q["ton"], "timesignature": "4", "vocal_language": "tr",
+        "speed": _tts_rate(ayar),
         "seed": tohum, "inference_steps": 8, "guidance_scale": 1.0, "shift": 3.0, "output_format": "wav16",
     }
 
@@ -57,7 +70,16 @@ def uret_ses(q, klasor, ad, tohum, ayar, anons_ayri=False):
     _calistir([ACE / "ace-lm", "--models", MODEL, "--request", f"{ad}.json", "--max-seq", "2048"], klasor)
     _calistir([ACE / "ace-synth", "--models", MODEL, "--request", f"{ad}0.json",
                "--vae-chunk", ayar["vae_parca"], "--vae-overlap", ayar["vae_ortusme"]], klasor)
-    return next(klasor.glob(f"{ad}0*.wav"))
+    ham = next(klasor.glob(f"{ad}0*.wav"))
+    rate = _tts_rate(ayar)
+    if abs(rate - 1.0) < 0.001:
+        return ham
+    # atempo<1 konuşmayı yavaşlatır. Dinleme/hizalama bu dosya üzerinde yapıldığı
+    # için kelime timestamp'leri yavaşlatılmış sesle aynı eksende kalır.
+    yavas = klasor / f"{ad}0_yavas.wav"
+    _calistir([FFMPEG, "-v", "error", "-y", "-i", ham, "-af", f"atempo={rate:.3f}",
+               "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", yavas], klasor)
+    return yavas
 
 
 def _wav_oku(yol):
@@ -259,13 +281,15 @@ def yap(q, klasor, no, ayar, anons_ayri=False):
         q = dict(q, bolumler=[b for b in q["bolumler"] if b["tur"] not in ("giris", "veda")])
     klasor = Path(klasor)
     bilgi = klasor / f"sarki{no}.json"
+    rate = _tts_rate(ayar)
+    tts_sozler = tts_metni_duzenle(ace_sozu(q, anons_ayri))
     if bilgi.exists():
         b = json.loads(bilgi.read_text(encoding="utf-8"))
         from .altyazi import kelime_timestamp_gecerli
         satirlar = b.get("satirlar") or []
         # Üst düzey ``whisper_word`` etiketi eski önbellekte tek başına yeterli
         # değildir; her kelimenin dördüncü alanını da kontrol ederiz.
-        if (b.get("sozler") == ace_sozu(q, anons_ayri)
+        if (b.get("sozler") == tts_sozler and b.get("tts_rate") == rate
                 and b.get("timestamp_kaynagi") == "whisper_word"
                 and satirlar and all(kelime_timestamp_gecerli(s) for s in satirlar)):
             b = _pause_kayit(b)
@@ -285,7 +309,7 @@ def yap(q, klasor, no, ayar, anons_ayri=False):
         deger = (iyi, -max(ad, ayar["iyi_ad"]) if iyi else 0, puan)        # önce sözler, sonra adın netliği
         if en is None or deger > en["deger"]:
             en = dict(deger=deger, ham=str(wav), puan=round(puan, 3), bulunan=round(bulunan, 3), satirlar=satirlar, sure=sure,
-                      timestamp_kaynagi="whisper_word" if bulunan >= 0.999 else "tahmin", sozler=ace_sozu(q, anons_ayri))
+                      timestamp_kaynagi="whisper_word" if bulunan >= 0.999 else "tahmin", sozler=tts_sozler, tts_rate=rate)
         if en["deger"][0]:
             if -en["deger"][1] <= ayar["iyi_ad"] or ad_icin >= ayar["ad_deneme"]:
                 break

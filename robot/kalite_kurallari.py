@@ -313,8 +313,9 @@ def kavram_bagla(metin, oyun="", popup_label="", nesneler=None) -> dict:
                 continue
         if not nesne or nesne.startswith("renk_"):
             continue
-        if nesne not in [x[1] for x in nesne_kayitlari]:
-            nesne_kayitlari.append((kelime, nesne))
+        # Aynı nesnenin farklı yüzey biçimleri (yağmurda/şemsiye) korunur;
+        # popup açık kelimeyi seçerse kanonik kayıt onu referans alır.
+        nesne_kayitlari.append((kelime, nesne))
 
     # Açık oyun kaydındaki nesneler de kanonik listenin parçasıdır. Böylece
     # "gor:sepet" gibi bir oyun, metinde renk köküne benzeyen bir sözcükle
@@ -358,8 +359,11 @@ def kavram_bagla(metin, oyun="", popup_label="", nesneler=None) -> dict:
     popup_nesne_gecerli = bool(popup_nesne and not popup_nesne.startswith("renk_"))
     secili = None
     if popup_nesne_gecerli:
-        secili = next((r for r in nesne_kayitlari
-                       if r[1] == popup_nesne or _normal(r[0]) == _normal(popup_label)), None)
+        # Önce açık popup kelimesinin kendi kaydı, sonra aynı nesnenin diğer
+        # yüzey biçimleri; böylece "yağmurda şemsiye" -> "şemsiye" seçilir.
+        secili = next((r for r in nesne_kayitlari if _normal(r[0]) == _normal(popup_label)), None)
+        if secili is None:
+            secili = next((r for r in nesne_kayitlari if r[1] == popup_nesne), None)
         if secili is None and not any(r[1] == popup_nesne for r in oyun_kayitlari):
             return {"error": "popup etiketi metindeki/oyundaki doğrulanabilir bir nesne ile eşleşmiyor"}
         if secili is None:
@@ -578,9 +582,28 @@ def beat_hatalari(bt: dict, bolum: dict | None = None, sira: int = 0) -> list[st
             if not _bag_deger_esit(etiket, bagla.get("popup_label")):
                 hatalar.append(f"Q2 {ad}: popup '{etiket}' -> kanonik '{bagla.get('popup_label')}'")
 
-    # Q5 — tema filtresi.
+    # Q5 — tema filtresi ve söz-görsel semantic lock.
     if bg and not sahne_temaya_uygun(bolum, bg):
         hatalar.append(f"Q5 {ad}: gündüz temasında yasak arka plan '{bg}'")
+    from .storyboard import semantic_lock
+    sem = semantic_lock(metin, bolum.get("nesneler") or {})
+    if sem.get("background") and sahne_temaya_uygun(bolum, sem["background"]) and bg != sem["background"]:
+        hatalar.append(f"Q5 semantic lock {ad}: söz '{metin}' arka plan '{sem['background']}' zorunlu, found '{bg}'")
+    if sem.get("theme"):
+        if sem.get("prop") and bt.get("prop") != sem["prop"]:
+            hatalar.append(f"Q2 semantic lock {ad}: söz için zorunlu prop '{sem['prop']}', found '{bt.get('prop') or ''}'")
+        if (sem.get("popup_label") and not soru and bt.get("section_type") not in {"giris", "veda"}
+                and bagla.get("kind") in {"object", "animal"} and etiket != sem["popup_label"]):
+            hatalar.append(f"Q4 semantic lock {ad}: popup '{etiket}' yerine sözdeki '{sem['popup_label']}' olmalı")
+    elif sem.get("prop") and bt.get("prop") not in (None, "") and bt.get("prop") != sem["prop"]:
+        hatalar.append(f"Q2 semantic lock {ad}: prop '{bt.get('prop')}' sözdeki nesne '{sem['prop']}' ile eşleşmiyor")
+    if bt.get("prop") and not cizilir(bt["prop"]):
+        hatalar.append(f"Q2/Q4 {ad}: çizilemeyen prop anahtarı '{bt.get('prop')}'")
+    prompt = str(bt.get("visual_prompt") or "")
+    if prompt and sem.get("background") and bg and f"{bg} background" not in prompt:
+        hatalar.append(f"Q5 semantic lock {ad}: visual_prompt arka planı '{bg}' ile eşleşmiyor")
+    if prompt and sem.get("theme") and sem.get("prop") and f"held_prop={sem['prop']}" not in prompt:
+        hatalar.append(f"Q2 semantic lock {ad}: visual_prompt zorunlu prop '{sem['prop']}' içermiyor")
 
     # Q6 — ekran metni ve ses kaynağı aynı olmalıdır; fonetik metin ayrı alan olmalı.
     if bt.get("metin") and bt.get("spoken_text") and _normal(bt["metin"]) != _normal(bt["spoken_text"]):
@@ -713,25 +736,33 @@ def altyazi_kontrolu(satirlar: Iterable[dict]) -> list[str]:
     return hatalar
 
 
+def _tts_normal(metin):
+    """Hece boşlukları/virgüller TTS girdisinde fark yaratmasın; harfler korunur."""
+    return re.sub(r"[^a-z0-9]+", "", _sade_metin(metin))
+
+
 def tts_metni_kontrolu(orijinal_metin, tts_metni) -> list[str]:
     """Tek TTS girdisinin sözlük+sanitizer ve ekran metniyle uyumunu denetler."""
-    from .sozler import PRONUNCIATION_DICT, _telaffuz, text_sanitizer
+    from .sozler import PRONUNCIATION_DICT, PRONUNCIATION_FIXES, _telaffuz, text_sanitizer, tts_metni_duzenle
 
     orijinal = str(orijinal_metin or "")
     ses = str(tts_metni or "")
-    beklenen = text_sanitizer(_telaffuz(orijinal))
+    beklenen = text_sanitizer(tts_metni_duzenle(_telaffuz(orijinal)))
     hatalar = []
-    if ses != beklenen:
+    if _tts_normal(ses) != _tts_normal(beklenen):
         hatalar.append("Q6 TTS: girdi PRONUNCIATION_DICT + text_sanitizer çıktısı ile eşleşmiyor")
     for dogru, sesli in PRONUNCIATION_DICT.items():
         if dogru != sesli and re.search(re.escape(dogru), ses, re.IGNORECASE):
             hatalar.append(f"Q6 TTS: telaffuz sözlüğündeki '{dogru}' ham metin olarak TTS girdisinde kalmış")
+    for dogru in PRONUNCIATION_FIXES:
+        if re.search(rf"(?<![\w']){re.escape(dogru)}(?![\w'])", ses, re.IGNORECASE):
+            hatalar.append(f"Q6 TTS: PRONUNCIATION_FIXES sözcüğü '{dogru}' ham metin olarak TTS girdisinde kalmış")
     return hatalar
 
 
 def tts_girdi_kontrolu(sarki, tts_metni=None, anons_ayri=False) -> list[str]:
     """Bir şarkının bütün ACE/TTS satırlarını doğrudan Python ile denetler."""
-    from .sozler import PRONUNCIATION_DICT, ace_sozu, _telaffuz, text_sanitizer
+    from .sozler import PRONUNCIATION_DICT, PRONUNCIATION_FIXES, ace_sozu, _telaffuz, text_sanitizer, tts_metni_duzenle
 
     ses = str(tts_metni if tts_metni is not None else ace_sozu(sarki, anons_ayri))
     hatalar = []
@@ -740,11 +771,14 @@ def tts_girdi_kontrolu(sarki, tts_metni=None, anons_ayri=False) -> list[str]:
             continue
         for satir in bolum.get("satirlar") or []:
             orijinal = str(satir or "")
-            beklenen = text_sanitizer(_telaffuz(orijinal))
-            if beklenen not in ses:
+            beklenen = text_sanitizer(tts_metni_duzenle(_telaffuz(orijinal)))
+            if _tts_normal(beklenen) not in _tts_normal(ses):
                 hatalar.append(f"Q6 TTS: '{orijinal}' için sanitize/telaffuz girdisi ACE metninde yok")
             for dogru, sesli in PRONUNCIATION_DICT.items():
                 if dogru != sesli and re.search(re.escape(dogru), ses, re.IGNORECASE):
+                    hatalar.append(f"Q6 TTS: '{dogru}' ham biçimi ACE metninde kalmış")
+            for dogru in PRONUNCIATION_FIXES:
+                if re.search(rf"(?<![\w']){re.escape(dogru)}(?![\w'])", ses, re.IGNORECASE):
                     hatalar.append(f"Q6 TTS: '{dogru}' ham biçimi ACE metninde kalmış")
     return list(dict.fromkeys(hatalar))
 
@@ -756,10 +790,17 @@ def storyboard_hatalari(veri, bolum: dict | None = None) -> list[str]:
     hatalar = []
     for i, bt in enumerate(beatler):
         hatalar.extend(beat_hatalari(bt, bolum, i))
-    # Önceki modüllerin ardışık sahne/kamera yasağı korunur.
+    # Önceki modüllerin ardışık sahne/kamera yasağı korunur. Söz kilidi
+    # aynı temayı zorunlu kılıyorsa rastgele döngü yerine bu tekrar kabul edilir.
+    from .storyboard import semantic_lock
     for i in range(1, len(beatler)):
         if beatler[i].get("background") and beatler[i].get("background") == beatler[i - 1].get("background"):
-            hatalar.append(f"sahne tekrarı beat {i-1}/{i}: {beatler[i].get('background')}")
+            metin_i = str(beatler[i].get("spoken_text") or beatler[i].get("metin") or "")
+            metin_onceki = str(beatler[i - 1].get("spoken_text") or beatler[i - 1].get("metin") or "")
+            kilit_i = semantic_lock(metin_i, bolum.get("nesneler") or {})
+            kilit_onceki = semantic_lock(metin_onceki, bolum.get("nesneler") or {})
+            if not (kilit_i.get("background") or kilit_onceki.get("background")):
+                hatalar.append(f"sahne tekrarı beat {i-1}/{i}: {beatler[i].get('background')}")
         if beatler[i].get("camera_angle") and beatler[i].get("camera_angle") == beatler[i - 1].get("camera_angle"):
             hatalar.append(f"kamera tekrarı beat {i-1}/{i}: {beatler[i].get('camera_angle')}")
 
@@ -934,6 +975,8 @@ def onar_metadata(bolum: dict) -> dict:
             for bt in x.get("beatler") or []:
                 metin = str(bt.get("spoken_text") or bt.get("metin") or "")
                 soru = "?" in metin
+                from .storyboard import apply_semantic_lock, semantic_prompt, semantic_lock
+                sem = apply_semantic_lock(bt, bolum.get("nesneler") or {})
                 # Q1: metadata'da sayısal zoom/crop izini temizle.
                 for alan in ("zoom", "camera_zoom", "scale", "z0", "z1"):
                     if _numara(bt.get(alan)) is not None:
@@ -944,8 +987,9 @@ def onar_metadata(bolum: dict) -> dict:
                 if bt.get("camera_angle") not in ALLOWED_CAMERAS or bt.get("camera_angle") == onceki_kamera:
                     bt["camera_angle"] = next((c for c in sorted(ALLOWED_CAMERAS) if c != onceki_kamera), "wide shot")
                 onceki_kamera = bt.get("camera_angle")
-                # Q5: arka planı tema havuzundan, ardışık tekrar yapmadan seç.
-                if not sahne_temaya_uygun(bolum, bt.get("background")) or bt.get("background") == onceki_bg:
+                # Q5: söz kilidi varsa onu koru; gündüz kısıtında tema havuzundan seç.
+                semantic_bg = sem.get("background") if sahne_temaya_uygun(bolum, sem.get("background")) else None
+                if not semantic_bg and (not sahne_temaya_uygun(bolum, bt.get("background")) or bt.get("background") == onceki_bg):
                     bt["background"] = next((s for s in havuz if s != onceki_bg), havuz[0])
                 onceki_bg = bt.get("background")
                 # Q2/Q4/Q7: kanonik bağ ve popup etiketi.
@@ -1019,6 +1063,8 @@ def onar_metadata(bolum: dict) -> dict:
                         bt["object_motion"] = "parabolic_arc"
                     else:
                         bt.pop("object_motion", None)
+                if bt.get("visual_prompt"):
+                    bt["visual_prompt"] = semantic_prompt(bt["visual_prompt"], dict(sem, background=bt.get("background")), metin)
     return bolum
 
 

@@ -144,6 +144,141 @@ def _anahtar_sahne(metin):
     return None
 
 
+# Sözdeki mevsim/nesne anahtarları tek kaynak: renderer'da bu adlar vardır.
+# İstenen İngilizce tema adları, renderer'ın kanonik sahne adlarıdır.
+SEMANTIC_THEMES = (
+    dict(id="winter_snow", background="winter_snow",
+         keywords=("kis", "kar", "kardan", "kartopu", "mont", "atki", "eldiven", "soguk", "usur"),
+         prop_keywords=("mont", "atki", "eldiven", "kar", "kardanadam"), default_prop="kar"),
+    dict(id="autumn_leaves", background="autumn_leaves",
+         keywords=("sonbahar", "ruzgar", "yaprak", "sarar", "sarari", "dokul"),
+         prop_keywords=("yaprak",), default_prop="🍂"),
+    dict(id="rainy_day", background="rainy_day",
+         keywords=("yagmur", "bulut", "semsiye", "yagis", "gokguru", "gurl"),
+         prop_keywords=("semsiye", "bulut", "damla"), default_prop="semsiye"),
+    dict(id="spring_flower", background="spring_flower",
+         keywords=("ilkbahar", "bahar", "cicek"),
+         prop_keywords=("cicek",), default_prop="cicek"),
+    dict(id="summer_sun", background="summer_sun",
+         keywords=("yaz", "gunes", "sicak", "dondurma", "sapka"),
+         prop_keywords=("gunes", "sapka", "dondurma"), default_prop="gunes"),
+)
+SEMANTIC_BACKGROUNDS = {theme["background"] for theme in SEMANTIC_THEMES}
+
+
+def _semantic_keyword(word, keyword):
+    """Türkçe isim/fiil eklerini kabul eden, kısa köklerde yanlış eşleşmeyi önleyen eşleşme."""
+    if word == keyword:
+        return True
+    if keyword == "kar":
+        return word in {"karlar", "kari", "karin", "kardir", "karding"} or word.startswith(("karda", "kardan", "kartopu"))
+    if keyword == "kis":
+        return word.startswith("kis") and not word.startswith(("kisir", "kistan"))
+    if keyword == "yaz":
+        return word in {"yazin", "yaza", "yaze", "yazdan", "yazlari"}
+    if keyword == "bahar":
+        return word.startswith("bahar") and not word.startswith("baharat")
+    return len(keyword) >= 4 and word.startswith(keyword)
+
+
+def _semantic_tokens(metin):
+    from .sozler import karakter_adi
+
+    out = []
+    for word in re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)?", str(metin or ""), flags=re.UNICODE):
+        out.append((word, yalin(word), karakter_adi(word) is not None))
+    return out
+
+
+def semantic_lock(metin, nesneler=None):
+    """Bir beat'in sözünden zorunlu görsel kilidini üretir.
+
+    Mevsim anahtarlarında istenen tema adı kullanılır; diğer konularda mevcut
+    ``_ANAHTAR`` tablosu da aynı kilide bağlanır. Nesne popup'ı yalnızca
+    metinde gerçekten geçen bir kelimeden seçilir; soru satırında popup yoktur.
+    """
+    from .cizim import cizilir
+
+    tokens = _semantic_tokens(metin)
+    matches = []
+    for i, (_word, norm, character) in enumerate(tokens):
+        if character:
+            continue                 # Bulut/Sincap gibi özel adlar hava durumu değildir
+        for ti, theme in enumerate(SEMANTIC_THEMES):
+            for keyword in theme["keywords"]:
+                if _semantic_keyword(norm, keyword):
+                    # Nesne adı mevsim adından daha güçlü kanıttır.
+                    weight = 4 if keyword in theme["prop_keywords"] else 2
+                    matches.append((weight, -i, -ti, ti))
+    theme = SEMANTIC_THEMES[max(matches)[3]] if matches else None
+
+    objects = []
+    for i, (word, norm, _character) in enumerate(tokens):
+        key = _popup_nesne_kaynagi(word, nesneler or {})
+        if not key or key.startswith(("renk_", "bas_")) or not cizilir(key):
+            continue
+        objects.append(dict(index=i, word=word.strip(".,!?;:\"'“”"), norm=norm, key=key))
+
+    preferred = []
+    if theme:
+        preferred = [o for o in objects if any(_semantic_keyword(o["norm"], k) for k in theme["prop_keywords"])]
+        if theme["id"] == "winter_snow":
+            clothing = [o for o in preferred if any(_semantic_keyword(o["norm"], k) for k in ("mont", "atki", "eldiven"))]
+            if clothing:
+                preferred = clothing
+    prop = preferred[0]["key"] if preferred else (theme["default_prop"] if theme else (objects[0]["key"] if objects else ""))
+    if theme and theme["id"] == "autumn_leaves":
+        prop = "🍂"                 # düşen sarı yaprak; metindeki yaprak popup'ı korunur
+    props = list(dict.fromkeys([prop] + [o["key"] for o in objects] + ([theme["default_prop"]] if theme else []))) if prop else []
+    popup_label = ""
+    if theme and "?" not in str(metin or "") and objects:
+        chosen = (preferred or objects)[0]
+        popup_label = chosen["word"]
+    return {
+        "theme": theme["id"] if theme else "",
+        "background": theme["background"] if theme else _anahtar_sahne(metin),
+        "prop": prop or "", "props": props,
+        "popup_label": popup_label, "popup_tur": "nesne" if popup_label else "",
+    }
+
+
+def semantic_prompt(prompt, sem, metin):
+    """Mevcut prompt'u eski sahne adından temizleyip semantic lock ekler."""
+    if not prompt or not sem.get("background"):
+        return prompt
+    bg = sem["background"]
+    prompt = re.sub(r"\|[^|]*? background", f"| {bg} background", str(prompt), count=1)
+    base = str(prompt).split(" | Semantic lock:", 1)[0]
+    return base + f" | Semantic lock: spoken_text={metin!r}; background={bg}; held_prop={sem.get('prop') or 'none'}."
+
+
+def apply_semantic_lock(bt, nesneler=None):
+    """Zamanlı/önceden kaydedilmiş beat'i de aynı söz kilidine getirir."""
+    metin = str(bt.get("spoken_text") or bt.get("metin") or "")
+    sem = semantic_lock(metin, nesneler or {})
+    if sem.get("background"):
+        bt["background"] = sem["background"]
+    if sem.get("prop"):
+        bt["prop"] = sem["prop"]
+        bt["props"] = list(sem.get("props") or [])
+    else:
+        bt.pop("prop", None)
+        bt.pop("props", None)
+    if sem.get("theme"):
+        bt["semantic_theme"] = sem["theme"]
+        if "?" in metin:
+            bt["popup_label"], bt["popup_tur"] = "", ""
+        elif (sem.get("popup_label") and bt.get("popup_tur") in {"", "nesne"}
+              and bt.get("section_type") not in {"giris", "veda"}):
+            bt["popup_label"] = sem["popup_label"]
+            bt["popup_tur"] = "nesne"
+    elif bt.get("semantic_theme"):
+        bt.pop("semantic_theme", None)
+    if bt.get("visual_prompt"):
+        bt["visual_prompt"] = semantic_prompt(bt["visual_prompt"], sem, metin)
+    return sem
+
+
 def _aksiyon(ad):
     if ad in OYUNLAR:
         return OYUNLAR[ad][1]
@@ -159,7 +294,9 @@ def storyboard_uret(b, havuz=None):
     """
     from .kalite_kurallari import gunduz_tema, sahne_temaya_uygun, temaya_gore_havuz
 
-    kaynak = [s for s in (havuz or []) if s in SAHNELER] or list(SAHNELER)
+    kaynak = [s for s in (havuz or []) if s in SAHNELER and s not in SEMANTIC_BACKGROUNDS]
+    if not kaynak:
+        kaynak = [s for s in SAHNELER if s not in SEMANTIC_BACKGROUNDS]
     # Q5 tek kaynak: bölüm havuzu ve beat arka planı aynı tema filtresinden geçer.
     _gunduz = gunduz_tema(b)
     kaynak = temaya_gore_havuz(b, kaynak)
@@ -180,13 +317,18 @@ def storyboard_uret(b, havuz=None):
                 oyunlar_liste = x.get("oyunlar") if isinstance(x.get("oyunlar"), list) else []
                 oyun = oyunlar_liste[li] if li < len(oyunlar_liste) else ""
                 ad = (oyun or "").split(":")[0]
-                bg = _anahtar_sahne(satir)
-                if _gunduz and not sahne_temaya_uygun(b, bg):  # tema dışı sahne seçilemez
+                sem = semantic_lock(satir, b.get("nesneler") or {})
+                semantic_bg = sem.get("background")
+                if semantic_bg and not sahne_temaya_uygun(b, semantic_bg):
+                    semantic_bg = None       # Q5 gece/gündüz kısıtı semantic lock'tan üstün
+                bg = semantic_bg or _anahtar_sahne(satir)
+                if not semantic_bg and _gunduz and not sahne_temaya_uygun(b, bg):  # tema dışı sahne seçilemez
                     bg = None
                 if bg is None:
                     aday_sahne = x.get("sahne") if li == 0 else None
-                    bg = aday_sahne if aday_sahne in SAHNELER and sahne_temaya_uygun(b, aday_sahne) else None
-                if bg is None or bg == onceki_bg or not sahne_temaya_uygun(b, bg):
+                    bg = aday_sahne if (aday_sahne in SAHNELER and aday_sahne not in SEMANTIC_BACKGROUNDS
+                                         and sahne_temaya_uygun(b, aday_sahne)) else None
+                if not semantic_bg and (bg is None or bg == onceki_bg or not sahne_temaya_uygun(b, bg)):
                     adaylar = sorted((s for s in kaynak if s != onceki_bg and sahne_temaya_uygun(b, s)),
                                      key=lambda s: (sayac.get(s, 0), kaynak.index(s)))
                     yedek = next((s for s in kaynak if sahne_temaya_uygun(b, s)), None)
@@ -204,6 +346,7 @@ def storyboard_uret(b, havuz=None):
                 literal = str(gorseller[li]).strip() if li < len(gorseller) and str(gorseller[li]).strip() else ""
                 visual = f"{KARAKTER_TANIMI} | {bg} background, {kamera}: {action}"
                 visual += f". {literal}" if literal else f". Sahnede söylenen söz canlanır: \"{satir}\""
+                visual = semantic_prompt(visual, dict(sem, background=bg), satir)
                 visual += f" | {STIL_KILIDI}"
                 # SFX + duygu: yazarın "sesler"/"duygular" alanı varsa o, yoksa otomatik seçim.
                 soru_mu = "?" in satir
@@ -227,6 +370,9 @@ def storyboard_uret(b, havuz=None):
                     satir, popup_x[li] if li < len(popup_x) else "", b.get("nesneler") or {})
                 if x.get("tur") == "giris":       # giriş kartı zaten var; rozet çakışmasın
                     popup_label, popup_tur = "", ""
+                if (sem.get("theme") and not soru_mu and x.get("tur") not in {"giris", "veda"}
+                        and sem.get("popup_label") and popup_tur in {"", "nesne"}):
+                    popup_label, popup_tur = sem["popup_label"], "nesne"
                 # Q2: etiket ve görsel aynı kanonik kavram kaydından okunsun.
                 from .kalite_kurallari import QUESTION_MARK_POS, QUESTION_PAUSE, POPUP_POSITIONS, kavram_bagla
                 try:
@@ -250,6 +396,8 @@ def storyboard_uret(b, havuz=None):
                     spoken_text=satir, duration=beat_sure, background=bg, camera_angle=kamera,
                     action=action, visual_prompt=visual, oyun=oyun or "", sarki=si, bolum=bi, satir=li,
                     sfx=efekt, sfx_varyant=hv or "", emotion=emotion,
+                    prop=sem.get("prop") or "", props=list(sem.get("props") or []),
+                    semantic_theme=sem.get("theme") or "", section_type=x.get("tur") or "",
                     popup_label=popup_label, popup_tur=popup_tur, safe_zone="center_80")
                 if bagla:
                     beat["quality_binding"] = bagla
@@ -313,11 +461,20 @@ def zamanli(b, sarki_sonuclari, baslangiclar):
                 temel["sfx"], temel["sfx_varyant"] = _ef, _hv or ""
             if not temel.get("emotion"):
                 temel["emotion"] = _sfx.duygu(str(s.get("metin") or ""), temel.get("sfx", ""))
-            if "popup_label" not in temel:
-                temel["popup_label"], temel["popup_tur"] = _popup_sec(
-                    str(s.get("metin") or ""), "", b.get("nesneler") or {})
             # Q3/Q6: gerçek satır metni ve gerçek ses timestamp'i zamanlı JSON'a kilitlenir.
             temel["spoken_text"] = str(s.get("metin") or temel.get("spoken_text") or "")
+            onceki_bg = temel.get("background")
+            sem = apply_semantic_lock(temel, b.get("nesneler") or {})
+            from .kalite_kurallari import sahne_temaya_uygun
+            if sem.get("background") and not sahne_temaya_uygun(b, sem["background"]):
+                temel["background"] = onceki_bg if sahne_temaya_uygun(b, onceki_bg) else (x.get("sahne") or "park")
+                if not sahne_temaya_uygun(b, temel["background"]):
+                    temel["background"] = "park"
+                if temel.get("visual_prompt"):
+                    temel["visual_prompt"] = semantic_prompt(temel["visual_prompt"], dict(sem, background=temel["background"]), temel["spoken_text"])
+            if "popup_label" not in temel:
+                temel["popup_label"], temel["popup_tur"] = _popup_sec(
+                    temel["spoken_text"], "", b.get("nesneler") or {})
             if "?" in temel["spoken_text"]:
                 from .kalite_kurallari import QUESTION_MARK_POS, QUESTION_PAUSE
                 temel["question_wait_seconds"] = QUESTION_PAUSE
