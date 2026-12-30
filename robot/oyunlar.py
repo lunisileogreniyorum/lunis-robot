@@ -47,14 +47,63 @@ BOS = ("yakin", None, "halka", "yuruyus", "sevin", "selam")          # sözden i
 ARA = ("halka", "yuruyus", "sevin", "yakin")                          # sözsüz yerler
 
 
+# Adım oyunlarının suffix'i yalnızca çizilebilir nesne değildir; çoğu
+# ``oyun:adım`` biçiminde bir sahne adımını da taşır. Bu tablo hem açık
+# oyun çözücüsünde hem söz/metadata denetiminde aynı anahtarları korur.
+ADIM_NESNELERI = {
+    "el_yikama": {"kirli", "islat", "sabun", "kopurt", "durula", "kurula"},
+    "banyoyap": {"su", "kopuk", "goz", "durula", "kurula"},
+    "tuvaletyap": {"sinyal", "otur", "sifon", "yika"},
+    "kemertak": {"otur", "tak", "klik"},
+    "renkkaristir": {"yesil", "turuncu", "mor"},
+    "sakinles": {"cicek", "nefes", "mum"},
+    "balonkoruma": {"balon", "dur", "kalp"},
+    "golge": {"golge", "nasil", "isik"},
+    "giyin": {"corap", "ayakkabi", "fermuar", "dugme"},
+    "yatakyap": {"carsaf", "yorgan", "yastik", "yatak"},
+    "duygular": {"mutlu", "uzgun", "kizgin", "saskin", "korkmus"},
+    "sekiller": {"daire", "kare", "ucgen", "dikdortgen"},
+    "yayagecidi": {"tut", "bak", "gec"},
+    "trafikisik": {"kirmizi", "sari", "yesil"},
+    "oyuncaktopla": {"bul", "koy", "diz"},
+    "tohum": {"tohum", "filiz", "cicek"},
+    "mevsimler": {"ilkbahar", "yaz", "sonbahar", "kis"},
+    "suici": {"solgun", "ic", "cicek"},
+    "sihirlikelime": {"lutfen", "tesekkur", "ozur", "gunaydin"},
+    "evguvenligi": {"priz", "tencere", "ilac", "kaygan"},
+    "kuleyik": {"kur", "yikil", "tekrar"},
+    "hapsir": {"hapsu", "dirsek", "mendil", "yika"},
+    "sirabekle": {"bekle", "kay", "on"},
+    "polisbul": {"dur", "polis", "sor"},
+    "doktoroyna": {"dinle", "bant", "iyilesti"},
+    "empati": {"uzgun", "yaninda", "paylas"},
+    "zitlar": {"agir", "hafif", "buyuk", "kucuk", "hizli", "yavas", "sicak", "soguk"},
+    "renklitabak": {"ekle", "ye", "guc"},
+    "aksamrutini": {"pijama", "isik", "yat"},
+    "sayilar": {"eksik", "fazla", *map(str, range(1, 11))},
+}
+
+
+def adim_nesnesi(ad, deger):
+    return str(deger) in ADIM_NESNELERI.get(ad, set())
+
+
 def coz(yazili, nesne_bul):
     """"ye:elma+muz" -> ("ye", ["elma", "muz"]); tanınmayan oyun -> (None, [...])."""
-    ad, _, ek = str(yazili or "").partition(":")
-    ad = yalin(ad)
+    ham_ad, _, ek = str(yazili or "").partition(":")
+    ham_ad = ham_ad.strip()
+    # yalin, alt çizgiyi de siler; ``el_yikama`` gibi kayıtlı oyun adlarını
+    # kaybetmemek için önce OYUNLAR'daki gerçek anahtarla eşleştiriyoruz.
+    ad = next((k for k in OYUNLAR if k == ham_ad or yalin(k) == yalin(ham_ad)), yalin(ham_ad))
     if ad == "geridonusumyap":      # adım adı nesne değildir: RECYCLING_MAP anahtarına çöz (plastik->plastik_sise)
         ns = [k for k in (recycling_anahtar(x.strip()) for x in ek.replace(",", "+").split("+") if x.strip()) if k]
         return ad, ns
-    ns = [n for n in (nesne_bul(x.strip()) for x in ek.replace(",", "+").split("+") if x.strip()) if n]
+    adim_ns = ADIM_NESNELERI.get(ad, set())
+    ns = []
+    for x in (p.strip() for p in ek.replace(",", "+").split("+") if p.strip()):
+        n = x if x in adim_ns else nesne_bul(x)
+        if n:
+            ns.append(n)
     return ad if ad in OYUNLAR or ad == "dans" else None, ns
 
 
@@ -369,16 +418,27 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
             else:
                 ad, ns = "tohum", []
         if tip == "mevsim":
+            # Yalnız açık mevsim/yaşamsal ipucu veren satırı mevsim oyununa
+            # kilitle. Genel satırlarda sözden türetilen oyun ve nesne korunur;
+            # aksi halde bütün video tek bir tam ekran `mevsimler` sahnesine döner.
+            # Mevsim adı ilk (adım) kayıttır; sözdeki çiçek/güneş/yaprak gibi
+            # nesneler ikinci ve sonraki kayıtlarda korunur. Böylece
+            # ``mevsimler`` animasyonu hem mevsimi hem eşyayı aynı plandan okur.
+            mevsim_adim = None
             if any(w.startswith("sonbahar") for w in kel_duz):
-                ad, ns = "mevsimler", ["sonbahar"]
+                mevsim_adim = "sonbahar"
             elif any(w.startswith(("ilkbahar", "bahar")) for w in kel_duz):
-                ad, ns = "mevsimler", ["ilkbahar"]
-            elif any(w.startswith("kış") or w.startswith("karl") or w == "kar" for w in kel_duz):
-                ad, ns = "mevsimler", ["kis"]
+                mevsim_adim = "ilkbahar"
+            elif any(w.startswith(("kış", "kıs", "karl")) or w == "kar" for w in kel_duz):
+                mevsim_adim = "kis"
             elif any(w.startswith("yaz") for w in kel_duz):
-                ad, ns = "mevsimler", ["yaz"]
-            else:
-                ad, ns = "mevsimler", []
+                mevsim_adim = "yaz"
+            elif any(w.startswith(("sarar", "sarari", "dokul", "ruzgar", "yaprak")) for w in kel_duz):
+                mevsim_adim = "sonbahar"
+            if mevsim_adim:
+                ad = "mevsimler"
+                ns = [mevsim_adim, *[n for n in soz_ns if n not in {"ilkbahar", "yaz", "sonbahar", "kis"}]]
+            # Diğer satırlarda önceki sözden oyun seçimi aynen korunur.
         if tip == "suic":
             if any(w.startswith(("solgun", "bük", "boyn", "susuz", "kurudu", "soldu")) for w in kel_duz):
                 ad, ns = "suici", ["solgun"]              # çiçek boynunu büktü
@@ -576,6 +636,18 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
         renk = RENK_HEX.get(renk_nesne, "") if renk_nesne else ""
         if not renk and tip != "dis" and not dis_hatti and any(w.startswith("fırça") for w in kel_duz):
             renk = RENK_HEX.get(next((n for n in soz_ns if n.startswith("renk_")), ""), "")   # boya fırçasının rengi elde tutulan nesneye işlenir
+        # ``giy`` yalnızca giyilebilir bir nesneyle anlamlıdır. Yazarın eski
+        # ipucundaki ``giy:semsiye`` gibi kayıtları körlemesine render etmez;
+        # sözdeki nesneye göre şemsiye sahnesine veya nötr gösterime döner.
+        if ad == "giy":
+            tum_ns = list(dict.fromkeys([*ns, *soz_ns]))
+            giysi_var = any(n in oyun_gunluk.GIY_NESNELERI or n in oyun_gunluk.GIY_ALIAS for n in tum_ns)
+            if tum_ns and not giysi_var:
+                if "semsiye" in tum_ns:
+                    ad = "yagis"
+                    ns = ["semsiye", *[n for n in tum_ns if n != "semsiye"]]
+                else:
+                    ad, ns = "goster", tum_ns
         if bolumler[b].get("tur") in ("giris", "veda"):      # sesli anonslarda hep birlikte el sallanır; rastgele oyun kesimi yok
             ad, ns, renk = "selam", [], ""
         if ad == "dans":

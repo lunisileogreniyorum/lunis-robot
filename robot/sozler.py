@@ -551,8 +551,164 @@ def _oyun_denetle(s, sarki, bolum, o):
     if ad and ad != "dans" and ad not in OYUNLAR:
         s.append(f"{sarki}: bilinmeyen oyun '{ad}'")
     for n in filter(None, (x.strip() for x in ek.replace(",", "+").split("+"))):
+        if oyunlar.adim_nesnesi(ad, n):
+            continue
         if not (cizilir(nesne_adi(bolum, n)) or kelime_nesnesi(n, bolum.get("nesneler"))):
             s.append(f"{sarki}: '{o}' içindeki '{n}' çizilemiyor")
+
+
+def _nesne_bulucu(bolum):
+    """Bölümün nesne tablosuyla aynı çözümü storyboard ve render için verir."""
+    from .cizim import NESNELER, cizilir
+
+    ek = bolum.get("nesneler") or {}
+
+    def bul(k, soz=False):
+        if not soz and k in NESNELER:
+            return k
+        a = ek.get(k, k)
+        if not soz and a in NESNELER:
+            return a
+        return a if not soz and cizilir(a) else kelime_nesnesi(k, ek)
+
+    return bul
+
+
+def _sayilan_satirlari(q, satirlar, bolum):
+    """Sayma overlay'i olan satırları, Klip._olaylar ile aynı kuralla bulur."""
+    ek = bolum.get("nesneler") or {}
+    say = ek.get(q.get("say"), q.get("say"))
+    if not say:
+        return set()
+    sayilan = set()
+    for i, s in enumerate(satirlar):
+        kel = [k[0] for k in s.get("k") or []] or kelimeler(s.get("metin") or "")
+        if any(sayi_oku(kel, j, ek) for j in range(len(kel))):
+            sayilan.add(i)
+    return sayilan
+
+
+def kanonik_plan(bolum, q, bas=None, es=None, varyant=None):
+    """Storyboards ve render için paylaşılan, yapılandırılmış oyun planı.
+
+    ``q['bolumler'][...]['oyunlar']`` burada hâlâ yazarın ipucu olarak okunur;
+    storyboard'ın ürettiği ``oyunlar_kanonik`` alanı bu fonksiyona girdi olarak
+    verilmez. Böylece ikinci storyboard geçişi planı yeniden türetmez ve
+    idempotent kalır. Dönen yapı ``q['bolumler']`` ile aynı dış katmana sahiptir;
+    her satır ``oyunlar.plan`` çıktısı olan dict veya ``None`` taşır.
+    """
+    from . import oyunlar
+
+    sahte = []
+    for bi, x in enumerate(q.get("bolumler") or []):
+        for satir in x.get("satirlar") or []:
+            sahte.append(dict(metin=satir, bolum=bi, bas=0.0, son=0.0,
+                              k=[[w, 0.0, 0.0] for w in kelimeler(satir)]))
+    if not sahte:
+        return [[] for _ in q.get("bolumler") or []]
+
+    etiket = f"{bolum.get('kimlik', '')} {bolum.get('baslik', '')} {bolum.get('konu', '')}"
+    if varyant is None:
+        varyant = int(hashlib.md5(
+            f"{bolum.get('kimlik', '')}|{bolum.get('konu', '')}|{bolum.get('baslik', '')}".encode()
+        ).hexdigest()[:8], 16)
+    konuklar = [nesne_adi(bolum, n) for n in bolum.get("kapak_nesneler") or []]
+    if es is None:
+        es = [k for k in q.get("ekip") or [] if k != q.get("bas")]
+    sayilan = _sayilan_satirlari(q, sahte, bolum)
+    plan = oyunlar.plan(sahte, q.get("bolumler") or [], _nesne_bulucu(bolum), konuklar, sayilan,
+                        bas or q.get("bas") or "lunis", es, etiket, varyant)
+
+    sonuc, indeks = [], 0
+    for x in q.get("bolumler") or []:
+        n = len(x.get("satirlar") or [])
+        sonuc.append(plan[indeks:indeks + n])
+        indeks += n
+    return sonuc
+
+
+def _oyun_nesne_anahtari(deger, bul, ek):
+    """Çizilebilir nesneyi, aynı nesneye geri çözülen metin anahtarına çevirir.
+
+    Emoji-only nesnelerde bölümün ``nesneler`` tablosundaki anahtar tercih edilir;
+    yoksa yerleşik köklerden çözülebilen bir aday, en son olarak da emoji kendisi
+    kullanılır. Böylece ``sapka`` → ``👒`` ve ``👒`` → ``sapka`` dönüşümleri
+    rastgele bir Türkçe kök uydurmadan, gerçek çizim çözümüne göre yapılır.
+    """
+    from .cizim import NESNELER
+
+    deger = str(deger)
+    if deger in NESNELER:
+        return deger
+    adaylar = [k for k, v in ek.items() if isinstance(k, str) and v == deger]
+    for key, roots in NESNE_KOK:
+        if key != deger:
+            continue
+        if isinstance(roots, str):
+            roots = roots.split()
+        for root in roots or []:
+            root = str(root).strip().lstrip("= ")
+            if root:
+                adaylar.append(root)
+    adaylar.append(deger)
+    for aday in dict.fromkeys(adaylar):
+        try:
+            if bul(aday) == deger:
+                return aday
+        except (KeyError, TypeError, ValueError):
+            continue
+    return deger
+
+
+def nesne_listesi_birlestir(ns, prop, bul):
+    """Semantic prop'u oyun listesine, çözülmüş nesneye göre bir kez ekler."""
+    out = list(ns or [])
+    if not prop:
+        return out
+    try:
+        hedef = bul(prop)
+    except (KeyError, TypeError, ValueError):
+        hedef = prop
+    for mevcut in out:
+        try:
+            if bul(mevcut) == hedef:
+                return out
+        except (KeyError, TypeError, ValueError):
+            continue
+    return [prop, *out]
+
+
+def oyun_metni(o, bolum, ham=""):
+    """Yapılandırılmış plan satırını storyboard/JSON oyun metnine çevirir.
+
+    Boş/``None`` plan, özel oyun olmayan temel dansı temsil eder; yazarın açıkça
+    ``dans`` yazdığı satır ise ``dans`` olarak korunur. Bu ayrım, boş satırın
+    sonradan rastgele bir ara oyuna dönmesini engeller.
+    """
+    if not o or not o.get("ad") or o.get("ad") == "dans":
+        return "dans" if str(ham or "").split(":", 1)[0].strip() == "dans" else ""
+    bul = _nesne_bulucu(bolum)
+    ek = bolum.get("nesneler") or {}
+    ns = [_oyun_nesne_anahtari(v, bul, ek) for v in o.get("ns") or []]
+    return str(o.get("ad") or "") + (":" + "+".join(ns) if ns else "")
+
+
+def kanonik_oyunlar(bolum, q):
+    """Her satır için storyboard/JSON'da kullanılacak kanonik oyun metinleri.
+
+    Yapılandırılmış plan ``kanonik_plan`` ile üretilir; metin dönüşümü ise
+    ``oyun_metni`` ile aynı nesne çözümünü kullanır. Ham ``oyunlar`` alanı
+    değiştirilmez; storyboard render planını ayrıca ``oyun_plan`` alanında saklar.
+    """
+    plan = kanonik_plan(bolum, q)
+    sonuc = []
+    for x, parca in zip(q.get("bolumler") or [], plan):
+        ham_liste = x.get("oyunlar") if isinstance(x.get("oyunlar"), list) else []
+        sonuc.append([
+            oyun_metni(o, bolum, ham_liste[li] if li < len(ham_liste) else "")
+            for li, o in enumerate(parca)
+        ])
+    return sonuc
 
 
 def plan_hatalari(bolum, q, ad):

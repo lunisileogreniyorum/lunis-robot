@@ -14,6 +14,28 @@ ALKIS = lambda a: dict(kol=[22, -58 - 46 * max(0, cs(2 * pi * a.vn))] * 2)
 HAVA = ("ucak", "🚀", "🚁", "🎈", "🛸")
 DENIZ = ("gemi", "⛵", "🚢", "🛶", "🚤")
 SAPKA = ("🎩", "👒", "🧢", "⛑", "👑", "🎓")
+GIY_NESNELERI = SAPKA + ("🧥", "🧣", "🧤", "🧦", "👟", "👢", "corap", "ayakkabi")
+GIY_ALIAS = {
+    "sapka": "👒", "şapka": "🧢", "bere": "🧢", "mont": "🧥", "ceket": "🧥",
+    "atkı": "🧣", "atki": "🧣", "eldiven": "🧤", "corap": "🧦",
+}
+
+
+def _giy_nesnesi(a):
+    """Giyilecek nesneyi, mevsim/arka plan nesnesinden bağımsız seçer.
+
+    Plan ``ns`` listesinde önce güneş/kar gibi bağlam nesnesi, ardından şapka
+    veya mont gelebilir. ``a.n`` her zaman listenin ilk elemanı olduğu için
+    doğrudan kullanmak yanlış eşyayı giydirirdi.
+    """
+    ns = list(a.ns or [])
+    for n in ns:
+        if n in GIY_NESNELERI:
+            return n
+    for n in ns:
+        if n in GIY_ALIAS:
+            return GIY_ALIAS[n]
+    return a.n or "yildiz"
 
 # ---------------------------------------------------------------- geri dönüşüm tek kaynak eşleşmesi
 # Atık türü -> görsel + hedef kutu + popup etiketi BURADAN gelir; başka yerde bağımsız
@@ -991,6 +1013,12 @@ def mevsimler(a):
     c = a.c
     kamera(a, 960, 600, 1, 1.05)
     adim = a.n if a.n in ("ilkbahar", "yaz", "sonbahar", "kis") else ("ilkbahar", "yaz", "sonbahar", "kis")[a.tek % 4]
+    # İlk ns mevsim adımını, sonraki ns'ler taşınan eşyayı taşır. Sabit
+    # cicek/dondurma/semsiye yerine planın nesnesini kullan; adım anahtarını
+    # eşya olarak çizmeye çalışmayız.
+    mevsim_ns = [n for n in (a.ns or []) if n not in ("ilkbahar", "yaz", "sonbahar", "kis")]
+    def mevsim_esya(varsayilan):
+        return mevsim_ns[0] if mevsim_ns else varsayilan
     u = a.u
     gok = {"ilkbahar": ("#a8dcff", "#e3f6ff"), "yaz": ("#8fd4ff", "#d8f4ff"), "sonbahar": ("#ffc98f", "#ffe9c9"), "kis": ("#b9c9dd", "#e8f2fa")}[adim]
     zemin = {"ilkbahar": "#8fe3a8", "yaz": "#6fd36b", "sonbahar": "#d99a5a", "kis": "#f2f8ff"}[adim]
@@ -1066,16 +1094,20 @@ def mevsimler(a):
     jit = 3 * sn(a.t * 14) if adim == "kis" else 0
     aktor(a, a.bas, cx + jit, cy, s, yon=0.6, goz="mutlu", tut=yerel(cx + jit, cy, s, (cx + 180, 700), (cx - 140, 780)))
     if adim == "ilkbahar":
-        koy(c, "cicek", cx + 195, 690, 0.9, a.t, 0, False)
+        koy(c, mevsim_esya("cicek"), cx + 195, 690, 0.9, a.t, 0, False)
     elif adim == "yaz":
-        koy(c, "dondurma", cx + 195, 680, 1.1, a.t, -10, False)
+        koy(c, mevsim_esya("dondurma"), cx + 195, 680, 1.1, a.t, -10, False)
     elif adim == "sonbahar":
-        koy(c, "semsiye", cx + 210, 560, 1.5, a.t, -8 + 4 * sn(a.t * 2), False)
+        koy(c, mevsim_esya("semsiye"), cx + 210, 560, 1.5, a.t, -8 + 4 * sn(a.t * 2), False)
     else:
-        kutu(c, cx - 108, 636, 216, 52, 24, dolgu("#f5404e"))
-        kutu(c, cx + 58, 678, 46, 112, 18, dolgu("#f5404e"))
-        kutu(c, cx + 58, 716, 46, 14, 6, dolgu("#ffffff"))
-        kutu(c, cx + 58, 752, 46, 14, 6, dolgu("#ffffff"))
+        secili_esya = mevsim_esya("")
+        if secili_esya:
+            koy(c, secili_esya, cx + 195, 680, 1.1, a.t, -10, False)
+        else:
+            kutu(c, cx - 108, 636, 216, 52, 24, dolgu("#f5404e"))
+            kutu(c, cx + 58, 678, 46, 112, 18, dolgu("#f5404e"))
+            kutu(c, cx + 58, 716, 46, 14, 6, dolgu("#ffffff"))
+            kutu(c, cx + 58, 752, 46, 14, 6, dolgu("#ffffff"))
     if a.es:
         fx = 1560
         aktor(a, a.dost(), fx, cy, s * 0.95, soyle=False, yon=-0.65, goz="mutlu")
@@ -3142,8 +3174,8 @@ def giy(a):
     c = a.c
     kamera(a, 960, 520, 1, 1.05)
     fon(a, o=10)
-    q, n = yumusak((a.u - 0.15) / 0.3), a.n or "yildiz"
-    hy = -520 if n in SAPKA else -205
+    q, n = yumusak((a.u - 0.15) / 0.3), _giy_nesnesi(a)
+    hy = -520 if n in SAPKA or n in ("🧢", "👒") else -205
     x, bitti = 900, q >= 1
     aktor(a, a.bas, x, 1010, 1.24, goz="mutlu" if bitti else "acik", yat=0, bak=(0, 0 if bitti else -1), zipla=40 * abs(sn(pi * a.vn)) * bitti, tut=((-150, -340), (150, -340)) if bitti else ((-130, hy + 60), (130, hy + 60)),
           esya=lambda cc: koy(cc, n, 0, hy - 420 * (1 - q), 1.25, 0, 0, False))

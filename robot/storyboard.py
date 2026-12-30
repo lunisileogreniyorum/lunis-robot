@@ -165,6 +165,16 @@ SEMANTIC_THEMES = (
 )
 SEMANTIC_BACKGROUNDS = {theme["background"] for theme in SEMANTIC_THEMES}
 
+# Bir satır açık mevsim anahtarı taşımıyorsa bile önceki sahnenin bağlamını
+# korur. Böylece kısa cevap/övgü satırında alakasız bir havuz sahnesi seçilmez.
+TEMA_SAHNE_ILISKISI = {
+    "winter_snow": ("winter_snow", "kis", "ciftlik", "park", "orman", "cayir"),
+    "autumn_leaves": ("autumn_leaves", "sonbahar", "orman", "bahce", "cayir", "park"),
+    "rainy_day": ("rainy_day", "sehir", "park", "pazar", "gokkusagi", "cayir"),
+    "spring_flower": ("spring_flower", "bahce", "sera", "cayir", "park"),
+    "summer_sun": ("summer_sun", "cayir", "deniz", "piknik", "pazar", "park"),
+}
+
 
 def _semantic_keyword(word, keyword):
     """Türkçe isim/fiil eklerini kabul eden, kısa köklerde yanlış eşleşmeyi önleyen eşleşme."""
@@ -294,9 +304,39 @@ def storyboard_uret(b, havuz=None):
     """
     from .kalite_kurallari import gunduz_tema, sahne_temaya_uygun, temaya_gore_havuz
 
-    kaynak = [s for s in (havuz or []) if s in SAHNELER and s not in SEMANTIC_BACKGROUNDS]
+    # Havuz verilmezse bütün sahnelere açmak yerine konunun havuzunu kullan.
+    # Böylece doğrudan montaj/denetim yolunda da alakasız arka plan seçilemez.
+    if not havuz:
+        from . import oyunlar as _oyunlar_mod
+        from .yazar import SAHNE_HAVUZ, SAHNE_HAVUZ_VARSAYILAN
+        etiket = f"{b.get('kimlik', '')} {b.get('baslik', '')} {b.get('konu', '')}"
+        tip = _oyunlar_mod.konu_tipi(etiket)
+        havuz = SAHNE_HAVUZ.get(tip, SAHNE_HAVUZ_VARSAYILAN)
+
+    # Ham yazar ipuçlarını ``oyunlar`` alanında koru. Kanonik yapılandırılmış
+    # plan ve metin ayrı alanlarda saklansın; render de aynı kaydı okusun.
+    # Plan hatasını sessizce yakalayıp ham listeye dönmek, storyboard ile
+    # render arasında sessiz uyumsuzluk yaratır; hatayı açıkça yükseltiyoruz.
+    from .sozler import (kanonik_plan, nesne_listesi_birlestir, _nesne_bulucu,
+                         oyun_metni)
+    for q in b.get("sarkilar") or []:
+        plan = kanonik_plan(b, q)
+        for x, parca in zip(q.get("bolumler") or [], plan):
+            ham_liste = x.get("oyunlar") if isinstance(x.get("oyunlar"), list) else []
+            for li, (satir, o) in enumerate(zip(x.get("satirlar") or [], parca)):
+                sem = semantic_lock(satir, b.get("nesneler") or {})
+                if o and sem.get("prop") and OYUNLAR.get(o.get("ad"), (None, None, False))[2]:
+                    ns = nesne_listesi_birlestir(o.get("ns"), sem["prop"], _nesne_bulucu(b))
+                    parca[li] = dict(o, ns=ns)
+            x["oyun_plan"] = parca
+            x["oyunlar_kanonik"] = [
+                oyun_metni(o, b, ham_liste[li] if li < len(ham_liste) else "")
+                for li, o in enumerate(parca)
+            ]
+
+    kaynak = list(dict.fromkeys(s for s in havuz if s in SAHNELER))
     if not kaynak:
-        kaynak = [s for s in SAHNELER if s not in SEMANTIC_BACKGROUNDS]
+        kaynak = list(SAHNELER)
     # Q5 tek kaynak: bölüm havuzu ve beat arka planı aynı tema filtresinden geçer.
     _gunduz = gunduz_tema(b)
     kaynak = temaya_gore_havuz(b, kaynak)
@@ -305,6 +345,7 @@ def storyboard_uret(b, havuz=None):
     sure_tahmin = (az + cok) / 2
     beat_sure = round(max(2.0, min(6.0, sure_tahmin / toplam_satir)), 2) if toplam_satir else 4.0
     sayac, onceki_bg, onceki_kamera, sira = {}, None, -1, 0
+    onceki_tema = ""
     son_efektler = []
     for si, q in enumerate(b.get("sarkilar") or []):
         for bi, x in enumerate(q.get("bolumler") or []):
@@ -314,10 +355,12 @@ def storyboard_uret(b, havuz=None):
             duygular_x = x.get("duygular") if isinstance(x.get("duygular"), list) else []
             beatler = []
             for li, satir in enumerate(x.get("satirlar") or []):
-                oyunlar_liste = x.get("oyunlar") if isinstance(x.get("oyunlar"), list) else []
+                oyunlar_liste = x.get("oyunlar_kanonik") if isinstance(x.get("oyunlar_kanonik"), list) else []
                 oyun = oyunlar_liste[li] if li < len(oyunlar_liste) else ""
                 ad = (oyun or "").split(":")[0]
                 sem = semantic_lock(satir, b.get("nesneler") or {})
+                plan_liste = x.get("oyun_plan") if isinstance(x.get("oyun_plan"), list) else []
+                plan_oyun = plan_liste[li] if li < len(plan_liste) else None
                 semantic_bg = sem.get("background")
                 if semantic_bg and not sahne_temaya_uygun(b, semantic_bg):
                     semantic_bg = None       # Q5 gece/gündüz kısıtı semantic lock'tan üstün
@@ -399,6 +442,10 @@ def storyboard_uret(b, havuz=None):
                     prop=sem.get("prop") or "", props=list(sem.get("props") or []),
                     semantic_theme=sem.get("theme") or "", section_type=x.get("tur") or "",
                     popup_label=popup_label, popup_tur=popup_tur, safe_zone="center_80")
+                # Beat'in görsel oyun kaydı da render planının aynısı olsun;
+                # yalnız insan okunur ``oyun`` metnine bakmak yeterli olmasın.
+                beat["oyun_adi"] = plan_oyun.get("ad") if plan_oyun else ""
+                beat["oyun_nesneleri"] = list(plan_oyun.get("ns") or []) if plan_oyun else []
                 if bagla:
                     beat["quality_binding"] = bagla
                     if bagla.get("object_key"):

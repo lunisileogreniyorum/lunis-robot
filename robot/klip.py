@@ -215,9 +215,16 @@ class Klip:
         if not any(x.get("beatler") for x in sarki.get("bolumler") or []):
             from .storyboard import storyboard_uret
             wrapper = dict(sarki, sarkilar=[sarki], konu=konu or sarki.get("konu") or "",
-                           nesneler=nesneler or sarki.get("nesneler") or {})
+                           nesneler=nesneler or sarki.get("nesneler") or {},
+                           kapak_nesneler=list(konuklar or []))
             storyboard_uret(wrapper)
         self.oyuncular = yerlesim([sarki["bas"], *sarki["ekip"]][:5])
+        # Doğrudan Klip çağrısında varyant storyboard'dan farklı verilebilir;
+        # saklı planı da aynı tohumla güncelle so render metadata'sı ayrışmasın.
+        for x in sarki.get("bolumler") or []:
+            for o in x.get("oyun_plan") or []:
+                if o:
+                    o["varyant"] = self.varyant
         self.gece = all(b["sahne"] in ("gece",) for b in sarki["bolumler"])
         # bölüm sınırları
         self.bolum = []
@@ -268,18 +275,42 @@ class Klip:
         """Zaman çizelgesi: hangi saniyede hangi oyun. Boş kalan yerlerde karakterler sahnede dans eder."""
         sayilan = {i for i, s in enumerate(self.s) if any(q["satir"] is s for q in self.sayim)}
         bas, es = self.oyuncular[0].ad, [o.ad for o in self.oyuncular[1:]]
-        p = oyunlar.plan(self.s, self.q["bolumler"], self._nesne_bul, self.konuklar, sayilan, bas, es, self.konu, self.varyant)
+        # Storyboard'un sakladığı yapılandırılmış plan render'ın tek kaynağıdır.
+        # Eski JSON'larda plan alanı yoksa aynı ortak üreticiyle yedek plan
+        # oluşturulur; render ayrı bir ``oyunlar.plan`` çağrısıyla farklılaşmaz.
+        from .sozler import kanonik_plan, nesne_listesi_birlestir
+        yedek = None
+        if any(not isinstance(x.get("oyun_plan"), list) for x in self.q["bolumler"]):
+            wrapper = dict(self.q, sarkilar=[self.q], konu=self.konu or self.q.get("konu") or "",
+                           nesneler=self.ek, kapak_nesneler=self.konuklar,
+                           kimlik=self.q.get("kimlik") or self.q.get("ad") or "",
+                           baslik=self.q.get("baslik") or self.q.get("ad") or "")
+            yedek = kanonik_plan(wrapper, self.q, bas=bas, es=es, varyant=self.varyant)
+        kanonik = {}
+        for bi, x in enumerate(self.q["bolumler"]):
+            parca = x.get("oyun_plan")
+            if not isinstance(parca, list):
+                parca = yedek[bi] if yedek is not None and bi < len(yedek) else []
+            for li, o in enumerate(parca):
+                kanonik[(bi, li)] = o
+
         cizelge = []
         sayaclar = {}
-        for i, (s, o) in enumerate(zip(self.s, p)):
-            li = sayaclar.get(s["bolum"], 0)
-            sayaclar[s["bolum"]] = li + 1
-            bt = self.beatler.get((s.get("bolum", 0), li))
+        for i, s in enumerate(self.s):
+            bi = s.get("bolum", 0)
+            li = sayaclar.get(bi, 0)
+            sayaclar[bi] = li + 1
+            o = kanonik.get((bi, li))
+            # Sayma overlay'i ve açık/örtük dans, özel oyun aralığı açmaz.
+            if i in sayilan or not o or o.get("ad") in (None, "dans"):
+                o = None
+            else:
+                o = dict(o)
+            bt = self.beatler.get((bi, li))
             if o and bt and bt.get("prop") and oyunlar.OYUNLAR.get(o.get("ad"), (None, None, False))[2]:
-                # Oyunun nesne listesi de söz kilidindeki nesneyi içermek zorunda.
-                ns = list(o.get("ns") or [])
-                if bt["prop"] not in ns:
-                    ns.insert(0, bt["prop"])
+                # semantic prop, storyboard'da da aynı yardımcıyla birleştirildi;
+                # burada tekrar eklenmez (emoji/anahtar yüzey farkı dahil).
+                ns = nesne_listesi_birlestir(o.get("ns"), bt["prop"], self._nesne_bul)
                 o = dict(o, ns=ns)
             if o:
                 soru = "?" in (s.get("metin") or "")
