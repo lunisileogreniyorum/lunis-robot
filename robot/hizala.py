@@ -13,7 +13,9 @@ _model = {}
 def ses_oku(yol, hz, kanal=1):
     ham = subprocess.run([FFMPEG, "-v", "error", "-i", str(yol), "-ac", str(kanal), "-ar", str(hz), "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
-    d = np.frombuffer(ham, np.float32)
+    # np.frombuffer salt-okunur dizi verir; kenar fade ve karıştırma yerinde
+    # yazdığı için yazılabilir kopya dönülür (ValueError: output array is read-only).
+    d = np.frombuffer(ham, np.float32).copy()
     return d if kanal == 1 else d.reshape(-1, kanal)
 
 

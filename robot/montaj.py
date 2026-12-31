@@ -46,9 +46,13 @@ def cingil(sure, kapanis=False):
 
 
 def _wav(yol):
-    ham = subprocess.run([FFMPEG, "-v", "error", "-i", str(yol), "-ac", "2", "-ar", str(HZ), "-f", "f32le", "-"], capture_output=True, check=True).stdout
-    return np.frombuffer(ham, np.float32).reshape(-1, 2)
+    """ffmpeg çıktısını stereo float32 olarak okur — YAZILABİLİR kopya döner.
 
+    ``np.frombuffer`` salt-okunur dizi verir; hayvanses/sfx karıştırma ve ducking
+    sesi yerinde yazdığı için "ValueError: output array is read-only" alınıyordu.
+    """
+    ham = subprocess.run([FFMPEG, "-v", "error", "-i", str(yol), "-ac", "2", "-ar", str(HZ), "-f", "f32le", "-", ], capture_output=True, check=True).stdout
+    return np.frombuffer(ham, np.float32).reshape(-1, 2).copy()
 
 def _ducking(ses, satirlar):
     """Soru-cevap beklemesinde müziği kesmeden kısar (sidechain benzeri yumuşak zarf).

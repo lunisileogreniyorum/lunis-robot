@@ -132,6 +132,8 @@ def karistir(ses, satirlar):
     (ses, kullanılan karakter anahtarları) döner; kayıt bulunamazsa ses aynen kalır.
     """
     kullanilan = []
+    if not ses.flags.writeable:          # salt-okunur girdi gelirse bir kez kopyala
+        ses = np.array(ses, dtype=np.float32, copy=True)
     for satir in satirlar or []:
         ad = _bul(satir.get("metin", ""))
         if not ad:
