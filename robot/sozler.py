@@ -26,7 +26,10 @@ NESNE_KOK = [
     ("corap", "çorap çorab"), ("ayakkabi", "ayakkab"), ("priz", "priz"), ("stetoskop", "stetoskop"), ("fener", "fener"), ("daire", "daire"),
     ("kare", "=kare =kareyi =karede =kareden kareler"), ("ucgen", "üçgen"), ("dikdortgen", "dikdörtgen"), ("geridonusum", "dönüşüm"),
     ("lazimlik", "lazımlık lazımlığ"), ("mendil", "mendil"), ("tabak", "tabak tabağ"), ("bardak", "bardak bardağ"), ("dondurma", "dondurma"), ("suluk", "sulama suluk suluğ"),
-    ("gokkusagi", "gökkuşa"), ("kardanadam", "kardan"), ("kar", "=kar =karlar kartopu"), ("semsiye", "şemsiye yağmur"),
+    ("gokkusagi", "gökkuşa"), ("kardanadam", "kardan"), ("kar", "=kar =karlar"), ("semsiye", "şemsiye yağmur"),
+    # Yılbaşı özel nesneleri: sözden de bulunur (32-yilbasi-sarkisi).
+    ("noelbaba", "noel =noelbaba"), ("yilbasi_agaci", "yılbaşı yilbasi yılbaşını"), ("kartopu", "kartopu"),
+    ("kizak", "kızak kızağ kizak"),
     ("agac", "ağa"), ("ev", "=ev =evim =evimiz =evde =eve"), ("sut", "=süt =sütü =sütüm =sütler"), ("davul", "davul"),
     ("nota", "şarkı müzi melodi"), ("el", "=el =elini =elleri =ellerini =ellerimi =elim =elinde alkış avuc avuç"),
     ("parmak", "parma tırna"), ("mum", "=mum =mumlar =mumu"), ("hediye", "hediye"), ("dilim", "dilim"),

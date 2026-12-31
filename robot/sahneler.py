@@ -2335,6 +2335,286 @@ class Yagmurlu(Sahne):
             c.drawLine(x, y, x - 16, y + 48, cizgi("#d9efff", 4, 175))
 
 
+# ---------------------------------------------------------------- yılbaşı / kış özel
+KAR_RENK = ("#ffffff", "#eaf4ff", "#dbe9fb")
+
+
+def kar_yag(c, t, tohum=5, n=110, hiz=1.0):
+    """Sahnenin önünde yavaşça yağan kar taneleri."""
+    z = random.Random(tohum)
+    for i in range(n):
+        h, r = z.uniform(70, 180), z.uniform(3, 8)
+        x = (z.uniform(0, G) + 34 * math.sin(t * 0.7 + i)) % G
+        y = (z.uniform(0, Y) + t * h * hiz) % (Y + 40) - 20
+        oval(c, x, y, r, r, dolgu(KAR_RENK[i % 3], 225))
+
+
+def karli_cam(c, x, y, s=1.0):
+    """Karla kaplı çam ağacı."""
+    kutu(c, x - 9 * s, y - 26 * s, 18 * s, 30 * s, 5 * s, dolgu("#8a5a34"))
+    for i in range(3):
+        q, yy = (86 - i * 24) * s, y - (16 + i * 54) * s
+        c.drawPath(cokgen((x - q, yy), (x, yy - 96 * s), (x + q, yy)), yuvarlat("#2f8f5b", 13 * s))
+        c.drawPath(cokgen((x - q * 0.46, yy - 36 * s), (x, yy - 94 * s), (x + q * 0.46, yy - 36 * s)),
+                   yuvarlat("#ffffff", 12 * s))
+
+
+def karli_ev(c, x, y, s=1.0, lamba=True):
+    """Çatısı karlı, pencereleri sıcak ışıklı küçük ev."""
+    kutu(c, x - 74 * s, y - 96 * s, 148 * s, 96 * s, 10 * s, dolgu("#f3d9b5"))
+    c.drawPath(cokgen((x - 94 * s, y - 90 * s), (x, y - 176 * s), (x + 94 * s, y - 90 * s)),
+               yuvarlat("#c25b4a", 13 * s))
+    c.drawPath(cokgen((x - 72 * s, y - 100 * s), (x, y - 168 * s), (x + 72 * s, y - 100 * s)),
+               yuvarlat("#ffffff", 11 * s))
+    kutu(c, x - 20 * s, y - 62 * s, 40 * s, 62 * s, 6 * s, dolgu("#a5703f"))
+    for dx in (-56, 34):
+        kutu(c, x + dx * s, y - 80 * s, 32 * s, 32 * s, 7 * s, dolgu("#ffe9a8" if lamba else "#cfe0f2"))
+    kutu(c, x - 4 * s, y - 196 * s, 8 * s, 26 * s, 3 * s, dolgu("#a5703f"))
+    oval(c, x, y - 200 * s, 9 * s, 9 * s, dolgu("#ffffff", 120))
+
+
+def isik_zinciri(c, x0, y0, x1, y1, t, n=14, faz=0.0):
+    """İki nokta arasında sarkan renkli ışık zinciri."""
+    renk = ("#ff5d6c", "#ffd84a", "#7fc8ff", "#7ee0a6", "#ff9ec4")
+    for i in range(n + 1):
+        q = i / n
+        x = x0 + (x1 - x0) * q
+        y = y0 + (y1 - y0) * q + 46 * math.sin(math.pi * q)
+        oval(c, x, y, 10, 10, dolgu(renk[i % 5]))
+        p = 0.5 + 0.5 * math.sin(t * 3.4 + i * 1.3 + faz)
+        oval(c, x, y, 26 * p + 12, 26 * p + 12, isik(renk[i % 5], renk[i % 5], x, y, 30 * p + 14, int(90 * p), 0))
+
+
+class Yilbasi(Sahne):
+    """Karlı meydan: ortada süslü çam, hediyeler, kardan adam, sıcak evler."""
+
+    def arka(self, c):
+        boyali(c, "#9ed2f7", "#f2f9ff")
+        c.drawPath(tepe([(0, 560), (420, 470), (900, 590), (1420, 460), (1920, 570)]),
+                   gecis("#dcebfb", "#c9def5", 460, 780))
+        for x, y, s in ((130, 700, 0.52), (300, 690, 0.42), (1640, 700, 0.48), (1830, 710, 0.6)):
+            karli_cam(c, x, y, s)
+        karli_ev(c, 250, 806, 0.7)
+        karli_ev(c, 1700, 810, 0.78)
+        c.drawPath(tepe([(0, 800), (620, 772), (1280, 806), (1920, 776)]), gecis("#ffffff", "#e2eefb", 772, 1080))
+        oval(c, 960, 908, 640, 86, dolgu("#eaf4ff", 170))
+        c.save()
+        c.translate(960, 832)
+        c.scale(1.8, 1.8)
+        nesne(c, "yilbasi_agaci", 0)
+        c.restore()
+        for x, y, s in ((646, 906, 0.5), (1258, 912, 0.46), (760, 924, 0.34)):
+            c.save()
+            c.translate(x, y)
+            c.scale(s, s)
+            nesne(c, "hediye", 0)
+            c.restore()
+        c.save()
+        c.translate(1460, 902)
+        c.scale(0.82, 0.82)
+        nesne(c, "kardanadam", 0)
+        c.restore()
+
+    def canli(self, c, t, v):
+        kar_yag(c, t, 11, 100, 1.0)
+        isik_zinciri(c, -60, 300, 1980, 300, t, 20)
+        z = random.Random(12)
+        for i in range(12):
+            x, y = 960 + z.uniform(-190, 190), 832 + z.uniform(-300, -40)
+            p = 0.5 + 0.5 * math.sin(t * 3 + i * 1.7)
+            oval(c, x, y, 10 * p + 6, 10 * p + 6, isik("#fff6c4", "#fff6c4", x, y, 34 * p + 16, int(120 * p), 0))
+
+
+class YilbasiGokyuzu(Sahne):
+    """Yılbaşı gecesi: yıldızlı gökyüzü, ay, havai fişek, karlı köy."""
+
+    def arka(self, c):
+        c.drawPaint(gecis("#12224a", "#3f5f9e", 0, 900))
+        z = random.Random(21)
+        for _ in range(160):
+            x, y, r = z.uniform(0, G), z.uniform(0, 640), z.uniform(1.4, 4.0)
+            oval(c, x, y, r, r, dolgu("#ffffff", int(110 + 130 * z.random())))
+        oval(c, 1610, 190, 96, 96, isik("#fffdf0", "#ffe9a8", 1610, 190, 130))
+        for x, y, r in ((1580, 166, 15, ), (1640, 208, 11), (1620, 158, 8)):
+            oval(c, x, y, r, r, dolgu("#f3dd95", 120))
+        c.drawPath(tepe([(0, 640), (420, 556), (900, 660), (1400, 540), (1920, 640)]),
+                   gecis("#1d2b52", "#28406e", 540, 830))
+        karli_ev(c, 250, 812, 0.66)
+        karli_ev(c, 1690, 816, 0.7)
+        for x, y, s in ((500, 800, 0.42), (1400, 800, 0.4), (760, 792, 0.3), (1180, 794, 0.32)):
+            karli_cam(c, x, y, s)
+        c.drawPath(tepe([(0, 812), (640, 782), (1300, 814), (1920, 784)]), gecis("#eaf3ff", "#cddcf2", 782, 1080))
+        c.save()
+        c.translate(960, 850)
+        c.scale(1.6, 1.6)
+        nesne(c, "yilbasi_agaci", 0)
+        c.restore()
+
+    def canli(self, c, t, v):
+        renk = ("#ffd84a", "#7fc8ff", "#ff9ec4", "#7ee0a6")
+        for k in range(3):
+            faz = (t * 0.4 + k * 0.34) % 1
+            cx, cy = 420 + k * 540, 300 - 30 * k
+            if faz < 0.74:
+                q = faz / 0.74
+                r = 34 + 200 * q
+                for i in range(16):
+                    a = i * math.pi / 8 + k
+                    x, y = cx + r * math.cos(a), cy + r * math.sin(a) + 70 * q * q
+                    rr = 7 * (1 - q) + 1
+                    oval(c, x, y, rr, rr, dolgu(renk[(i + k) % 4], int(230 * (1 - q))))
+                oval(c, cx, cy, 22 * (1 - q) + 4, 22 * (1 - q) + 4, isik("#fffbe0", "#fffbe0", cx, cy, 90, int(180 * (1 - q)), 0))
+        kar_yag(c, t, 22, 90, 0.9)
+        isik_zinciri(c, 700, 610, 1220, 610, t, 8, 1.6)
+
+
+class NoelAtolyesi(Sahne):
+    """Noel Baba'nın atölyesi: raflarda hediyeler, tezgahta kızak, sıcak ışık."""
+
+    def arka(self, c):
+        c.drawPaint(gecis("#8a4a2f", "#5a2e20", 0, 880))
+        for x in range(-40, 1960, 118):
+            c.drawLine(x, 0, x, 862, cizgi("#7a4029", 6))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 862, G + PX, Y + PY), dolgu("#a5703f"))
+        for x in range(-40, 1980, 150):
+            c.drawLine(x, 862, x + 40, Y + PY, cizgi("#8a5a34", 4))
+        kutu(c, 1210, 140, 500, 350, 18, dolgu("#8a5a34"))
+        c.drawRect(skia.Rect.MakeLTRB(1232, 162, 1688, 468), gecis("#8fc9f5", "#eaf5ff", 162, 468))
+        z = random.Random(31)
+        for _ in range(46):
+            oval(c, 1232 + z.uniform(0, 450), 162 + z.uniform(0, 300), z.uniform(2, 5.4), z.uniform(2, 5.4),
+                 dolgu("#ffffff", 210))
+        karli_cam(c, 1330, 400, 0.2)
+        kutu(c, 1440, 162, 20, 306, 7, dolgu("#8a5a34"))
+        kutu(c, 1232, 300, 456, 18, 7, dolgu("#8a5a34"))
+        for ry in (300, 470):
+            kutu(c, 70, ry, 560, 22, 8, dolgu("#8a5a34"))
+            for dx, sc in ((70, 0.4), (250, 0.34), (400, 0.46), (520, 0.3)):
+                c.save()
+                c.translate(120 + dx, ry - 4)
+                c.scale(sc, sc)
+                nesne(c, "hediye", 0)
+                c.restore()
+        kutu(c, 620, 650, 740, 40, 10, dolgu("#c98d5a"))
+        for x in (690, 1290):
+            kutu(c, x, 690, 34, 180, 8, dolgu("#a5703f"))
+        c.save()
+        c.translate(900, 648)
+        c.scale(0.5, 0.5)
+        nesne(c, "kizak", 0)
+        c.restore()
+        c.save()
+        c.translate(290, 872)
+        c.scale(1.15, 1.15)
+        nesne(c, "yilbasi_agaci", 0)
+        c.restore()
+        c.drawLine(1740, 0, 1740, 120, cizgi("#3a3350", 7))
+        c.drawPath(cokgen((1690, 120), (1790, 120), (1762, 190), (1718, 190)), yuvarlat("#ffd84a", 8))
+
+    def canli(self, c, t, v):
+        oval(c, 1740, 210, 120, 96, isik("#fff3b0", "#fff3b0", 1740, 170, 130, 90, 0))
+        z = random.Random(33)
+        for i in range(34):
+            h = z.uniform(60, 120)
+            x = 1232 + z.uniform(0, 450) + 12 * math.sin(t * 0.8 + i)
+            y = 162 + (z.uniform(0, 306) + t * h) % 306
+            oval(c, x, y, 3.6, 3.6, dolgu("#ffffff", 220))
+
+
+class Kutlama(Sahne):
+    """Kutlama odası: bayrak zinciri, balonlar, konfeti, masada pasta ve hediyeler."""
+
+    RENK = ("#ff5d6c", "#ffd84a", "#7fc8ff", "#7ee0a6", "#b99bff", "#ff9ec4")
+
+    def arka(self, c):
+        boyali(c, "#ffe6cd", "#fff7ec")
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 790, G + PX, Y + PY), gecis("#f3c692", "#dda469", 790, 1080))
+        for sira, y0 in ((0, 90), (1, 232)):
+            for i in range(-2, 24):
+                x = i * 92
+                c.drawPath(cokgen((x, y0), (x + 74, y0), (x + 37, y0 + 64)), dolgu(self.RENK[(i + sira * 2) % 6]))
+                c.drawLine(x, y0, x + 74, y0, cizgi("#fff7ec", 4))
+        for x, y, r, k in ((160, 470, 56, "#ff5d6c"), (1780, 500, 48, "#7fc8ff"),
+                           (420, 396, 40, "#ffd84a"), (1520, 424, 42, "#7ee0a6"), (960, 360, 34, "#b99bff")):
+            p_ip = skia.Path()
+            p_ip.moveTo(x, y + r * 1.05)
+            p_ip.cubicTo(x + 26, y + r + 60, x - 22, y + r + 110, x + 8, y + r + 168)
+            c.drawPath(p_ip, cizgi("#c9a7ff", 4))
+            oval(c, x, y, r, r * 1.1, gecis(acik(k, 0.35), k, y - r, y + r))
+            oval(c, x - r * 0.3, y - r * 0.35, r * 0.22, r * 0.26, dolgu("#ffffff", 200))
+        kutu(c, 470, 700, 980, 44, 14, dolgu("#fff1e0"))
+        kutu(c, 520, 744, 40, 150, 10, dolgu("#c98d5a"))
+        kutu(c, 1380, 744, 40, 150, 10, dolgu("#c98d5a"))
+        c.save()
+        c.translate(880, 700)
+        c.scale(0.9, 0.9)
+        nesne(c, "pasta", 0)
+        c.restore()
+        for x, sc in ((560, 0.34), (1420, 0.38)):
+            c.save()
+            c.translate(x, 700)
+            c.scale(sc, sc)
+            nesne(c, "hediye", 0)
+            c.restore()
+        c.save()
+        c.translate(1660, 900)
+        c.scale(1.25, 1.25)
+        nesne(c, "yilbasi_agaci", 0)
+        c.restore()
+
+    def canli(self, c, t, v):
+        z = random.Random(44)
+        for i in range(90):
+            x = (z.uniform(0, G) + 46 * math.sin(t * 1.1 + i)) % G
+            y = (z.uniform(0, 820) + t * z.uniform(90, 210)) % 860
+            c.save()
+            c.translate(x, y)
+            c.rotate(t * 90 + i * 30)
+            kutu(c, -7, -4, 14, 8, 2, dolgu(self.RENK[i % 6], 235))
+            c.restore()
+        isik_zinciri(c, -60, 60, 1980, 60, t, 20, 0.7)
+
+
+class KarliOrman(Sahne):
+    """Karlı çam ormanı: güneşli kış günü, kızak izleri, kardan adam."""
+
+    def arka(self, c):
+        boyali(c, "#a9d9fb", "#f6fbff")
+        oval(c, 1620, 180, 104, 104, isik("#fffbe0", "#ffe9a8", 1620, 180, 210))
+        c.drawPath(tepe([(0, 580), (380, 500), (860, 600), (1360, 500), (1920, 588)]),
+                   gecis("#e6f2ff", "#cfe2f7", 500, 800))
+        for x, y, s in ((70, 880, 2.1), (300, 860, 1.5), (1720, 872, 2.2), (1900, 850, 1.6),
+                        (520, 838, 1.0), (1450, 840, 1.05), (960, 826, 0.75), (1250, 822, 0.7)):
+            karli_cam(c, x, y, s)
+        c.drawPath(tepe([(0, 806), (600, 778), (1260, 812), (1920, 782)]), gecis("#ffffff", "#e6f1fd", 778, 1080))
+        p = skia.Path()
+        p.moveTo(120, 1080)
+        p.cubicTo(520, 980, 1180, 940, 1860, 1010)
+        c.drawPath(p, cizgi("#dbeaf9", 26))
+        for i in range(7):
+            oval(c, 640 + i * 88, 968 - i * 6, 13, 7, dolgu("#dbeaf9", 220))
+        c.save()
+        c.translate(1290, 916)
+        c.scale(1.25, 1.25)
+        nesne(c, "kardanadam", 0)
+        c.restore()
+        c.save()
+        c.translate(470, 930)
+        c.scale(0.62, 0.62)
+        nesne(c, "kizak", 0)
+        c.restore()
+        for x, y, r in ((700, 992, 26), (760, 1012, 18), (1060, 1000, 22), (1520, 1018, 20)):
+            c.save()
+            c.translate(x, y)
+            c.scale(r / 78, r / 78)
+            nesne(c, "kartopu", 0)
+            c.restore()
+
+    def canli(self, c, t, v):
+        kar_yag(c, t, 55, 70, 0.8)
+        bulutlar(c, t, 57, 4, y0=80, y1=250)
+
+
 SAHNELER = {"cayir": Cayir, "oda": Oda, "banyo": Banyo, "bahce": Bahce, "gece": Gece, "ciftlik": Ciftlik, "deniz": Deniz,
             "sehir": Sehir, "kis": Kis, "disko": Disko, "uzay": Uzay,
             "oyuncak": Oyuncak, "mutfak": Mutfak, "orman": Orman, "sinif": Sinif,
@@ -2343,6 +2623,10 @@ SAHNELER = {"cayir": Cayir, "oda": Oda, "banyo": Banyo, "bahce": Bahce, "gece": 
             "polis": Polis, "kamp": Kamp, "pazar": Pazar,
             "kavsak": Kavsak, "yaya": Yaya, "trafik": Trafik,
             "cilek": Cilek, "balon": Balon, "tren": Tren, "gokkusagi": Gokkusagi,
+            # Yılbaşı / kış özel sahneleri (32-yilbasi-sarkisi).
+            # Adlar Q5 gündüz yasağındaki sözcükleri içermez: tema ne olursa olsun seçilebilirler.
+            "yilbasi": Yilbasi, "yilbasi_gokyuzu": YilbasiGokyuzu, "noel_atolyesi": NoelAtolyesi,
+            "kutlama": Kutlama, "karli_orman": KarliOrman,
             # Semantic-lock adları: mevcut sahnelerin kalıcı renderer karşılıkları.
             "winter_snow": Kis, "autumn_leaves": Sonbahar, "rainy_day": Yagmurlu,
             "spring_flower": Bahce, "summer_sun": Cayir}

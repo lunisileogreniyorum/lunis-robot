@@ -5,7 +5,7 @@ import random
 import skia
 
 from .canlandir import (aktor, buyutec, cs, dusunce, esnek, fon, isiltilar, kalpler, kamera, kopuk, kayan, konfeti, kosan, koy, oyun, pati, pi, sn, toz, yerel, yumruk, yumusak, zemin_golge)
-from .cizim import (_bulut, acik, cizgi, cokgen, dolgu, gecis, isik, karakter_eli_noktasi, karistir, kollari_ciz, koyu, kutu, nesne, oval, yazi, yildiz_yolu, yumru)
+from .cizim import (_bulut, acik, cizgi, cokgen, dolgu, gecis, isik, karakter_eli_noktasi, karistir, kollari_ciz, koyu, kutu, nesne, oval, yazi, yildiz_yolu, yumru, yuvarlat)
 from .oyun_temizlik import mikrop_koy
 from .sahneler import G, sahne
 
@@ -3473,4 +3473,62 @@ def trafik(a):
             for d in (-1, 1):
                 oval(c, lx + d * 24, yy - 8, 9, 12, dolgu("#2b2140"))
             c.drawArc(skia.Rect.MakeLTRB(lx - 20, yy - 2, lx + 20, yy + 30), 20, 140, False, cizgi("#2b2140", 6))
+    c.restore()
+
+
+@oyun("susle", "yılbaşı ağacı birlikte süslenir; nesne adım olur: top (renkli toplar tek tek asılır), yildiz (tepeye yıldız konur), hediye (altına hediyeler dizilir)")
+def susle(a):
+    """Yılbaşı ağacını süsleme: adıma göre toplar asılır, yıldız konur, hediyeler dizilir."""
+    c = a.c
+    kamera(a, 960, 560, 1, 1.04)
+    a.sh.ciz(c, a.t, a.v)
+    adim = a.n if a.n in ("top", "yildiz", "hediye") else ("top", "yildiz", "hediye")[a.tek % 3]
+    u = a.u
+    tx, ty = 960, 906
+    kutu(c, tx - 24, ty - 74, 48, 76, 12, dolgu("#8a5a34"))
+    for y, w, h in ((ty - 50, 252, 212), (ty - 254, 198, 192), (ty - 436, 140, 170)):
+        c.drawPath(cokgen((tx - w, y), (tx, y - h), (tx + w, y)), yuvarlat("#2f8f5b", 26))
+    susler = ((tx - 128, ty - 128, "#ff5d6c"), (tx + 142, ty - 170, "#ffd84a"),
+              (tx - 78, ty - 320, "#7fc8ff"), (tx + 88, ty - 356, "#b99bff"),
+              (tx - 34, ty - 486, "#ff9ec4"), (tx + 52, ty - 500, "#7ee0a6"))
+    for i, (x, y, k) in enumerate(susler):
+        q = 1.0 if adim != "top" else esnek(min(1.0, max(0.0, u * 1.6 - i * 0.12)))
+        if q <= 0:
+            continue
+        oval(c, x, y, 21 * q, 21 * q, dolgu(k))
+        oval(c, x - 7 * q, y - 8 * q, 7 * q, 5 * q, dolgu("#ffffff", 205))
+        oval(c, x, y, 34 * q, 34 * q, isik("#ffffff", "#ffffff", x, y, 34 * q, int(90 * q), 0))
+    qy = 1.0 if adim != "yildiz" else esnek(min(1.0, u * 1.3))
+    yy = ty - 640 - 210 * (1 - qy)
+    if qy > 0:
+        oval(c, tx, yy, 120 * qy, 120 * qy, isik("#fff6c4", "#fff6c4", tx, yy, 140 * qy, 170, 0))
+        c.save()
+        c.translate(tx, yy)
+        c.scale(qy, qy)
+        c.drawPath(yildiz_yolu(52), dolgu("#ffd84a"))
+        c.drawPath(yildiz_yolu(52), cizgi("#ffb52e", 7))
+        c.restore()
+    hediye_yerleri = ((tx - 268, 0.52), (tx + 262, 0.46), (tx - 140, 0.34))
+    if adim == "hediye":
+        for i, (hx, hs) in enumerate(hediye_yerleri):
+            q = esnek(min(1.0, max(0.0, u * 1.7 - i * 0.16)))
+            if q > 0.02:
+                koy(c, "hediye", hx, ty + 10, hs * q, a.t, 0, False)
+    else:
+        for hx, hs in ((tx - 268, 0.52), (tx + 262, 0.46)):
+            koy(c, "hediye", hx, ty + 10, hs, a.t, 0, False)
+    if adim == "top":
+        aktor(a, a.bas, 640, 1016, 1.12, yon=1.0, goz="mutlu",
+              tut=yerel(640, 1016, 1.12, (tx - 150, ty - 150), (tx - 96, ty - 240)))
+        aktor(a, a.dost(), 1320, 1016, 1.0, soyle=False, yon=-1.0, goz="mutlu", kol=[120, 18, 120, 18])
+    elif adim == "yildiz":
+        aktor(a, a.bas, 760, 1016, 1.12, yon=0.9, goz="mutlu",
+              tut=yerel(760, 1016, 1.12, (tx - 120, yy + 60), (tx - 40, ty - 470)))
+        aktor(a, a.dost(), 1200, 1016, 1.0, soyle=False, yon=-0.9, goz="saskin", zipla=18 * abs(sn(pi * a.vn)))
+    else:
+        aktor(a, a.bas, 620, 1016, 1.12, yon=1.0, goz="mutlu",
+              tut=yerel(620, 1016, 1.12, (tx - 330, ty + 40), (tx - 250, ty - 60)))
+        aktor(a, a.dost(), 1330, 1016, 1.0, soyle=False, yon=-1.0, goz="mutlu",
+              tut=yerel(1330, 1016, 1.0, (tx + 200, ty + 40), (tx + 250, ty - 70)))
+    konfeti(c, a.t, 22, 9)
     c.restore()

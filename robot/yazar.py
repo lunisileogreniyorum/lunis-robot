@@ -270,7 +270,9 @@ SAHNE_HAVUZ = {"oyuncak": ["oyuncak", "oda", "sinif", "park", "bahce", "cayir", 
                "uzay": ["uzay", "gece", "kamp", "tren", "gokkusagi", "cayir", "park", "orman", "bahce", "sinif"],
                "meyve": ["pazar", "bahce", "cilek", "piknik", "ciftlik", "mutfak", "cayir", "park", "sera", "orman"],
                "deniz": ["deniz", "park", "bahce", "piknik", "cayir", "kamp", "gokkusagi", "balon", "tren", "pazar"],
-               "meslek": ["sehir", "polis", "klinik", "sinif", "pazar", "kavsak", "araba", "park", "cayir", "tren"]}
+               "meslek": ["sehir", "polis", "klinik", "sinif", "pazar", "kavsak", "araba", "park", "cayir", "tren"],
+               # Yılbaşı: özel sahneler önce, sonra kış/parti sahneleri (bölüm başına en çok 2 kez kullanılır).
+               "yilbasi": ["yilbasi", "yilbasi_gokyuzu", "noel_atolyesi", "kutlama", "karli_orman"]}
 
 def _ayarla(b, hedef):
     """Aritmetiği ve küçük kusurları modele sordurmadan düzeltir: tempo, süre, çizilemeyen nesne, bilinmeyen karakter ve sahne."""

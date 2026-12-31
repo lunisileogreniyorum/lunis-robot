@@ -33,7 +33,8 @@ KOK = [(ad, kok.split()) for ad, kok in (
     ("buyu", "büyüdü büyür büyüyo büyüsün büyüt büyüyünce tohum açıyor açılmış filiz sula"), ("dev", "kocaman büyük dev"), ("minik", "minik küçü ufacık yavru"),
     ("giy", "giy atkı bere mont eldiven şapka"), ("pisir", "pişir karıştır çorba tencere"), ("boya", "boya çiz"), ("dur", "=dur duralım dikkat sakın yavaş"),
     ("uzgun", "üzgün üzül ağla kızgın sinir öfke"), ("dusun", "düşün acaba nasıl neden merak =kim şaşkın şaşırdı"), ("incele", "incele görünmez yakından daire kare üçgen dikdörtgen şekil"), ("gor", "gördü görmüş görünce buldu bulduk baktı bakalım"),
-    ("kos", "koş kaç hızlı"), ("yuruyus", "yürü gezdi gezmeye gidiyor adım"), ("selam", "merhaba selam hoşça görüş"), ("sevin", "sevin mutlu neşe yaşa bitti doğdun"))]
+    ("kos", "koş kaç hızlı"), ("yuruyus", "yürü gezdi gezmeye gidiyor adım"), ("selam", "merhaba selam hoşça görüş"), ("sevin", "sevin mutlu neşe yaşa bitti doğdun"),
+    ("susle", "süsle süsle süsleyelim süsledik süsler"))]
 NESNESIZ_OLMAZ = {"besle", "binek", "ye", "ver", "topla", "uzan", "dev", "minik", "buyu", "boya", "giy", "incele", "gor", "goster"}
 # Aynı oyun şarkıda yeniden gelirse sırayla bunlara geçilir.
 DEGIS = {"sabunla": ("sabunla", "avuc", "kopukler", "elustu"), "avuc": ("avuc", "sabunla", "elustu", "parmak"), "goster": ("goster", "gor", "oku", "sevin", "dusun"),
@@ -41,7 +42,8 @@ DEGIS = {"sabunla": ("sabunla", "avuc", "kopukler", "elustu"), "avuc": ("avuc", 
          "oyna": ("oyna", "kos", "sevin"), "mikrop": ("mikrop", "kovala"), "uc": ("uc",), "ara": ("ara", "incele", "goster"), "selam": ("selam", "yakin"),
          "geridonusumyap": ("geridonusumyap", "goster", "ver", "topla"), "sayilar": ("sayilar", "goster", "gor"),
          "saril": ("saril", "sevin", "goster"), "incele": ("incele", "goster", "gor"),
-         "ver": ("ver", "topla", "goster"), "topla": ("topla", "ver", "goster")}
+         "ver": ("ver", "topla", "goster"), "topla": ("topla", "ver", "goster"),
+         "susle": ("susle", "sevin", "goster", "halka")}
 GECE_BOS = ("yakin", "saril", None)
 BOS = ("yakin", None, "halka", "yuruyus", "sevin", "selam")          # sözden iş çıkmazsa sırayla; None: sahnede dans
 ARA = ("halka", "yuruyus", "sevin", "yakin")                          # sözsüz yerler
@@ -60,6 +62,7 @@ ADIM_NESNELERI = {
     "balonkoruma": {"balon", "dur", "kalp"},
     "golge": {"golge", "nasil", "isik"},
     "giyin": {"corap", "ayakkabi", "fermuar", "dugme"},
+    "susle": {"top", "yildiz", "hediye"},
     "yatakyap": {"carsaf", "yorgan", "yastik", "yatak"},
     "duygular": {"mutlu", "uzgun", "kizgin", "saskin", "korkmus"},
     "sekiller": {"daire", "kare", "ucgen", "dikdortgen"},
@@ -166,6 +169,8 @@ def konu_tipi(konu):
         return "sekil"
     if "oyuncak" in k:
         return "oyuncak"
+    if any(w in k for w in ("yılbaşı", "yilbasi", "yeni yıl", "yeni yil", "noel")):
+        return "yilbasi"
     if "tohum" in k:
         return "tohum"
     if "mevsim" in k:

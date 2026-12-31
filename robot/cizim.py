@@ -1742,6 +1742,92 @@ def _ot(c, t):
         oval(c, x, y, 4, 4, dolgu("#ffdf5e"))
 
 
+def _noelbaba(c, t):
+    """Noel Baba: kırmızı kıyafet, beyaz sakal, ponponlu külah şapka."""
+    oval(c, 0, 112, 82, 15, dolgu("#1d1838", 30))
+    for s_ in (-1, 1):
+        kutu(c, s_ * 20, 60, 34, 48, 14, dolgu("#3a3350"))
+    c.drawPath(cokgen((-66, 66), (-54, -26), (54, -26), (66, 66)), yuvarlat("#e8384f", 24))
+    kutu(c, -68, 20, 136, 26, 8, dolgu("#3a3350"))
+    kutu(c, -18, 18, 36, 30, 6, dolgu("#ffd84a"))
+    for s_ in (-1, 1):
+        oval(c, s_ * 64, -4, 20, 34, dolgu("#e8384f"))
+        oval(c, s_ * 68, 28, 16, 15, dolgu("#ffffff"))
+    oval(c, 0, -52, 43, 40, dolgu("#ffdcbc"))
+    c.drawPath(yumru(0, -12, 46, 44, 0.72), dolgu("#ffffff"))
+    for s_ in (-1, 1):
+        oval(c, s_ * 50, -30, 22, 16, dolgu("#ffffff"))
+        oval(c, s_ * 15, -60, 6, 7, dolgu("#35264f"))
+        oval(c, s_ * 27, -44, 9, 7, dolgu("#ff9aa8", 190))
+    oval(c, 0, -46, 11, 10, dolgu("#ff9d8a"))
+    c.drawPath(cokgen((-46, -76), (2, -150), (46, -76)), yuvarlat("#e8384f", 22))
+    kutu(c, -52, -86, 104, 20, 10, dolgu("#ffffff"))
+    oval(c, 3, -154, 13, 13, dolgu("#ffffff"))
+
+
+def _yilbasi_agaci(c, t):
+    """Süslü yılbaşı çamı: kat kat dallar, renkli toplar, tepede yıldız."""
+    kutu(c, -14, 40, 28, 56, 7, dolgu("#8a5a34"))
+    for y, w, h in ((4, 88, 66), (-46, 70, 60), (-88, 50, 54)):
+        c.drawPath(cokgen((-w, y + h), (0, y - h), (w, y + h)), yuvarlat("#2f8f5b", 14))
+    for x, y, r, k in ((-48, 30, 11, "#ff5d6c"), (42, 18, 10, "#ffd84a"), (-24, -28, 12, "#7fc8ff"),
+                       (30, -52, 9, "#b99bff"), (0, -82, 10, "#ff9ec4"), (-50, -6, 8, "#7ee0a6"),
+                       (18, -108, 8, "#ffd84a")):
+        oval(c, x, y, r, r, dolgu(k))
+        oval(c, x - r * 0.3, y - r * 0.35, r * 0.3, r * 0.3, dolgu("#ffffff", 190))
+    c.save()
+    c.translate(0, -152)
+    c.drawPath(yildiz_yolu(26), dolgu("#ffd84a"))
+    c.drawPath(yildiz_yolu(26), cizgi("#ffb52e", 5))
+    c.restore()
+
+
+def _kar_tanesi(c, t):
+    """Altı kollu kar tanesi."""
+    for i in range(6):
+        a = math.radians(i * 60)
+        x, y = 84 * math.cos(a), 84 * math.sin(a)
+        c.drawLine(0, 0, x, y, cizgi("#d6f0ff", 11))
+        for yon in (-1, 1):
+            b = a + yon * math.radians(34)
+            c.drawLine(x * 0.6, y * 0.6, x * 0.6 + 32 * math.cos(b), y * 0.6 + 32 * math.sin(b), cizgi("#d6f0ff", 7))
+    oval(c, 0, 0, 16, 16, dolgu("#ffffff"))
+
+
+def _kizak(c, t):
+    """Kızak: kıvrık burunlu iki kızak çubuğu ve kırmızı oturak."""
+    for s_ in (-1, 1):
+        p = skia.Path()
+        p.moveTo(-88, 62 * s_)
+        p.lineTo(56, 62 * s_)
+        p.cubicTo(100, 62 * s_, 96, 20 * s_, 70, 10 * s_)
+        c.drawPath(p, cizgi("#a5703f", 11))
+        c.drawLine(-58, 62 * s_, -58, 18 * s_, cizgi("#a5703f", 9))
+        c.drawLine(26, 62 * s_, 26, 18 * s_, cizgi("#a5703f", 9))
+    kutu(c, -86, -14, 150, 30, 9, dolgu("#ff5d6c"))
+    kutu(c, -86, -14, 150, 9, 4, dolgu("#ffd84a"))
+    kutu(c, -86, -74, 24, 64, 9, dolgu(acik("#ff5d6c", 0.2)))
+    c.drawLine(-74, -14, -74, -74, cizgi("#ffd84a", 6))
+
+
+def _kartopu(c, t):
+    """Kartopu: iri beyaz kar topu, hafif parıltı."""
+    oval(c, 0, 0, 78, 76, isik("#ffffff", "#cfe6ff", -22, -26, 98))
+    for x, y, r in ((-26, -28, 9), (18, -6, 7), (-6, 28, 8), (34, 22, 6)):
+        oval(c, x, y, r, r, dolgu("#dbe9fb", 210))
+    oval(c, 40, -46, 13, 9, dolgu("#ffffff", 235))
+
+
+def _yilbasi_topu(c, t):
+    """Yılbaşı süsü: parlak cam küre ve altın başlık."""
+    c.drawLine(0, -84, 0, -54, cizgi("#ffd84a", 7))
+    oval(c, 0, 18, 66, 66, gecis("#ff7d90", "#c8283f", -48, 84))
+    oval(c, -24, -8, 17, 15, dolgu("#ffffff", 170))
+    oval(c, 10, 44, 11, 9, dolgu("#ffffff", 110))
+    kutu(c, -16, -56, 32, 22, 7, dolgu("#ffd84a"))
+
+
+
 NESNELER = {
     "gunes": _gunes, "ay": _ay, "yildiz": _yildiz, "bulut": _bulutlu, "cicek": _cicek, "kalp": _kalp, "elma": _elma,
     "portakal": _portakal, "muz": _muz, "cilek": _cilek, "havuc": _havuc, "karpuz": _karpuz, "balon": _balon, "top": _top,
@@ -1749,6 +1835,9 @@ NESNELER = {
     "kelebek": _kelebek, "ari": _ari, "sepet": _sepet, "disfircasi": _fircasi, "boya_fircasi": _boya_fircasi, "macun": _macun, "kopuk": _kopuk,
     "damla": _damla, "kitap": _kitap, "pasta": _pasta, "yastik": _yastik, "yatak": _yatak, "yorgan": _yorgan, "carsaf": _carsaf, "gokkusagi": _gokkusagi, "kar": _kar,
     "kardanadam": _kardanadam, "semsiye": _semsiye, "agac": _agac, "ev": _ev, "sut": _sut, "davul": _davul,
+    # Yılbaşı özel nesneleri (32-yilbasi-sarkisi)
+    "noelbaba": _noelbaba, "yilbasi_agaci": _yilbasi_agaci, "kar_tanesi": _kar_tanesi,
+    "kizak": _kizak, "kartopu": _kartopu, "yilbasi_topu": _yilbasi_topu,
     "nota": _nota, "sabun": _sabun, "havlu": _havlu, "mikrop": mikrop("#6fd36b"), "camur": _camur, "el": _el, "mum": _mum, "mum_sonuk": _mum_sonuk, "hediye": _hediye, "dilim": _dilim, "parmak": parmak(5),
     **{f"parmak_{i}": parmak(i) for i in range(1, 6)},
     "bas_tavsan": _bas("lunis"), "bas_kedi": _bas("boncuk"), "bas_ayi": _bas("tonton"), "bas_ordek": _bas("vakvak"),
