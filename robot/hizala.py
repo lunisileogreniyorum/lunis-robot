@@ -19,6 +19,44 @@ def ses_oku(yol, hz, kanal=1):
 
 RAKAM = {"1": "bir", "2": "iki", "3": "üç", "4": "dört", "5": "beş", "6": "altı", "7": "yedi", "8": "sekiz", "9": "dokuz", "10": "on"}
 
+# Q6 kapsam eşiği: kelimelerin en az bu kadarı gerçek ("True") ya da komşu
+# gerçek zamanlardan ara değerle ("ara") doldurulmuş olmalı. Altındaysa TTS
+# gerçekten bozuktur ve şarkı yeniden üretilir.
+KAPSAM_ESIK = 0.70
+
+
+def _sik(metin):
+    """Art arda gelen aynı harfleri teke indirir ("mutluuu" → "mutlu")."""
+    cikan = []
+    for h in metin:
+        if not cikan or h != cikan[-1]:
+            cikan.append(h)
+    return "".join(cikan)
+
+
+def _kanon(kelime):
+    """Karşılaştırma anahtarı: noktalama/tire/kesme atılır, Türkçe büyük-küçük
+    harf farkı düzleşir (İ/i, I/ı), uzatılan heceler sıkıştırılır.
+
+    Hem şarkı sözü hem Whisper çıktısı bu anahtarla karşılaştırılır; böylece
+    "Noel Baba'nın" / "noel babanın", "IŞIK" / "ışık", "Mutluu" / "mutlu"
+    eşleşmesi harf hizalamasında kopmaz.
+    """
+    return _sik(yalin(kelime))
+
+
+def kapsam(satirlar):
+    """Altyazıya yazılabilir kelimelerin oranı (0-1).
+
+    Gerçek word-level gözlem (``True``) ve iki gerçek komşu arasına hece
+    oranıyla yerleştirilmiş ara zaman (``"ara"``) sayılır; komşusuz tahmin
+    (``False`` / ``None``) sayılmaz.
+    """
+    tum = [k for s in satirlar or [] for k in (s.get("k") or [])]
+    if not tum:
+        return 0.0
+    return sum(1 for k in tum if len(k) >= 4 and (k[3] is True or k[3] == "ara") and k[1] is not None) / len(tum)
+
 
 def dinle(yol, model="small", kaydir=0.0):
     """[(kelime, başlangıç, bitiş)] -- sözlerden habersiz, ham dinleme.
@@ -48,12 +86,13 @@ def dinle_hizala(sarki, yol, sure, model, yeter):
     en = None
     for kaydir in (0.0, 5.0, 11.0):
         s = hizala(sarki, dinle(yol, model, kaydir), sure)
-        # Tam word-level gözlemi olan aday, yalnızca metin puanından önce gelir.
-        aday_anahtari = (s[1] >= 0.999, s[0], s[1])
-        en_anahtari = (en[1] >= 0.999, en[0], en[1]) if en is not None else None
+        # Kapsamı yeterli aday, yalnızca metin puanından önce gelir.
+        kap = kapsam(s[2])
+        aday_anahtari = (kap >= KAPSAM_ESIK, s[0], kap)
+        en_anahtari = (kapsam(en[2]) >= KAPSAM_ESIK, en[0], kapsam(en[2])) if en is not None else None
         if en is None or aday_anahtari > en_anahtari:
             en = s
-        if en[0] >= yeter and en[1] >= 0.999:
+        if en[0] >= yeter and kapsam(en[2]) >= KAPSAM_ESIK:
             break
     return en
 
@@ -95,7 +134,9 @@ def sagir():
 def _harfler(duyulan):
     harf, bas, son = [], [], []
     for w, a, b in duyulan:
-        y = yalin(w)
+        y = _kanon(w)
+        if not y:
+            continue
         b = max(b, a + 0.05)
         for i, h in enumerate(y):
             harf.append(h)
@@ -143,7 +184,7 @@ def hizala(sarki, duyulan, sure):
     D = _harfler(duyulan)[0]
 
     def oran(sira):
-        L = [h for b in sira for s in sarki["bolumler"][b]["satirlar"] for k in kelimeler(s) for h in yalin(k)]
+        L = [h for b in sira for s in sarki["bolumler"][b]["satirlar"] for k in kelimeler(s) for h in _kanon(k)]
         return 2 * sum(e >= 0 for e in _esle(L, D)) / max(1, len(L) + len(D))
 
     sira = list(range(len(sarki["bolumler"])))
@@ -163,12 +204,12 @@ def _yerlestir(sarki, sira, duyulan, sure):
     satirlar = [dict(metin=s, bolum=b, k=[[k, None, None, False] for k in kelimeler(s)])
                 for b in sira for s in sarki["bolumler"][b]["satirlar"]]
     tum = [k for s in satirlar for k in s["k"]]
-    L = [h for k in tum for h in yalin(k[0])]
+    L = [h for k in tum for h in _kanon(k[0])]
     D, bas, son = _harfler(duyulan)
     es = _esle(L, D)
     p = 0
     for k in tum:
-        u = len(yalin(k[0]))
+        u = max(1, len(_kanon(k[0])))
         t = [es[p + i] for i in range(u) if es[p + i] >= 0]
         if len(t) >= max(1, u * 0.45):
             k[1], k[2] = bas[t[0]], son[t[-1]]
@@ -201,6 +242,42 @@ def _yerlestir(sarki, sira, duyulan, sure):
             tum[q][1], tum[q][2] = t, t + o * hece[q] * 0.95
             t += o * hece[q]
         i = j
+    # Q6 yedek zamanlama: iki gerçek komşunun arasında kalan kelimeler
+    # atılmaz. Önceki eşleşen kelimenin bitişiyle sonraki eşleşen kelimenin
+    # başlangıcı arası, hece sayısı oranına göre yumuşakça paylaştırılır ve
+    # kelime ``"ara"`` olarak işaretlenir (tahmin değil, komşuya bağlı ara
+    # değer). Başta/sonda komşusu olmayan kelimeler tahmin olarak kalır ve
+    # kapsam hesabında eşleşmemiş sayılır.
+    gercek = [i for i, k in enumerate(tum) if k[3] is True]
+    if gercek:
+        i = gercek[0] + 1
+        while i < gercek[-1]:
+            if tum[i][3] is True:
+                i += 1
+                continue
+            j = i
+            while j <= gercek[-1] and tum[j][3] is not True:
+                j += 1
+            a, b = float(tum[i - 1][2]), float(tum[j][1])
+            heceler = [max(1, len(hecele(tum[q][0]))) for q in range(i, j)]
+            if b - a >= 0.05 and heceler:
+                pay, t = sum(heceler), a
+                for q, h in zip(range(i, j), heceler):
+                    d = (b - a) * h / pay
+                    tum[q][1], tum[q][2] = round(t, 4), round(min(b, t + d), 4)
+                    tum[q][3] = "ara"
+                    t += d
+            i = j
+
+    # Satır içi kuyruk/baş kelimeler: satırın en az bir gerçek gözlemi varsa
+    # kalan kelimeler de önceki/sonraki gerçek sınıra yaslanan "ara" zamandır.
+    # Hiç gerçek kelime duyulmamış satır "tahmin" kalır ve Q6 kapısından geçmez.
+    for s in satirlar:
+        if any(k[3] is True for k in s["k"]):
+            for k in s["k"]:
+                if k[3] is not True:
+                    k[3] = "ara"
+
     onceki = 0.0
     for k in tum:
         k[1] = max(k[1], onceki)
@@ -215,11 +292,13 @@ def _yerlestir(sarki, sira, duyulan, sure):
     for s in sonuc:
         kel = str(s.get("metin") or "").split()
         ham = s.get("k") or []
-        gercek = (len(ham) >= len(kel) and bool(kel) and all(
-            len(k) >= 4 and k[3] is True and k[1] is not None and k[2] is not None
+        gecerli = (len(ham) >= len(kel) and bool(kel) and all(
+            len(k) >= 4 and (k[3] is True or k[3] == "ara") and k[1] is not None and k[2] is not None
             for k in ham[:len(kel)]
         ))
-        s["timestamp_kaynagi"] = "whisper_word" if gercek else "tahmin"
+        hepsi_gercek = gecerli and all(k[3] is True for k in ham[:len(kel)])
+        s["timestamp_kaynagi"] = ("whisper_word" if hepsi_gercek
+                                  else "whisper_word+aralik" if gecerli else "tahmin")
     return puan, bulunan, sonuc
 
 

@@ -104,23 +104,25 @@ def hazirla(bolum, klasor):
                 onceki[ad] = iz
             from .altyazi import kelime_timestamp_gecerli
             satirlar = (onceki.get(f"{ad}_satirlar") or []
-                        if onceki.get(f"{ad}_timestamp_kaynagi") == "whisper_word" else [])
+                        if onceki.get(f"{ad}_timestamp_kaynagi") in ("whisper_word", "whisper_word+aralik") else [])
             if satirlar and not all(kelime_timestamp_gecerli(s) for s in satirlar):
                 satirlar = []                 # eski/tahminli sidecar kabul edilmez
             if not satirlar:
                 # Klon anonsunda da oransal/tahmini altyazı yok. Whisper
                 # word-level hizalama başarısız olursa hazirla() None döner ve
                 # montaj normal şarkı yoluna (gerçek hizalamalı) döner.
-                from .hizala import dinle_hizala, sagir, ses_oku
+                from .hizala import KAPSAM_ESIK, dinle_hizala, kapsam, sagir, ses_oku
                 from .ortam import ayarlar
                 sure = len(ses_oku(yol, 8000)) / 8000
                 model = ayarlar().get("sarki", {}).get("dinleme_modeli", "small")
                 _, bulunan, satirlar = dinle_hizala(dict(bolumler=[bol]), yol, sure, model, 0.0)
                 sagir()
-                if bulunan < 0.999 or not all(kelime_timestamp_gecerli(s) for s in satirlar):
-                    raise ValueError(f"Q6: {ad} klon anonsunda tam word-level timestamp alınamadı")
+                kap = kapsam(satirlar)
+                if kap < KAPSAM_ESIK or not all(kelime_timestamp_gecerli(s) for s in satirlar):
+                    raise ValueError(f"Q6: {ad} klon anonsunda word-level timestamp kapsamı yetersiz "
+                                     f"(%{kap * 100:.0f} < %{KAPSAM_ESIK * 100:.0f})")
                 onceki[f"{ad}_satirlar"] = satirlar
-                onceki[f"{ad}_timestamp_kaynagi"] = "whisper_word"
+                onceki[f"{ad}_timestamp_kaynagi"] = "whisper_word" if kap >= 1 else "whisper_word+aralik"
             if not all(kelime_timestamp_gecerli(s) for s in satirlar):
                 raise ValueError(f"Q6: {ad} klon anonsu gerçek timestamp kanıtı taşımıyor")
             sonuc[ad] = yol
@@ -138,7 +140,7 @@ def anons_satirlari(klasor, tur):
         veri = json.loads((Path(klasor) / "anons.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
-    if veri.get(f"{tur}_timestamp_kaynagi") != "whisper_word":
+    if veri.get(f"{tur}_timestamp_kaynagi") not in ("whisper_word", "whisper_word+aralik"):
         return []
     from .altyazi import kelime_timestamp_gecerli
     satirlar = veri.get(f"{tur}_satirlar") or []

@@ -710,11 +710,13 @@ def soru_zamanlama_kontrolu(satirlar: Iterable[dict], sure=None) -> list[str]:
 
 
 def altyazi_kontrolu(satirlar: Iterable[dict]) -> list[str]:
-    """Q6: yalnız dört alanlı gerçek word-level kayıtlardan altyazı üretir.
+    """Q6: yalnız dört alanlı gerçek/ara word-level kayıtlardan altyazı üretir.
 
-    Eski üç alanlı kayıt, ``False`` işaretli tahmin, ``tahmin/estimated``
-    kaynak etiketi veya satır seviyesinde uydurulmuş zaman asla kabul
-    edilmez. Rapor da SRT/ASS yazıcılarıyla aynı sıkı kapıdan geçer.
+    ``True`` gerçek Whisper gözlemidir, ``"ara"`` iki gerçek komşu arasına hece
+    oranıyla yerleştirilmiş ara zamandır; ikisi de yazılabilir. Eski üç alanlı
+    kayıt, ``False`` işaretli komşusuz tahmin, ``tahmin/estimated`` kaynak
+    etiketi veya satır seviyesinde uydurulmuş zaman asla kabul edilmez. Rapor
+    da SRT/ASS yazıcılarıyla aynı sıkı kapıdan geçer.
     """
     from .altyazi import altyazi_blokleri, kelime_timestamp_gecerli
 

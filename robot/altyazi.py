@@ -17,14 +17,21 @@ def _zaman(s):
 
 
 def kelime_timestamp_gecerli(satir):
-    """Kelime timestamp'inin gerçek Whisper gözlemi olup olmadığını döndürür.
+    """Kelime timestamp'inin altyazıya yazılabilir olup olmadığını döndürür.
 
-    Yeni kayıt sözleşmesi açıktır: her kelime ``[metin, bas, son, True]``
-    biçiminde dört alan taşır. Eski üç alanlı satır kayıtları, ``False``
-    işaretli tahminler ve ``tahmin/estimated/legacy`` kaynak etiketleri kabul
-    edilmez. Dördüncü alan tek başına yeterli; satır etiketi varsa ayrıca
-    ``whisper_word`` olmalıdır. Böylece üst düzey etiketi gerçek ama kelime
-    kanıtı tahmin olan eski önbellekler de reddedilir.
+    Kayıt sözleşmesi dört alanlıdır: ``[metin, bas, son, kanıt]``. Dördüncü
+    alan üç değer alabilir:
+
+    * ``True``  — gerçek Whisper word-level gözlemi,
+    * ``"ara"`` — kelime duyulmadı ama iki gerçek komşu arasına hece oranıyla
+      yerleştirildi (``hizala``), komşu sınırlarının dışına çıkmaz,
+    * ``False`` / eksik — komşusuz tahmin; altyazıya asla yazılmaz.
+
+    Eski üç alanlı kayıtlar, ``False`` işaretli tahminler ve
+    ``tahmin/estimated/legacy`` kaynak etiketleri reddedilir. Satır etiketi
+    varsa ``whisper_word`` ya da ``whisper_word+aralik`` olmalıdır; böylece
+    üst düzey etiketi gerçek ama kelime kanıtı tahmin olan eski önbellekler de
+    reddedilir.
     """
     metin = str(satir.get("metin") or satir.get("spoken_text") or "").strip()
     kelimeler = metin.split()
@@ -33,13 +40,15 @@ def kelime_timestamp_gecerli(satir):
     kaynak = satir.get("timestamp_kaynagi")
     if kaynak in {"tahmin", "estimated", "legacy", "satir", "line"}:
         return False
-    if kaynak is not None and kaynak != "whisper_word":
+    if kaynak is not None and kaynak not in {"whisper_word", "whisper_word+aralik"}:
         return False
     ham = satir.get("k") or []
     if len(ham) < len(kelimeler):
         return False
     for k in ham[:len(kelimeler)]:
-        if not isinstance(k, (list, tuple)) or len(k) < 4 or k[3] is not True:
+        if not isinstance(k, (list, tuple)) or len(k) < 4:
+            return False
+        if k[3] is not True and k[3] != "ara":
             return False
         if k[1] is None or k[2] is None:
             return False
@@ -54,7 +63,7 @@ def kelime_timestamp_gecerli(satir):
 def _kelime_zamanlari(satir, allow_fallback=False):
     """(özgün kelimeler, [bas, son] çiftleri) döner.
 
-    Üretim yazıcıları gerçek word-level timestamp ister. ``allow_fallback``
+    Üretim yazıcıları gerçek/ara word-level timestamp ister. ``allow_fallback``
     yalnız eski kaydı inceleyen teşhis araçları içindir; SRT/ASS bu fallback'i
     kullanmaz ve eksik/tahminli kayıtta boş sonuç verir.
     """

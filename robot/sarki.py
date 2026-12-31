@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .hizala import ad_sirasi, dinle_hizala, sagir, ses_oku, vuruslar
+from .hizala import KAPSAM_ESIK, ad_sirasi, dinle_hizala, kapsam as _kapsam, sagir, ses_oku, vuruslar
 from .ortam import FFMPEG, KOK, yaz
 from .sozler import ace_sozu, tts_metni_duzenle
 from .kalite_kurallari import QUESTION_PAUSE
@@ -29,6 +29,11 @@ def _tts_rate(ayar=None):
     except (TypeError, ValueError):
         rate = TTS_RATE
     return min(TTS_MAX_RATE, max(TTS_MIN_RATE, rate))
+
+
+# Q6: zaman damgası kapsamı yetersizse şarkı en fazla bu kadar yeniden üretilir.
+# Söz doğruluğu (puan) için ayrı deneme hakkı ``ayar["deneme"]`` ile yönetilir.
+Q6_DENEME = 2
 
 
 class SarkiHatasi(RuntimeError):
@@ -290,32 +295,54 @@ def yap(q, klasor, no, ayar, anons_ayri=False):
         # Üst düzey ``whisper_word`` etiketi eski önbellekte tek başına yeterli
         # değildir; her kelimenin dördüncü alanını da kontrol ederiz.
         if (b.get("sozler") == tts_sozler and b.get("tts_rate") == rate
-                and b.get("timestamp_kaynagi") == "whisper_word"
+                and b.get("timestamp_kaynagi") in ("whisper_word", "whisper_word+aralik")
                 and satirlar and all(kelime_timestamp_gecerli(s) for s in satirlar)):
             b = _pause_kayit(b)
             bilgi.write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
             return b
-    en, ad_icin = None, 0
+    en, ad_icin, kapsam_kotu = None, 0, 0
     for d in range(ayar["deneme"]):
         t = time.time()
         wav = uret_ses(q, klasor / "ham", f"s{no}d{d}", random.randrange(1, 2**31), ayar, anons_ayri)
         sure = len(ses_oku(wav, 8000)) / 8000
         puan, bulunan, satirlar = dinle_hizala(q, wav, sure, ayar["dinleme_modeli"], ayar["iyi_puan"])
-        iyi = puan >= ayar["iyi_puan"] and bulunan >= 0.999
+        kap = _kapsam(satirlar)                       # gerçek + ara zamanlı kelimelerin oranı
+        aralikli = sum(1 for s in satirlar for k in (s.get("k") or [])
+                       if len(k) >= 4 and k[3] == "ara")
+        kayip = sum(1 for s in satirlar for k in (s.get("k") or [])
+                    if not (len(k) >= 4 and (k[3] is True or k[3] == "ara")))
+        iyi = puan >= ayar["iyi_puan"] and kap >= KAPSAM_ESIK
         ad = ad_sirasi(wav, satirlar, ayar["dinleme_modeli"]) if iyi else 0
         sagir()
         yaz(f"  {q['ad']} | deneme {d + 1}: söz doğruluğu %{puan * 100:.0f}, kelime %{bulunan * 100:.0f}"
+            f", zaman kapsamı %{kap * 100:.0f}"
+            f"{f' ({aralikli} ara, {kayip} eşleşmedi)' if aralikli or kayip else ''}"
             f"{f', Luniş adının netliği {ad}. sıra' if ad else ''}, {time.time() - t:.0f} sn")
+        if aralikli:
+            yaz(f"  Q6 uyarı: {q['ad']} deneme {d + 1} | {aralikli} kelime gerçek gözlem yerine "
+                f"komşu zamanları arasında ara değerle dolduruldu (kapsam %{kap * 100:.0f}); TTS yeniden üretilmedi")
+        kaynak = ("whisper_word" if not aralikli and not kayip
+                  else "whisper_word+aralik" if kap >= KAPSAM_ESIK else "tahmin")
         deger = (iyi, -max(ad, ayar["iyi_ad"]) if iyi else 0, puan)        # önce sözler, sonra adın netliği
         if en is None or deger > en["deger"]:
             en = dict(deger=deger, ham=str(wav), puan=round(puan, 3), bulunan=round(bulunan, 3), satirlar=satirlar, sure=sure,
-                      timestamp_kaynagi="whisper_word" if bulunan >= 0.999 else "tahmin", sozler=tts_sozler, tts_rate=rate)
+                      kapsam=round(kap, 3), aralikli=aralikli, kayip=kayip,
+                      timestamp_kaynagi=kaynak, sozler=tts_sozler, tts_rate=rate)
+        if kap < KAPSAM_ESIK:
+            # Kelimelerin %70'inden azı zamanlanabildi: gerçekten bozuk üretim.
+            kapsam_kotu += 1
+            if kapsam_kotu >= Q6_DENEME:
+                yaz(f"  Q6: {q['ad']} için {kapsam_kotu} denemede de zaman kapsamı yetersiz kaldı; "
+                    f"yeniden üretim durduruluyor")
+                break
         if en["deger"][0]:
             if -en["deger"][1] <= ayar["iyi_ad"] or ad_icin >= ayar["ad_deneme"]:
                 break
             ad_icin += 1                                                  # sözler iyi, yalnızca ad için bir daha
-    if en is None or en.get("bulunan", 0) < 0.999:
-        raise SarkiHatasi("Q6: şarkının bütün kelimeleri için gerçek word-level timestamp alınamadı; TTS yeniden üretilecek")
+    if en is None or en.get("kapsam", 0) < KAPSAM_ESIK:
+        oran = 100 * float(en.get("kapsam", 0) or 0) if en else 0.0
+        raise SarkiHatasi(f"Q6: kelimelerin yalnızca %{oran:.0f}'i için gerçek/ara word-level timestamp alınabildi "
+                          f"(en az %{KAPSAM_ESIK * 100:.0f} gerekli); TTS yeniden üretilecek")
     if en["puan"] < ayar["en_az_puan"]:
         raise SarkiHatasi(f"'{q['ad']}' şarkısı anlaşılır çıkmadı (en iyi %{en['puan'] * 100:.0f}). Bölüm yayınlanmadı.")
     _bitir(q, en, klasor / f"sarki{no}.wav", anons_ayri)
