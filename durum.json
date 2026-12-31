@@ -198,6 +198,43 @@
           "satir": "Karlı orman bembeyaz,"
         }
       ]
+    },
+    {
+      "kimlik": "33-yilbasi-fisek-yildiz",
+      "baslik": "Luniş ile Yılbaşı Gecesi: Havai Fişekler Nerede? | Yılbaşı ve Kış | Luniş İle Çocuk Şarkıları",
+      "video": "https://youtu.be/lLj7keno3IQ",
+      "gun": "2026-12-31",
+      "tarih": "2026-12-31 18:10",
+      "gizlilik": "public",
+      "shortlar": [
+        "https://youtu.be/2qXhL47_uEY",
+        "https://youtu.be/DHJ_wxnO2Hk",
+        "https://youtu.be/3ecEhdM2pG4"
+      ],
+      "short": "https://youtu.be/2qXhL47_uEY",
+      "short_detay": [
+        {
+          "id": "2qXhL47_uEY",
+          "bas": 118.95,
+          "son": 162.95,
+          "sarki": "Rengârenk Havai Fişekler",
+          "satir": "Güm güm patlar fişekler,"
+        },
+        {
+          "id": "DHJ_wxnO2Hk",
+          "bas": 34.66,
+          "son": 80.72,
+          "sarki": "Gökyüzünde Ne Var?",
+          "satir": "Yılbaşı geldi bu gece,"
+        },
+        {
+          "id": "3ecEhdM2pG4",
+          "bas": 154.19,
+          "son": 182.65,
+          "sarki": "Rengârenk Havai Fişekler",
+          "satir": "Güm güm patlar fişekler,"
+        }
+      ]
     }
   ]
 }
