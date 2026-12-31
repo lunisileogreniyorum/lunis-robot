@@ -108,18 +108,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 14,
-    "konu_id": 15,
-    "kategori": "Güvenlik ve Trafik",
-    "baslik": "Emniyet Kemeri: Klik Sesi Neden Önemli?",
-    "kazanim": "Çocuk koltuğu ve emniyet kemerinin koruyuculuğu",
-    "sarki_1": "Arabada Kim Zıplıyor?",
-    "sarki_2": "Çek, Tak, Klik Sesini Duy",
-    "ana_obje": "sevimli araba, çocuk koltuğu ve emniyet kemeri tokası",
-    "thumbnail_metin": "KLİK! TAKTIN MI?",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 15,
     "konu_id": 21,
     "kategori": "Duygular ve Sosyal",
@@ -129,6 +117,18 @@
     "sarki_2": "Işığı Yak, Gölgeyle Barış",
     "ana_obje": "el feneri ve duvarda tavşan kulağı gölgesi",
     "thumbnail_metin": "GÖLGE KİM?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 14,
+    "konu_id": 15,
+    "kategori": "Güvenlik ve Trafik",
+    "baslik": "Emniyet Kemeri: Klik Sesi Neden Önemli?",
+    "kazanim": "Çocuk koltuğu ve emniyet kemerinin koruyuculuğu",
+    "sarki_1": "Arabada Kim Zıplıyor?",
+    "sarki_2": "Çek, Tak, Klik Sesini Duy",
+    "ana_obje": "sevimli araba, çocuk koltuğu ve emniyet kemeri tokası",
+    "thumbnail_metin": "KLİK! TAKTIN MI?",
     "durum": "bekliyor"
   },
   {
@@ -240,18 +240,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 25,
-    "konu_id": 23,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Doktor Korkusu: Stetoskop Neyi Dinliyor?",
-    "kazanim": "Doktor aletlerini oyunlaştırarak muayene kaygısını azaltma",
-    "sarki_1": "Kalbimde 'Tık-Tık' Kim Var?",
-    "sarki_2": "Ağzını Aç, Derin Nefes Al, Cesursun",
-    "ana_obje": "stetoskop, oyuncak kalp ve sevimli yara bandı",
-    "thumbnail_metin": "TIK-TIK KİM VAR?",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 26,
     "konu_id": 6,
     "kategori": "Öz Bakım ve Hijyen",
@@ -261,6 +249,18 @@
     "sarki_2": "Bir Bardak Su, Enerjim Geri Geldi",
     "ana_obje": "mavi su bardağı, sulama kabı ve canlanan çiçek",
     "thumbnail_metin": "SU İÇTİN Mİ?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 25,
+    "konu_id": 23,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Doktor Korkusu: Stetoskop Neyi Dinliyor?",
+    "kazanim": "Doktor aletlerini oyunlaştırarak muayene kaygısını azaltma",
+    "sarki_1": "Kalbimde 'Tık-Tık' Kim Var?",
+    "sarki_2": "Ağzını Aç, Derin Nefes Al, Cesursun",
+    "ana_obje": "stetoskop, oyuncak kalp ve sevimli yara bandı",
+    "thumbnail_metin": "TIK-TIK KİM VAR?",
     "durum": "bekliyor"
   },
   {
@@ -288,18 +288,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 8,
-    "konu_id": 8,
-    "kategori": "Günlük Yaşam ve Sorumluluk",
-    "baslik": "Giyinme Şarkısı: Çoraplar Neden Karıştı?",
-    "kazanim": "Sağ-sol ayakkabı eşleştirme, fermuar/düğme sırası",
-    "sarki_1": "Ters Kazak ve Komik Ayakkabı",
-    "sarki_2": "Önce Çorap, Sonra Ayakkabı, Fermuarı Çek",
-    "ana_obje": "farklı renkli çorap çiftleri, kazak ve ayakkabı",
-    "thumbnail_metin": "ÇORAPLAR KARIŞTI!",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 24,
     "konu_id": 17,
     "kategori": "Güvenlik ve Trafik",
@@ -312,15 +300,15 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 7,
-    "konu_id": 26,
-    "kategori": "Kavramlar ve Doğa",
-    "baslik": "Şekiller Dedektifi: Odada Kaç Daire Var?",
-    "kazanim": "Daire, kare, üçgen ve dikdörtgeni günlük nesnelerde bulma",
-    "sarki_1": "Şekiller Nereye Saklandı?",
-    "sarki_2": "Yuvarlak Saat, Köşeli Pencere, Sivri Çatı",
-    "ana_obje": "büyüteç, daire, kare, üçgen ve dikdörtgen şekiller",
-    "thumbnail_metin": "KAÇ DAİRE VAR?",
+    "gun": 8,
+    "konu_id": 8,
+    "kategori": "Günlük Yaşam ve Sorumluluk",
+    "baslik": "Giyinme Şarkısı: Çoraplar Neden Karıştı?",
+    "kazanim": "Sağ-sol ayakkabı eşleştirme, fermuar/düğme sırası",
+    "sarki_1": "Ters Kazak ve Komik Ayakkabı",
+    "sarki_2": "Önce Çorap, Sonra Ayakkabı, Fermuarı Çek",
+    "ana_obje": "farklı renkli çorap çiftleri, kazak ve ayakkabı",
+    "thumbnail_metin": "ÇORAPLAR KARIŞTI!",
     "durum": "bekliyor"
   },
   {
@@ -333,6 +321,18 @@
     "sarki_2": "Kırmızı, Yeşil, Turuncu: Güçlü Tabağım",
     "ana_obje": "havuç, brokoli, domates ve renkli yemek tabağı",
     "thumbnail_metin": "SÜPER TABAK!",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 7,
+    "konu_id": 26,
+    "kategori": "Kavramlar ve Doğa",
+    "baslik": "Şekiller Dedektifi: Odada Kaç Daire Var?",
+    "kazanim": "Daire, kare, üçgen ve dikdörtgeni günlük nesnelerde bulma",
+    "sarki_1": "Şekiller Nereye Saklandı?",
+    "sarki_2": "Yuvarlak Saat, Köşeli Pencere, Sivri Çatı",
+    "ana_obje": "büyüteç, daire, kare, üçgen ve dikdörtgen şekiller",
+    "thumbnail_metin": "KAÇ DAİRE VAR?",
     "durum": "bekliyor"
   },
   {
