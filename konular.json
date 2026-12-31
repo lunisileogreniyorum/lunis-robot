@@ -72,6 +72,18 @@
     "durum": "tamamlandi"
   },
   {
+    "gun": 9,
+    "konu_id": 14,
+    "kategori": "Güvenlik ve Trafik",
+    "baslik": "Yaya Geçidi: Beyaz Çizgiler Bizi Korur mu?",
+    "kazanim": "Zebra geçidi kullanımı, sola-sağa-sola bakma ve el tutma",
+    "sarki_1": "Yoldaki Çizgilerin Sırrı",
+    "sarki_2": "Dur, Bak, Dinle, Elini Tut",
+    "ana_obje": "beyaz zebra yaya geçidi ve sevimli cadde",
+    "thumbnail_metin": "DUR, BAK, GEÇ!",
+    "durum": "bekliyor"
+  },
+  {
     "gun": 6,
     "konu_id": 2,
     "kategori": "Öz Bakım ve Hijyen",
@@ -96,18 +108,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 9,
-    "konu_id": 14,
-    "kategori": "Güvenlik ve Trafik",
-    "baslik": "Yaya Geçidi: Beyaz Çizgiler Bizi Korur mu?",
-    "kazanim": "Zebra geçidi kullanımı, sola-sağa-sola bakma ve el tutma",
-    "sarki_1": "Yoldaki Çizgilerin Sırrı",
-    "sarki_2": "Dur, Bak, Dinle, Elini Tut",
-    "ana_obje": "beyaz zebra yaya geçidi ve sevimli cadde",
-    "thumbnail_metin": "DUR, BAK, GEÇ!",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 14,
     "konu_id": 15,
     "kategori": "Güvenlik ve Trafik",
@@ -117,6 +117,18 @@
     "sarki_2": "Çek, Tak, Klik Sesini Duy",
     "ana_obje": "sevimli araba, çocuk koltuğu ve emniyet kemeri tokası",
     "thumbnail_metin": "KLİK! TAKTIN MI?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 15,
+    "konu_id": 21,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Karanlık Korkusu: Duvardaki Dev Gölge Kim?",
+    "kazanim": "Işık-gölge ilişkisi üzerinden gece korkusunu yenme",
+    "sarki_1": "Duvarda Dev Bir Kulak!",
+    "sarki_2": "Işığı Yak, Gölgeyle Barış",
+    "ana_obje": "el feneri ve duvarda tavşan kulağı gölgesi",
+    "thumbnail_metin": "GÖLGE KİM?",
     "durum": "bekliyor"
   },
   {
@@ -153,18 +165,6 @@
     "sarki_2": "Otur, Bitir, Sifonu Çek, Ellerini Yıka",
     "ana_obje": "pastel renkli lazımlık/çocuk tuvaleti ve rulo kağıt",
     "thumbnail_metin": "BEZE VEDA!",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 15,
-    "konu_id": 21,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Karanlık Korkusu: Duvardaki Dev Gölge Kim?",
-    "kazanim": "Işık-gölge ilişkisi üzerinden gece korkusunu yenme",
-    "sarki_1": "Duvarda Dev Bir Kulak!",
-    "sarki_2": "Işığı Yak, Gölgeyle Barış",
-    "ana_obje": "el feneri ve duvarda tavşan kulağı gölgesi",
-    "thumbnail_metin": "GÖLGE KİM?",
     "durum": "bekliyor"
   },
   {

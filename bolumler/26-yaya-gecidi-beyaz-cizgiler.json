@@ -1,0 +1,2450 @@
+{
+  "kimlik": "26-yaya-gecidi-beyaz-cizgiler",
+  "baslik": "Yaya Geçidi Şarkısı: Çizgiler Korur mu?",
+  "kategori": "Trafikte Güvenlik",
+  "kazanim": "Çocuğunuz Luniş ile yaya geçidinde durmayı, sola ve sağa bakmayı ve el tutmayı öğrenecek.",
+  "thumbnail_prompt": "16:9 YouTube thumbnail: on the left Lunis the cute white bunny close-up with a surprised happy face, on the right a giant bright white zebra pedestrian crossing on a cute pastel street, plain bright pastel background, ultra vibrant colors, clean composition, much empty space, no text",
+  "kanca": "Yoldaki beyaz çizgiler ne işe yarar?",
+  "kapak_yazi": "YAYA GEÇİDİ",
+  "kapak_sahne": "yaya",
+  "kapak_nesneler": [
+    "çizgi",
+    "araba"
+  ],
+  "aciklama": "Çocuğunuz Luniş ile yaya geçidinde durmayı, sola ve sağa bakmayı ve el tutmayı öğrenecek.\nOynatma listesi: Trafikte Güvenlik\nLuniş ve sevimli arkadaşları yoldaki beyaz çizgilerin sırrını keşfediyor. Güvenle durmayı, sola sağa bakmayı ve büyüklerin elini tutmayı öğreniyoruz.",
+  "etiketler": [
+    "yaya geçidi şarkısı",
+    "yaya geçidi",
+    "yaya geçidi çizgi film",
+    "trafik kuralları çocuk şarkısı",
+    "karşıdan karşıya geçme",
+    "çocuklar için trafik güvenliği",
+    "zebra geçidi",
+    "trafikte güvenlik öğreniyorum",
+    "luniş yaya geçidi",
+    "okul öncesi trafik şarkısı"
+  ],
+  "nesneler": {
+    "kaldırım": "🧱",
+    "çizgi": "⬜",
+    "zebra": "🦓",
+    "yol": "🛣️",
+    "geçi": "🚸",
+    "yaya": "🚶"
+  },
+  "sarkilar": [
+    {
+      "ad": "Yoldaki Çizgilerin Sırrı",
+      "bpm": 120,
+      "ton": "C major",
+      "sure": 88,
+      "tarz": "Turkish children's song, cheerful bouncy street march, marimba, acoustic guitar, claps, light drums, sweet gentle young female singing voice, soft innocent tone, simple catchy melody",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk",
+        "tonton"
+      ],
+      "ara": [
+        "yuruyus:çizgi",
+        "goster:çizgi",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "yaya",
+          "satirlar": [
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Yaya geçidi zamanı."
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "tonton"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "tonton"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "tonton"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 890425563
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Merhaba canım arkadaşım.",
+              "duration": 3.92,
+              "background": "yaya",
+              "camera_angle": "zoom in",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yaya background, zoom in: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Semantic lock: spoken_text='Merhaba canım arkadaşım.'; background=yaya; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Luniş ile Öğreniyorum.",
+              "duration": 3.92,
+              "background": "kavsak",
+              "camera_angle": "close-up",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kavsak background, close-up: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Semantic lock: spoken_text='Luniş ile Öğreniyorum.'; background=kavsak; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Yaya geçidi zamanı.",
+              "duration": 3.92,
+              "background": "trafik",
+              "camera_angle": "wide shot",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | trafik background, wide shot: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Yaya geçidi zamanı.\" | Semantic lock: spoken_text='Yaya geçidi zamanı.'; background=trafik; held_prop=🚶. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "🚶",
+              "props": [
+                "🚶",
+                "🚸"
+              ],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🚶",
+                "object_key": "🚶",
+                "popup_label": "Yaya",
+                "object_keys": [
+                  "🚶",
+                  "🚸"
+                ]
+              },
+              "object_key": "🚶",
+              "object_keys": [
+                "🚶",
+                "🚸"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "kavsak",
+          "satirlar": [
+            "Kaldırımda durdu Luniş",
+            "Yola baktı kedi Boncuk",
+            "Beyaz çizgiler ne yapar?",
+            "Evet! Bizi korur onlar!"
+          ],
+          "oyunlar": [
+            "gor:çizgi",
+            "selam",
+            "dusun:çizgi",
+            "goster:çizgi+renk_beyaz"
+          ],
+          "gorseller": [
+            "Lunis the white bunny stopping on the cute city sidewalk and looking at white crosswalk stripes",
+            "Boncuk the cat looking safely at the road next to Lunis",
+            "Lunis thinking with a thought bubble showing bright white pedestrian crossing lines",
+            "bright white zebra pedestrian crossing stripes glowing clearly on the street"
+          ],
+          "sesler": [
+            "pop",
+            "animal_sound",
+            "chime",
+            "applause"
+          ],
+          "duygular": [
+            "meraklı",
+            "neşeli",
+            "meraklı",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Kaldırım",
+            "",
+            "",
+            "Beyaz Çizgiler"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "tonton"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "tonton"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 890425563
+            }
+          ],
+          "oyunlar_kanonik": [
+            "yayagecidi",
+            "yayagecidi:bak",
+            "yayagecidi:bak",
+            "yayagecidi"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Kaldırımda durdu Luniş",
+              "duration": 3.92,
+              "background": "kavsak",
+              "camera_angle": "zoom out",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kavsak background, zoom out: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis the white bunny stopping on the cute city sidewalk and looking at white crosswalk stripes | Semantic lock: spoken_text='Kaldırımda durdu Luniş'; background=kavsak; held_prop=🧱. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "🧱",
+              "props": [
+                "🧱"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Kaldırımda",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🧱",
+                "object_key": "🧱",
+                "popup_label": "Kaldırımda",
+                "object_keys": [
+                  "🧱"
+                ]
+              },
+              "object_key": "🧱",
+              "object_keys": [
+                "🧱"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Yola baktı kedi Boncuk",
+              "duration": 3.92,
+              "background": "sehir",
+              "camera_angle": "pan right",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, pan right: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Boncuk the cat looking safely at the road next to Lunis | Semantic lock: spoken_text='Yola baktı kedi Boncuk'; background=sehir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "animal_sound",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "kedi",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ],
+              "quality_binding": {
+                "kind": "animal",
+                "concept_key": "bas_kedi",
+                "object_key": "bas_kedi",
+                "popup_label": "kedi",
+                "object_keys": [
+                  "bas_kedi"
+                ]
+              },
+              "object_key": "bas_kedi",
+              "object_keys": [
+                "bas_kedi"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Beyaz çizgiler ne yapar?",
+              "duration": 3.92,
+              "background": "polis",
+              "camera_angle": "close-up",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | polis background, close-up: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer); çocuğa soruyu sorar, cevabı bekler. Lunis thinking with a thought bubble showing bright white pedestrian crossing lines | Semantic lock: spoken_text='Beyaz çizgiler ne yapar?'; background=polis; held_prop=⬜. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "⬜",
+              "props": [
+                "⬜"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "beyaz",
+                "popup_label": "beyaz",
+                "color": "#dfe9f5",
+                "object_key": "⬜",
+                "object_keys": [
+                  "⬜"
+                ]
+              },
+              "object_key": "⬜",
+              "object_keys": [
+                "⬜"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Evet! Bizi korur onlar!",
+              "duration": 3.92,
+              "background": "araba",
+              "camera_angle": "low angle",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | araba background, low angle: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). bright white zebra pedestrian crossing stripes glowing clearly on the street | Semantic lock: spoken_text='Evet! Bizi korur onlar!'; background=araba; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "sehir",
+          "satirlar": [
+            "Zebra gibi beyaz çizgiler",
+            "Otobüs durur hemen bekler",
+            "Beyaz çizgiden geçelim",
+            "El çırpıp güvenle gidelim"
+          ],
+          "oyunlar": [
+            "incele:çizgi",
+            "gor:otobus",
+            "yayagecidi:gec",
+            "dans"
+          ],
+          "gorseller": [
+            "close-up of Lunis looking with a magnifying glass at the zebra-like white road stripes",
+            "a colorful bus stopping politely right before the white pedestrian lines",
+            "Lunis and friends walking safely across the white zebra lines to the other sidewalk",
+            "Lunis and friends happily clapping hands together on the sidewalk"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "whoosh",
+            "boing"
+          ],
+          "duygular": [
+            "heyecanlı",
+            "sakin",
+            "mutlu",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "Beyaz Çizgi",
+            "Otobüs",
+            "Geç",
+            ""
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "tonton"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 890425563
+            }
+          ],
+          "oyunlar_kanonik": [
+            "yayagecidi:bak",
+            "yayagecidi",
+            "yayagecidi:bak",
+            "yayagecidi"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Zebra gibi beyaz çizgiler",
+              "duration": 3.92,
+              "background": "sehir",
+              "camera_angle": "zoom out",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, zoom out: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). close-up of Lunis looking with a magnifying glass at the zebra-like white road stripes | Semantic lock: spoken_text='Zebra gibi beyaz çizgiler'; background=sehir; held_prop=🦓. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "🦓",
+              "props": [
+                "🦓",
+                "⬜"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "beyaz",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "beyaz",
+                "popup_label": "beyaz",
+                "color": "#dfe9f5",
+                "object_key": "🦓",
+                "object_keys": [
+                  "🦓",
+                  "⬜"
+                ]
+              },
+              "object_key": "🦓",
+              "object_keys": [
+                "🦓",
+                "⬜"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Otobüs durur hemen bekler",
+              "duration": 3.92,
+              "background": "araba",
+              "camera_angle": "pan right",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | araba background, pan right: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). a colorful bus stopping politely right before the white pedestrian lines | Semantic lock: spoken_text='Otobüs durur hemen bekler'; background=araba; held_prop=otobus. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "otobus",
+              "props": [
+                "otobus"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Otobüs",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "otobus",
+                "object_key": "otobus",
+                "popup_label": "Otobüs",
+                "object_keys": [
+                  "otobus"
+                ]
+              },
+              "object_key": "otobus",
+              "object_keys": [
+                "otobus"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Beyaz çizgiden geçelim",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "zoom in",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, zoom in: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis and friends walking safely across the white zebra lines to the other sidewalk | Semantic lock: spoken_text='Beyaz çizgiden geçelim'; background=park; held_prop=⬜. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "⬜",
+              "props": [
+                "⬜"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "beyaz",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "beyaz",
+                "popup_label": "beyaz",
+                "color": "#dfe9f5",
+                "object_key": "⬜",
+                "object_keys": [
+                  "⬜"
+                ]
+              },
+              "object_key": "⬜",
+              "object_keys": [
+                "⬜"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "El çırpıp güvenle gidelim",
+              "duration": 3.92,
+              "background": "pazar",
+              "camera_angle": "zoom out",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, zoom out: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis and friends happily clapping hands together on the sidewalk | Semantic lock: spoken_text='El çırpıp güvenle gidelim'; background=pazar; held_prop=el. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "el",
+              "props": [
+                "el"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "El",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "el",
+                "object_key": "el",
+                "popup_label": "El",
+                "object_keys": [
+                  "el"
+                ]
+              },
+              "object_key": "el",
+              "object_keys": [
+                "el"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "trafik",
+          "satirlar": [
+            "Kaldırımda mı bekleriz?",
+            "Harikasın! Bekleriz biz!",
+            "Arabalar yoldan geçer",
+            "Kuralı öğrenecek Luniş"
+          ],
+          "oyunlar": [
+            "dusun:kaldırım",
+            "saril",
+            "incele:araba",
+            "yakin:yol"
+          ],
+          "gorseller": [
+            "Tonton the bear and Lunis standing safely on the sidewalk asking a question",
+            "Lunis and Tonton hugging happily on the sidewalk",
+            "colorful cars driving past smoothly while the friends wait safely",
+            "close-up of Lunis with a confident and curious happy smile"
+          ],
+          "sesler": [
+            "chime",
+            "applause",
+            "pop",
+            "whoosh"
+          ],
+          "duygular": [
+            "meraklı",
+            "mutlu",
+            "sakin",
+            "heyecanlı"
+          ],
+          "popup_etiketleri": [
+            "Kaldırım",
+            "Harikasın",
+            "Araba",
+            ""
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 8,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "tonton"
+              ],
+              "tek": 9,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "gec"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 10,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "tonton"
+              ],
+              "tek": 11,
+              "renk": "",
+              "varyant": 890425563
+            }
+          ],
+          "oyunlar_kanonik": [
+            "yayagecidi",
+            "yayagecidi",
+            "yayagecidi:gec",
+            "yayagecidi"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Kaldırımda mı bekleriz?",
+              "duration": 3.92,
+              "background": "trafik",
+              "camera_angle": "close-up",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | trafik background, close-up: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer); çocuğa soruyu sorar, cevabı bekler. Tonton the bear and Lunis standing safely on the sidewalk asking a question | Semantic lock: spoken_text='Kaldırımda mı bekleriz?'; background=trafik; held_prop=🧱. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "🧱",
+              "props": [
+                "🧱"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🧱",
+                "object_key": "🧱",
+                "popup_label": "Kaldırımda",
+                "object_keys": [
+                  "🧱"
+                ]
+              },
+              "object_key": "🧱",
+              "object_keys": [
+                "🧱"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Harikasın! Bekleriz biz!",
+              "duration": 3.92,
+              "background": "cayir",
+              "camera_angle": "zoom in",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, zoom in: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis and Tonton hugging happily on the sidewalk | Semantic lock: spoken_text='Harikasın! Bekleriz biz!'; background=cayir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Arabalar yoldan geçer",
+              "duration": 3.92,
+              "background": "araba",
+              "camera_angle": "wide shot",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | araba background, wide shot: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). colorful cars driving past smoothly while the friends wait safely | Semantic lock: spoken_text='Arabalar yoldan geçer'; background=araba; held_prop=araba. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:gec",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "araba",
+              "props": [
+                "araba"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Arabalar",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "gec"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "araba",
+                "object_key": "araba",
+                "popup_label": "Arabalar",
+                "object_keys": [
+                  "araba"
+                ]
+              },
+              "object_key": "araba",
+              "object_keys": [
+                "araba"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Kuralı öğrenecek Luniş",
+              "duration": 3.92,
+              "background": "tren",
+              "camera_angle": "close-up",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, close-up: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). close-up of Lunis with a confident and curious happy smile | Semantic lock: spoken_text='Kuralı öğrenecek Luniş'; background=tren; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "polis",
+          "satirlar": [
+            "Zebra gibi beyaz çizgiler",
+            "Otobüs durur hemen bekler",
+            "Beyaz çizgiden geçelim",
+            "El çırpıp güvenle gidelim"
+          ],
+          "oyunlar": [
+            "yayagecidi:bak",
+            "",
+            "yuruyus:çizgi",
+            "sevin:kalp"
+          ],
+          "gorseller": [
+            "Lunis looking left and right carefully at the white zebra crossing",
+            "Lunis holding hands with friends near the safe white stripes",
+            "the friends walking across the white crossing in a neat line",
+            "all friends jumping cheerfully on the sidewalk with floating hearts"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "whoosh",
+            "applause"
+          ],
+          "duygular": [
+            "heyecanlı",
+            "sakin",
+            "mutlu",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "Beyaz Çizgi",
+            "Bekle",
+            "Geç",
+            ""
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "tonton"
+              ],
+              "tek": 12,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 13,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 14,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "tonton"
+              ],
+              "tek": 15,
+              "renk": "",
+              "varyant": 890425563
+            }
+          ],
+          "oyunlar_kanonik": [
+            "yayagecidi:bak",
+            "yayagecidi",
+            "yayagecidi:bak",
+            "yayagecidi"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Zebra gibi beyaz çizgiler",
+              "duration": 3.92,
+              "background": "polis",
+              "camera_angle": "zoom in",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | polis background, zoom in: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis looking left and right carefully at the white zebra crossing | Semantic lock: spoken_text='Zebra gibi beyaz çizgiler'; background=polis; held_prop=🦓. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "🦓",
+              "props": [
+                "🦓",
+                "⬜"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "beyaz",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "beyaz",
+                "popup_label": "beyaz",
+                "color": "#dfe9f5",
+                "object_key": "🦓",
+                "object_keys": [
+                  "🦓",
+                  "⬜"
+                ]
+              },
+              "object_key": "🦓",
+              "object_keys": [
+                "🦓",
+                "⬜"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Otobüs durur hemen bekler",
+              "duration": 3.92,
+              "background": "araba",
+              "camera_angle": "close-up",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | araba background, close-up: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis holding hands with friends near the safe white stripes | Semantic lock: spoken_text='Otobüs durur hemen bekler'; background=araba; held_prop=otobus. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "otobus",
+              "props": [
+                "otobus"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Otobüs",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "otobus",
+                "object_key": "otobus",
+                "popup_label": "Otobüs",
+                "object_keys": [
+                  "otobus"
+                ]
+              },
+              "object_key": "otobus",
+              "object_keys": [
+                "otobus"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Beyaz çizgiden geçelim",
+              "duration": 3.92,
+              "background": "yaya",
+              "camera_angle": "zoom in",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yaya background, zoom in: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). the friends walking across the white crossing in a neat line | Semantic lock: spoken_text='Beyaz çizgiden geçelim'; background=yaya; held_prop=⬜. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "⬜",
+              "props": [
+                "⬜"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "beyaz",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "beyaz",
+                "popup_label": "beyaz",
+                "color": "#dfe9f5",
+                "object_key": "⬜",
+                "object_keys": [
+                  "⬜"
+                ]
+              },
+              "object_key": "⬜",
+              "object_keys": [
+                "⬜"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "El çırpıp güvenle gidelim",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "zoom out",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, zoom out: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). all friends jumping cheerfully on the sidewalk with floating hearts | Semantic lock: spoken_text='El çırpıp güvenle gidelim'; background=park; held_prop=el. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "el",
+              "props": [
+                "el"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "El",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "el",
+                "object_key": "el",
+                "popup_label": "El",
+                "object_keys": [
+                  "el"
+                ]
+              },
+              "object_key": "el",
+              "object_keys": [
+                "el"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Dur, Bak, Dinle, Elini Tut",
+      "bpm": 124,
+      "ton": "G major",
+      "sure": 86,
+      "tarz": "Turkish children's song, upbeat joyful acoustic pop, ukulele, xylophone, whistling, soft percussion, sweet gentle young female singing voice, soft innocent tone, simple catchy melody",
+      "bas": "lunis",
+      "ekip": [
+        "karamel",
+        "vakvak"
+      ],
+      "ara": [
+        "dur:el",
+        "halka:kalp"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "araba",
+          "satirlar": [
+            "Polis amca gülümsemiş",
+            "Vakvak ile durdu Luniş",
+            "Sola sağa bakar mıyız?",
+            "Evet! İyice bakarız!"
+          ],
+          "oyunlar": [
+            "dur:el",
+            "",
+            "yakin:yol",
+            "selam"
+          ],
+          "gorseller": [
+            "friendly police officer standing by the crossing raising a gentle stop hand",
+            "Lunis and Vakvak the duck stopping politely on the sidewalk edge",
+            "Lunis thinking with arrows pointing left and right across the road",
+            "Lunis and Vakvak waving cheerfully after checking the street safely"
+          ],
+          "sesler": [
+            "pop",
+            "animal_sound",
+            "chime",
+            "applause"
+          ],
+          "duygular": [
+            "sakin",
+            "sakin",
+            "meraklı",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Dur",
+            "",
+            "Sola Sağa Bak",
+            "Evet"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "vakvak"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "vakvak"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "vakvak"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 890425563
+            }
+          ],
+          "oyunlar_kanonik": [
+            "yayagecidi",
+            "yayagecidi",
+            "yayagecidi:bak",
+            "yayagecidi:bak"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Polis amca gülümsemiş",
+              "duration": 3.92,
+              "background": "polis",
+              "camera_angle": "pan right",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | polis background, pan right: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). friendly police officer standing by the crossing raising a gentle stop hand | Semantic lock: spoken_text='Polis amca gülümsemiş'; background=polis; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Vakvak ile durdu Luniş",
+              "duration": 3.92,
+              "background": "pazar",
+              "camera_angle": "low angle",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, low angle: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis and Vakvak the duck stopping politely on the sidewalk edge | Semantic lock: spoken_text='Vakvak ile durdu Luniş'; background=pazar; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "animal_sound",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Sola sağa bakar mıyız?",
+              "duration": 3.92,
+              "background": "cayir",
+              "camera_angle": "close-up",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, close-up: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer); çocuğa soruyu sorar, cevabı bekler. Lunis thinking with arrows pointing left and right across the road | Semantic lock: spoken_text='Sola sağa bakar mıyız?'; background=cayir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Evet! İyice bakarız!",
+              "duration": 3.92,
+              "background": "tren",
+              "camera_angle": "zoom in",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, zoom in: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis and Vakvak waving cheerfully after checking the street safely | Semantic lock: spoken_text='Evet! İyice bakarız!'; background=tren; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "park",
+          "satirlar": [
+            "Dur, bak, dinle, elini tut",
+            "Güneş parlar, uçar bulut",
+            "Sola, sağa, sola bakalım",
+            "Beyaz çizgiden varalım"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "gorseller": [
+            "Lunis holding hands tightly with Vakvak and Karamel at the sidewalk curb",
+            "bright sun shining and friendly white cloud smiling over the crosswalk",
+            "Lunis looking closely with a magnifying glass at the bright white crosswalk",
+            "friends stepping safely across the white lines toward the park"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "chime",
+            "whoosh"
+          ],
+          "duygular": [
+            "heyecanlı",
+            "neşeli",
+            "sakin",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Elini Tut",
+            "Güneş",
+            "Sola Sağa Sola",
+            "Beyaz Çizgi"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "tut"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "vakvak"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 890425563
+            }
+          ],
+          "oyunlar_kanonik": [
+            "yayagecidi:tut",
+            "yayagecidi",
+            "yayagecidi:bak",
+            "yayagecidi:bak"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Dur, bak, dinle, elini tut",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "close-up",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, close-up: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis holding hands tightly with Vakvak and Karamel at the sidewalk curb | Semantic lock: spoken_text='Dur, bak, dinle, elini tut'; background=park; held_prop=el. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:tut",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "el",
+              "props": [
+                "el"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "elini",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "tut"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "el",
+                "object_key": "el",
+                "popup_label": "elini",
+                "object_keys": [
+                  "el"
+                ]
+              },
+              "object_key": "el",
+              "object_keys": [
+                "el"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Güneş parlar, uçar bulut",
+              "duration": 3.92,
+              "background": "summer_sun",
+              "camera_angle": "pan left",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | summer_sun background, pan left: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). bright sun shining and friendly white cloud smiling over the crosswalk | Semantic lock: spoken_text='Güneş parlar, uçar bulut'; background=summer_sun; held_prop=gunes. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "gunes",
+              "props": [
+                "gunes",
+                "bulut"
+              ],
+              "semantic_theme": "summer_sun",
+              "section_type": "nakarat",
+              "popup_label": "Güneş",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "gunes",
+                "object_key": "gunes",
+                "popup_label": "Güneş",
+                "object_keys": [
+                  "gunes",
+                  "bulut"
+                ]
+              },
+              "object_key": "gunes",
+              "object_keys": [
+                "gunes",
+                "bulut"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Sola, sağa, sola bakalım",
+              "duration": 3.92,
+              "background": "yaya",
+              "camera_angle": "zoom out",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yaya background, zoom out: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis looking closely with a magnifying glass at the bright white crosswalk | Semantic lock: spoken_text='Sola, sağa, sola bakalım'; background=yaya; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ]
+            },
+            {
+              "spoken_text": "Beyaz çizgiden varalım",
+              "duration": 3.92,
+              "background": "kavsak",
+              "camera_angle": "pan right",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kavsak background, pan right: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). friends stepping safely across the white lines toward the park | Semantic lock: spoken_text='Beyaz çizgiden varalım'; background=kavsak; held_prop=⬜. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "⬜",
+              "props": [
+                "⬜"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "beyaz",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "beyaz",
+                "popup_label": "beyaz",
+                "color": "#dfe9f5",
+                "object_key": "⬜",
+                "object_keys": [
+                  "⬜"
+                ]
+              },
+              "object_key": "⬜",
+              "object_keys": [
+                "⬜"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "pazar",
+          "satirlar": [
+            "Karamel tuttu elimizden",
+            "Geçtik beyaz çizgilerden",
+            "Yolu geçtik mi güvenle?",
+            "Bravo! Geldik hep el ele!"
+          ],
+          "oyunlar": [
+            "saril",
+            "",
+            "oyna:top",
+            "sevin:kalp"
+          ],
+          "gorseller": [
+            "Karamel the dog hugging Lunis warmly on the pavement",
+            "friends walking together safely in a line over the white zebra stripes",
+            "friends rolling a small ball safely on the sidewalk far from cars",
+            "characters cheering with sparkling hearts on the sidewalk"
+          ],
+          "sesler": [
+            "animal_sound",
+            "whoosh",
+            "chime",
+            "applause"
+          ],
+          "duygular": [
+            "mutlu",
+            "sakin",
+            "meraklı",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Elini Tut",
+            "Beyaz Çizgi",
+            "",
+            "El Ele"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "tut"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 8,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "vakvak"
+              ],
+              "tek": 9,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "gec"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 10,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 11,
+              "renk": "",
+              "varyant": 890425563
+            }
+          ],
+          "oyunlar_kanonik": [
+            "yayagecidi:tut",
+            "yayagecidi:bak",
+            "yayagecidi:gec",
+            "yayagecidi"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Karamel tuttu elimizden",
+              "duration": 3.92,
+              "background": "kis",
+              "camera_angle": "low angle",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kis background, low angle: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Karamel the dog hugging Lunis warmly on the pavement | Semantic lock: spoken_text='Karamel tuttu elimizden'; background=kis; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:tut",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "animal_sound",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "tut"
+              ]
+            },
+            {
+              "spoken_text": "Geçtik beyaz çizgilerden",
+              "duration": 3.92,
+              "background": "trafik",
+              "camera_angle": "wide shot",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | trafik background, wide shot: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). friends walking together safely in a line over the white zebra stripes | Semantic lock: spoken_text='Geçtik beyaz çizgilerden'; background=trafik; held_prop=⬜. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "⬜",
+              "props": [
+                "⬜"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "beyaz",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "beyaz",
+                "popup_label": "beyaz",
+                "color": "#dfe9f5",
+                "object_key": "⬜",
+                "object_keys": [
+                  "⬜"
+                ]
+              },
+              "object_key": "⬜",
+              "object_keys": [
+                "⬜"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Yolu geçtik mi güvenle?",
+              "duration": 3.92,
+              "background": "sehir",
+              "camera_angle": "close-up",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, close-up: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer); çocuğa soruyu sorar, cevabı bekler. friends rolling a small ball safely on the sidewalk far from cars | Semantic lock: spoken_text='Yolu geçtik mi güvenle?'; background=sehir; held_prop=🛣️. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:gec",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "🛣️",
+              "props": [
+                "🛣️"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "gec"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🛣️",
+                "object_key": "🛣️",
+                "popup_label": "Yolu",
+                "object_keys": [
+                  "🛣️"
+                ]
+              },
+              "object_key": "🛣️",
+              "object_keys": [
+                "🛣️"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Bravo! Geldik hep el ele!",
+              "duration": 3.92,
+              "background": "pazar",
+              "camera_angle": "pan left",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, pan left: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). characters cheering with sparkling hearts on the sidewalk | Semantic lock: spoken_text='Bravo! Geldik hep el ele!'; background=pazar; held_prop=el. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "el",
+              "props": [
+                "el"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "el",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "el",
+                "object_key": "el",
+                "popup_label": "el",
+                "object_keys": [
+                  "el"
+                ]
+              },
+              "object_key": "el",
+              "object_keys": [
+                "el"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "cayir",
+          "satirlar": [
+            "Dur, bak, dinle, elini tut",
+            "Güneş parlar, uçar bulut",
+            "Sola, sağa, sola bakalım",
+            "Beyaz çizgiden varalım"
+          ],
+          "oyunlar": [
+            "",
+            "uc:bulut",
+            "kos",
+            "dans"
+          ],
+          "gorseller": [
+            "Lunis holding hands with friends smiling cheerfully",
+            "little white clouds floating in the bright blue sky above the street",
+            "friends running gently onto the green meadow after crossing the street",
+            "all animal friends dancing together happily in celebration"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "chime",
+            "applause"
+          ],
+          "duygular": [
+            "heyecanlı",
+            "neşeli",
+            "sakin",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Elini Tut",
+            "Bulut",
+            "Sola Sağa Sola",
+            "Beyaz Çizgi"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "tut"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "vakvak"
+              ],
+              "tek": 12,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 13,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 14,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "yayagecidi",
+              "ns": [
+                "bak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "vakvak"
+              ],
+              "tek": 15,
+              "renk": "",
+              "varyant": 890425563
+            }
+          ],
+          "oyunlar_kanonik": [
+            "yayagecidi:tut",
+            "yayagecidi",
+            "yayagecidi:bak",
+            "yayagecidi:bak"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Dur, bak, dinle, elini tut",
+              "duration": 3.92,
+              "background": "cayir",
+              "camera_angle": "low angle",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, low angle: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). Lunis holding hands with friends smiling cheerfully | Semantic lock: spoken_text='Dur, bak, dinle, elini tut'; background=cayir; held_prop=el. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:tut",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "el",
+              "props": [
+                "el"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "elini",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "tut"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "el",
+                "object_key": "el",
+                "popup_label": "elini",
+                "object_keys": [
+                  "el"
+                ]
+              },
+              "object_key": "el",
+              "object_keys": [
+                "el"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Güneş parlar, uçar bulut",
+              "duration": 3.92,
+              "background": "summer_sun",
+              "camera_angle": "pan right",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | summer_sun background, pan right: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). little white clouds floating in the bright blue sky above the street | Semantic lock: spoken_text='Güneş parlar, uçar bulut'; background=summer_sun; held_prop=gunes. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "gunes",
+              "props": [
+                "gunes",
+                "bulut"
+              ],
+              "semantic_theme": "summer_sun",
+              "section_type": "nakarat",
+              "popup_label": "Güneş",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "gunes",
+                "object_key": "gunes",
+                "popup_label": "Güneş",
+                "object_keys": [
+                  "gunes",
+                  "bulut"
+                ]
+              },
+              "object_key": "gunes",
+              "object_keys": [
+                "gunes",
+                "bulut"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Sola, sağa, sola bakalım",
+              "duration": 3.92,
+              "background": "tren",
+              "camera_angle": "wide shot",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, wide shot: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). friends running gently onto the green meadow after crossing the street | Semantic lock: spoken_text='Sola, sağa, sola bakalım'; background=tren; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ]
+            },
+            {
+              "spoken_text": "Beyaz çizgiden varalım",
+              "duration": 3.92,
+              "background": "yaya",
+              "camera_angle": "close-up",
+              "action": "karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yaya background, close-up: karakter yaya geçidinde güvenli geçer; nesne adım olur: bak (önce sola-sağa bakar), tut (arkadaşının elini tutar), gec (beyaz çizgilerden geçer). all animal friends dancing together happily in celebration | Semantic lock: spoken_text='Beyaz çizgiden varalım'; background=yaya; held_prop=⬜. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yayagecidi:bak",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "⬜",
+              "props": [
+                "⬜"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "beyaz",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "yayagecidi",
+              "oyun_nesneleri": [
+                "bak"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "beyaz",
+                "popup_label": "beyaz",
+                "color": "#dfe9f5",
+                "object_key": "⬜",
+                "object_keys": [
+                  "⬜"
+                ]
+              },
+              "object_key": "⬜",
+              "object_keys": [
+                "⬜"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "tren",
+          "satirlar": [
+            "Kendine iyi bak tatlı arkadaşım.",
+            "Yeni videoda buluşalım.",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "vakvak"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "vakvak"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 890425563
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "vakvak"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 890425563
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Kendine iyi bak tatlı arkadaşım.",
+              "duration": 3.92,
+              "background": "tren",
+              "camera_angle": "wide shot",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, wide shot: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Kendine iyi bak tatlı arkadaşım.\" | Semantic lock: spoken_text='Kendine iyi bak tatlı arkadaşım.'; background=tren; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Yeni videoda buluşalım.",
+              "duration": 3.92,
+              "background": "kavsak",
+              "camera_angle": "low angle",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kavsak background, low angle: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Yeni videoda buluşalım.\" | Semantic lock: spoken_text='Yeni videoda buluşalım.'; background=kavsak; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "giggle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Hoşça kal!",
+              "duration": 3.92,
+              "background": "trafik",
+              "camera_angle": "wide shot",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | trafik background, wide shot: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Hoşça kal!\" | Semantic lock: spoken_text='Hoşça kal!'; background=trafik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "Yaya Geçidi: Beyaz Çizgiler Bizi Korur mu?",
+  "hedef": [
+    124,
+    174
+  ]
+}
