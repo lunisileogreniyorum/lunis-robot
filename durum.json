@@ -123,6 +123,44 @@
           "satir": "Dört mevsim gelir geçer"
         }
       ]
+    },
+    {
+      "kimlik": "26-yaya-gecidi-beyaz-cizgiler",
+      "baslik": "Yaya Geçidi Şarkısı: Çizgiler Korur mu? | Trafikte Güvenlik | Luniş İle Çocuk Şarkıları",
+      "video": "https://youtu.be/y0Y1Ki_HxZI",
+      "gun": "2026-12-31",
+      "tarih": "2026-12-31 09:46",
+      "gizlilik": "public",
+      "konu_no": 14,
+      "shortlar": [
+        "https://youtu.be/VfKkS4ZQfcQ",
+        "https://youtu.be/pPSNueD_6w8",
+        "https://youtu.be/IjpRHaQpbH4"
+      ],
+      "short": "https://youtu.be/VfKkS4ZQfcQ",
+      "short_detay": [
+        {
+          "id": "VfKkS4ZQfcQ",
+          "bas": 33.68,
+          "son": 78.47,
+          "sarki": "Yoldaki Çizgilerin Sırrı",
+          "satir": "Zebra gibi beyaz çizgiler"
+        },
+        {
+          "id": "pPSNueD_6w8",
+          "bas": 116.38,
+          "son": 160.56,
+          "sarki": "Dur, Bak, Dinle, Elini Tut",
+          "satir": "Dur, bak, dinle, elini tut"
+        },
+        {
+          "id": "IjpRHaQpbH4",
+          "bas": 69.66,
+          "son": 89.93,
+          "sarki": "Yoldaki Çizgilerin Sırrı",
+          "satir": "Zebra gibi beyaz çizgiler"
+        }
+      ]
     }
   ]
 }
