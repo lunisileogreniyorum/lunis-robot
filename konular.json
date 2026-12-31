@@ -180,18 +180,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 18,
-    "konu_id": 10,
-    "kategori": "Günlük Yaşam ve Sorumluluk",
-    "baslik": "Sihirli Kelimeler: Kapıyı Hangi Söz Açar?",
-    "kazanim": "Lütfen, teşekkür ederim, özür dilerim, günaydın kullanımı",
-    "sarki_1": "Kilitli Kutu ve Unutulan Söz",
-    "sarki_2": "Lütfen De, Teşekkür Et, Gülümse",
-    "ana_obje": "yıldızlı sihirli kapı ve konuşma balonları",
-    "thumbnail_metin": "SİHİRLİ SÖZ!",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 30,
     "konu_id": 24,
     "kategori": "Duygular ve Sosyal",
@@ -201,6 +189,18 @@
     "sarki_2": "Yanına Otur, Elini Tut, Paylaş",
     "ana_obje": "paylaşılan iki külah dondurma ve kalp simgesi",
     "thumbnail_metin": "NEDEN ÜZGÜN?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 18,
+    "konu_id": 10,
+    "kategori": "Günlük Yaşam ve Sorumluluk",
+    "baslik": "Sihirli Kelimeler: Kapıyı Hangi Söz Açar?",
+    "kazanim": "Lütfen, teşekkür ederim, özür dilerim, günaydın kullanımı",
+    "sarki_1": "Kilitli Kutu ve Unutulan Söz",
+    "sarki_2": "Lütfen De, Teşekkür Et, Gülümse",
+    "ana_obje": "yıldızlı sihirli kapı ve konuşma balonları",
+    "thumbnail_metin": "SİHİRLİ SÖZ!",
     "durum": "bekliyor"
   },
   {
@@ -228,18 +228,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 10,
-    "konu_id": 20,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Sakinleşme Şarkısı: Çiçek Kokla, Mum Üfle!",
-    "kazanim": "Öfke anında nefes egzersiziyle kendini sakinleştirme",
-    "sarki_1": "Şişen Kızgın Balon Patlıyor mu?",
-    "sarki_2": "Çiçek Kokla, Yavaşça Mum Üfle",
-    "ana_obje": "papatya çiçeği ve pastadaki küçük mum",
-    "thumbnail_metin": "ÇİÇEK KOKLA!",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 26,
     "konu_id": 6,
     "kategori": "Öz Bakım ve Hijyen",
@@ -249,6 +237,18 @@
     "sarki_2": "Bir Bardak Su, Enerjim Geri Geldi",
     "ana_obje": "mavi su bardağı, sulama kabı ve canlanan çiçek",
     "thumbnail_metin": "SU İÇTİN Mİ?",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 10,
+    "konu_id": 20,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Sakinleşme Şarkısı: Çiçek Kokla, Mum Üfle!",
+    "kazanim": "Öfke anında nefes egzersiziyle kendini sakinleştirme",
+    "sarki_1": "Şişen Kızgın Balon Patlıyor mu?",
+    "sarki_2": "Çiçek Kokla, Yavaşça Mum Üfle",
+    "ana_obje": "papatya çiçeği ve pastadaki küçük mum",
+    "thumbnail_metin": "ÇİÇEK KOKLA!",
     "durum": "bekliyor"
   },
   {
