@@ -53,7 +53,7 @@
       "bolumler": [
         {
           "tur": "giris",
-          "sahne": "yilbasi",
+          "sahne": "yilbasi_gokyuzu",
           "satirlar": [
             "Merhaba canım arkadaşım.",
             "Luniş ile Öğreniyorum.",
@@ -111,10 +111,10 @@
             {
               "spoken_text": "Merhaba canım arkadaşım.",
               "duration": 3.92,
-              "background": "yilbasi",
+              "background": "yilbasi_gokyuzu",
               "camera_angle": "wide shot",
               "action": "karakterler sırayla öne çıkıp ekrana el sallar",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yilbasi background, wide shot: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Semantic lock: spoken_text='Merhaba canım arkadaşım.'; background=yilbasi; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yilbasi_gokyuzu background, wide shot: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Semantic lock: spoken_text='Merhaba canım arkadaşım.'; background=yilbasi_gokyuzu; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "selam",
               "sarki": 0,
               "bolum": 0,
@@ -135,10 +135,10 @@
             {
               "spoken_text": "Luniş ile Öğreniyorum.",
               "duration": 3.92,
-              "background": "yilbasi_gokyuzu",
+              "background": "yilbasi",
               "camera_angle": "pan right",
               "action": "karakterler sırayla öne çıkıp ekrana el sallar",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yilbasi_gokyuzu background, pan right: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Semantic lock: spoken_text='Luniş ile Öğreniyorum.'; background=yilbasi_gokyuzu; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yilbasi background, pan right: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Semantic lock: spoken_text='Luniş ile Öğreniyorum.'; background=yilbasi; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "selam",
               "sarki": 0,
               "bolum": 0,
@@ -184,7 +184,7 @@
         },
         {
           "tur": "kita",
-          "sahne": "yilbasi_gokyuzu",
+          "sahne": "yilbasi",
           "satirlar": [
             "Noel baba gelir mi?",
             "Kızağı karla dolu.",
@@ -265,10 +265,10 @@
             {
               "spoken_text": "Noel baba gelir mi?",
               "duration": 3.92,
-              "background": "yilbasi_gokyuzu",
+              "background": "yilbasi",
               "camera_angle": "close-up",
               "action": "nesneler sırayla ortada büyüyerek belirir, karakterler onları tanıtır; çocuğa soruyu sorar, cevabı bekler",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yilbasi_gokyuzu background, close-up: nesneler sırayla ortada büyüyerek belirir, karakterler onları tanıtır; çocuğa soruyu sorar, cevabı bekler. Sahnede söylenen söz canlanır: \"Noel baba gelir mi?\" | Semantic lock: spoken_text='Noel baba gelir mi?'; background=yilbasi_gokyuzu; held_prop=noelbaba. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yilbasi background, close-up: nesneler sırayla ortada büyüyerek belirir, karakterler onları tanıtır; çocuğa soruyu sorar, cevabı bekler. Sahnede söylenen söz canlanır: \"Noel baba gelir mi?\" | Semantic lock: spoken_text='Noel baba gelir mi?'; background=yilbasi; held_prop=noelbaba. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "goster:noelbaba",
               "sarki": 0,
               "bolum": 1,
@@ -582,10 +582,10 @@
             {
               "spoken_text": "El ele halka olalım,",
               "duration": 3.92,
-              "background": "yilbasi",
+              "background": "yilbasi_gokyuzu",
               "camera_angle": "pan left",
               "action": "karakterler çalgı çalar: davul, gitar, zil; notalar uçuşur",
-              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yilbasi background, pan left: karakterler çalgı çalar: davul, gitar, zil; notalar uçuşur. Sahnede söylenen söz canlanır: \"El ele halka olalım,\" | Semantic lock: spoken_text='El ele halka olalım,'; background=yilbasi; held_prop=el. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yilbasi_gokyuzu background, pan left: karakterler çalgı çalar: davul, gitar, zil; notalar uçuşur. Sahnede söylenen söz canlanır: \"El ele halka olalım,\" | Semantic lock: spoken_text='El ele halka olalım,'; background=yilbasi_gokyuzu; held_prop=el. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
               "oyun": "cal",
               "sarki": 0,
               "bolum": 2,
