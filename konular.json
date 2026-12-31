@@ -93,6 +93,18 @@
     "sarki_2": "Başını Eğ, Şampuanla ve Kurulan",
     "ana_obje": "sarı banyo ördeği, köpüklü küvet ve şampuan şişesi",
     "thumbnail_metin": "KÖPÜK BANYOSU!",
+    "durum": "tamamlandi"
+  },
+  {
+    "gun": 15,
+    "konu_id": 21,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Karanlık Korkusu: Duvardaki Dev Gölge Kim?",
+    "kazanim": "Işık-gölge ilişkisi üzerinden gece korkusunu yenme",
+    "sarki_1": "Duvarda Dev Bir Kulak!",
+    "sarki_2": "Işığı Yak, Gölgeyle Barış",
+    "ana_obje": "el feneri ve duvarda tavşan kulağı gölgesi",
+    "thumbnail_metin": "GÖLGE KİM?",
     "durum": "bekliyor"
   },
   {
@@ -105,18 +117,6 @@
     "sarki_2": "Dev ve Minik, Hızlı ve Yavaş",
     "ana_obje": "büyük kahverengi ayı ve minik sevimli karınca",
     "thumbnail_metin": "BÜYÜK MÜ KÜÇÜK MÜ?",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 15,
-    "konu_id": 21,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Karanlık Korkusu: Duvardaki Dev Gölge Kim?",
-    "kazanim": "Işık-gölge ilişkisi üzerinden gece korkusunu yenme",
-    "sarki_1": "Duvarda Dev Bir Kulak!",
-    "sarki_2": "Işığı Yak, Gölgeyle Barış",
-    "ana_obje": "el feneri ve duvarda tavşan kulağı gölgesi",
-    "thumbnail_metin": "GÖLGE KİM?",
     "durum": "bekliyor"
   },
   {

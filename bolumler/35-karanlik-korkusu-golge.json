@@ -1,0 +1,2311 @@
+{
+  "kimlik": "35-karanlik-korkusu-golge",
+  "baslik": "Karanlık Korkusu: Duvardaki Dev Gölge Kim?",
+  "kategori": "Korkuları Yeniyorum",
+  "kazanim": "Çocuğunuz Luniş ile ışık ve gölge ilişkisini öğrenerek karanlık korkusunu yenecek.",
+  "thumbnail_prompt": "16:9 YouTube thumbnail: on the left Lunis the cute white bunny close-up with a surprised happy face holding a flashlight, on the right a giant bunny ear shadow on the wall, plain bright pastel bedroom background, ultra vibrant colors, clean composition, much empty space, no text",
+  "kanca": "Duvardaki o dev kulak kime ait?",
+  "kapak_yazi": "DEV GÖLGE",
+  "kapak_sahne": "lamba",
+  "kapak_nesneler": [
+    "fener",
+    "kulak"
+  ],
+  "aciklama": "Çocuğunuz Luniş ile ışık ve gölge ilişkisini öğrenerek karanlık korkusunu yenecek.\nOynatma listesi: Korkuları Yeniyorum\nDuvardaki dev kulak gölgesini merak eden Luniş, el feneriyle ışığın sırrını keşfediyor ve korkulacak hiçbir şey olmadığını neşeyle anlıyor.",
+  "etiketler": [
+    "karanlık korkusu",
+    "gölge oyunu şarkısı",
+    "ışık ve gölge",
+    "karanlık şarkısı",
+    "korkuları yeniyorum",
+    "çocuklar için gölge",
+    "el feneri şarkısı",
+    "luniş şarkıları",
+    "eğitici çocuk şarkısı"
+  ],
+  "nesneler": {
+    "kulak": "👂"
+  },
+  "sarkilar": [
+    {
+      "ad": "Duvarda Dev Bir Kulak!",
+      "bpm": 120,
+      "ton": "C major",
+      "sure": 88,
+      "tarz": "Turkish children's song, playful mysterious acoustic pop, marimba, acoustic guitar, soft percussion, claps, sweet gentle young female singing voice, soft innocent tone",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk"
+      ],
+      "ara": [
+        "yakin:fener",
+        "oyna:kulak",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "gece",
+          "satirlar": [
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Karanlık korkusu zamanı."
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2881221780
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Merhaba canım arkadaşım.",
+              "duration": 3.92,
+              "background": "gece",
+              "camera_angle": "zoom out",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, zoom out: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Semantic lock: spoken_text='Merhaba canım arkadaşım.'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Luniş ile Öğreniyorum.",
+              "duration": 3.92,
+              "background": "lamba",
+              "camera_angle": "zoom in",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | lamba background, zoom in: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Semantic lock: spoken_text='Luniş ile Öğreniyorum.'; background=lamba; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Karanlık korkusu zamanı.",
+              "duration": 3.92,
+              "background": "gece",
+              "camera_angle": "pan left",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, pan left: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Karanlık korkusu zamanı.\" | Semantic lock: spoken_text='Karanlık korkusu zamanı.'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "lamba",
+          "satirlar": [
+            "Gece yatağa yattı Luniş",
+            "Duvarda dev bir gölge belirmiş",
+            "İki kulak duvarda oynar",
+            "Karanlıkta bir mum hep parlar"
+          ],
+          "oyunlar": [
+            "uyu:yatak",
+            "golge:golge",
+            "dev:kulak",
+            "gor:mum"
+          ],
+          "gorseller": [
+            "Lunis lying in bed under the blanket looking curious",
+            "a giant mysterious shadow appearing on the bedroom wall",
+            "two tall bunny ear shadows wiggling gently on the wall",
+            "a tiny warm candle glowing softly beside the nightstand"
+          ],
+          "sesler": [
+            "whoosh",
+            "pop",
+            "sparkle",
+            "pop"
+          ],
+          "duygular": [
+            "sakin",
+            "şaşkın",
+            "meraklı",
+            "sakin"
+          ],
+          "popup_etiketleri": [
+            "yatak",
+            "gölge",
+            "kulak",
+            "mum"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yatakyap",
+              "ns": [
+                "yatak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "golge"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "dev",
+              "ns": [
+                "👂"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "golge"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2881221780
+            }
+          ],
+          "oyunlar_kanonik": [
+            "yatakyap:yatak",
+            "golge:golge",
+            "dev:kulak",
+            "golge:golge"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Gece yatağa yattı Luniş",
+              "duration": 3.92,
+              "background": "gece",
+              "camera_angle": "zoom out",
+              "action": "karakter yatağı toplar: adıma göre çarşafı düzeltir, yorganı üstüne çeker, yastığı başına koyar; nesne adım olur: carsaf/yorgan/yastik/yatak",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, zoom out: karakter yatağı toplar: adıma göre çarşafı düzeltir, yorganı üstüne çeker, yastığı başına koyar; nesne adım olur: carsaf/yorgan/yastik/yatak. Lunis lying in bed under the blanket looking curious | Semantic lock: spoken_text='Gece yatağa yattı Luniş'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yatakyap:yatak",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "yatak",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "yatakyap",
+              "oyun_nesneleri": [
+                "yatak"
+              ],
+              "quality_binding": {
+                "error": "popup etiketi metindeki/oyundaki doğrulanabilir bir nesne ile eşleşmiyor"
+              },
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Duvarda dev bir gölge belirmiş",
+              "duration": 3.92,
+              "background": "orman",
+              "camera_angle": "pan right",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | orman background, pan right: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). a giant mysterious shadow appearing on the bedroom wall | Semantic lock: spoken_text='Duvarda dev bir gölge belirmiş'; background=orman; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:golge",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "golge"
+              ]
+            },
+            {
+              "spoken_text": "İki kulak duvarda oynar",
+              "duration": 3.92,
+              "background": "oda",
+              "camera_angle": "low angle",
+              "action": "nesne kocaman olur, karakter başını kaldırıp şaşkınlıkla bakar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, low angle: nesne kocaman olur, karakter başını kaldırıp şaşkınlıkla bakar. two tall bunny ear shadows wiggling gently on the wall | Semantic lock: spoken_text='İki kulak duvarda oynar'; background=oda; held_prop=👂. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dev:kulak",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "👂",
+              "props": [
+                "👂"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "2",
+              "popup_tur": "sayi",
+              "safe_zone": "center_80",
+              "oyun_adi": "dev",
+              "oyun_nesneleri": [
+                "👂"
+              ],
+              "quality_binding": {
+                "kind": "number",
+                "concept_key": "2",
+                "popup_label": "2",
+                "object_key": "👂",
+                "object_keys": [
+                  "👂"
+                ]
+              },
+              "object_key": "👂",
+              "object_keys": [
+                "👂"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Karanlıkta bir mum hep parlar",
+              "duration": 3.92,
+              "background": "gece",
+              "camera_angle": "zoom out",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, zoom out: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). a tiny warm candle glowing softly beside the nightstand | Semantic lock: spoken_text='Karanlıkta bir mum hep parlar'; background=gece; held_prop=mum. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:golge",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "mum",
+              "props": [
+                "mum"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "1",
+              "popup_tur": "sayi",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "golge"
+              ],
+              "quality_binding": {
+                "kind": "number",
+                "concept_key": "1",
+                "popup_label": "1",
+                "object_key": "mum",
+                "object_keys": [
+                  "mum"
+                ]
+              },
+              "object_key": "mum",
+              "object_keys": [
+                "mum"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "orman",
+          "satirlar": [
+            "Duvarda dev bir kulak var",
+            "Acaba bu kimin gölgesi",
+            "Haydi hemen feneri al",
+            "Işık saçsın her yere neşe"
+          ],
+          "oyunlar": [
+            "incele:kulak",
+            "dusun:kulak",
+            "goster:fener",
+            "dans"
+          ],
+          "gorseller": [
+            "close-up of a giant ear shadow projected on the wall",
+            "Lunis thinking curiously with a glowing question mark above",
+            "a bright yellow handheld flashlight held up cheerfully",
+            "Lunis and Boncuk dancing happily under warm glowing light"
+          ],
+          "sesler": [
+            "pop",
+            "chime",
+            "sparkle",
+            "boing"
+          ],
+          "duygular": [
+            "şaşkın",
+            "meraklı",
+            "mutlu",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "kulak",
+            "",
+            "fener",
+            "ışık"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "golge",
+              "ns": [
+                "golge"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "golge"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 2881221780
+            }
+          ],
+          "oyunlar_kanonik": [
+            "golge:golge",
+            "golge:golge",
+            "golge:isik",
+            "golge:isik"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Duvarda dev bir kulak var",
+              "duration": 3.92,
+              "background": "orman",
+              "camera_angle": "zoom in",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | orman background, zoom in: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). close-up of a giant ear shadow projected on the wall | Semantic lock: spoken_text='Duvarda dev bir kulak var'; background=orman; held_prop=👂. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:golge",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "👂",
+              "props": [
+                "👂"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "1",
+              "popup_tur": "sayi",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "golge"
+              ],
+              "quality_binding": {
+                "kind": "number",
+                "concept_key": "1",
+                "popup_label": "1",
+                "object_key": "👂",
+                "object_keys": [
+                  "👂"
+                ]
+              },
+              "object_key": "👂",
+              "object_keys": [
+                "👂"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Acaba bu kimin gölgesi",
+              "duration": 3.92,
+              "background": "kamp",
+              "camera_angle": "zoom out",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kamp background, zoom out: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). Lunis thinking curiously with a glowing question mark above | Semantic lock: spoken_text='Acaba bu kimin gölgesi'; background=kamp; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:golge",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "golge"
+              ]
+            },
+            {
+              "spoken_text": "Haydi hemen feneri al",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "wide shot",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, wide shot: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). a bright yellow handheld flashlight held up cheerfully | Semantic lock: spoken_text='Haydi hemen feneri al'; background=bahce; held_prop=fener. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "fener",
+              "props": [
+                "fener"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "feneri",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "fener",
+                "object_key": "fener",
+                "popup_label": "feneri",
+                "object_keys": [
+                  "fener"
+                ]
+              },
+              "object_key": "fener",
+              "object_keys": [
+                "fener"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Işık saçsın her yere neşe",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "zoom out",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, zoom out: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). Lunis and Boncuk dancing happily under warm glowing light | Semantic lock: spoken_text='Işık saçsın her yere neşe'; background=park; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "oda",
+          "satirlar": [
+            "Peki bu uzun kulak kiminmiş?",
+            "Evet! Bravo! Tavşan kulağıymış!",
+            "Boncuk feneri açtı bir anda",
+            "Gölge nasıl küçülür burada?"
+          ],
+          "oyunlar": [
+            "yakin:kulak",
+            "sevin:bas_tavsan",
+            "golge:isik",
+            "dusun:fener"
+          ],
+          "gorseller": [
+            "Lunis pointing at the long ear shadow asking the viewer directly",
+            "bright celebration stars bursting as Lunis shows his bunny ears",
+            "Boncuk the orange cat switching on a bright flashlight beam",
+            "Lunis and Boncuk looking thoughtfully at the shrinking shadow"
+          ],
+          "sesler": [
+            "chime",
+            "applause",
+            "sparkle",
+            "chime"
+          ],
+          "duygular": [
+            "meraklı",
+            "mutlu",
+            "heyecanlı",
+            "meraklı"
+          ],
+          "popup_etiketleri": [
+            "",
+            "Tavşan",
+            "fener",
+            ""
+          ],
+          "oyun_plan": [
+            {
+              "ad": "yakin",
+              "ns": [
+                "👂"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "sevin",
+              "ns": [
+                "bas_tavsan"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "golge"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 2881221780
+            }
+          ],
+          "oyunlar_kanonik": [
+            "yakin:kulak",
+            "sevin:bas_tavsan",
+            "golge:isik",
+            "golge:golge"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Peki bu uzun kulak kiminmiş?",
+              "duration": 3.92,
+              "background": "oda",
+              "camera_angle": "close-up",
+              "action": "yakın plan: karakterin yüzü, şarkıyı doğrudan izleyiciye söyler; notalar uçar; çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, close-up: yakın plan: karakterin yüzü, şarkıyı doğrudan izleyiciye söyler; notalar uçar; çocuğa soruyu sorar, cevabı bekler. Lunis pointing at the long ear shadow asking the viewer directly | Semantic lock: spoken_text='Peki bu uzun kulak kiminmiş?'; background=oda; held_prop=👂. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yakin:kulak",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "👂",
+              "props": [
+                "👂"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "yakin",
+              "oyun_nesneleri": [
+                "👂"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "👂",
+                "object_key": "👂",
+                "popup_label": "kulak",
+                "object_keys": [
+                  "👂"
+                ]
+              },
+              "object_key": "👂",
+              "object_keys": [
+                "👂"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Evet! Bravo! Tavşan kulağıymış!",
+              "duration": 3.92,
+              "background": "cayir",
+              "camera_angle": "wide shot",
+              "action": "karakter konfetiler içinde sevinçle zıplar; nesne varsa başının üstünde kaldırır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, wide shot: karakter konfetiler içinde sevinçle zıplar; nesne varsa başının üstünde kaldırır. bright celebration stars bursting as Lunis shows his bunny ears | Semantic lock: spoken_text='Evet! Bravo! Tavşan kulağıymış!'; background=cayir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "sevin:bas_tavsan",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Tavşan",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "sevin",
+              "oyun_nesneleri": [
+                "bas_tavsan"
+              ],
+              "quality_binding": {
+                "kind": "animal",
+                "concept_key": "bas_tavsan",
+                "object_key": "bas_tavsan",
+                "popup_label": "Tavşan",
+                "object_keys": [
+                  "bas_tavsan"
+                ]
+              },
+              "object_key": "bas_tavsan",
+              "object_keys": [
+                "bas_tavsan"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Boncuk feneri açtı bir anda",
+              "duration": 3.92,
+              "background": "kutuphane",
+              "camera_angle": "low angle",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kutuphane background, low angle: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). Boncuk the orange cat switching on a bright flashlight beam | Semantic lock: spoken_text='Boncuk feneri açtı bir anda'; background=kutuphane; held_prop=fener. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "fener",
+              "props": [
+                "fener"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "feneri",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "fener",
+                "object_key": "fener",
+                "popup_label": "feneri",
+                "object_keys": [
+                  "fener"
+                ]
+              },
+              "object_key": "fener",
+              "object_keys": [
+                "fener"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Gölge nasıl küçülür burada?",
+              "duration": 3.92,
+              "background": "piknik",
+              "camera_angle": "close-up",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, close-up: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür); çocuğa soruyu sorar, cevabı bekler. Lunis and Boncuk looking thoughtfully at the shrinking shadow | Semantic lock: spoken_text='Gölge nasıl küçülür burada?'; background=piknik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:golge",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "golge"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "kamp",
+          "satirlar": [
+            "Duvarda dev bir kulak var",
+            "Acaba bu kimin gölgesi",
+            "Haydi hemen feneri al",
+            "Işık saçsın her yere neşe"
+          ],
+          "oyunlar": [
+            "",
+            "uzan:kulak",
+            "ver:fener",
+            "halka"
+          ],
+          "gorseller": [
+            "playful giant ear shadow dancing on a bright colorful wall",
+            "Lunis jumping up playfully trying to reach the tall ear shadow",
+            "Boncuk handing the glowing yellow flashlight to Lunis",
+            "Lunis and Boncuk holding hands in a cheerful glowing circle"
+          ],
+          "sesler": [
+            "pop",
+            "boing",
+            "sparkle",
+            "applause"
+          ],
+          "duygular": [
+            "şaşkın",
+            "heyecanlı",
+            "mutlu",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "gölge",
+            "",
+            "fener",
+            "ışık"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "golge",
+              "ns": [
+                "golge"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 8,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "golge"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 9,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 10,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 11,
+              "renk": "",
+              "varyant": 2881221780
+            }
+          ],
+          "oyunlar_kanonik": [
+            "golge:golge",
+            "golge:golge",
+            "golge:isik",
+            "golge:isik"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Duvarda dev bir kulak var",
+              "duration": 3.92,
+              "background": "kamp",
+              "camera_angle": "low angle",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kamp background, low angle: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). playful giant ear shadow dancing on a bright colorful wall | Semantic lock: spoken_text='Duvarda dev bir kulak var'; background=kamp; held_prop=👂. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:golge",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "👂",
+              "props": [
+                "👂"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "1",
+              "popup_tur": "sayi",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "golge"
+              ],
+              "quality_binding": {
+                "kind": "number",
+                "concept_key": "1",
+                "popup_label": "1",
+                "object_key": "👂",
+                "object_keys": [
+                  "👂"
+                ]
+              },
+              "object_key": "👂",
+              "object_keys": [
+                "👂"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Acaba bu kimin gölgesi",
+              "duration": 3.92,
+              "background": "lamba",
+              "camera_angle": "wide shot",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | lamba background, wide shot: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). Lunis jumping up playfully trying to reach the tall ear shadow | Semantic lock: spoken_text='Acaba bu kimin gölgesi'; background=lamba; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:golge",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "golge"
+              ]
+            },
+            {
+              "spoken_text": "Haydi hemen feneri al",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "pan left",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, pan left: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). Boncuk handing the glowing yellow flashlight to Lunis | Semantic lock: spoken_text='Haydi hemen feneri al'; background=bahce; held_prop=fener. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "fener",
+              "props": [
+                "fener"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "feneri",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "fener",
+                "object_key": "fener",
+                "popup_label": "feneri",
+                "object_keys": [
+                  "fener"
+                ]
+              },
+              "object_key": "fener",
+              "object_keys": [
+                "fener"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Işık saçsın her yere neşe",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "pan right",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, pan right: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). Lunis and Boncuk holding hands in a cheerful glowing circle | Semantic lock: spoken_text='Işık saçsın her yere neşe'; background=park; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Işığı Yak, Gölgeyle Barış",
+      "bpm": 132,
+      "ton": "G major",
+      "sure": 82,
+      "tarz": "Turkish children's song, upbeat joyful acoustic march, ukulele, glockenspiel, warm bass, claps, sweet gentle young female singing voice, soft innocent tone",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk"
+      ],
+      "ara": [
+        "saril"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Gölge duvarda birden uzadı",
+            "Fener ışığı kuleye çarptı",
+            "Işık gelince gölge silinmiş",
+            "Karanlığı çok sevdi Luniş"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            "",
+            "sevin:fener"
+          ],
+          "gorseller": [
+            "a tall toy tower shadow stretching up across the playroom wall",
+            "flashlight beam blocked by a colorful toy block tower",
+            "warm flashlight illuminating the room as the shadow shrinks small",
+            "Lunis jumping with joy holding the bright flashlight"
+          ],
+          "sesler": [
+            "whoosh",
+            "pop",
+            "sparkle",
+            "applause"
+          ],
+          "duygular": [
+            "şaşkın",
+            "meraklı",
+            "mutlu",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "gölge",
+            "fener",
+            "ışık",
+            ""
+          ],
+          "oyun_plan": [
+            {
+              "ad": "golge",
+              "ns": [
+                "golge"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "sevin",
+              "ns": [
+                "fener"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            }
+          ],
+          "oyunlar_kanonik": [
+            "golge:golge",
+            "golge:isik",
+            "golge:isik",
+            "sevin:fener"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Gölge duvarda birden uzadı",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "wide shot",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, wide shot: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). a tall toy tower shadow stretching up across the playroom wall | Semantic lock: spoken_text='Gölge duvarda birden uzadı'; background=bahce; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:golge",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "golge"
+              ]
+            },
+            {
+              "spoken_text": "Fener ışığı kuleye çarptı",
+              "duration": 3.92,
+              "background": "cayir",
+              "camera_angle": "pan right",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, pan right: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). flashlight beam blocked by a colorful toy block tower | Semantic lock: spoken_text='Fener ışığı kuleye çarptı'; background=cayir; held_prop=fener. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "fener",
+              "props": [
+                "fener"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Fener",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "fener",
+                "object_key": "fener",
+                "popup_label": "Fener",
+                "object_keys": [
+                  "fener"
+                ]
+              },
+              "object_key": "fener",
+              "object_keys": [
+                "fener"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Işık gelince gölge silinmiş",
+              "duration": 3.92,
+              "background": "kutuphane",
+              "camera_angle": "close-up",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kutuphane background, close-up: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). warm flashlight illuminating the room as the shadow shrinks small | Semantic lock: spoken_text='Işık gelince gölge silinmiş'; background=kutuphane; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ]
+            },
+            {
+              "spoken_text": "Karanlığı çok sevdi Luniş",
+              "duration": 3.92,
+              "background": "kis",
+              "camera_angle": "wide shot",
+              "action": "karakter konfetiler içinde sevinçle zıplar; nesne varsa başının üstünde kaldırır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kis background, wide shot: karakter konfetiler içinde sevinçle zıplar; nesne varsa başının üstünde kaldırır. Lunis jumping with joy holding the bright flashlight | Semantic lock: spoken_text='Karanlığı çok sevdi Luniş'; background=kis; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "sevin:fener",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "sevin",
+              "oyun_nesneleri": [
+                "fener"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "fener",
+                "object_key": "fener",
+                "popup_label": "",
+                "object_keys": [
+                  "fener"
+                ]
+              },
+              "object_key": "fener",
+              "object_keys": [
+                "fener"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "park",
+          "satirlar": [
+            "Işığı yak gölgeyle barış",
+            "Parmaklar duvarda yapsın yarış",
+            "Gece dosttur tatlı rüyalara",
+            "Gülümse sen karanlık odaya"
+          ],
+          "oyunlar": [
+            "goster:fener",
+            "oyna:parmak",
+            "uyu:yorgan",
+            "saril"
+          ],
+          "gorseller": [
+            "bright flashlight beam shining warmly on smiling Lunis",
+            "Lunis and Boncuk making playful finger shadow shapes on the wall",
+            "cozy bed with a soft blanket under peaceful gentle night light",
+            "Lunis and Boncuk hugging happily in the calm glowing room"
+          ],
+          "sesler": [
+            "sparkle",
+            "giggle",
+            "pop",
+            "applause"
+          ],
+          "duygular": [
+            "mutlu",
+            "heyecanlı",
+            "sakin",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "ışık",
+            "parmak",
+            "",
+            ""
+          ],
+          "oyun_plan": [
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "oyna",
+              "ns": [
+                "parmak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "uyu",
+              "ns": [
+                "yorgan"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "golge"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 2881221780
+            }
+          ],
+          "oyunlar_kanonik": [
+            "golge:isik",
+            "oyna:parmak",
+            "uyu:yorgan",
+            "golge:golge"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Işığı yak gölgeyle barış",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "close-up",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, close-up: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). bright flashlight beam shining warmly on smiling Lunis | Semantic lock: spoken_text='Işığı yak gölgeyle barış'; background=park; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ]
+            },
+            {
+              "spoken_text": "Parmaklar duvarda yapsın yarış",
+              "duration": 3.92,
+              "background": "piknik",
+              "camera_angle": "wide shot",
+              "action": "karakterler nesneyi (top, balon...) birbirine atıp tutar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, wide shot: karakterler nesneyi (top, balon...) birbirine atıp tutar. Lunis and Boncuk making playful finger shadow shapes on the wall | Semantic lock: spoken_text='Parmaklar duvarda yapsın yarış'; background=piknik; held_prop=parmak. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "oyna:parmak",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "giggle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "parmak",
+              "props": [
+                "parmak"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Parmaklar",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "oyna",
+              "oyun_nesneleri": [
+                "parmak"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "parmak",
+                "object_key": "parmak",
+                "popup_label": "Parmaklar",
+                "object_keys": [
+                  "parmak"
+                ]
+              },
+              "object_key": "parmak",
+              "object_keys": [
+                "parmak"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Gece dosttur tatlı rüyalara",
+              "duration": 3.92,
+              "background": "gece",
+              "camera_angle": "zoom out",
+              "action": "karakter yatağında yorganın altında uyur; nesne varsa rüyasında onu görür",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, zoom out: karakter yatağında yorganın altında uyur; nesne varsa rüyasında onu görür. cozy bed with a soft blanket under peaceful gentle night light | Semantic lock: spoken_text='Gece dosttur tatlı rüyalara'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "uyu:yorgan",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "uyu",
+              "oyun_nesneleri": [
+                "yorgan"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "yorgan",
+                "object_key": "yorgan",
+                "popup_label": "",
+                "object_keys": [
+                  "yorgan"
+                ]
+              },
+              "object_key": "yorgan",
+              "object_keys": [
+                "yorgan"
+              ]
+            },
+            {
+              "spoken_text": "Gülümse sen karanlık odaya",
+              "duration": 3.92,
+              "background": "gece",
+              "camera_angle": "pan left",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, pan left: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). Lunis and Boncuk hugging happily in the calm glowing room | Semantic lock: spoken_text='Gülümse sen karanlık odaya'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:golge",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "golge"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "cayir",
+          "satirlar": [
+            "Işık gelince o gölge ne yaptı?",
+            "Bravo! Işıkla küçülüp gitti!",
+            "Boncuk elini ışığa tuttu",
+            "Duvarda minik bir kuş oluştu"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            "incele:el",
+            "minik:kus"
+          ],
+          "gorseller": [
+            "Lunis asking the viewer directly beside a glowing camp tent",
+            "sparkling stars celebrating as the big shadow turns tiny",
+            "Boncuk holding his paws carefully in front of the flashlight beam",
+            "a cute tiny bird shadow flapping its wings on the wall"
+          ],
+          "sesler": [
+            "chime",
+            "applause",
+            "sparkle",
+            "pop"
+          ],
+          "duygular": [
+            "meraklı",
+            "mutlu",
+            "heyecanlı",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "",
+            "ışık",
+            "el",
+            "kuş"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "incele",
+              "ns": [
+                "el"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "minik",
+              "ns": [
+                "kus"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            }
+          ],
+          "oyunlar_kanonik": [
+            "golge:isik",
+            "golge:isik",
+            "incele:el",
+            "minik:kus"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Işık gelince o gölge ne yaptı?",
+              "duration": 3.92,
+              "background": "cayir",
+              "camera_angle": "close-up",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, close-up: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür); çocuğa soruyu sorar, cevabı bekler. Lunis asking the viewer directly beside a glowing camp tent | Semantic lock: spoken_text='Işık gelince o gölge ne yaptı?'; background=cayir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Bravo! Işıkla küçülüp gitti!",
+              "duration": 3.92,
+              "background": "lamba",
+              "camera_angle": "pan left",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | lamba background, pan left: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). sparkling stars celebrating as the big shadow turns tiny | Semantic lock: spoken_text='Bravo! Işıkla küçülüp gitti!'; background=lamba; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ]
+            },
+            {
+              "spoken_text": "Boncuk elini ışığa tuttu",
+              "duration": 3.92,
+              "background": "orman",
+              "camera_angle": "low angle",
+              "action": "karakter büyüteçle nesneye yakından bakar; ikinci nesne varsa merceğin içinde çevresinde dolaşır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | orman background, low angle: karakter büyüteçle nesneye yakından bakar; ikinci nesne varsa merceğin içinde çevresinde dolaşır. Boncuk holding his paws carefully in front of the flashlight beam | Semantic lock: spoken_text='Boncuk elini ışığa tuttu'; background=orman; held_prop=el. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "incele:el",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "el",
+              "props": [
+                "el"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "el",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "incele",
+              "oyun_nesneleri": [
+                "el"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "el",
+                "object_key": "el",
+                "popup_label": "elini",
+                "object_keys": [
+                  "el"
+                ]
+              },
+              "object_key": "el",
+              "object_keys": [
+                "el"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Duvarda minik bir kuş oluştu",
+              "duration": 3.92,
+              "background": "oda",
+              "camera_angle": "pan right",
+              "action": "nesne minicik görünür, karakter eğilip sevgiyle bakar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, pan right: nesne minicik görünür, karakter eğilip sevgiyle bakar. a cute tiny bird shadow flapping its wings on the wall | Semantic lock: spoken_text='Duvarda minik bir kuş oluştu'; background=oda; held_prop=kus. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "minik:kus",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "kus",
+              "props": [
+                "kus"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "1",
+              "popup_tur": "sayi",
+              "safe_zone": "center_80",
+              "oyun_adi": "minik",
+              "oyun_nesneleri": [
+                "kus"
+              ],
+              "quality_binding": {
+                "kind": "number",
+                "concept_key": "1",
+                "popup_label": "1",
+                "object_key": "kus",
+                "object_keys": [
+                  "kus"
+                ]
+              },
+              "object_key": "kus",
+              "object_keys": [
+                "kus"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "kutuphane",
+          "satirlar": [
+            "Işığı yak gölgeyle barış",
+            "Parmaklar duvarda yapsın yarış",
+            "Gece dosttur tatlı rüyalara",
+            "Gülümse sen karanlık odaya"
+          ],
+          "oyunlar": [
+            "ver:fener",
+            "cal",
+            "gor:ay",
+            "dans"
+          ],
+          "gorseller": [
+            "Lunis sharing the glowing flashlight warmly with Boncuk",
+            "Lunis and Boncuk playing cheerful marimba and drum under soft light",
+            "a smiling crescent moon shining softly outside the bedroom window",
+            "Lunis and Boncuk dancing peacefully together in the cozy room"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "sparkle",
+            "boing"
+          ],
+          "duygular": [
+            "mutlu",
+            "heyecanlı",
+            "sakin",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "fener",
+            "",
+            "ay",
+            ""
+          ],
+          "oyun_plan": [
+            {
+              "ad": "golge",
+              "ns": [
+                "isik"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "cal",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "gor",
+              "ns": [
+                "ay"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "golge",
+              "ns": [
+                "golge"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 8,
+              "renk": "",
+              "varyant": 2881221780
+            }
+          ],
+          "oyunlar_kanonik": [
+            "golge:isik",
+            "cal",
+            "gor:ay",
+            "golge:golge"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Işığı yak gölgeyle barış",
+              "duration": 3.92,
+              "background": "kutuphane",
+              "camera_angle": "zoom out",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kutuphane background, zoom out: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). Lunis sharing the glowing flashlight warmly with Boncuk | Semantic lock: spoken_text='Işığı yak gölgeyle barış'; background=kutuphane; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:isik",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "fener",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "isik"
+              ],
+              "quality_binding": {
+                "error": "popup etiketi metindeki/oyundaki doğrulanabilir bir nesne ile eşleşmiyor"
+              },
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Parmaklar duvarda yapsın yarış",
+              "duration": 3.92,
+              "background": "kamp",
+              "camera_angle": "wide shot",
+              "action": "karakterler çalgı çalar: davul, gitar, zil; notalar uçuşur",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kamp background, wide shot: karakterler çalgı çalar: davul, gitar, zil; notalar uçuşur. Lunis and Boncuk playing cheerful marimba and drum under soft light | Semantic lock: spoken_text='Parmaklar duvarda yapsın yarış'; background=kamp; held_prop=parmak. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "cal",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "parmak",
+              "props": [
+                "parmak"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Parmaklar",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "cal",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "parmak",
+                "object_key": "parmak",
+                "popup_label": "Parmaklar",
+                "object_keys": [
+                  "parmak"
+                ]
+              },
+              "object_key": "parmak",
+              "object_keys": [
+                "parmak"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Gece dosttur tatlı rüyalara",
+              "duration": 3.92,
+              "background": "gece",
+              "camera_angle": "zoom out",
+              "action": "karakter yürürken nesneyi fark eder, ona hayranlıkla bakar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, zoom out: karakter yürürken nesneyi fark eder, ona hayranlıkla bakar. a smiling crescent moon shining softly outside the bedroom window | Semantic lock: spoken_text='Gece dosttur tatlı rüyalara'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "gor:ay",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "ay",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "gor",
+              "oyun_nesneleri": [
+                "ay"
+              ],
+              "quality_binding": {
+                "error": "popup etiketi metindeki/oyundaki doğrulanabilir bir nesne ile eşleşmiyor"
+              },
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Gülümse sen karanlık odaya",
+              "duration": 3.92,
+              "background": "gece",
+              "camera_angle": "pan right",
+              "action": "karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, pan right: karanlık odada dev gölge, ışık açılınca normalleşir; nesne adım olur: golge (dev gölge büyür korkutur), nasil (fener ışığı oyuncak kulenin arkasında kesilir, duvarda kulenin kocaman gölgesi belirir: ışık engelin arkasından geçemez), isik (fener ışığı odayı aydınlatır, gölge küçülür). Lunis and Boncuk dancing peacefully together in the cozy room | Semantic lock: spoken_text='Gülümse sen karanlık odaya'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "golge:golge",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "golge",
+              "oyun_nesneleri": [
+                "golge"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "piknik",
+          "satirlar": [
+            "Görüşmek üzere canım arkadaşım.",
+            "Bir sonraki videoda görüşelim.",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2881221780
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 2881221780
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Görüşmek üzere canım arkadaşım.",
+              "duration": 3.92,
+              "background": "piknik",
+              "camera_angle": "zoom in",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, zoom in: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Görüşmek üzere canım arkadaşım.\" | Semantic lock: spoken_text='Görüşmek üzere canım arkadaşım.'; background=piknik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Bir sonraki videoda görüşelim.",
+              "duration": 3.92,
+              "background": "lamba",
+              "camera_angle": "zoom out",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | lamba background, zoom out: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Bir sonraki videoda görüşelim.\" | Semantic lock: spoken_text='Bir sonraki videoda görüşelim.'; background=lamba; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Hoşça kal!",
+              "duration": 3.92,
+              "background": "orman",
+              "camera_angle": "wide shot",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | orman background, wide shot: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Hoşça kal!\" | Semantic lock: spoken_text='Hoşça kal!'; background=orman; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "Karanlık Korkusu: Duvardaki Dev Gölge Kim?",
+  "hedef": [
+    124,
+    174
+  ]
+}
