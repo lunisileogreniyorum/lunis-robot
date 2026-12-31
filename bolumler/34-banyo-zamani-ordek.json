@@ -1,0 +1,2429 @@
+{
+  "kimlik": "34-banyo-zamani-ordek",
+  "baslik": "Banyo Zamanı: Ördek Neden Kayıyor?",
+  "kategori": "Günlük Rutinler",
+  "kazanim": "Çocuğunuz Luniş ile ılık su farkındalığını, saç yıkarken gözleri korumayı ve kurulanmayı öğrenecek.",
+  "thumbnail_prompt": "16:9 YouTube thumbnail: on the left Lunis the cute white bunny close-up with a surprised happy face, on the right a giant shiny yellow rubber bath duck with a few soap bubbles, plain bright pastel blue background, ultra vibrant colors, clean composition, much empty space, no text",
+  "kanca": "Vak vak! Banyo ördeği neden kayıyor?",
+  "kapak_yazi": "BANYO ZAMANI",
+  "kapak_sahne": "banyo",
+  "kapak_nesneler": [
+    "ordek",
+    "kopuk"
+  ],
+  "aciklama": "Çocuğunuz Luniş ile ılık su farkındalığını, saç yıkarken gözleri korumayı ve kurulanmayı öğrenecek.\nOynatma listesi: Günlük Rutinler\nLuniş ve sarı ördek banyoda köpük dağını keşfediyor, saçlarını köpürtüp havluyla kurulanarak banyo rutinini neşeyle tamamlıyor.",
+  "etiketler": [
+    "banyo zamanı şarkısı",
+    "banyo şarkısı çocuk",
+    "ördek şarkısı",
+    "saç yıkama çocuk",
+    "banyo rutini öğreniyorum",
+    "bebek banyo şarkısı",
+    "çocuklar için banyo",
+    "temizlik şarkısı çocuk",
+    "köpük banyosu şarkısı"
+  ],
+  "nesneler": {
+    "sampuan": "🧴"
+  },
+  "sarkilar": [
+    {
+      "ad": "Köpük Dağının Sırrı",
+      "bpm": 130,
+      "ton": "C major",
+      "sure": 83,
+      "tarz": "Turkish children's song, playful bubbly pop, sweet gentle young female singing voice, soft innocent tone, marimba, xylophone, plucky bass, acoustic claps, clear warm cheerful vocals",
+      "bas": "lunis",
+      "ekip": [
+        "vakvak",
+        "boncuk"
+      ],
+      "ara": [
+        "kopukler",
+        "yuz:ordek",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "oda",
+          "satirlar": [
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Banyo zamanı zamanı."
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 1217064889
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Merhaba canım arkadaşım.",
+              "duration": 3.92,
+              "background": "oda",
+              "camera_angle": "close-up",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, close-up: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Semantic lock: spoken_text='Merhaba canım arkadaşım.'; background=oda; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Luniş ile Öğreniyorum.",
+              "duration": 3.92,
+              "background": "banyo",
+              "camera_angle": "pan left",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, pan left: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Semantic lock: spoken_text='Luniş ile Öğreniyorum.'; background=banyo; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Banyo zamanı zamanı.",
+              "duration": 3.92,
+              "background": "banyo",
+              "camera_angle": "pan right",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, pan right: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Banyo zamanı zamanı.\" | Semantic lock: spoken_text='Banyo zamanı zamanı.'; background=banyo; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "banyo",
+          "satirlar": [
+            "Sıcak değil ılık su aktı",
+            "Küvete baktı şaşkın Luniş",
+            "Sarı ördek neden kayıyor?",
+            "Köpükler her yana taşıyor"
+          ],
+          "oyunlar": [
+            "banyoyap:su",
+            "gor:ordek",
+            "dusun:ordek",
+            "kopukler"
+          ],
+          "sesler": [
+            "whoosh",
+            "pop",
+            "chime",
+            "giggle"
+          ],
+          "duygular": [
+            "neşeli",
+            "şaşkın",
+            "meraklı",
+            "neşeli"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "su"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "gor",
+              "ns": [
+                "ordek"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "dusun",
+              "ns": [
+                "bas_ordek",
+                "ordek"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kopuk"
+              ],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 1217064889
+            }
+          ],
+          "oyunlar_kanonik": [
+            "banyoyap:su",
+            "gor:ordek",
+            "dusun:bas_ordek+ordek",
+            "banyoyap:kopuk"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Sıcak değil ılık su aktı",
+              "duration": 3.92,
+              "background": "summer_sun",
+              "camera_angle": "zoom in",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | summer_sun background, zoom in: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Sıcak değil ılık su aktı\" | Semantic lock: spoken_text='Sıcak değil ılık su aktı'; background=summer_sun; held_prop=gunes. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:su",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "gunes",
+              "props": [
+                "gunes",
+                "damla"
+              ],
+              "semantic_theme": "summer_sun",
+              "section_type": "kita",
+              "popup_label": "su",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "su"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "damla",
+                "object_key": "damla",
+                "popup_label": "su",
+                "object_keys": [
+                  "damla"
+                ]
+              },
+              "object_key": "damla",
+              "object_keys": [
+                "damla"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Küvete baktı şaşkın Luniş",
+              "duration": 3.92,
+              "background": "mutfak",
+              "camera_angle": "zoom out",
+              "action": "karakter yürürken nesneyi fark eder, ona hayranlıkla bakar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | mutfak background, zoom out: karakter yürürken nesneyi fark eder, ona hayranlıkla bakar. Sahnede söylenen söz canlanır: \"Küvete baktı şaşkın Luniş\" | Semantic lock: spoken_text='Küvete baktı şaşkın Luniş'; background=mutfak; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "gor:ordek",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "gor",
+              "oyun_nesneleri": [
+                "ordek"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "ordek",
+                "object_key": "ordek",
+                "popup_label": "",
+                "object_keys": [
+                  "ordek"
+                ]
+              },
+              "object_key": "ordek",
+              "object_keys": [
+                "ordek"
+              ]
+            },
+            {
+              "spoken_text": "Sarı ördek neden kayıyor?",
+              "duration": 3.92,
+              "background": "deniz",
+              "camera_angle": "close-up",
+              "action": "karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | deniz background, close-up: karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler. Sahnede söylenen söz canlanır: \"Sarı ördek neden kayıyor?\" | Semantic lock: spoken_text='Sarı ördek neden kayıyor?'; background=deniz; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dusun:bas_ordek+ordek",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "dusun",
+              "oyun_nesneleri": [
+                "bas_ordek",
+                "ordek"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "sarı",
+                "popup_label": "sarı",
+                "color": "#ffb52e",
+                "object_key": "bas_ordek",
+                "object_keys": [
+                  "bas_ordek",
+                  "ordek"
+                ]
+              },
+              "object_key": "bas_ordek",
+              "object_keys": [
+                "bas_ordek",
+                "ordek"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Köpükler her yana taşıyor",
+              "duration": 3.92,
+              "background": "banyo",
+              "camera_angle": "pan left",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, pan left: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Köpükler her yana taşıyor\" | Semantic lock: spoken_text='Köpükler her yana taşıyor'; background=banyo; held_prop=kopuk. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kopuk",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "giggle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "kopuk",
+              "props": [
+                "kopuk"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Köpükler",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kopuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kopuk",
+                "object_key": "kopuk",
+                "popup_label": "Köpükler",
+                "object_keys": [
+                  "kopuk"
+                ]
+              },
+              "object_key": "kopuk",
+              "object_keys": [
+                "kopuk"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "mutfak",
+          "satirlar": [
+            "Köpük köpük banyo zamanı",
+            "Ilık suyla neşe saçıldı",
+            "Vak vak dedi sarı ördek",
+            "Köpük dağı birden açıldı"
+          ],
+          "oyunlar": [
+            "banyoyap:kopuk",
+            "halka",
+            "oyna:ordek",
+            "sevin:kopuk"
+          ],
+          "sesler": [
+            "pop",
+            "sparkle",
+            "animal_sound",
+            "applause"
+          ],
+          "duygular": [
+            "mutlu",
+            "neşeli",
+            "mutlu",
+            "heyecanlı"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kopuk"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "su"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "oyna",
+              "ns": [
+                "bas_ordek",
+                "ordek"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kopuk"
+              ],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 1217064889
+            }
+          ],
+          "oyunlar_kanonik": [
+            "banyoyap:kopuk",
+            "banyoyap:su",
+            "oyna:bas_ordek+ordek",
+            "banyoyap:kopuk"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Köpük köpük banyo zamanı",
+              "duration": 3.92,
+              "background": "banyo",
+              "camera_angle": "zoom in",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, zoom in: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Köpük köpük banyo zamanı\" | Semantic lock: spoken_text='Köpük köpük banyo zamanı'; background=banyo; held_prop=kopuk. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kopuk",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "kopuk",
+              "props": [
+                "kopuk"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Köpük",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kopuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kopuk",
+                "object_key": "kopuk",
+                "popup_label": "Köpük",
+                "object_keys": [
+                  "kopuk"
+                ]
+              },
+              "object_key": "kopuk",
+              "object_keys": [
+                "kopuk"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Ilık suyla neşe saçıldı",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "zoom out",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, zoom out: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Ilık suyla neşe saçıldı\" | Semantic lock: spoken_text='Ilık suyla neşe saçıldı'; background=bahce; held_prop=damla. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:su",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "damla",
+              "props": [
+                "damla"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "suyla",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "su"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "damla",
+                "object_key": "damla",
+                "popup_label": "suyla",
+                "object_keys": [
+                  "damla"
+                ]
+              },
+              "object_key": "damla",
+              "object_keys": [
+                "damla"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Vak vak dedi sarı ördek",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "zoom in",
+              "action": "karakterler nesneyi (top, balon...) birbirine atıp tutar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, zoom in: karakterler nesneyi (top, balon...) birbirine atıp tutar. Sahnede söylenen söz canlanır: \"Vak vak dedi sarı ördek\" | Semantic lock: spoken_text='Vak vak dedi sarı ördek'; background=park; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "oyna:bas_ordek+ordek",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "animal_sound",
+              "sfx_varyant": "ordek",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "sarı",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "oyna",
+              "oyun_nesneleri": [
+                "bas_ordek",
+                "ordek"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "sarı",
+                "popup_label": "sarı",
+                "color": "#ffb52e",
+                "object_key": "bas_ordek",
+                "object_keys": [
+                  "bas_ordek",
+                  "ordek"
+                ]
+              },
+              "object_key": "bas_ordek",
+              "object_keys": [
+                "bas_ordek",
+                "ordek"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Köpük dağı birden açıldı",
+              "duration": 3.92,
+              "background": "banyo",
+              "camera_angle": "low angle",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, low angle: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Köpük dağı birden açıldı\" | Semantic lock: spoken_text='Köpük dağı birden açıldı'; background=banyo; held_prop=kopuk. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kopuk",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "kopuk",
+              "props": [
+                "kopuk"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Köpük",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kopuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kopuk",
+                "object_key": "kopuk",
+                "popup_label": "Köpük",
+                "object_keys": [
+                  "kopuk"
+                ]
+              },
+              "object_key": "kopuk",
+              "object_keys": [
+                "kopuk"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "deniz",
+          "satirlar": [
+            "Peki ılık su ne hissettirir?",
+            "Evet, bizi çok sevindirir!",
+            "Şampuan şişesi nerde durur?",
+            "Gözleri korumayı kim bulur?"
+          ],
+          "oyunlar": [
+            "incele:damla",
+            "dans",
+            "ara:sampuan",
+            "dusun:kopuk"
+          ],
+          "sesler": [
+            "chime",
+            "applause",
+            "pop",
+            "chime"
+          ],
+          "duygular": [
+            "meraklı",
+            "mutlu",
+            "meraklı",
+            "meraklı"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "su"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            null,
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kopuk"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "goz"
+              ],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 1217064889
+            }
+          ],
+          "oyunlar_kanonik": [
+            "banyoyap:su",
+            "dans",
+            "banyoyap:kopuk",
+            "banyoyap:goz"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Peki ılık su ne hissettirir?",
+              "duration": 3.92,
+              "background": "deniz",
+              "camera_angle": "close-up",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | deniz background, close-up: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır); çocuğa soruyu sorar, cevabı bekler. Sahnede söylenen söz canlanır: \"Peki ılık su ne hissettirir?\" | Semantic lock: spoken_text='Peki ılık su ne hissettirir?'; background=deniz; held_prop=damla. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:su",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "damla",
+              "props": [
+                "damla"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "su"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "damla",
+                "object_key": "damla",
+                "popup_label": "su",
+                "object_keys": [
+                  "damla"
+                ]
+              },
+              "object_key": "damla",
+              "object_keys": [
+                "damla"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Evet, bizi çok sevindirir!",
+              "duration": 3.92,
+              "background": "cayir",
+              "camera_angle": "low angle",
+              "action": "dans eder ve şarkıya ritimle eşlik eder",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, low angle: dans eder ve şarkıya ritimle eşlik eder. Sahnede söylenen söz canlanır: \"Evet, bizi çok sevindirir!\" | Semantic lock: spoken_text='Evet, bizi çok sevindirir!'; background=cayir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dans",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Şampuan şişesi nerde durur?",
+              "duration": 3.92,
+              "background": "geri",
+              "camera_angle": "close-up",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, close-up: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır); çocuğa soruyu sorar, cevabı bekler. Sahnede söylenen söz canlanır: \"Şampuan şişesi nerde durur?\" | Semantic lock: spoken_text='Şampuan şişesi nerde durur?'; background=geri; held_prop=🧴. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kopuk",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "🧴",
+              "props": [
+                "🧴"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kopuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🧴",
+                "object_key": "🧴",
+                "popup_label": "Şampuan",
+                "object_keys": [
+                  "🧴",
+                  "kopuk"
+                ]
+              },
+              "object_key": "🧴",
+              "object_keys": [
+                "🧴",
+                "kopuk"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Gözleri korumayı kim bulur?",
+              "duration": 3.92,
+              "background": "piknik",
+              "camera_angle": "wide shot",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, wide shot: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır); çocuğa soruyu sorar, cevabı bekler. Sahnede söylenen söz canlanır: \"Gözleri korumayı kim bulur?\" | Semantic lock: spoken_text='Gözleri korumayı kim bulur?'; background=piknik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:goz",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "goz"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Köpük köpük banyo zamanı",
+            "Ilık suyla neşe saçıldı",
+            "Vak vak dedi sarı ördek",
+            "Köpük dağı birden açıldı"
+          ],
+          "oyunlar": [
+            "goster:kopuk",
+            "dans",
+            "yuz:ordek",
+            "sevin:kopuk"
+          ],
+          "sesler": [
+            "pop",
+            "sparkle",
+            "animal_sound",
+            "applause"
+          ],
+          "duygular": [
+            "mutlu",
+            "neşeli",
+            "mutlu",
+            "heyecanlı"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kopuk"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 8,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "su"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 9,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "yuz",
+              "ns": [
+                "bas_ordek",
+                "ordek"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kopuk"
+              ],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 10,
+              "renk": "",
+              "varyant": 1217064889
+            }
+          ],
+          "oyunlar_kanonik": [
+            "banyoyap:kopuk",
+            "banyoyap:su",
+            "yuz:bas_ordek+ordek",
+            "banyoyap:kopuk"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Köpük köpük banyo zamanı",
+              "duration": 3.92,
+              "background": "banyo",
+              "camera_angle": "low angle",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, low angle: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Köpük köpük banyo zamanı\" | Semantic lock: spoken_text='Köpük köpük banyo zamanı'; background=banyo; held_prop=kopuk. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kopuk",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "kopuk",
+              "props": [
+                "kopuk"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Köpük",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kopuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kopuk",
+                "object_key": "kopuk",
+                "popup_label": "Köpük",
+                "object_keys": [
+                  "kopuk"
+                ]
+              },
+              "object_key": "kopuk",
+              "object_keys": [
+                "kopuk"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Ilık suyla neşe saçıldı",
+              "duration": 3.92,
+              "background": "oyuncak",
+              "camera_angle": "pan left",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oyuncak background, pan left: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Ilık suyla neşe saçıldı\" | Semantic lock: spoken_text='Ilık suyla neşe saçıldı'; background=oyuncak; held_prop=damla. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:su",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "damla",
+              "props": [
+                "damla"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "suyla",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "su"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "damla",
+                "object_key": "damla",
+                "popup_label": "suyla",
+                "object_keys": [
+                  "damla"
+                ]
+              },
+              "object_key": "damla",
+              "object_keys": [
+                "damla"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Vak vak dedi sarı ördek",
+              "duration": 3.92,
+              "background": "sinif",
+              "camera_angle": "zoom out",
+              "action": "karakter simitle denizde yüzer, balıklar geçer",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sinif background, zoom out: karakter simitle denizde yüzer, balıklar geçer. Sahnede söylenen söz canlanır: \"Vak vak dedi sarı ördek\" | Semantic lock: spoken_text='Vak vak dedi sarı ördek'; background=sinif; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "yuz:bas_ordek+ordek",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "animal_sound",
+              "sfx_varyant": "ordek",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "sarı",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "yuz",
+              "oyun_nesneleri": [
+                "bas_ordek",
+                "ordek"
+              ],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "sarı",
+                "popup_label": "sarı",
+                "color": "#ffb52e",
+                "object_key": "bas_ordek",
+                "object_keys": [
+                  "bas_ordek",
+                  "ordek"
+                ]
+              },
+              "object_key": "bas_ordek",
+              "object_keys": [
+                "bas_ordek",
+                "ordek"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Köpük dağı birden açıldı",
+              "duration": 3.92,
+              "background": "banyo",
+              "camera_angle": "low angle",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, low angle: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Köpük dağı birden açıldı\" | Semantic lock: spoken_text='Köpük dağı birden açıldı'; background=banyo; held_prop=kopuk. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kopuk",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "kopuk",
+              "props": [
+                "kopuk"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Köpük",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kopuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kopuk",
+                "object_key": "kopuk",
+                "popup_label": "Köpük",
+                "object_keys": [
+                  "kopuk"
+                ]
+              },
+              "object_key": "kopuk",
+              "object_keys": [
+                "kopuk"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Başını Eğ, Şampuanla ve Kurulan",
+      "bpm": 128,
+      "ton": "F major",
+      "sure": 84,
+      "tarz": "Turkish children's song, uplifting cheerful routine march, sweet gentle young female singing voice, soft innocent tone, bright ukulele, acoustic bells, rhythmic handclaps, warm reassuring melody",
+      "bas": "lunis",
+      "ekip": [
+        "vakvak",
+        "boncuk"
+      ],
+      "ara": [
+        "yikan",
+        "kurula",
+        "saril"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "park",
+          "satirlar": [
+            "Şampuan geldi mis gibi kokar",
+            "Başını geriye eğdi Luniş",
+            "Köpükler saçında baloncuk yapar",
+            "Gözünü kapat ki yakmasın"
+          ],
+          "oyunlar": [
+            "gor:sampuan",
+            "yikan",
+            "",
+            "yuzsil"
+          ],
+          "sesler": [
+            "sparkle",
+            "whoosh",
+            "pop",
+            "sparkle"
+          ],
+          "duygular": [
+            "mutlu",
+            "neşeli",
+            "heyecanlı",
+            "sakin"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kopuk"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "goz"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kopuk"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "goz"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 1217064889
+            }
+          ],
+          "oyunlar_kanonik": [
+            "banyoyap:kopuk",
+            "banyoyap:goz",
+            "banyoyap:kopuk",
+            "banyoyap:goz"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Şampuan geldi mis gibi kokar",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "zoom out",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, zoom out: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Şampuan geldi mis gibi kokar\" | Semantic lock: spoken_text='Şampuan geldi mis gibi kokar'; background=park; held_prop=🧴. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kopuk",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "🧴",
+              "props": [
+                "🧴"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Şampuan",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kopuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🧴",
+                "object_key": "🧴",
+                "popup_label": "Şampuan",
+                "object_keys": [
+                  "🧴",
+                  "kopuk"
+                ]
+              },
+              "object_key": "🧴",
+              "object_keys": [
+                "🧴",
+                "kopuk"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Başını geriye eğdi Luniş",
+              "duration": 3.92,
+              "background": "geri",
+              "camera_angle": "pan right",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, pan right: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Başını geriye eğdi Luniş\" | Semantic lock: spoken_text='Başını geriye eğdi Luniş'; background=geri; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:goz",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "goz"
+              ]
+            },
+            {
+              "spoken_text": "Köpükler saçında baloncuk yapar",
+              "duration": 3.92,
+              "background": "banyo",
+              "camera_angle": "close-up",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, close-up: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Köpükler saçında baloncuk yapar\" | Semantic lock: spoken_text='Köpükler saçında baloncuk yapar'; background=banyo; held_prop=kopuk. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kopuk",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "kopuk",
+              "props": [
+                "kopuk"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Köpükler",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kopuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kopuk",
+                "object_key": "kopuk",
+                "popup_label": "Köpükler",
+                "object_keys": [
+                  "kopuk"
+                ]
+              },
+              "object_key": "kopuk",
+              "object_keys": [
+                "kopuk"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Gözünü kapat ki yakmasın",
+              "duration": 3.92,
+              "background": "oda",
+              "camera_angle": "pan left",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, pan left: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Gözünü kapat ki yakmasın\" | Semantic lock: spoken_text='Gözünü kapat ki yakmasın'; background=oda; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:goz",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 3,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "goz"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "cayir",
+          "satirlar": [
+            "Başını eğ ve şampuanla",
+            "Ilık suyla hemen durula",
+            "Havluyla sarıl hem kurulan",
+            "Mis gibi banyo bitti tamam"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "sesler": [
+            "pop",
+            "whoosh",
+            "sparkle",
+            "applause"
+          ],
+          "duygular": [
+            "neşeli",
+            "neşeli",
+            "mutlu",
+            "heyecanlı"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "goz"
+              ],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "durula"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kurula"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "su"
+              ],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 1217064889
+            }
+          ],
+          "oyunlar_kanonik": [
+            "banyoyap:goz",
+            "banyoyap:durula",
+            "banyoyap:kurula",
+            "banyoyap:su"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Başını eğ ve şampuanla",
+              "duration": 3.92,
+              "background": "cayir",
+              "camera_angle": "zoom in",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, zoom in: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Başını eğ ve şampuanla\" | Semantic lock: spoken_text='Başını eğ ve şampuanla'; background=cayir; held_prop=🧴. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:goz",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "🧴",
+              "props": [
+                "🧴"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "şampuanla",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "goz"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🧴",
+                "object_key": "🧴",
+                "popup_label": "şampuanla",
+                "object_keys": [
+                  "🧴"
+                ]
+              },
+              "object_key": "🧴",
+              "object_keys": [
+                "🧴"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Ilık suyla hemen durula",
+              "duration": 3.92,
+              "background": "mutfak",
+              "camera_angle": "pan right",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | mutfak background, pan right: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Ilık suyla hemen durula\" | Semantic lock: spoken_text='Ilık suyla hemen durula'; background=mutfak; held_prop=damla. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:durula",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "damla",
+              "props": [
+                "damla"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "suyla",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "durula"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "damla",
+                "object_key": "damla",
+                "popup_label": "suyla",
+                "object_keys": [
+                  "damla"
+                ]
+              },
+              "object_key": "damla",
+              "object_keys": [
+                "damla"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Havluyla sarıl hem kurulan",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "pan left",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, pan left: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Havluyla sarıl hem kurulan\" | Semantic lock: spoken_text='Havluyla sarıl hem kurulan'; background=bahce; held_prop=havlu. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kurula",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "havlu",
+              "props": [
+                "havlu"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Havluyla",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kurula"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "havlu",
+                "object_key": "havlu",
+                "popup_label": "Havluyla",
+                "object_keys": [
+                  "havlu"
+                ]
+              },
+              "object_key": "havlu",
+              "object_keys": [
+                "havlu"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Mis gibi banyo bitti tamam",
+              "duration": 3.92,
+              "background": "banyo",
+              "camera_angle": "close-up",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, close-up: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Mis gibi banyo bitti tamam\" | Semantic lock: spoken_text='Mis gibi banyo bitti tamam'; background=banyo; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:su",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "su"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "damla",
+                "object_key": "damla",
+                "popup_label": "",
+                "object_keys": [
+                  "damla"
+                ]
+              },
+              "object_key": "damla",
+              "object_keys": [
+                "damla"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "oyuncak",
+          "satirlar": [
+            "Saçları neyle kurularız?",
+            "Harikasın! Havluyla kurularız!",
+            "Ördekcik küvette mutlu yüzdü",
+            "Tertemiz oldu sevindi Luniş"
+          ],
+          "oyunlar": [
+            "yakin:havlu",
+            "kurula",
+            "",
+            "saril"
+          ],
+          "sesler": [
+            "chime",
+            "applause",
+            "animal_sound",
+            "sparkle"
+          ],
+          "duygular": [
+            "meraklı",
+            "mutlu",
+            "neşeli",
+            "mutlu"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kurula"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 8,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kurula"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 9,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "su"
+              ],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 10,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "saril",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1217064889
+            }
+          ],
+          "oyunlar_kanonik": [
+            "banyoyap:kurula",
+            "banyoyap:kurula",
+            "banyoyap:su",
+            "saril"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Saçları neyle kurularız?",
+              "duration": 3.92,
+              "background": "oyuncak",
+              "camera_angle": "wide shot",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oyuncak background, wide shot: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır); çocuğa soruyu sorar, cevabı bekler. Sahnede söylenen söz canlanır: \"Saçları neyle kurularız?\" | Semantic lock: spoken_text='Saçları neyle kurularız?'; background=oyuncak; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kurula",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kurula"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Harikasın! Havluyla kurularız!",
+              "duration": 3.92,
+              "background": "piknik",
+              "camera_angle": "zoom out",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, zoom out: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Harikasın! Havluyla kurularız!\" | Semantic lock: spoken_text='Harikasın! Havluyla kurularız!'; background=piknik; held_prop=havlu. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kurula",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "havlu",
+              "props": [
+                "havlu"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Havluyla",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kurula"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "havlu",
+                "object_key": "havlu",
+                "popup_label": "Havluyla",
+                "object_keys": [
+                  "havlu"
+                ]
+              },
+              "object_key": "havlu",
+              "object_keys": [
+                "havlu"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Ördekcik küvette mutlu yüzdü",
+              "duration": 3.92,
+              "background": "sinif",
+              "camera_angle": "pan right",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sinif background, pan right: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Ördekcik küvette mutlu yüzdü\" | Semantic lock: spoken_text='Ördekcik küvette mutlu yüzdü'; background=sinif; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:su",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "animal_sound",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Ördekcik",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "su"
+              ],
+              "quality_binding": {
+                "kind": "animal",
+                "concept_key": "bas_ordek",
+                "object_key": "bas_ordek",
+                "popup_label": "Ördekcik",
+                "object_keys": [
+                  "bas_ordek",
+                  "damla"
+                ]
+              },
+              "object_key": "bas_ordek",
+              "object_keys": [
+                "bas_ordek",
+                "damla"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Tertemiz oldu sevindi Luniş",
+              "duration": 3.92,
+              "background": "oda",
+              "camera_angle": "low angle",
+              "action": "iki karakter birbirine sarılır, kalpler uçar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, low angle: iki karakter birbirine sarılır, kalpler uçar. Sahnede söylenen söz canlanır: \"Tertemiz oldu sevindi Luniş\" | Semantic lock: spoken_text='Tertemiz oldu sevindi Luniş'; background=oda; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "saril",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "saril",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "piknik",
+          "satirlar": [
+            "Başını eğ ve şampuanla",
+            "Ilık suyla hemen durula",
+            "Havluyla sarıl hem kurulan",
+            "Mis gibi banyo bitti tamam"
+          ],
+          "oyunlar": [
+            "sabunla",
+            "durula",
+            "yakin:havlu",
+            ""
+          ],
+          "sesler": [
+            "pop",
+            "whoosh",
+            "boing",
+            "applause"
+          ],
+          "duygular": [
+            "neşeli",
+            "neşeli",
+            "mutlu",
+            "mutlu"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "goz"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 11,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "durula"
+              ],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 12,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "kurula"
+              ],
+              "bas": "vakvak",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 13,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "banyoyap",
+              "ns": [
+                "su"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "vakvak"
+              ],
+              "tek": 14,
+              "renk": "",
+              "varyant": 1217064889
+            }
+          ],
+          "oyunlar_kanonik": [
+            "banyoyap:goz",
+            "banyoyap:durula",
+            "banyoyap:kurula",
+            "banyoyap:su"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Başını eğ ve şampuanla",
+              "duration": 3.92,
+              "background": "piknik",
+              "camera_angle": "zoom out",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, zoom out: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Başını eğ ve şampuanla\" | Semantic lock: spoken_text='Başını eğ ve şampuanla'; background=piknik; held_prop=🧴. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:goz",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "🧴",
+              "props": [
+                "🧴"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "şampuanla",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "goz"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🧴",
+                "object_key": "🧴",
+                "popup_label": "şampuanla",
+                "object_keys": [
+                  "🧴"
+                ]
+              },
+              "object_key": "🧴",
+              "object_keys": [
+                "🧴"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Ilık suyla hemen durula",
+              "duration": 3.92,
+              "background": "mutfak",
+              "camera_angle": "pan left",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | mutfak background, pan left: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Ilık suyla hemen durula\" | Semantic lock: spoken_text='Ilık suyla hemen durula'; background=mutfak; held_prop=damla. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:durula",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "damla",
+              "props": [
+                "damla"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "suyla",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "durula"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "damla",
+                "object_key": "damla",
+                "popup_label": "suyla",
+                "object_keys": [
+                  "damla"
+                ]
+              },
+              "object_key": "damla",
+              "object_keys": [
+                "damla"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Havluyla sarıl hem kurulan",
+              "duration": 3.92,
+              "background": "deniz",
+              "camera_angle": "wide shot",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | deniz background, wide shot: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Havluyla sarıl hem kurulan\" | Semantic lock: spoken_text='Havluyla sarıl hem kurulan'; background=deniz; held_prop=havlu. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:kurula",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "havlu",
+              "props": [
+                "havlu"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Havluyla",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "kurula"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "havlu",
+                "object_key": "havlu",
+                "popup_label": "Havluyla",
+                "object_keys": [
+                  "havlu"
+                ]
+              },
+              "object_key": "havlu",
+              "object_keys": [
+                "havlu"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Mis gibi banyo bitti tamam",
+              "duration": 3.92,
+              "background": "banyo",
+              "camera_angle": "low angle",
+              "action": "karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, low angle: karakter küvette adım adım yıkanır; nesne adım olur: su (duştan suyu açar, küvet dolar), kopuk (şampuan köpüğü yapar), goz (başını geriye eğer, bir eliyle gözlerini korurken şampuanlanır; şampuan göz yakmasın), durula (köpüğü suyla durulanır), kurula (havluyla kurulanır). Sahnede söylenen söz canlanır: \"Mis gibi banyo bitti tamam\" | Semantic lock: spoken_text='Mis gibi banyo bitti tamam'; background=banyo; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "banyoyap:su",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "banyoyap",
+              "oyun_nesneleri": [
+                "su"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "damla",
+                "object_key": "damla",
+                "popup_label": "",
+                "object_keys": [
+                  "damla"
+                ]
+              },
+              "object_key": "damla",
+              "object_keys": [
+                "damla"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "sinif",
+          "satirlar": [
+            "Görüşmek üzere canım arkadaşım.",
+            "Bir sonraki videoda görüşelim.",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 1217064889
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "vakvak",
+                "boncuk"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 1217064889
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Görüşmek üzere canım arkadaşım.",
+              "duration": 3.92,
+              "background": "sinif",
+              "camera_angle": "wide shot",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sinif background, wide shot: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Görüşmek üzere canım arkadaşım.\" | Semantic lock: spoken_text='Görüşmek üzere canım arkadaşım.'; background=sinif; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Bir sonraki videoda görüşelim.",
+              "duration": 3.92,
+              "background": "bahce",
+              "camera_angle": "close-up",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, close-up: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Bir sonraki videoda görüşelim.\" | Semantic lock: spoken_text='Bir sonraki videoda görüşelim.'; background=bahce; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Hoşça kal!",
+              "duration": 3.92,
+              "background": "park",
+              "camera_angle": "pan right",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, pan right: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Hoşça kal!\" | Semantic lock: spoken_text='Hoşça kal!'; background=park; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "Banyo Zamanı: Ördekcik Neden Kayıyor?",
+  "hedef": [
+    124,
+    174
+  ]
+}
