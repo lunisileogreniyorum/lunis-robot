@@ -263,12 +263,15 @@ class Klip:
 
     def _nesne_bul(self, k, soz=False):
         """Sözdeki kelime (soz) ya da bölüm dosyasındaki ad -> çizilebilen nesne."""
+        from .kalite_kurallari import mevsim_tema
+        from .sozler import _kis_nesnesi
+        mevsim = mevsim_tema(self.q)
         if not soz and k in NESNELER:      # robotun çizdiği nesne, bölümdeki emojiden önce gelir
-            return k
+            return _kis_nesnesi(k) if mevsim == "kis" else k
         ad = self.ek.get(k, k)
         if not soz and ad in NESNELER:
-            return ad
-        return ad if not soz and cizilir(ad) else kelime_nesnesi(k, self.ek)
+            return _kis_nesnesi(ad) if mevsim == "kis" else ad
+        return ad if not soz and cizilir(ad) else kelime_nesnesi(k, self.ek, mevsim)
 
     def _oyunlar(self, araliklar):
         """Zaman çizelgesi: hangi saniyede hangi oyun. Boş kalan yerlerde karakterler sahnede dans eder."""
@@ -1120,9 +1123,12 @@ def acilis(yol, metin, ekip, sure, sn="disko", ust=None, nesneler=(), konu=""):
         for j, kel in enumerate(satir):
             x = G / 2 - (sum(yazi_gen(k, boy) for k in kel) + bos * (len(kel) - 1)) / 2
             yer = 1006 - (len(satir) - 1 - j) * boy * 1.12
+            # Başlık bütünlüğü: satırdaki bütün kelimeler aynı anda, aynı font
+            # ölçeğiyle belirir. Kelime kelime büyüme farklı punto izlenimi
+            # veriyordu; artık ölçek satır düzeyinde tek.
+            s = esnek((t - 0.35 - j * 0.12) / 0.6)
             for k in kel:
                 g = yazi_gen(k, boy)
-                s = esnek((t - 0.35 - n * 0.1) / 0.6)
                 if s > 0.02:
                     c.save()
                     c.translate(x + g / 2, yer + 5 * math.sin(t * 4 + n))

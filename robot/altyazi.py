@@ -100,14 +100,23 @@ def altyazi_blokleri(satir, offset=0.0, grup=3, allow_fallback=False):
     if not kelimeler:
         return []
     grup = max(1, min(4, int(grup or 3)))
-    bloklar = []
-    for i in range(0, len(kelimeler), grup):
-        parç = kelimeler[i : i + grup]
+    # Dengeli öbekleme: 4 kelime -> 2+2, 5 -> 3+2, 7 -> 3+2+2. Sabit 3'lük
+    # bölme 4 kelimelik satırı "3 + 1" yapıp ekranda tek kelimelik altyazı
+    # bırakıyordu; artık kuyruk tek kelimeye düşmez ve öbek 4 kelimeyi geçmez.
+    n = len(kelimeler)
+    parca = max(1, -(-n // grup))
+    boylar = [n // parca + (1 if i < n % parca else 0) for i in range(parca)]
+    bloklar, i = [], 0
+    for boy in boylar:
+        parç = kelimeler[i : i + boy]
         bas = offset + zamanlar[i][0]
         son = offset + zamanlar[i + len(parç) - 1][1]
+        i += boy
         if son <= bas:
             son = bas + 0.12
         bloklar.append((bas, son, " ".join(parç)))
+        if not parç:
+            continue
     # Yuvarlama/timestamp hatasında öbeklerin üst üste binmesini engelle.
     for i in range(len(bloklar) - 1):
         bas, son, metin = bloklar[i]

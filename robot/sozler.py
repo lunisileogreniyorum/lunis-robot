@@ -239,11 +239,27 @@ def sayi_oku(kel, j, ek=None):
     return n, ad, ad_indeks
 
 
-def kelime_nesnesi(kelime, ek=None):
+# Kış temasında yaz nesneleri sahneye girmez; "top" kar topuna döner.
+KIS_NESNE_DEGIS = {"top": "kartopu"}
+KIS_YASAK_NESNE = {"gunes", "semsiye", "dondurma", "elma", "cicek", "gokkusagi", "yagmur", "deniz"}
+
+
+def _kis_nesnesi(ad):
+    """Kış kilidinde nesneyi yaz nesnesinden kış nesnesine çevirir (yoksa None)."""
+    if not ad:
+        return ad
+    if ad in KIS_NESNE_DEGIS:
+        return KIS_NESNE_DEGIS[ad]
+    return None if ad in KIS_YASAK_NESNE else ad
+
+
+def kelime_nesnesi(kelime, ek=None, mevsim=""):
     from .cizim import NESNELER
     ek = ek or {}
     yerlesik = None if _nesne_olmayan(kelime) else _bul(kelime, NESNE_KOK)
     ozel = ozel_nesne(kelime, ek)
+    if mevsim == "kis":
+        yerlesik, ozel = _kis_nesnesi(yerlesik), _kis_nesnesi(ozel)
     if yerlesik in NESNELER:      # robotun kendi çizimi var: bölümün emoji tablosu onu ezmesin (yorgan, uyuyan insan değildir)
         # Karakter başı yerine bölümün açıkça tanımladığı oyuncak/boya
         # fırçası kullanılıyorsa özel kayıt korunur. Diğer yerleşik nesneler
@@ -359,7 +375,13 @@ def kanonik_nesne_listesi(keys):
 # sese giden metinde "ş" sesi İngilizce fonetikte "sh" ile doğru okunur.
 PRONUNCIATION_DICT = {
     "Luniş ile": "Lunish, ile",      # virgül: "ile" edatını net, ayrı okutur (uzun anahtar önce)
-    "Luniş": "Lunish",
+    "Luniş": "Lunish",              # "ş" sesi "sh" ile net okunur
+    "Tonton": "Ton ton",            # iki hece ayrı ayrı duyulsun, yutulmasın
+    "Zıpzıp": "Zıp zıp",
+    "Boncuk": "Bon cuk",
+    "Karamel": "Ka ra mel",
+    "Vakvak": "Vak vak",
+    "Minnoş": "Min noş",
 }
 
 # ACE/TTS için hece ve nefes düzeltmeleri. Bu metin yalnız ses girdisidir;
@@ -374,7 +396,28 @@ PRONUNCIATION_FIXES = {
     "sararıyor": "sa ra rı yor",
     "görüşürüz": "gö rü şü rüz",
     "hoşça kal": "hoş ça kal",
+    # İkileme ve tekrarlar: araya kısa duraklama (virgül) girsin, hece yutulmasın.
+    "tık tık tık": "tık, tık, tık",
+    "tık tık": "tık, tık",
+    "tek tek": "tek, tek",
+    "üst üste": "üst, üste",
+    "yavaş yavaş": "yavaş, yavaş",
+    "pırıl pırıl": "pırıl, pırıl",
+    "renk renk": "renk, renk",
 }
+
+
+def nefes_payi(metin):
+    """Satır sonuna kısa nefes payı ekler; son heceler yutulmasın.
+
+    Yalnız ses (ACE/TTS) girdisine uygulanır: ekrandaki altyazı ve hizalama
+    her zaman orijinal satırı kullanır. Satır zaten noktalama ile bitiyorsa
+    dokunulmaz; soru satırı kendi bekleme penceresini kullanır.
+    """
+    s = str(metin or "").rstrip()
+    if not s or s[-1] in ",;:!?.":
+        return s
+    return s + ","
 
 
 def tts_metni_duzenle(metin):
@@ -443,7 +486,7 @@ def ace_sozu(sarki, anons_ayri=False):
         etiket = "[Intro]" if b["tur"] == "giris" else "[Outro]" if b["tur"] == "veda" else f"[Verse {n}]" if b["tur"] == "kita" else f"[{ad[b['tur']]}]"
         satirlar_ses = []
         for _satir in b["satirlar"]:
-            satirlar_ses.append(text_sanitizer(tts_metni_duzenle(_telaffuz(_satir))))
+            satirlar_ses.append(text_sanitizer(tts_metni_duzenle(_telaffuz(nefes_payi(_satir)))))
             if "?" in _satir:      # soru-cevap arası nefes: boş satırlar (düşünme aralığı ~2.5 sn)
                 satirlar_ses.append("")
                 satirlar_ses.append("")
@@ -565,14 +608,17 @@ def _nesne_bulucu(bolum):
     from .cizim import NESNELER, cizilir
 
     ek = bolum.get("nesneler") or {}
+    from .kalite_kurallari import mevsim_tema
+    mevsim = mevsim_tema(bolum)
 
     def bul(k, soz=False):
         if not soz and k in NESNELER:
-            return k
+            return _kis_nesnesi(k) if mevsim == "kis" else k
         a = ek.get(k, k)
         if not soz and a in NESNELER:
-            return a
-        return a if not soz and cizilir(a) else kelime_nesnesi(k, ek)
+            return _kis_nesnesi(a) if mevsim == "kis" else a
+        return a if not soz and cizilir(a) and not (mevsim == "kis" and _kis_nesnesi(a) is None) \
+            else kelime_nesnesi(k, ek, mevsim)
 
     return bul
 

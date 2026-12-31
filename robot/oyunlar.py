@@ -26,7 +26,8 @@ KOK = [(ad, kok.split()) for ad, kok in (
     ("elustu", "=üstünü"), ("avuc", "avuçla ovala ovuştur"), ("kopukler", "baloncu köpükler"), ("saat", "saniye"), ("fircala", "fırçala dişle dişi dişini =diş"), ("yikan", "banyo duş küvet şampuan"),
     ("trafik", "trafik ışıklarda =yaya kırmızıda yeşilde kırmızı_yan sarı_yan yeşil_yan kırmızı_dur yeşil_geç"), ("besle", "besle yemle"), ("binek", "sırtın"), ("kovala", "kovala"), ("hasta", "ağrı hasta öksür hapşı hapşu aksır"), ("mikrop", "mikro"), ("sabunla", "sabun yıka"), ("kirli", "kirli kirlen çamur"),
     ("ye", "ısır =ye =yer =yedi =yemiş =yiyor =yiyelim yiyip kemir afiyet"), ("ic", "=iç =içer =içti =içelim içiyor"),
-    ("selam", "=amca =teyze =abla öğretmenim"), ("uyan", "uyan günaydın gerin esne gözünü_aç gözlerini_aç"), ("uyu", "uyu uyku uykus ninni rüya mışıl yastı"), ("oku", "kitab kitap masal"), ("cal", "davul gitar çalgı çalıyor =çalar piyano"),
+    ("selam", "=amca =teyze =abla öğretmenim"), ("uyan", "uyan günaydın gerin esne gözünü_aç gözlerini_aç"), ("uyu", "uyu uyku uykus ninni rüya mışıl yastı"), ("oku", "kitab kitap masal"),
+    ("halka", "halka halkaya =el_ele"), ("cal", "davul gitar çalgı çalıyor =çalar piyano"),
     ("saril", "sarıl kucak"), ("ver", "paylaş hediye =ver =verdi verelim dağıl"), ("topla", "topla sepet =düştü dönüşüm"),
     ("ara", "nerede neredesin kayb kayıp arıyor ararız saklan"), ("uzan", "uzan yakala yetiş"), ("yap", "blok kule yapboz lego"), ("oyna", "oyna oyun"),
     ("bin", "bindi biniyor binelim yola gider direksiyon"), ("uc", "uçar uçu uçal uçak"), ("yuz", "yüzer yüzüyor yüzel yüzme denizd denize"), ("yagis", "yağıyor yağmur yağar şemsiye"),
@@ -715,6 +716,25 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
                 else:
                     ns = list(dict.fromkeys([*metin_ns, *ns]))
         ns = kanonik_nesne_listesi(ns)
+        # --- Q5b mevsim kilidi ve anlam denetimi ---------------------------
+        # Kış temasında yaz nesneleri sahneye giremez; "top" kar topudur.
+        # "El ele halka olalım" enstrüman çalma değil, el ele tutuşan grup
+        # sahnesidir; "üst üste dizelim" blok kulesi değil kar topu yığmadır.
+        from .kalite_kurallari import mevsim_tema
+        mevsim = mevsim_tema(konu)
+        if mevsim == "kis":
+            # Adım oyunlarının (süsle: top/yildiz/hediye) adım adları nesne
+            # değildir: "top" adımı kar topuna çevrilmez.
+            if not ADIM_NESNELERI.get(ad):
+                ns = ["kartopu" if n == "top" else n for n in ns]
+            ns = [n for n in ns if n not in {"gunes", "semsiye", "dondurma", "elma", "cicek", "gokkusagi"}]
+            if ad == "yagis" and any(w.startswith(("yagmur", "semsiye")) for w in kel_duz):
+                ad, ns = "yagis", ["kar"]                    # kışta yağmur değil kar yağar
+        if any(w.startswith("halka") for w in kel_duz) or "el ele" in " ".join(kel_duz):
+            if ad in ("cal", "dans", "sevin", "susle"):
+                ad = "halka"                                  # el ele tutuş, birlikte sallan
+        if ad == "yap" and any(w.startswith(("üst", "uste", "diz", "yığ", "yig")) for w in kel_duz):
+            ns = ["kartopu" if mevsim == "kis" else (ns[0] if ns else "kartopu")]
         out.append(dict(ad=ad, ns=ns, bas=oy, es=dost, tek=n - 1, renk=renk, varyant=varyant))
         onceki = ad
     return out

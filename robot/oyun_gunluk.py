@@ -335,7 +335,7 @@ def topla(a):
     for j in range(adet):
         d = (a.y - j * ara_ + 0.35) / ara_
         if 0 < d < 1.0:
-            koy(c, n, yer[j], -100 + 690 * d * d, 0.95, a.t, 200 * d, False)
+            koy(c, n, yer[j], -100 + 690 * d * d, 0.95, a.t, salinim(a.t, j), False)
     dolu = max(0, min(adet, int((a.y + 0.35) / ara_)))
     z = math.exp(-6 * (((a.y + 0.35) / ara_) % 1)) if dolu else 0
 
@@ -409,7 +409,7 @@ def oyna(a):
         yon = max(-1.0, min(1.0, (top[0] - x) / 500))
         k = dict(tut=yerel(x, y, s, (x - (190 - 20 * yon) * s, y - 440 * s), (x + (190 + 20 * yon) * s, y - 440 * s))) if atan or tutan else {}
         aktor(a, kim[j], x, y, s, soyle=j == 0, yon=yon, bak=(yon, -0.8), zipla=46 * sn(pi * q / 0.3) if atan else 16 * abs(sn(pi * a.vn)), goz="mutlu" if atan else "acik", **k)
-    koy(c, a.n or "top", *top, 0.95, a.t, 420 * a.y if a.n in (None, "top") else 14 * sn(a.t * 3), False)
+    koy(c, a.n or "top", *top, 0.95, a.t, salinim(a.t, 0) if a.n in (None, "top") else salinim(a.t, 1, 11), False)
     a.sh.on(c, a.t, a.v)
     c.restore()
 
@@ -420,19 +420,26 @@ def yap(a):
     kamera(a, 960, 540, 1, 1.05)
     a.sh.ciz(c, a.t, a.v)
     renk = ["#ff5d6c", "#ffb52e", "#3ecf8e", "#4aa8ff", "#a97bff"]
+    kar_mi = a.n in ("kartopu", "kardanadam", "kar_tanesi") or "kar" in str(a.n or "")
     d = max(0.35, a.sure * 0.14)
     zemin_golge(c, 960, 900, 190)
     for i in range(5):
         q = min(1, max(0, (a.y - i * d) / d))
         if q:
             by = 790 - i * 104 - 460 * (1 - yumusak(q))
-            aci = (12 * (1 - q)) + 1.2 * sn(a.t * 3 + i) * i / 2
+            aci = (6 * (1 - q)) + 1.2 * sn(a.t * 3 + i) * i / 2
             c.save()
             c.translate(960 + (i % 2) * 10, by + 52)
             c.rotate(aci)
             g = 230 - i * 22
-            kutu(c, -g / 2, -52, g, 104, 18, gecis(acik(renk[i], 0.25), renk[i], -52, 52))
-            kutu(c, -g / 2 + 16, -40, g - 32, 14, 7, dolgu("#ffffff", 120))
+            if kar_mi:
+                # Kar topu yığını: renkli blok değil, üst üste dizilen beyaz kartopları
+                oval(c, 0, 0, g / 2, 52, gecis("#ffffff", "#dce9f7", -52, 52))
+                oval(c, 0, 0, g / 2, 52, cizgi("#b9d4ee", 4))
+                oval(c, -g * 0.16, -14, g * 0.12, 10, dolgu("#ffffff", 230))
+            else:
+                kutu(c, -g / 2, -52, g, 104, 18, gecis(acik(renk[i], 0.25), renk[i], -52, 52))
+                kutu(c, -g / 2 + 16, -40, g - 32, 14, 7, dolgu("#ffffff", 120))
             c.restore()
     bitti = a.y > 5 * d
     if bitti:
@@ -3359,17 +3366,31 @@ def sevin(a):
     c.restore()
 
 
-@oyun("halka", "bütün karakterler halka olup dönerek dans eder")
+def salinim(t, i=0, en=9.0):
+    """Nesne/karakter için yumuşak salınım açısı (derece).
+
+    Eski oyunlarda düşen/atılan nesne 200-420 derece dönüyordu; Noel Baba gibi
+    tanınır nesneler baş aşağı görünüyordu. Artık yalnızca küçük, yumuşak
+    yatay/dikey salınım kullanılır (en fazla ±12 derece).
+    """
+    return min(12.0, max(0.0, float(en))) * sn(t * 1.6 + i * 0.9)
+
+
+@oyun("halka", "bütün karakterler el ele tutuşup halka olur, birlikte sallanır")
 def halka(a):
     c = a.c
     kamera(a, 960, 560, 1, 1.04)
     a.sh.ciz(c, a.t, a.v)
     hep = [a.bas, *a.es][:5]
     yer = [(sn(2 * pi * i / len(hep) + a.y * 0.95), cs(2 * pi * i / len(hep) + a.y * 0.95), k, i) for i, k in enumerate(hep)]
-    oval(c, 960, 880, 640, 100, dolgu("#ffffff", 60))
+    oval(c, 960, 880, 560, 84, dolgu("#ffffff", 55))
+    sallan = sn(pi * a.vn)                                # el ele halka: yumuşak yatay salınım
     for x, z, k, i in sorted(yer, key=lambda q: q[1]):
-        aktor(a, k, 960 + 540 * x, 850 + 66 * z, 0.88 + 0.16 * z, soyle=k == a.bas, yon=max(-1, min(1, -x * 0.7)), zipla=44 * abs(sn(pi * a.vn + i)), yat=7 * sn(pi * a.vn), goz="mutlu",
-              kol=[98 + 14 * sn(pi * a.vn), 8, 98 - 14 * sn(pi * a.vn), 8])
+        aktor(a, k, 960 + 400 * x + 26 * sallan, 852 + 62 * z, 0.95 + 0.16 * z, soyle=k == a.bas,
+              yon=max(-1, min(1, -x * 0.7)), zipla=22 * abs(sn(pi * a.vn + i)),
+              yat=5 * sallan, goz="mutlu",
+              # iki kol yana uzanır: komşunun elini tutuyormuş gibi bitişik halka
+              kol=[104 + 6 * sallan, 2, 104 - 6 * sallan, 2])
     a.sh.on(c, a.t, a.v)
     c.restore()
 

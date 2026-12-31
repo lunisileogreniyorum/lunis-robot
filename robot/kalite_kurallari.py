@@ -101,20 +101,155 @@ def gunduz_tema(bolum) -> bool:
     return True
 
 
-def sahne_temaya_uygun(bolum, sahne) -> bool:
-    if not gunduz_tema(bolum):
+# --- Q5b: mevsim / bağlam kilidi -------------------------------------------
+# Kış (kar, yılbaşı, Noel) temasında video baştan sona kış olmalıdır: yaz
+# bahçesi, plaj, güneşli çayır, sağanak yağmur/şemsiye arka planları ve yaz
+# nesneleri (plaj topu, şemsiye, dondurma) seçilemez. Kilit bölüm düzeyinde
+# çalışır; tek bir satırın sözünde "güneş" geçse bile sahne kışta kalır.
+MEVSIM_ANAHTAR = {
+    "kis": ("kis", "kar", "kartopu", "kardan adam", "kardanadam", "yilbasi",
+            "yeni yil", "noel", "kizak", "snow", "winter", "christmas", "mutlu yillar"),
+}
+# Çok mevsimli konular (dört mevsim, mevsimler) kilitlenmez: içinde kış geçse de
+# yaz/ilkbahar sahneleri o bölümün konusudur.
+MEVSIM_DISLA = ("mevsim", "dort mevsim", "ilkbahar", "sonbahar", "yaz mevsim")
+MEVSIM_YASAK_SAHNE = {
+    "kis": ("yaz", "gunes", "summer", "spring", "bahce", "cicek", "cayir", "piknik", "park",
+            "deniz", "plaj", "sahil", "gokkusagi", "cilek", "rainy", "yagmur",
+            "yagis", "semsiye", "autumn", "sonbahar", "pazar", "sera"),
+}
+MEVSIM_YASAK_NESNE = {
+    "kis": ("gunes", "semsiye", "dondurma", "elma", "cicek", "gokkusagi", "balon",
+            "top", "deniz", "yagmur", "cayir"),
+}
+# Kış temasında "top" plaj topu değil kar topudur; yerine geçen nesne.
+MEVSIM_NESNE_DEGIS = {"kis": {"top": "kartopu"}}
+# Satır sözünden bağlam sahnesi: gece gökyüzü ve kızak tepesi.
+BAGLAM_SAHNE = (
+    # gece gökyüzü: genel gece sahnesi varsa o, yoksa yılbaşı gökyüzü
+    (("havai", "fisek", "yildiz", "ay", "gece"),
+     ("gece", "yilbasi_gokyuzu", "uzay", "winter_snow", "kis", "karli_orman", "disko")),
+    (("kizak", "kizagi", "kizag", "kayalim", "kayar", "tepeden", "tepe", "yokus", "kaydirak"),
+     ("karli_orman", "kis", "winter_snow", "yilbasi", "cayir")),
+    (("kardan", "kardanadam", "kartopu", "karli", "yuvarla", "yuvarlayalim", "dizelim",
+      "kaydiralim"),
+     ("karli_orman", "winter_snow", "kis")),
+    (("susleyelim", "susle", "susledik", "atolye", "hediye", "kurdele", "paket"),
+     ("noel_atolyesi", "yilbasi")),
+)
+
+
+def _mevsim_metni(bolum) -> str:
+    if isinstance(bolum, dict):
+        ham = " ".join(str(bolum.get(k) or "") for k in
+                       ("konu", "baslik", "baslik_youtube", "kategori", "kimlik", "aciklama", "kazanim"))
+    else:
+        ham = str(bolum or "")
+    return _sade_metin(ham)
+
+
+def mevsim_tema(bolum) -> str:
+    """Bölümün mevsim kilidi: ``"kis"`` ya da ``""`` (kilit yok)."""
+    ham = _mevsim_metni(bolum)
+    if not ham or any(_ifade_var(ham, k) for k in MEVSIM_DISLA):
+        return ""
+    for ad, anahtarlar in MEVSIM_ANAHTAR.items():
+        if any(_ifade_var(ham, k) for k in anahtarlar):
+            return ad
+    return ""
+
+
+def sahne_mevsime_uygun(bolum, sahne) -> bool:
+    """Q5b: kış kilidinde yaz/yağmur/plaj sahneleri seçilemez."""
+    mevsim = mevsim_tema(bolum)
+    if not mevsim:
         return True
-    return not any(_ifade_var(sahne, yasak) for yasak in GUNDUZ_YASAK)
+    return not any(_ifade_var(sahne, yasak) for yasak in MEVSIM_YASAK_SAHNE.get(mevsim, ()))
+
+
+def nesne_mevsime_uygun(bolum, nesne) -> bool:
+    """Q5b: kış kilidinde yaz nesnesi (şemsiye, dondurma, plaj topu) çizilmez."""
+    mevsim = mevsim_tema(bolum)
+    if not mevsim:
+        return True
+    ad = str(nesne or "").strip()
+    if not ad:
+        return True
+    return not any(_ifade_var(ad, yasak) for yasak in MEVSIM_YASAK_NESNE.get(mevsim, ()))
+
+
+def mevsim_nesnesi(bolum, nesne):
+    """Kışta ``top`` -> ``kartopu`` gibi mevsimsel nesne karşılığını verir."""
+    mevsim = mevsim_tema(bolum)
+    if not mevsim:
+        return nesne
+    ad = str(nesne or "").strip()
+    return MEVSIM_NESNE_DEGIS.get(mevsim, {}).get(ad, nesne)
+
+
+def _kok_var(metin, kokler) -> bool:
+    """Kelime kökü eşleşmesi — yalnız uzun köklerde önek, kısa kelimelerde tam eşleşme.
+
+    Önek eşleşmesi "kızağımız/kızağı", "kayalım", "yıldızlar" gibi çekimleri
+    yakalar. Kısa kelimelerde ise yanlış eşleşme üretir ("kar" → "karamel",
+    "karıştır"; "gece" → "geçelim"; "ay" → "ayı"), bu yüzden 5 harften kısa
+    anahtarlar yalnız tam kelime olarak eşleşir.
+    """
+    kelimeler = _sade_metin(metin).split()
+    for kok in kokler:
+        k = _sade_metin(kok)
+        if not k:
+            continue
+        if k in kelimeler or (len(k) >= 5 and any(w.startswith(k) for w in kelimeler)):
+            return True
+    return False
+
+
+def baglam_adaylari(metin) -> tuple:
+    """Sözün bağlamına uyan sahne adayları, tercih sırasıyla (yoksa boş)."""
+    for anahtarlar, adaylar in BAGLAM_SAHNE:
+        if _kok_var(metin, anahtarlar):
+            return tuple(adaylar)
+    return ()
+
+
+def baglam_sahnesi(metin, havuz: Iterable[str] = (), haric: Iterable[str] = ()) -> str:
+    """Satır sözünden bağlam sahnesi: yıldız/havai fişek -> gece gökyüzü, kızak -> karlı tepe.
+
+    Havuzda uygun aday varsa onu döndürür; hiçbiri yoksa boş dize (sahne korunur).
+    """
+    havuz = [str(s) for s in (havuz or []) if s]
+    haric = {str(s) for s in (haric or ()) if s}
+    adaylar = [a for a in baglam_adaylari(metin) if a not in haric]
+    if not adaylar:
+        return ""
+    for aday in adaylar:
+        if aday in havuz:
+            return aday
+    for aday in adaylar:
+        for s in havuz:
+            if _ifade_var(s, aday):
+                return s
+    if not havuz:
+        return adaylar[0]              # havuz verilmedi: beklenen sahne adı
+    return ""
+
+
+def sahne_temaya_uygun(bolum, sahne) -> bool:
+    """Q5 (gündüz/gece) + Q5b (mevsim) kilidi birlikte uygulanır."""
+    if gunduz_tema(bolum) and any(_ifade_var(sahne, yasak) for yasak in GUNDUZ_YASAK):
+        return False
+    return sahne_mevsime_uygun(bolum, sahne)
 
 
 def temaya_gore_havuz(bolum, havuz: Iterable[str]) -> list[str]:
-    """Q5'e göre tema havuzunu filtreler; boş kalırsa güvenli yedek kullanır."""
+    """Q5/Q5b'ye göre tema havuzunu filtreler; boş kalırsa güvenli yedek kullanır."""
     kaynak = list(dict.fromkeys(str(s) for s in (havuz or []) if s))
-    if not gunduz_tema(bolum):
-        return kaynak
     temiz = [s for s in kaynak if sahne_temaya_uygun(bolum, s)]
     if temiz:
         return temiz
+    if not gunduz_tema(bolum):
+        return kaynak
     return [s for s in GUNDUZ_GUVENLI_YEDEK if sahne_temaya_uygun(bolum, s)]
 
 
@@ -596,7 +731,12 @@ def beat_hatalari(bt: dict, bolum: dict | None = None, sira: int = 0) -> list[st
         hatalar.append(f"Q5 {ad}: gündüz temasında yasak arka plan '{bg}'")
     from .storyboard import semantic_lock
     sem = semantic_lock(metin, bolum.get("nesneler") or {})
-    if sem.get("background") and sahne_temaya_uygun(bolum, sem["background"]) and bg != sem["background"]:
+    # Q5b bağlam kilidi semantic lock'u daraltabilir: "yıldız" gece gökyüzü,
+    # "kızak" karlı tepe ister. İkisi de kabul edilir; yalnız tema dışı sahne
+    # reddedilir.
+    adaylar = baglam_adaylari(metin) if isinstance(bolum, dict) else ()
+    izinli = {b for b in (sem.get("background"), *adaylar) if b and sahne_temaya_uygun(bolum, b)}
+    if sem.get("background") and sahne_temaya_uygun(bolum, sem["background"]) and bg not in izinli:
         hatalar.append(f"Q5 semantic lock {ad}: söz '{metin}' arka plan '{sem['background']}' zorunlu, found '{bg}'")
     if sem.get("theme"):
         if sem.get("prop") and bt.get("prop") != sem["prop"]:
@@ -810,7 +950,14 @@ def storyboard_hatalari(veri, bolum: dict | None = None) -> list[str]:
             metin_onceki = str(beatler[i - 1].get("spoken_text") or beatler[i - 1].get("metin") or "")
             kilit_i = semantic_lock(metin_i, bolum.get("nesneler") or {})
             kilit_onceki = semantic_lock(metin_onceki, bolum.get("nesneler") or {})
-            if not (kilit_i.get("background") or kilit_onceki.get("background")):
+            bg_i = beatler[i].get("background")
+            baglam_i = baglam_adaylari(metin_i)
+            baglam_onceki = baglam_adaylari(metin_onceki)
+            # Bağlam kilidi ("gece gökyüzü", "karlı tepe") aynı sahneyi sürdürür;
+            # bu yalnız ikili tekrar olarak kabul edilir, üçlü tekrar hata sayılır.
+            baglam_tekrar = (bg_i in baglam_i or bg_i in baglam_onceki) and \
+                (i < 2 or beatler[i - 2].get("background") != bg_i)
+            if not (kilit_i.get("background") or kilit_onceki.get("background") or baglam_tekrar):
                 hatalar.append(f"sahne tekrarı beat {i-1}/{i}: {beatler[i].get('background')}")
         if beatler[i].get("camera_angle") and beatler[i].get("camera_angle") == beatler[i - 1].get("camera_angle"):
             hatalar.append(f"kamera tekrarı beat {i-1}/{i}: {beatler[i].get('camera_angle')}")

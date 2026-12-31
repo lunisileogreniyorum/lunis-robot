@@ -2580,7 +2580,8 @@ class KarliOrman(Sahne):
 
     def arka(self, c):
         boyali(c, "#a9d9fb", "#f6fbff")
-        oval(c, 1620, 180, 104, 104, isik("#fffbe0", "#ffe9a8", 1620, 180, 210))
+        # Kış kilidi: sıcak yaz güneşi değil, yüksekte soluk bir kış güneşi
+        oval(c, 1620, 176, 74, 74, isik("#ffffff", "#e6f1ff", 1620, 176, 160))
         c.drawPath(tepe([(0, 580), (380, 500), (860, 600), (1360, 500), (1920, 588)]),
                    gecis("#e6f2ff", "#cfe2f7", 500, 800))
         for x, y, s in ((70, 880, 2.1), (300, 860, 1.5), (1720, 872, 2.2), (1900, 850, 1.6),
