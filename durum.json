@@ -161,6 +161,43 @@
           "satir": "Zebra gibi beyaz çizgiler"
         }
       ]
+    },
+    {
+      "kimlik": "32-yilbasi-sarkisi",
+      "baslik": "Yeni Yıl Şarkısı: Noel Baba Geldi mi? | Yılbaşı ve Kış | Luniş ile Öğreniyorum - Çocuk Şarkıları",
+      "video": "https://youtu.be/O9rrNA4Am88",
+      "gun": "2026-12-31",
+      "tarih": "2026-12-31 15:52",
+      "gizlilik": "public",
+      "shortlar": [
+        "https://youtu.be/-1zIePju7xM",
+        "https://youtu.be/BwPvwsPkjQY",
+        "https://youtu.be/dvZGNtC6Up4"
+      ],
+      "short": "https://youtu.be/-1zIePju7xM",
+      "short_detay": [
+        {
+          "id": "-1zIePju7xM",
+          "bas": 31.5,
+          "son": 74.78,
+          "sarki": "Noel Baba Geldi mi?",
+          "satir": "Mutlu yıllar, mutlu yıllar!"
+        },
+        {
+          "id": "BwPvwsPkjQY",
+          "bas": 140.52,
+          "son": 168.14,
+          "sarki": "Kardan Adam ve Yılbaşı Ağacı",
+          "satir": "Gece oldu, yıldızlar,"
+        },
+        {
+          "id": "dvZGNtC6Up4",
+          "bas": 90.16,
+          "son": 136.56,
+          "sarki": "Kardan Adam ve Yılbaşı Ağacı",
+          "satir": "Karlı orman bembeyaz,"
+        }
+      ]
     }
   ]
 }
