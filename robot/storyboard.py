@@ -361,9 +361,7 @@ def storyboard_uret(b, havuz=None):
     sure_tahmin = (az + cok) / 2
     beat_sure = round(max(2.0, min(6.0, sure_tahmin / toplam_satir)), 2) if toplam_satir else 4.0
     sayac, onceki_bg, onceki_kamera, sira = {}, None, -1, 0
-    onceki_baglam = ()          # önceki beat'in bağlam adayları (sahne sürekliliği)
     tekrar_sayaci = 0           # aynı sahnenin üst üste kaçıncı tekrarı
-    onceki_ipucu = ""           # önceki beat'te bağlam kilidi uygulandı mı
     son_efektler = []
     for si, q in enumerate(b.get("sarkilar") or []):
         for bi, x in enumerate(q.get("bolumler") or []):
@@ -397,20 +395,23 @@ def storyboard_uret(b, havuz=None):
                 # Q5b bağlam kilidi: "yıldız/havai fişek" gece gökyüzünü, "kızak/
                 # kayalım tepeden" karlı tepeyi getirir; tema dışıysa uygulanmaz.
                 adaylar_baglam = baglam_adaylari(satir)
-                # İpucu yalnız bölümün kendi sahne havuzundaki bir sahneyi
-                # seçebilir: başka konunun sahne kimliği bozulmaz.
-                ipucu = ""
+                # İpucu bölümün kendi sahne havuzundaki bir sahneyi seçer; ek
+                # olarak yalnız "gece" (genel gece göğü) havuza girmeyebilir.
+                # Böylece bir konunun sahne kimliği bozulmaz, ama yıldız/havai
+                # fişek satırı gündüz sahnesine düşmez (gündüz temasında "gece"
+                # zaten sahne_temaya_uygun ile elenir).
                 if adaylar_baglam:
                     uygun = [a for a in adaylar_baglam
-                             if a in kaynak and a != onceki_bg and sahne_temaya_uygun(b, a)]
-                    if (adaylar_baglam == onceki_baglam and onceki_ipucu
-                            and onceki_ipucu == onceki_bg and tekrar_sayaci <= 1
-                            and onceki_bg in kaynak and sahne_temaya_uygun(b, onceki_bg)):
-                        bg = ipucu = onceki_bg    # aynı bağlam sürüyor: en fazla ikili tekrar
-                    elif uygun:
-                        bg = ipucu = uygun[0]
-                onceki_baglam = adaylar_baglam
-                onceki_ipucu = ipucu
+                             if (a in kaynak or a == "gece") and sahne_temaya_uygun(b, a)]
+                    if uygun:
+                        # Sıradaki uygun sahne; ilki zaten ekrandaysa daha düşük
+                        # öncelikli (anlamca zayıf) sahneye atlanmaz: en fazla ikili
+                        # tekrar kabul edilir, üçüncü tekrarda mutlaka değişir.
+                        aday = next((a for a in uygun if a != onceki_bg), uygun[0])
+                        if aday == onceki_bg and tekrar_sayaci > 1:
+                            aday = ""
+                        if aday:
+                            bg = aday
                 # Kamera: tohumlu rastgele seçim (aynı videoda aynı sıra tekrar etmez), ardışık tekrar yok.
                 ki = int(hashlib.md5(f"{b.get('kimlik') or ''}-{sira}".encode()).hexdigest()[:4], 16) % len(KAMERALAR)
                 if ki == onceki_kamera:
