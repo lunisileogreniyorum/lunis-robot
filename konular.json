@@ -129,7 +129,7 @@
     "sarki_2": "Çek, Tak, Klik Sesini Duy",
     "ana_obje": "sevimli araba, çocuk koltuğu ve emniyet kemeri tokası",
     "thumbnail_metin": "KLİK! TAKTIN MI?",
-    "durum": "bekliyor"
+    "durum": "tamamlandi"
   },
   {
     "gun": 11,
@@ -312,18 +312,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 27,
-    "konu_id": 30,
-    "kategori": "Kavramlar ve Doğa",
-    "baslik": "Tohumdan Çiçeğe: Küçük Tanecik Nasıl Büyüdü?",
-    "kazanim": "Bitki yaşam döngüsü (tohum, toprak, su, güneş) ve doğa sevgisi",
-    "sarki_1": "Toprağın Altındaki Uykucu Tohum",
-    "sarki_2": "Kaz, Ek, Sula, Güneşe Bırak",
-    "ana_obje": "saksı, minik tohum, filiz ve çiçek açmış bitki",
-    "thumbnail_metin": "NASIL BÜYÜDÜ?",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 16,
     "konu_id": 4,
     "kategori": "Öz Bakım ve Hijyen",
@@ -333,6 +321,18 @@
     "sarki_2": "Kırmızı, Yeşil, Turuncu: Güçlü Tabağım",
     "ana_obje": "havuç, brokoli, domates ve renkli yemek tabağı",
     "thumbnail_metin": "SÜPER TABAK!",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 27,
+    "konu_id": 30,
+    "kategori": "Kavramlar ve Doğa",
+    "baslik": "Tohumdan Çiçeğe: Küçük Tanecik Nasıl Büyüdü?",
+    "kazanim": "Bitki yaşam döngüsü (tohum, toprak, su, güneş) ve doğa sevgisi",
+    "sarki_1": "Toprağın Altındaki Uykucu Tohum",
+    "sarki_2": "Kaz, Ek, Sula, Güneşe Bırak",
+    "ana_obje": "saksı, minik tohum, filiz ve çiçek açmış bitki",
+    "thumbnail_metin": "NASIL BÜYÜDÜ?",
     "durum": "bekliyor"
   },
   {

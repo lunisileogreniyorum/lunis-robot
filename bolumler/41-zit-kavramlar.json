@@ -1,0 +1,2123 @@
+{
+  "kimlik": "41-zit-kavramlar",
+  "baslik": "Zıt Kavramlar Şarkısı: Büyük mü Küçük mü?",
+  "kanca": "Büyük ile küçük nerede saklandı?",
+  "kapak_yazi": "ZIT KAVRAMLAR",
+  "kapak_sahne": "bahce",
+  "kapak_nesneler": [
+    "elma",
+    "cilek"
+  ],
+  "kategori": "Zıt Kavramları Öğreniyorum",
+  "kazanim": "Çocuğunuz Luniş ile büyük küçük, hızlı yavaş ve uzun kısa zıt kavramları öğrenecek.",
+  "aciklama": "Çocuğunuz Luniş ile büyük küçük, hızlı yavaş ve uzun kısa zıt kavramları öğrenecek.\nOynatma listesi: Zıt Kavramları Öğreniyorum\nLuniş ve arkadaşları çevremizdeki zıtlıkları eğlenceli örneklerle keşfediyor ve neşeyle öğreniyor.",
+  "etiketler": [
+    "zıt kavramlar",
+    "büyük küçük",
+    "hızlı yavaş",
+    "uzun kısa",
+    "zıt kavramlar şarkısı",
+    "eğitici çocuk şarkıları",
+    "luniş şarkıları",
+    "okul öncesi zıtlar"
+  ],
+  "thumbnail_prompt": "16:9 YouTube thumbnail: on the left Lunis the cute white bunny close-up with a surprised happy face, on the right a giant shiny red apple next to a tiny strawberry, plain bright pastel background, ultra vibrant colors, clean composition, much empty space, no text",
+  "nesneler": {
+    "kaplumbaga": "🐢",
+    "zurefa": "🦒"
+  },
+  "sarkilar": [
+    {
+      "ad": "Büyük mü Küçük mü",
+      "bpm": 127,
+      "ton": "C major",
+      "sure": 84,
+      "tarz": "Turkish children's song, playful acoustic guitar, xylophone, soft innocent tone, sweet gentle young female singing voice",
+      "bas": "lunis",
+      "ekip": [
+        "boncuk",
+        "zipzip"
+      ],
+      "ara": [
+        "halka",
+        "dans",
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "cayir",
+          "satirlar": [
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Zıt kavramlar zamanı."
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "zipzip"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "zipzip"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 1864598610
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Merhaba canım arkadaşım.",
+              "duration": 3.84,
+              "background": "cayir",
+              "camera_angle": "pan left",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, pan left: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Semantic lock: spoken_text='Merhaba canım arkadaşım.'; background=cayir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Luniş ile Öğreniyorum.",
+              "duration": 3.84,
+              "background": "pazar",
+              "camera_angle": "zoom in",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, zoom in: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Semantic lock: spoken_text='Luniş ile Öğreniyorum.'; background=pazar; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Zıt kavramlar zamanı.",
+              "duration": 3.84,
+              "background": "park",
+              "camera_angle": "zoom out",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, zoom out: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Zıt kavramlar zamanı.\" | Semantic lock: spoken_text='Zıt kavramlar zamanı.'; background=park; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "pazar",
+          "satirlar": [
+            "Bahçeye çıktı Luniş",
+            "Büyük bir elma buldu",
+            "Yanında minik çilek",
+            "Sence hangisi büyük?"
+          ],
+          "oyunlar": [
+            "zitlar:buyuk",
+            "dev:elma",
+            "minik:cilek",
+            "dusun:elma"
+          ],
+          "sesler": [
+            "pop",
+            "pop",
+            "pop",
+            "chime"
+          ],
+          "duygular": [
+            "neşeli",
+            "mutlu",
+            "meraklı",
+            "meraklı"
+          ],
+          "popup_etiketleri": [
+            "",
+            "Büyük",
+            "Küçük",
+            "Büyük?"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "zipzip"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "buyuk"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "zipzip"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "kucuk"
+              ],
+              "bas": "zipzip",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "buyuk"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "zipzip"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 1864598610
+            }
+          ],
+          "oyunlar_kanonik": [
+            "zitlar",
+            "zitlar:buyuk",
+            "zitlar:kucuk",
+            "zitlar:buyuk"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Bahçeye çıktı Luniş",
+              "duration": 3.84,
+              "background": "bahce",
+              "camera_angle": "pan left",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, pan left: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Bahçeye çıktı Luniş\" | Semantic lock: spoken_text='Bahçeye çıktı Luniş'; background=bahce; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Büyük bir elma buldu",
+              "duration": 3.84,
+              "background": "piknik",
+              "camera_angle": "zoom out",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, zoom out: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Büyük bir elma buldu\" | Semantic lock: spoken_text='Büyük bir elma buldu'; background=piknik; held_prop=elma. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:buyuk",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "elma",
+              "props": [
+                "elma"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "1",
+              "popup_tur": "sayi",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "buyuk"
+              ],
+              "quality_binding": {
+                "kind": "number",
+                "concept_key": "1",
+                "popup_label": "1",
+                "object_key": "elma",
+                "object_keys": [
+                  "elma"
+                ]
+              },
+              "object_key": "elma",
+              "object_keys": [
+                "elma"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Yanında minik çilek",
+              "duration": 3.84,
+              "background": "cilek",
+              "camera_angle": "zoom in",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cilek background, zoom in: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Yanında minik çilek\" | Semantic lock: spoken_text='Yanında minik çilek'; background=cilek; held_prop=cilek. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:kucuk",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "cilek",
+              "props": [
+                "cilek"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "çilek",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "kucuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "cilek",
+                "object_key": "cilek",
+                "popup_label": "çilek",
+                "object_keys": [
+                  "cilek"
+                ]
+              },
+              "object_key": "cilek",
+              "object_keys": [
+                "cilek"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Sence hangisi büyük?",
+              "duration": 3.84,
+              "background": "ciftlik",
+              "camera_angle": "close-up",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | ciftlik background, close-up: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar); çocuğa soruyu sorar, cevabı bekler. Sahnede söylenen söz canlanır: \"Sence hangisi büyük?\" | Semantic lock: spoken_text='Sence hangisi büyük?'; background=ciftlik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:buyuk",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "buyuk"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "park",
+          "satirlar": [
+            "Evet! Elma kocaman!",
+            "Büyük ve küçük zıtlar",
+            "Biri kocaman durur",
+            "Diğeri minik kalır"
+          ],
+          "oyunlar": [
+            "sevin",
+            "zitlar:buyuk",
+            "gor:elma",
+            ""
+          ],
+          "sesler": [
+            "applause",
+            "pop",
+            "boing",
+            "pop"
+          ],
+          "duygular": [
+            "mutlu",
+            "neşeli",
+            "heyecanlı",
+            "sakin"
+          ],
+          "popup_etiketleri": [
+            "Evet!",
+            "Zıtlar",
+            "Büyük",
+            "Küçük"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "zitlar",
+              "ns": [
+                "buyuk"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "zipzip"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "buyuk"
+              ],
+              "bas": "zipzip",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "buyuk"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "zipzip"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "kucuk"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "zipzip"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 1864598610
+            }
+          ],
+          "oyunlar_kanonik": [
+            "zitlar:buyuk",
+            "zitlar:buyuk",
+            "zitlar:buyuk",
+            "zitlar:kucuk"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Evet! Elma kocaman!",
+              "duration": 3.84,
+              "background": "park",
+              "camera_angle": "wide shot",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, wide shot: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Evet! Elma kocaman!\" | Semantic lock: spoken_text='Evet! Elma kocaman!'; background=park; held_prop=elma. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:buyuk",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "elma",
+              "props": [
+                "elma"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Elma",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "buyuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "elma",
+                "object_key": "elma",
+                "popup_label": "Elma",
+                "object_keys": [
+                  "elma"
+                ]
+              },
+              "object_key": "elma",
+              "object_keys": [
+                "elma"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Büyük ve küçük zıtlar",
+              "duration": 3.84,
+              "background": "orman",
+              "camera_angle": "pan right",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | orman background, pan right: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Büyük ve küçük zıtlar\" | Semantic lock: spoken_text='Büyük ve küçük zıtlar'; background=orman; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:buyuk",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "buyuk"
+              ]
+            },
+            {
+              "spoken_text": "Biri kocaman durur",
+              "duration": 3.84,
+              "background": "deniz",
+              "camera_angle": "close-up",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | deniz background, close-up: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Biri kocaman durur\" | Semantic lock: spoken_text='Biri kocaman durur'; background=deniz; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:buyuk",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "buyuk"
+              ]
+            },
+            {
+              "spoken_text": "Diğeri minik kalır",
+              "duration": 3.84,
+              "background": "tren",
+              "camera_angle": "pan right",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, pan right: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Diğeri minik kalır\" | Semantic lock: spoken_text='Diğeri minik kalır'; background=tren; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:kucuk",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "kucuk"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "orman",
+          "satirlar": [
+            "Uzun bir ağaç gördü",
+            "Kısa çalı yanında",
+            "Peki çalı uzun mu?",
+            "Kısa çalı yerde kalır"
+          ],
+          "oyunlar": [
+            "gor:agac",
+            "",
+            "dusun:agac",
+            ""
+          ],
+          "sesler": [
+            "pop",
+            "pop",
+            "chime",
+            "pop"
+          ],
+          "duygular": [
+            "meraklı",
+            "sakin",
+            "meraklı",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Uzun",
+            "Kısa",
+            "Uzun mu?",
+            "Kısa"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "zipzip",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 8,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "zipzip"
+              ],
+              "tek": 9,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "zipzip"
+              ],
+              "tek": 10,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "zipzip",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 11,
+              "renk": "",
+              "varyant": 1864598610
+            }
+          ],
+          "oyunlar_kanonik": [
+            "zitlar",
+            "zitlar",
+            "zitlar",
+            "zitlar"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Uzun bir ağaç gördü",
+              "duration": 3.84,
+              "background": "bahce",
+              "camera_angle": "low angle",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, low angle: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Uzun bir ağaç gördü\" | Semantic lock: spoken_text='Uzun bir ağaç gördü'; background=bahce; held_prop=agac. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "agac",
+              "props": [
+                "agac"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "1",
+              "popup_tur": "sayi",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "number",
+                "concept_key": "1",
+                "popup_label": "1",
+                "object_key": "agac",
+                "object_keys": [
+                  "agac"
+                ]
+              },
+              "object_key": "agac",
+              "object_keys": [
+                "agac"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Kısa çalı yanında",
+              "duration": 3.84,
+              "background": "winter_snow",
+              "camera_angle": "zoom in",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | winter_snow background, zoom in: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Kısa çalı yanında\" | Semantic lock: spoken_text='Kısa çalı yanında'; background=winter_snow; held_prop=kar. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "kar",
+              "props": [
+                "kar"
+              ],
+              "semantic_theme": "winter_snow",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Peki çalı uzun mu?",
+              "duration": 3.84,
+              "background": "oda",
+              "camera_angle": "close-up",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, close-up: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar); çocuğa soruyu sorar, cevabı bekler. Sahnede söylenen söz canlanır: \"Peki çalı uzun mu?\" | Semantic lock: spoken_text='Peki çalı uzun mu?'; background=oda; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Kısa çalı yerde kalır",
+              "duration": 3.84,
+              "background": "winter_snow",
+              "camera_angle": "low angle",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | winter_snow background, low angle: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Kısa çalı yerde kalır\" | Semantic lock: spoken_text='Kısa çalı yerde kalır'; background=winter_snow; held_prop=kar. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "kar",
+              "props": [
+                "kar"
+              ],
+              "semantic_theme": "winter_snow",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "piknik",
+          "satirlar": [
+            "Aferin! Bildin bunu!",
+            "Büyük ve küçük zıtlar",
+            "Biri kocaman durur",
+            "Diğeri minik kalır"
+          ],
+          "oyunlar": [
+            "sevin",
+            "",
+            "goster:elma",
+            ""
+          ],
+          "sesler": [
+            "applause",
+            "pop",
+            "boing",
+            "pop"
+          ],
+          "duygular": [
+            "mutlu",
+            "neşeli",
+            "heyecanlı",
+            "sakin"
+          ],
+          "popup_etiketleri": [
+            "Aferin!",
+            "Zıtlar",
+            "Büyük",
+            "Küçük"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "zipzip"
+              ],
+              "tek": 12,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "buyuk"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "zipzip"
+              ],
+              "tek": 13,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "buyuk"
+              ],
+              "bas": "zipzip",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 14,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "kucuk"
+              ],
+              "bas": "lunis",
+              "es": [
+                "boncuk",
+                "zipzip"
+              ],
+              "tek": 15,
+              "renk": "",
+              "varyant": 1864598610
+            }
+          ],
+          "oyunlar_kanonik": [
+            "zitlar",
+            "zitlar:buyuk",
+            "zitlar:buyuk",
+            "zitlar:kucuk"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Aferin! Bildin bunu!",
+              "duration": 3.84,
+              "background": "piknik",
+              "camera_angle": "pan left",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, pan left: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Aferin! Bildin bunu!\" | Semantic lock: spoken_text='Aferin! Bildin bunu!'; background=piknik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Büyük ve küçük zıtlar",
+              "duration": 3.84,
+              "background": "banyo",
+              "camera_angle": "close-up",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, close-up: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Büyük ve küçük zıtlar\" | Semantic lock: spoken_text='Büyük ve küçük zıtlar'; background=banyo; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:buyuk",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "buyuk"
+              ]
+            },
+            {
+              "spoken_text": "Biri kocaman durur",
+              "duration": 3.84,
+              "background": "sehir",
+              "camera_angle": "zoom out",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, zoom out: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Biri kocaman durur\" | Semantic lock: spoken_text='Biri kocaman durur'; background=sehir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:buyuk",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "buyuk"
+              ]
+            },
+            {
+              "spoken_text": "Diğeri minik kalır",
+              "duration": 3.84,
+              "background": "disko",
+              "camera_angle": "low angle",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | disko background, low angle: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Diğeri minik kalır\" | Semantic lock: spoken_text='Diğeri minik kalır'; background=disko; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:kucuk",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 3,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "kucuk"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Hızlı Koşar Yavaş Yürür",
+      "bpm": 127,
+      "ton": "G major",
+      "sure": 84,
+      "tarz": "Turkish children's song, energetic ukulele, marimba, bouncy beat, soft innocent tone, sweet gentle young female singing voice",
+      "bas": "lunis",
+      "ekip": [
+        "tonton",
+        "karamel"
+      ],
+      "ara": [],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "cayir",
+          "satirlar": [
+            "Hızlı gider araba",
+            "Yavaş yürür kaplumbağa",
+            "Peki hızlı olan kim?",
+            "Araba çok hızlıdır!"
+          ],
+          "oyunlar": [
+            "bin:araba",
+            "",
+            "yakin:araba",
+            "kos:araba"
+          ],
+          "sesler": [
+            "whoosh",
+            "pop",
+            "chime",
+            "pop"
+          ],
+          "duygular": [
+            "heyecanlı",
+            "sakin",
+            "meraklı",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Hızlı",
+            "Yavaş",
+            "Hızlı kim?",
+            "Hızlı!"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "zitlar",
+              "ns": [
+                "hizli"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "yavas"
+              ],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "hizli"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "hizli"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "karamel"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 1864598610
+            }
+          ],
+          "oyunlar_kanonik": [
+            "zitlar:hizli",
+            "zitlar:yavas",
+            "zitlar:hizli",
+            "zitlar:hizli"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Hızlı gider araba",
+              "duration": 3.84,
+              "background": "araba",
+              "camera_angle": "zoom out",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | araba background, zoom out: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Hızlı gider araba\" | Semantic lock: spoken_text='Hızlı gider araba'; background=araba; held_prop=araba. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:hizli",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "araba",
+              "props": [
+                "araba"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "araba",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "hizli"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "araba",
+                "object_key": "araba",
+                "popup_label": "araba",
+                "object_keys": [
+                  "araba"
+                ]
+              },
+              "object_key": "araba",
+              "object_keys": [
+                "araba"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Yavaş yürür kaplumbağa",
+              "duration": 3.84,
+              "background": "oyuncak",
+              "camera_angle": "wide shot",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oyuncak background, wide shot: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Yavaş yürür kaplumbağa\" | Semantic lock: spoken_text='Yavaş yürür kaplumbağa'; background=oyuncak; held_prop=🐢. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:yavas",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "🐢",
+              "props": [
+                "🐢"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "kaplumbağa",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "yavas"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🐢",
+                "object_key": "🐢",
+                "popup_label": "kaplumbağa",
+                "object_keys": [
+                  "🐢"
+                ]
+              },
+              "object_key": "🐢",
+              "object_keys": [
+                "🐢"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Peki hızlı olan kim?",
+              "duration": 3.84,
+              "background": "mutfak",
+              "camera_angle": "close-up",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | mutfak background, close-up: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar); çocuğa soruyu sorar, cevabı bekler. Sahnede söylenen söz canlanır: \"Peki hızlı olan kim?\" | Semantic lock: spoken_text='Peki hızlı olan kim?'; background=mutfak; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:hizli",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "hizli"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Araba çok hızlıdır!",
+              "duration": 3.84,
+              "background": "araba",
+              "camera_angle": "wide shot",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | araba background, wide shot: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Araba çok hızlıdır!\" | Semantic lock: spoken_text='Araba çok hızlıdır!'; background=araba; held_prop=araba. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:hizli",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 3,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "araba",
+              "props": [
+                "araba"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Araba",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "hizli"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "araba",
+                "object_key": "araba",
+                "popup_label": "Araba",
+                "object_keys": [
+                  "araba"
+                ]
+              },
+              "object_key": "araba",
+              "object_keys": [
+                "araba"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "ciftlik",
+          "satirlar": [
+            "Harikasın! Bildin sen!",
+            "Hızlı yavaş zıt kavram",
+            "Biri çabuk koşturur",
+            "Diğeri yavaş yürür"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            "kos",
+            "yuruyus"
+          ],
+          "sesler": [
+            "applause",
+            "pop",
+            "sparkle",
+            "pop"
+          ],
+          "duygular": [
+            "mutlu",
+            "neşeli",
+            "heyecanlı",
+            "sakin"
+          ],
+          "popup_etiketleri": [
+            "Harikasın!",
+            "Zıtlar",
+            "Hızlı",
+            "Yavaş"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "hizli"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "hizli"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "karamel"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "yavas"
+              ],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 1864598610
+            }
+          ],
+          "oyunlar_kanonik": [
+            "zitlar",
+            "zitlar:hizli",
+            "zitlar:hizli",
+            "zitlar:yavas"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Harikasın! Bildin sen!",
+              "duration": 3.84,
+              "background": "ciftlik",
+              "camera_angle": "pan right",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | ciftlik background, pan right: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Harikasın! Bildin sen!\" | Semantic lock: spoken_text='Harikasın! Bildin sen!'; background=ciftlik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Hızlı yavaş zıt kavram",
+              "duration": 3.84,
+              "background": "sinif",
+              "camera_angle": "close-up",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sinif background, close-up: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Hızlı yavaş zıt kavram\" | Semantic lock: spoken_text='Hızlı yavaş zıt kavram'; background=sinif; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:hizli",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "hizli"
+              ]
+            },
+            {
+              "spoken_text": "Biri çabuk koşturur",
+              "duration": 3.84,
+              "background": "klinik",
+              "camera_angle": "pan left",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | klinik background, pan left: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Biri çabuk koşturur\" | Semantic lock: spoken_text='Biri çabuk koşturur'; background=klinik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:hizli",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "hizli"
+              ]
+            },
+            {
+              "spoken_text": "Diğeri yavaş yürür",
+              "duration": 3.84,
+              "background": "kutuphane",
+              "camera_angle": "zoom in",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kutuphane background, zoom in: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Diğeri yavaş yürür\" | Semantic lock: spoken_text='Diğeri yavaş yürür'; background=kutuphane; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:yavas",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "yavas"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "deniz",
+          "satirlar": [
+            "Zürafa uzun boylu",
+            "Kısa boylu minik kuş",
+            "Her şeyi öğrendik biz",
+            "Neşeyle güldü Luniş"
+          ],
+          "oyunlar": [
+            "dev:zurefa",
+            "minik:kus",
+            "incele:kitap",
+            "dans"
+          ],
+          "sesler": [
+            "pop",
+            "pop",
+            "sparkle",
+            "gasp"
+          ],
+          "duygular": [
+            "neşeli",
+            "sakin",
+            "mutlu",
+            "heyecanlı"
+          ],
+          "popup_etiketleri": [
+            "Uzun",
+            "Kısa",
+            "Öğrendik",
+            "Luniş"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 8,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "kucuk"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "karamel"
+              ],
+              "tek": 9,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 10,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "karamel"
+              ],
+              "tek": 11,
+              "renk": "",
+              "varyant": 1864598610
+            }
+          ],
+          "oyunlar_kanonik": [
+            "zitlar",
+            "zitlar:kucuk",
+            "zitlar",
+            "zitlar"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Zürafa uzun boylu",
+              "duration": 3.84,
+              "background": "deniz",
+              "camera_angle": "pan right",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | deniz background, pan right: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Zürafa uzun boylu\" | Semantic lock: spoken_text='Zürafa uzun boylu'; background=deniz; held_prop=🦒. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "🦒",
+              "props": [
+                "🦒"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Zürafa",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🦒",
+                "object_key": "🦒",
+                "popup_label": "Zürafa",
+                "object_keys": [
+                  "🦒"
+                ]
+              },
+              "object_key": "🦒",
+              "object_keys": [
+                "🦒"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Kısa boylu minik kuş",
+              "duration": 3.84,
+              "background": "winter_snow",
+              "camera_angle": "low angle",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | winter_snow background, low angle: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Kısa boylu minik kuş\" | Semantic lock: spoken_text='Kısa boylu minik kuş'; background=winter_snow; held_prop=kar. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:kucuk",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "kar",
+              "props": [
+                "kar",
+                "kus"
+              ],
+              "semantic_theme": "winter_snow",
+              "section_type": "kita",
+              "popup_label": "kuş",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "kucuk"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "kus",
+                "object_key": "kus",
+                "popup_label": "kuş",
+                "object_keys": [
+                  "kus"
+                ]
+              },
+              "object_key": "kus",
+              "object_keys": [
+                "kus"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Her şeyi öğrendik biz",
+              "duration": 3.84,
+              "background": "sera",
+              "camera_angle": "pan left",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sera background, pan left: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Her şeyi öğrendik biz\" | Semantic lock: spoken_text='Her şeyi öğrendik biz'; background=sera; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Neşeyle güldü Luniş",
+              "duration": 3.84,
+              "background": "mikrop",
+              "camera_angle": "close-up",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | mikrop background, close-up: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Neşeyle güldü Luniş\" | Semantic lock: spoken_text='Neşeyle güldü Luniş'; background=mikrop; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "giggle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "tren",
+          "satirlar": [
+            "Bravo sana! Bildin sen!",
+            "Hızlı yavaş zıt kavram",
+            "Biri çabuk koşturur",
+            "Diğeri yavaş yürür"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            "yuruyus",
+            ""
+          ],
+          "sesler": [
+            "applause",
+            "pop",
+            "sparkle",
+            "pop"
+          ],
+          "duygular": [
+            "mutlu",
+            "neşeli",
+            "heyecanlı",
+            "sakin"
+          ],
+          "popup_etiketleri": [
+            "Bravo!",
+            "Zıtlar",
+            "Hızlı",
+            "Yavaş"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "zitlar",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "karamel"
+              ],
+              "tek": 12,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "hizli"
+              ],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 13,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "hizli"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 14,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "zitlar",
+              "ns": [
+                "yavas"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "karamel"
+              ],
+              "tek": 15,
+              "renk": "",
+              "varyant": 1864598610
+            }
+          ],
+          "oyunlar_kanonik": [
+            "zitlar",
+            "zitlar:hizli",
+            "zitlar:hizli",
+            "zitlar:yavas"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Bravo sana! Bildin sen!",
+              "duration": 3.84,
+              "background": "tren",
+              "camera_angle": "wide shot",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, wide shot: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Bravo sana! Bildin sen!\" | Semantic lock: spoken_text='Bravo sana! Bildin sen!'; background=tren; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Hızlı yavaş zıt kavram",
+              "duration": 3.84,
+              "background": "geri",
+              "camera_angle": "close-up",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, close-up: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Hızlı yavaş zıt kavram\" | Semantic lock: spoken_text='Hızlı yavaş zıt kavram'; background=geri; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:hizli",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "hizli"
+              ]
+            },
+            {
+              "spoken_text": "Biri çabuk koşturur",
+              "duration": 3.84,
+              "background": "polis",
+              "camera_angle": "pan left",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | polis background, pan left: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Biri çabuk koşturur\" | Semantic lock: spoken_text='Biri çabuk koşturur'; background=polis; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:hizli",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "hizli"
+              ]
+            },
+            {
+              "spoken_text": "Diğeri yavaş yürür",
+              "duration": 3.84,
+              "background": "kavsak",
+              "camera_angle": "close-up",
+              "action": "zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kavsak background, close-up: zıt kavramlar gösterilir; nesne adım olur: buyuk, kucuk, hizli, yavas, sicak, soguk, agir (kocaman kayayı kaldırmaya çalışır, zorlanır), hafif (balon ve tüy kolayca uçar). Sahnede söylenen söz canlanır: \"Diğeri yavaş yürür\" | Semantic lock: spoken_text='Diğeri yavaş yürür'; background=kavsak; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "zitlar:yavas",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "zitlar",
+              "oyun_nesneleri": [
+                "yavas"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "bahce",
+          "satirlar": [
+            "Seni özleyeceğim arkadaşım.",
+            "Bir sonraki macerada görüşürüz.",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "karamel"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "karamel"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 1864598610
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "karamel"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 1864598610
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Seni özleyeceğim arkadaşım.",
+              "duration": 3.84,
+              "background": "bahce",
+              "camera_angle": "zoom out",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, zoom out: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Seni özleyeceğim arkadaşım.\" | Semantic lock: spoken_text='Seni özleyeceğim arkadaşım.'; background=bahce; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Bir sonraki macerada görüşürüz.",
+              "duration": 3.84,
+              "background": "yaya",
+              "camera_angle": "close-up",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yaya background, close-up: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Bir sonraki macerada görüşürüz.\" | Semantic lock: spoken_text='Bir sonraki macerada görüşürüz.'; background=yaya; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Hoşça kal!",
+              "duration": 3.84,
+              "background": "trafik",
+              "camera_angle": "zoom in",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | trafik background, zoom in: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Hoşça kal!\" | Semantic lock: spoken_text='Hoşça kal!'; background=trafik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "Zıt kavramlar büyük küçük yavaş hızlı uzun kısa",
+  "hedef": [
+    124,
+    168
+  ]
+}
