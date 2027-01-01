@@ -10,6 +10,7 @@ import requests
 from . import oyunlar
 from .canlandir import OYUNLAR
 from .cizim import KAHRAMAN, KARAKTERLER, NESNELER, cizilir
+from .etkilesim import ETKILESIM_SURE, INTERACTIVE_PAUSE, formatli_mi, normalize_bolum, tur as _etkilesim_tur
 from .ortam import KOK, yaz
 from .sahneler import SAHNELER
 from .sozler import (SURE_TAVANI, VARSAYILAN_SURE, denetle, giris_veda_ekle, kelime_nesnesi, kelimeler, kucuk,
@@ -84,9 +85,9 @@ Konu yetişkinlere özgü, şiddet içeren ya da küçük çocuğa hiç uygun de
 """
 
 
-def _plan(hedef):
-    """Şarkı sayısı, süre ve hikâye düzeni. Hedef yoksa varsayılan ~2-3 dakikalık bölüm."""
-    hedef = hedef or list(VARSAYILAN_SURE)
+def _plan(hedef, etkilesim=False):
+    """Şarkı sayısı, süre ve hikâye düzeni. Yeni yazdir akışında etkileşimli plan kullanılır."""
+    hedef = hedef or (list(ETKILESIM_SURE) if etkilesim else list(VARSAYILAN_SURE))
     n, sure, blok, son = 4, "335-370", 4, ""
     if hedef:
         orta = sum(hedef) / 2
@@ -105,6 +106,24 @@ def _plan(hedef):
     else:
         merak = (f'ilk şarkının ilk kıtası "kanca"daki soruyu ortaya atar, cevap {n - 1}. ya da {n}. şarkıda bulunur; '
                  "sonuncu dışındaki şarkıların son kıtası bir sonraki sahneye küçük bir merak bırakır.")
+    if etkilesim:
+        # Yeni yazdir: yaklaşık 3 dk, üç şarkı ve üç açık görev. İlk iki içerik
+        # bölümü kanca + nakarat olarak sıralanır; robot giriş kartını ayrıca ekler.
+        # Her şarkıda iki içerik bölümü × dört satır; giriş/veda payıyla
+        # birlikte 150–168 sn bütçesine sığar. Her şarkıda altı içerik
+        # bölümü kullanmak 3 dakikalık bütçeyi aşardı.
+        n, blok = 3, 2
+        az = max(60, int(round(hedef[0])))
+        cok = min(168, int(round(hedef[1])))
+        if cok < az + 10:
+            cok = min(168, az + 10)
+        sure = f"{az}-{cok}"
+        merak = ("İlk 20 saniyede hızlı kanca + nakarat; ardından tam 3 etkileşimli görev: "
+                 "her görevde soru → 3 saniyelik düşünme → doğru cevap ve tekrar/sayma. "
+                 "Görevler arasında kısa hareket molası, kapanışta tekrar izleme çağrısı.")
+        son = (f" Bölümde tam 3 şarkı olsun; ilk 20 saniye hızlı kanca + nakarat içersin. "
+               f"Tam 3 görev yaz ve her birini \"etkilesim\" dizisiyle işaretle: soru → {INTERACTIVE_PAUSE:.0f} sn bekleme → cevap. "
+               "Görevler arasında bir \"hareket\" satırı; robot kapanışta tekrar izleme çağrısı ekler.")
     return dict(n=n, sure=sure, duzen=", ".join((["kita", "nakarat"] * 3)[:blok]), merak=merak, ad="şarkının" if n == 1 else "en az 2 şarkının", bilgi="3-5" if n > 2 else "2-4",
                 sahne="Tek şarkı bu hikâyenin tamamını anlatır" if n == 1 else f"{n} şarkı bu hikâyenin sırayla sahneleridir", son=son)
 
@@ -126,7 +145,7 @@ KONU_ADIM = {"dis": "fircala/macunsik/aynabak", "el": "el_yikama", "yatak": "yat
 
 
 def istem(eskiler, konu=None, not_="", hedef=None):
-    p = _plan(hedef)
+    p = _plan(hedef, etkilesim=True)
     ornek = json.dumps(_ornek_bolum(), ensure_ascii=False)     # bütün alanları gösteren bölüm
     kisi = "\n".join(f"- {k}: {KISILIK.get(k, '')}" for k in KARAKTERLER)
     istek = KONU.format(konu=konu, bilgi=p["bilgi"], cogu=max(1, p["n"] - 1), not_=f"Sahibinin notu: {not_}\nNotta istenen başlık, karakter ya da ayrıntıya uy.\n" if not_ else "") if konu else ""
@@ -168,9 +187,11 @@ Görüntü:
 - "oyunlar" alanı: her "bolumler" öğesinde, "satirlar" ile aynı sayıda. Satır söylenirken ekranda canlandırılacak küçük sahnedir: "oyun" ya da "oyun:nesne" ya da "oyun:nesne+nesne" (ör. "ye:elma", "dusun:yildiz+ay"). Nesne listedeki adlardan ya da "nesneler" köklerindendir.
 - "sahne" alanı: her kıtanın arka planı; şunlardan biri: cayir (çayır), oda (çocuk odası), oyuncak (oyuncak odası), mutfak, sinif (sınıf tahtası), banyo, bahce (çiçekli bahçe), ciftlik, orman, deniz, sehir (cadde ve trafik ışığı), kavsak (kavşak, büyük trafik ışığı, arabalar), yaya (yaya geçidi ve kaldırım), trafik (büyük trafik ışığı yakın planı), park (oyun parkı: salıncak, kaydırak), araba (araba içi, emniyet kemeri), klinik (doktor odası), kutuphane (kütüphane), piknik, sonbahar, sera (bitki serası), lamba (loş oda, gölge oyunları), mikrop (mikrop dünyası), geri (geri dönüşüm kutuları), polis (polis merkezi ve arabası), kamp (kamp ateşi), pazar (pazar tezgâhı), kis, gece, disko (yalnız nakarat/dans kıtalarında), uzay. Sahneyi konunun geçtiği yere göre seç: oyuncak toplama→oyuncak; yemek ve mutfak işleri→mutfak; sayılar, renkler, şekiller ve duygular→sinif; trafik ışıkları→kavsak ya da trafik; yaya geçidi→yaya; sıra bekleme ve oyun parkı işleri→park; emniyet kemeri→araba; doktor→klinik; sakinleşme ve kitap→kutuphane ya da kamp; paylaşma ve empati→park ya da kamp; diş ve banyo işleri→banyo; uyku ve akşam rutini→lamba, oda ya da gece; hayvanlar→ciftlik, bahce ya da orman; karanlık korkusu ve gölge oyunları→lamba; hapşırma ve mikroplar→mikrop; tohum ve bitki→sera; geri dönüşüm→geri; kaybolma ve polis→polis; mevsimler→bahce, sonbahar ya da kis; tabak ve sayılar için pazar tezgâhı da olur; kış→kis; uzay→uzay. Bitişik kıtalarda sahneyi değiştir; bölümde en az 6 farklı sahne kullan, her şarkıda mümkünse en az 4 farklı arka plan ve beat düzeyinde en az 8 farklı arka plan hedefle. Sahne sözdeki mevsim, nesne ve eylemle uyumlu olsun; genel satırlarda konu havuzundan seç, aynı arka planı üst üste tekrarlama. Trafik konusunda karıştırma: trafik ışığı dikey kutuda üstte kırmızı, ortada sarı, altta yeşil olur; dur satırında kırmızı, bekle satırında sarı, geç satırında yeşil yansın; karakterler kırmızıdayken kaldırımda beklesin, yola adım atmasın, yeşilde yaya geçidinden geçsin; aynı sahneyi art arda iki kıta kullanma, kavşak/yaya/trafik/şehir/polis arasında döndür.
 - Beat storyboard (robot satırları tek tek böler ve her birini 3-5 saniyelik kendi sahnesi yapar; her beat kendi arka planını sözdeki anahtar kelimeye göre, kendi kamerasını alır): İsteğe bağlı olarak her bölümde "gorseller" alanı yazabilirsin; "satirlar" ile aynı sayıda, her satırda ekranda tam olarak ne görünmesi gerektiğini anlatan kısa İngilizce bir görsel tanım (ör. "close-up of a shiny red bottle dropping into the blue recycling bin"). Görsel tanım genel konuyu değil, o satırın sözünü aynen görselleştirsin.
-- "sesler" alanı (isteğe bağlı, "satirlar" ile aynı sayıda): her satırda çalacak ses efekti anahtarı: pop (nesne belirme/sayı), boing (zıplama/dans), sparkle (parlama/renk gösterimi), applause (övgü/alkış), giggle (komik an), animal_sound (hayvan satırı), whoosh (yeni konuya/bölüme geçiş), chime (soru sorulurken). Soru satırına chime, övgü satırına applause yaz. Yazmazsan robot satırın olayına göre otomatik seçer.
+- "sesler" alanı (isteğe bağlı, "satirlar" ile aynı sayıda): her satırda çalacak ses efekti anahtarı: pop (nesne belirme/sayı), boing (zıplama/dans), sparkle (parlama/renk gösterimi), applause (övgü/alkış), giggle (komik an), animal_sound (hayvan satırı), whoosh (yeni konuya/bölüme geçiş), chime (soru sorulurken), tik_tak (3 sn düşünme beklemesi), ding (doğru cevap). Soru satırına chime, cevap satırına ding, hayvan sözünde animal_sound yaz. Yazmazsan robot satırın olayına göre otomatik seçer.
 - "duygular" alanı (isteğe bağlı, "satirlar" ile aynı sayıda): her beat'in duygusu: neşeli, mutlu, meraklı, heyecanlı, sakin, şaşkın. Soru satırına meraklı, övgü satırına mutlu yaz. Yazmazsan robot otomatik seçer.
-- Akıcı anlatım (soru-cevap YOK): Soru soran satır yazma, satırları soru işaretiyle bitirme, cevap bekleyen ifade kullanma. "Evet! / Aferin! / Harikasın! / Bravo! / Süper!" gibi kalıp övgüyle başlayan cevap satırı da yazma. Merakı soru yerine merak cümlesiyle kur (ör. "Elmanın rengi kıpkırmızı parlıyor, Luniş şaşırdı"). Her satır tek başına anlaşılan, akıcı bir anlatım cümlesi olsun; kavram yine en az 3 farklı bağlamda geçsin.
+- Etkileşimli 3 dk formatı ZORUNLU: Üst seviyeye `"etkilesim_formati": true` yaz. Her şarkıda yalnız iki bölüm yaz: önce `kita`, hemen ardından `nakarat`; her bölüm 4 satır olsun. İlk şarkının hızlı kancası ve nakaratı ilk 20 saniyede tamamlanmalı. Sonra tam 3 etkileşimli görev yaz: her görevde önce soru (`?`), sonra 3 saniyelik düşünme beklemesi, hemen ardından doğru cevap ve tekrar/sayma satırı. Görevler arasında kısa bir hareket molası olsun; robot kapanışta tekrar izleme çağrısı ekler.
+- Her `bolumler` öğesinde `satirlar` ile aynı uzunlukta `"etkilesim"` dizisi yaz: `"soru"`, `"cevap"`, `"tekrar"`, `"hareket"` veya boş string. Soru satırından hemen sonraki satır `"cevap"` olsun; cevap doğru ve net olsun, gerekirse aynı satırda tekrar/sayma yap. Tam 3 `"soru"` ve tam 3 `"cevap"` olmalı; başka soru işareti kullanma. `"hareket"` en az bir görevler arası kısa molada kullanılsın.
+- Telaffuz: Ritmik kelimelerin virgül ve duraksamalarını koru (`Kır-mı-zı`, `Bir... İki... Üç`); kelime yutulmasın diye satırları doğal nefeslerle yaz. Soru satırının `?` işaretini ve cevap satırının metnini silme.
 - Ana kavram tekrarı: Konunun ana kavramı (renk, sayı, hayvan, nesne ya da beceri adı) video boyunca en az 3 farklı satırda ve farklı örneklerle geçsin (ör. kırmızı elma, kırmızı araba, kırmızı çanta). Kavramı bir kez söyleyip geçme.
 - Yaş filtresi (2-6 yaş): Her satır en fazla 7 kelime olsun; kısa, basit cümleler, gündelik kelimeler, bol tekrar, neşeli ve pozitif dil. Korkutucu, cezalandırıcı ya da olumsuz ifade yok; yasaklamak yerine doğrusunu söyle ("sakın koşma" yerine "yavaş yavaş yürü"). Soyut kavram ve uzun açıklamalı satır yazma.
 - Oyun, satırda söylenen işin aynısını göstersin. Konunun asıl işi (ör. diş fırçalama, araca binme, hayvan besleme) adım adım ve en az 3 satırda canlandırılsın.
@@ -297,8 +318,12 @@ def _ayarla(b, hedef):
             ilk_icerik[0]["sahne"] = ipucu
         if son_icerik and son_icerik[-1].get("sahne") not in SAHNELER:
             son_icerik[-1]["sahne"] = ipucu
-    sorucevap_sadelestir(b)   # soru-cevap bloğu kaldırıldı: "?" ve baştaki kalıp övgü temizlenir
+    if formatli_mi(b):
+        normalize_bolum(b)
+    sorucevap_sadelestir(b)   # eski işaretsiz soru blokları temizlenir; yeni görevler korunur
     giris_veda_ekle(b)     # sesli açılış ("Luniş ile Öğreniyorum" + konu) ve veda anonsu robotun işi: modelin yazdığını yeniler
+    if formatli_mi(b):
+        normalize_bolum(b)
     # Sahne seçimi TÜM bölümlere (giriş/veda dahil) uygulanır: ardışık aynı sahne yok, son iki sahne
     # hemen tekrar etmez, konu havuzundaki sahne bölüm başına en çok azami kez kullanılır (havuz dışı havuza döner).
     havuzlu = tip in SAHNE_HAVUZ and bool(havuz)
@@ -372,7 +397,15 @@ def _ayarla(b, hedef):
     if b.get("konu"):
         b["hedef"] = [az, cok]
     # Sözler istenen süreye sığmıyorsa önce en yavaş şarkı hızlanır.
-    sure = lambda q: math.ceil(12 + sum(len(x["satirlar"]) for x in q["bolumler"]) * 480 / q["bpm"])
+    def _sure_butcesi(q):
+        # Gerçek WAV'a eklenecek etkileşimli beklemeleri de bütçeye dahil et.
+        görev_sayısı = sum(1 for x in q.get("bolumler") or []
+                           for li in range(len(x.get("satirlar") or []))
+                           if _etkilesim_tur(x, li) == "soru")
+        return math.ceil(12 + sum(len(x["satirlar"]) for x in q["bolumler"]) * 480 / q["bpm"]
+                         + görev_sayısı * INTERACTIVE_PAUSE)
+
+    sure = _sure_butcesi
     while sum(map(sure, b["sarkilar"])) > cok and any(q["bpm"] < 132 for q in b["sarkilar"]):
         min(b["sarkilar"], key=lambda q: q["bpm"])["bpm"] += 1
     gerek = [sure(q) for q in b["sarkilar"]]
@@ -553,14 +586,29 @@ def _sorunlar(b, eski_satirlar, hedef=None, eski_oyunlar=()):
         kavram, ksayi = _ana_kavram(b)
         if kavram and ksayi < 3:
             s.append(f"ana kavram '{kavram}' en az 3 farklı satırda/bağlamda geçmeli, şimdi {ksayi} kez")
-        tum_satirlar = [x for q in b["sarkilar"] for y in q["bolumler"] if y["tur"] not in ("giris", "veda") for x in y["satirlar"]]
-        # Soru-cevap bloğu kaldırıldı: soru satırı ve kalıp övgü cevabı istenmiyor.
-        soru_idx = [i for i, x in enumerate(tum_satirlar) if "?" in x]
-        if soru_idx:
-            s.append(f"soru satırı yazma: {len(soru_idx)} satır soru işaretiyle bitiyor (ör. \"{tum_satirlar[soru_idx[0]][:40]}\")")
-        kalip = [x for x in tum_satirlar if any(kucuk(x).strip().startswith(w) for w in OVGU_KELIMELERI)]
-        if kalip:
-            s.append(f"kalıp övgü cevabı yazma (\"{kalip[0][:40]}\"): cevabı doğal anlatım cümlesiyle söyle")
+        tum_kayitlar = [(y, li, x) for q in b["sarkilar"] for y in q["bolumler"]
+                        if y["tur"] not in ("giris", "veda") for li, x in enumerate(y["satirlar"])]
+        tum_satirlar = [x for _, _, x in tum_kayitlar]
+        if formatli_mi(b):
+            # Yeni format: tam işaretli soru → cevap zinciri; işaretsiz '?'
+            # ve kalıp övgü cevabı kabul edilmez.
+            soru_idx = [i for i, (y, li, x) in enumerate(tum_kayitlar)
+                        if "?" in x and _etkilesim_tur(y, li) != "soru"]
+            if soru_idx:
+                s.append(f"işaretlenmemiş soru satırı yazma: {len(soru_idx)} satır (ör. \"{tum_kayitlar[soru_idx[0]][2][:40]}\")")
+            kalip = [x for y, li, x in tum_kayitlar
+                     if _etkilesim_tur(y, li) not in {"cevap", "tekrar"}
+                     and any(kucuk(x).strip().startswith(w) for w in OVGU_KELIMELERI)]
+            if kalip:
+                s.append(f"kalıp övgü cevabı yazma (\"{kalip[0][:40]}\"): cevabı doğal anlatım cümlesiyle söyle")
+        else:
+            # Legacy yazar davranışı: doğrudan soru ve hemen ardından övgü
+            # cevabı istenir; yeni 3 görev şablonu eski plana zorlanmaz.
+            soru_idx = [i for i, x in enumerate(tum_satirlar) if "?" in x]
+            if not soru_idx:
+                s.append("çocuğa doğrudan soru soran interaktif satır yok (ör. \"Peki sence ...?\")")
+            elif not any(i + 1 < len(tum_satirlar) and any(w in kucuk(tum_satirlar[i + 1]) for w in OVGU_KELIMELERI) for i in soru_idx):
+                s.append("soru satırından hemen sonra cevap + övgü satırı gelmeli (ör. \"Evet! ... Harikasın!\")")
         # Giriş/veda satırları her bölümde bilerek aynıdır (kanal adı, selamlama, "Hoşça kal!"); tekrar sayılmazlar.
         yeni = [yalin(x) for q in b["sarkilar"] for y in q["bolumler"] if y["tur"] not in ("giris", "veda") for x in y["satirlar"]]
         tekrar = sum(x in eski_satirlar for x in yeni) / len(yeni) if yeni else 0
@@ -603,10 +651,13 @@ def _gozden_gecir(anahtar, b, eski_satirlar, konu, hedef=None, eski_oyunlar=()):
 - "nesneler" köklerinin geçtiği kelimeleri sözlerde bırak.
 - "giris" ve "veda" bölümlerine (sesli açılış/veda anonsu) dokunma; onları robot yazar.
 - "oyunlar" ve "ara" ekranda canlandırılan sahnelerdir, sayıları ve yerleri aynı kalsın. Yalnızca satırı değiştirdiysen ve oyun artık uymuyorsa yerine bölümde geçen başka bir oyunu yaz.
+- "etkilesim_formati", her "bolumler" öğesindeki "etkilesim" dizisini, soru işaretlerini ve soru→cevap sıralamasını koru; yeni 3 görev formatını bozma.
 
 {json.dumps(b, ensure_ascii=False)}"""))
         if konu and isinstance(y, dict):
             y["konu"] = konu          # ikinci okuma da aynı konu süzgecinden geçsin
+        if isinstance(y, dict):
+            y["etkilesim_formati"] = True
         kotu, kusur = _sorunlar(y, eski_satirlar, hedef, eski_oyunlar)
         if len(kusur) > len(_sorunlar(b, eski_satirlar, hedef, eski_oyunlar)[1]):
             kotu += kusur
@@ -627,9 +678,9 @@ def yeni_bolum(eskiler, eski_satirlar, konu=None, not_="", eski_oyunlar=()):
         hedef, not_ = sure_hedefi(not_)
         h, k = sure_hedefi(konu)
         hedef, konu = h or hedef, k or konu
-    if not hedef:                      # süre yazılmasa da standart: yaklaşık 2-3 dk
-        hedef = list(VARSAYILAN_SURE)
-    yaz(f"Süre hedefi: şarkılar toplam {hedef[0]}-{hedef[1]} sn, {_plan(hedef)['n']} şarkı (video yaklaşık 2-3 dakika)")
+    if not hedef:                      # yeni yazdir: yaklaşık 3 dk etkileşimli format
+        hedef = list(ETKILESIM_SURE)
+    yaz(f"Süre hedefi: şarkılar toplam {hedef[0]}-{hedef[1]} sn, {_plan(hedef, etkilesim=True)['n']} şarkı (etkileşimli video yaklaşık 3 dakika)")
     temel = metin = istem(eskiler, konu, not_, hedef)
     aday, kalan, son = None, None, []
     for d in range(6):
@@ -643,6 +694,8 @@ def yeni_bolum(eskiler, eski_satirlar, konu=None, not_="", eski_oyunlar=()):
             raise KonuUygunDegil(str(b["red"])[:300])
         if konu and isinstance(b, dict):
             b["konu"] = konu          # denetle konu tipini doğru bulsun (diş/boya süzgeci)
+        if isinstance(b, dict):
+            b["etkilesim_formati"] = True
         kotu, kusur = _sorunlar(b, eski_satirlar, hedef, eski_oyunlar)
         son = kotu + kusur
         if not kotu and (aday is None or len(kusur) < len(kalan)):
@@ -656,5 +709,7 @@ def yeni_bolum(eskiler, eski_satirlar, konu=None, not_="", eski_oyunlar=()):
     if kalan:
         yaz(f"Küçük kusurla kabul edildi: {'; '.join(kalan[:4])}")
     b = _gozden_gecir(anahtar, aday, eski_satirlar, konu, hedef, eski_oyunlar)
+    b["etkilesim_formati"] = True
+    normalize_bolum(b)
     b["kimlik"] = re.sub(r"[^a-z0-9-]+", "-", kucuk(str(b["kimlik"])).translate(str.maketrans("ığüşöç", "igusoc"))).strip("-")[:50] or "bolum"
     return b

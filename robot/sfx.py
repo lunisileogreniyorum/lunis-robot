@@ -5,16 +5,22 @@ başlangıcına ana sesi bastırmayacak düzeyde (kazanç 0.25) karıştırılı
 Gerçek hayvan kayıtları zaten hayvanses modülünde; burada hayvan taklidi
 satırlarında (kayıt varsa) efekt atlanır, yoksa sentez hayvan sesi kullanılır.
 
-Efekt adları: pop, boing, sparkle, applause, giggle, animal_sound, whoosh, chime.
+Efekt adları: pop, boing, sparkle, applause, giggle, animal_sound, whoosh, chime,
+tik_tak, ding. ``tik_tak`` ve ``ding`` yalnız sentezlenir; ilk kullanımda
+``calisma/sesler`` altına PCM WAV önbelleği de yazılır.
 """
 import hashlib
 import re
+import wave
+from pathlib import Path
 
 import numpy as np
 
+from .ortam import CALISMA
+
 HZ = 48000                      # montaj/hayvanses ile aynı örnekleme hızı
 KAZANC = 0.25                   # arka planı bastırmadan duyulur düzey (%20-30 bandı)
-EFEKTLER = ("pop", "boing", "sparkle", "applause", "giggle", "animal_sound", "whoosh", "chime")
+EFEKTLER = ("pop", "boing", "sparkle", "applause", "giggle", "animal_sound", "whoosh", "chime", "tik_tak", "ding")
 DUYGULAR = ("neşeli", "mutlu", "meraklı", "heyecanlı", "sakin", "şaşkın")
 
 _onbellek = {}
@@ -90,6 +96,56 @@ def _chime(varyant=0):
     return _normalize(y)
 
 
+def _tik_tak(varyant=0):
+    """Hafif, kısa iki tık: 3 sn beklemede sessizliği değil ritmi doldurur."""
+    t = _t(0.18)
+    y = np.zeros_like(t)
+    for bas, frek in ((0.0, 1750.0), (0.085, 2100.0)):
+        m = (t >= bas) & (t < bas + 0.055)
+        tt = t[m] - bas
+        y[m] += np.sin(2 * np.pi * frek * tt) * np.exp(-tt * 65.0)
+        y[m] += 0.18 * np.sin(2 * np.pi * frek * 0.5 * tt) * np.exp(-tt * 45.0)
+    return _normalize(y, tepe=0.55)
+
+
+def _ding(varyant=0):
+    """Doğru cevapta kısa, yumuşak çan."""
+    t = _t(0.85)
+    y = np.zeros_like(t)
+    for bas, frek, genlik in ((0.0, 880.0, 1.0), (0.07, 1320.0, 0.35), (0.12, 1760.0, 0.16)):
+        y += _nota(t, bas, frek, 0.65, genlik, 0.24)
+    return _normalize(y, tepe=0.65)
+
+
+def _kayit_yolu(efekt):
+    return Path(CALISMA) / "sesler" / f"{efekt}.wav"
+
+
+def _kayit_yaz(efekt, sinyal):
+    """Sentez efekti calisma/sesler altında PCM16 WAV olarak önbelleğe alır."""
+    yol = _kayit_yolu(efekt)
+    try:
+        if yol.exists() and yol.stat().st_size > 44:
+            return yol
+        yol.parent.mkdir(parents=True, exist_ok=True)
+        pcm = (np.clip(sinyal, -1.0, 1.0) * 32767.0).round().astype("<i2")
+        with wave.open(str(yol), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(HZ)
+            w.writeframes(pcm.tobytes())
+    except OSError:
+        # Salt-okunur çalışma klasöründe üretim yine devam etsin; bellek
+        # önbelleği ve karıştırma aynı sinyali kullanır.
+        pass
+    return yol
+
+
+def kayit_efektleri(efektler=("tik_tak", "ding")):
+    """İstenen efektlerin disk önbellek yollarını üretir/döner."""
+    return {efekt: str(_kayit_yaz(efekt, _uret(efekt))) for efekt in efektler}
+
+
 def _whoosh(varyant=0):
     sure = 0.55
     t = _t(sure)
@@ -126,6 +182,8 @@ def _giggle(varyant=0):
 def _hayvan(varyant_ad):
     """Sentez hayvan sesi (yedek): her hayvanın imzasına yakın basit dalga."""
     ad = str(varyant_ad or "")
+    ad = {"karamel": "kopek", "boncuk": "kedi", "bulut": "koyun", "minnos": "inek",
+          "vakvak": "ordek", "zipzip": "kurbaga"}.get(ad, ad)
     if ad == "kopek":
         t = _t(0.4); y = np.zeros_like(t)
         for bas in (0.0, 0.16):
@@ -175,6 +233,18 @@ _HAYVAN_KALIP = (
     ("sincap", r"\bc[ıi]r\s+c[ıi]r\b"),
     ("esek", r"\biha\b"),
 )
+# Hayvan adı/karakter adı geçen ilgili sahnelerde de gerçek kayıt otomatik
+# seçilsin. Değerler sentez yedekinin varyant anahtarlarıdır; gerçek kayıt
+# hayvanses modülünün karakter anahtarını kullanır.
+_HAYVAN_AD_KALIPLARI = (
+    ("kopek", r"\bkopek\b|\bköpek\b|\bkaramel\b"),
+    ("kedi", r"\bkedi\b|\bboncuk\b"),
+    ("koyun", r"\bkoyun\b|\bkuzu\b|\bbulut\b"),
+    ("inek", r"\binek\b|\bminnos\b"),
+    ("ordek", r"\bördek\b|\bordek\b|\bvakvak\b"),
+    ("kurbaga", r"\bkurbağa\b|\bkurbaga\b|\bzipzip\b"),
+    ("sincap", r"\bsincap\b"),
+)
 
 
 def hayvan_varyanti(metin):
@@ -182,6 +252,9 @@ def hayvan_varyanti(metin):
     m = re.sub(r"[^a-zçğıöşü ]", " ", m)
     m = re.sub(r"\s+", " ", m)
     for ad, desen in _HAYVAN_KALIP:
+        if re.search(desen, m):
+            return ad
+    for ad, desen in _HAYVAN_AD_KALIPLARI:
         if re.search(desen, m):
             return ad
     return None
@@ -208,6 +281,12 @@ def _uret(efekt, varyant=0):
             _onbellek[anahtar] = _whoosh(varyant)
         elif efekt == "chime":
             _onbellek[anahtar] = _chime(varyant)
+        elif efekt == "tik_tak":
+            _onbellek[anahtar] = _tik_tak(varyant)
+            _kayit_yaz(efekt, _onbellek[anahtar])
+        elif efekt == "ding":
+            _onbellek[anahtar] = _ding(varyant)
+            _kayit_yaz(efekt, _onbellek[anahtar])
         else:
             _onbellek[anahtar] = _hayvan(varyant if isinstance(varyant, str) else "pop")
     return _onbellek[anahtar]
@@ -272,6 +351,51 @@ def pist(sure_sn, olaylar):
     return dizi
 
 
+def _etkilesim_olaylari(sarki, satirlar):
+    """3 sn görev pencerelerinde tik_tak ve cevap başında ding olayları."""
+    from .etkilesim import (SORU, etkileşimli_mi as _etkilesimli,
+                            pencere as _pencere, tur as _tur)
+
+    olaylar = []
+    sayaclar = {}
+    satirlar = list(satirlar or [])
+    for i, s in enumerate(satirlar):
+        try:
+            bi = int(s.get("bolum", 0) or 0)
+        except (TypeError, ValueError):
+            bi = 0
+        li = s.get("satir")
+        if li is None:
+            li = sayaclar.get(bi, 0)
+        try:
+            li = int(li)
+        except (TypeError, ValueError):
+            li = sayaclar.get(bi, 0)
+        sayaclar[bi] = li + 1
+        bolumler = sarki.get("bolumler") or []
+        x = bolumler[bi] if 0 <= bi < len(bolumler) else {}
+        beatler = x.get("beatler") or []
+        bt = beatler[li] if 0 <= li < len(beatler) and isinstance(beatler[li], dict) else {}
+        metin = str(s.get("metin") or s.get("spoken_text") or bt.get("spoken_text") or "")
+        etkilesimli = _etkilesimli(s) or _etkilesimli(bt) or _tur(x, li) == SORU
+        if not etkilesimli or "?" not in metin or s.get("son") is None:
+            continue
+        q = _pencere(s)
+        # Üç ritmik tık; sonuncusu cevaptan önce biter. Arka plan müziği de
+        # sürdüğü için denetlevideo bu pencereyi sessizlik saymaz.
+        for offset in (0.10, 1.0, 2.0):
+            bas = q["bas"] + offset
+            if bas < q["son"] - 0.05:
+                olaylar.append((round(bas, 3), "tik_tak", 0))
+        sonraki = satirlar[i + 1] if i + 1 < len(satirlar) else None
+        try:
+            ding_bas = float(sonraki["bas"]) if sonraki and sonraki.get("bas") is not None else q["son"]
+        except (TypeError, ValueError):
+            ding_bas = q["son"]
+        olaylar.append((round(ding_bas, 3), "ding", 0))
+    return olaylar
+
+
 def beat_olaylari(sarki, satirlar):
     """Şarkının beat'lerinden [(bas_sn, efekt, varyant, sarki_ici_sira)] üretir.
 
@@ -300,7 +424,8 @@ def beat_olaylari(sarki, satirlar):
         if efekt == "animal_sound" and hv:
             try:
                 from . import hayvanses
-                if hayvanses._bul(metin):
+                gercek_ad = hayvanses._bul(metin) or hv
+                if hayvanses._kayit_hazir(gercek_ad):
                     continue          # gerçek kayıt çalacak; sentez üst üste binmesin
             except Exception:
                 pass
@@ -309,6 +434,11 @@ def beat_olaylari(sarki, satirlar):
         except (TypeError, ValueError):
             continue
         olaylar.append((round(bas, 2), efekt if efekt in EFEKTLER else "pop", hv or varyant0(li, bi)))
+    for olay in _etkilesim_olaylari(sarki, satirlar):
+        # Yazar ding seçtiyse aynı anda ikinci ding çalmasın.
+        if not any(abs(float(existing[0]) - float(olay[0])) < 0.03 and existing[1] == olay[1]
+                   for existing in olaylar):
+            olaylar.append(olay)
     return olaylar
 
 

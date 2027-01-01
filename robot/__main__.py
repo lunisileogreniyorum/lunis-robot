@@ -61,6 +61,21 @@ def _hazir_bolum_sec(tum, yapilan, i, hedef):
     return None
 
 
+def _etkilesim_ses_varlikleri_hazirla():
+    """Yazdir/uret önünde tik_tak ve ding WAV önbelleklerini hazırlar.
+
+    Efektler kodda sentezlenir; ilk üretimde ``calisma/sesler`` altına PCM16
+    yazılır. Disk salt-okunursa bellek karıştırması devam eder, üretim durmaz.
+    """
+    try:
+        from .sfx import kayit_efektleri
+
+        yollar = kayit_efektleri()
+        yaz("Etkileşim sesleri hazır: " + ", ".join(f"{k}={Path(v).name}" for k, v in yollar.items()))
+    except Exception as e:
+        yaz(f"Etkileşim ses önbelleği yazılamadı ({type(e).__name__}); sentezli karıştırma kullanılacak")
+
+
 def _yeni_yaz(tum, konu=None, yapilan=()):
     from .yazar import yeni_bolum
 
@@ -149,6 +164,7 @@ def uret(yol=None):
     if not y:
         return None
     b = oku(y)
+    _etkilesim_ses_varlikleri_hazirla()
     if giris_veda_ekle(b):     # eski bölüm dosyalarına da sesli giriş/vedayı ekle (dosya güncellenir)
         Path(y).write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # Yeniden kullanılan eski planda da sahne kuralları güncel hâliyle uygulanır:
@@ -495,6 +511,7 @@ def ana(a):
         konu.sec(a[1:] == ["elle"])
     elif ne == "yazdir":
         _hatayla(bolum_hazirla)
+        _etkilesim_ses_varlikleri_hazirla()
     elif ne == "uret":
         _hatayla(uret, *a[1:2])
     elif a == ["yukle"]:

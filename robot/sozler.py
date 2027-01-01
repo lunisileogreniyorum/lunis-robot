@@ -413,6 +413,13 @@ PRONUNCIATION_FIXES = {
     "yavaş yavaş": "yavaş, yavaş",
     "pırıl pırıl": "pırıl, pırıl",
     "renk renk": "renk, renk",
+    # Etkileşimli görevlerde ritmik kelimeler: TTS heceleri yutmasın diye
+    # virgül/duraklama ses girdisinde açıkça kalır; ekran metni değişmez.
+    "kır-mı-zı": "kır, mı, zı",
+    "kır mı zı": "kır, mı, zı",
+    "kırmızı": "kır, mı, zı",
+    "bir... iki... üç": "bir, ... iki, ... üç, ...",
+    "bir iki üç": "bir, iki, üç",
     # Son hecesi yutulan kısa fiiller: şarkıda "yürür" -> "yür" duyuluyordu.
     # Heceleri ayırmak (boşluk) son heceyi net söyletir; ekrandaki söz değişmez.
     "yürür": "yü rür",
@@ -439,10 +446,19 @@ def nefes_payi(metin):
 
 
 def tts_metni_duzenle(metin):
-    """Hece/vurgu ve nefes düzeltmesini sanitizer'dan önce uygular."""
+    """Hece/vurgu, ritmik duraklama ve nefes düzeltmesini sanitizer'dan önce uygular.
+
+    Yalnız ses girdisi değişir. Özellikle ``Kır-mı-zı`` ve ``Bir... İki... Üç``
+    biçimlerindeki duraklamalar sanitizer'ın tekrar temizliğine yakalanmadan
+    önce açık hale getirilir; altyazı her zaman orijinal satırı kullanır.
+    """
     s = str(metin or "")
     for dogru, sesli in sorted(PRONUNCIATION_FIXES.items(), key=lambda kv: -len(kv[0])):
         s = re.sub(rf"(?<![\w']){re.escape(dogru)}(?![\w'])", sesli, s, flags=re.IGNORECASE)
+    # Esnek boşluk/tire varyantlarını da aynı kanonik ses biçimine getir.
+    s = re.sub(r"\bkır[\s-]+mı[\s-]+zı\b", "kır, mı, zı", s, flags=re.IGNORECASE)
+    s = re.sub(r"\bbir\s*\.\.\.\s*iki\s*\.\.\.\s*üç\b", "bir, ... iki, ... üç, ...", s, flags=re.IGNORECASE)
+    s = re.sub(r"\bbir\s+iki\s+üç\b", "bir, iki, üç", s, flags=re.IGNORECASE)
     s = re.sub(r"(?<!,)\s+(?=sonra\s)", ", ", s, flags=re.IGNORECASE)
     s = re.sub(r"(?<!,)\s+(?=sonraki\s)", ", ", s, flags=re.IGNORECASE)
     return s
@@ -503,11 +519,15 @@ def ace_sozu(sarki, anons_ayri=False):
         vedali |= b["tur"] == "veda"
         etiket = "[Intro]" if b["tur"] == "giris" else "[Outro]" if b["tur"] == "veda" else f"[Verse {n}]" if b["tur"] == "kita" else f"[{ad[b['tur']]}]"
         satirlar_ses = []
-        for _satir in b["satirlar"]:
+        from .etkilesim import SORU, tur as _etkilesim_tur
+        for _li, _satir in enumerate(b["satirlar"]):
             satirlar_ses.append(text_sanitizer(tts_metni_duzenle(_telaffuz(nefes_payi(_satir)))))
-            if "?" in _satir:      # soru-cevap arası nefes: boş satırlar (düşünme aralığı ~2.5 sn)
-                satirlar_ses.append("")
-                satirlar_ses.append("")
+            if "?" in _satir:
+                # Eski Q3 penceresi 2.5 sn; işaretli etkileşimli görevde motor
+                # üç boş satırla 3 sn'lik düşünme aralığına yaklaşır. Gerçek
+                # süre daha sonra WAV üzerinde soru_pause_uygula ile kesinlenir.
+                bosluk = 3 if _etkilesim_tur(b, _li) == SORU else 2
+                satirlar_ses.extend([""] * bosluk)
         parca.append(etiket + "\n" + "\n".join(satirlar_ses))
     if not girisli and not anons_ayri:
         parca.insert(0, "[Intro]")
@@ -533,22 +553,32 @@ def _ovgu_basini_sil(satir):
 
 
 def sorucevap_sadelestir(bolum):
-    """Bölüm sözlerinden soru-cevap bloğunu temizler (yerinde, idempotent).
+    """Eski soru-cevap bloklarını sadeleştirir; yeni görevleri korur.
 
-    - Soru işareti kaldırılır: ACE'de 2.5 sn bekleme, soru işareti işareti ve
-      cevap bekleme penceresi böylece hiç oluşmaz; satır anlatım cümlesi olarak akar.
-    - Baştaki kalıp övgü ("Evet!", "Harikasın!") atılır.
-    Döner: değişen satır sayısı.
+    Eski (işaretsiz) bölümlerde davranış değişmez: ``?`` ve kalıp övgü başı
+    temizlenir. ``etkilesim_formati`` bölümünde ise ``etkilesim`` dizisindeki
+    ``soru/cevap/tekrar/hareket/kapanis`` satırları korunur; böylece 3 sn'lik
+    etkileşimli görev, eski 2.5 sn Q3 penceresinden ayrı metadata ile yaşar.
     """
+    from .etkilesim import formatli_mi, normalize_bolum, tur
+
+    if formatli_mi(bolum):
+        normalize_bolum(bolum)
     degisen = 0
     for q in bolum.get("sarkilar") or []:
         for x in q.get("bolumler") or []:
             if x.get("tur") in ("giris", "veda"):
                 continue
             yeni = []
-            for satir in x.get("satirlar") or []:
-                t = _ovgu_basini_sil(satir).replace("?", "").replace(" !", "!").strip()
-                t = re.sub(r"\s{2,}", " ", t)
+            for li, satir in enumerate(x.get("satirlar") or []):
+                isaret = tur(x, li)
+                if isaret in {"soru", "cevap", "tekrar", "hareket", "kapanis"}:
+                    t = re.sub(r"\s{2,}", " ", str(satir)).strip()
+                    if isaret == "soru" and "?" not in t:
+                        t = t.rstrip(" .!,") + "?"
+                else:
+                    t = _ovgu_basini_sil(satir).replace("?", "").replace(" !", "!").strip()
+                    t = re.sub(r"\s{2,}", " ", t)
                 if t != satir:
                     degisen += 1
                 yeni.append(t)
@@ -561,6 +591,9 @@ VEDA_SATIRLARI = [                         # videonun sonundaki veda: kısa ve n
     ["Görüşmek üzere canım arkadaşım.", "Bir sonraki videoda görüşelim.", "Hoşça kal!"],
     ["Kendine iyi bak tatlı arkadaşım.", "Yeni videoda buluşalım.", "Hoşça kal!"],
     ["Seni özleyeceğim arkadaşım.", "Bir sonraki macerada görüşürüz.", "Hoşça kal!"],
+]
+ETKILESIM_VEDA_SATIRLARI = [               # yeni format: kapanışta tekrar izleme çağrısı
+    ["Tekrar izlemek için buradayız!", "Bir... İki... Üç, birlikte söyleyelim!", "Hoşça kal!"],
 ]
 
 
@@ -596,6 +629,8 @@ def giris_veda_ekle(bolum):
     Eklenen satırlar süreye ve hedefe işlenir (sure_hedefi hesabındaki açılış/kapanış payı aynı kalır).
     Bölüm değiştiyse True döner."""
     once = json.dumps(bolum, ensure_ascii=False, sort_keys=True)
+    from .etkilesim import formatli_mi
+    etkilesim = formatli_mi(bolum)
     sarki = bolum.get("sarkilar") or []
     if not sarki:
         return False
@@ -605,11 +640,15 @@ def giris_veda_ekle(bolum):
         return False
     sec = int(hashlib.md5(str(bolum.get("kimlik", "")).encode()).hexdigest()[:8], 16)
     giris_satirlar = ["Merhaba canım arkadaşım.", GIRIS_SATIR, _konu_satiri(bolum)]
-    veda_satirlar = list(VEDA_SATIRLARI[sec % len(VEDA_SATIRLARI)])
+    veda_satirlar = (list(ETKILESIM_VEDA_SATIRLARI[0]) if etkilesim
+                     else list(VEDA_SATIRLARI[sec % len(VEDA_SATIRLARI)]))
     giris = dict(tur="giris", sahne=sarki[0]["bolumler"][0].get("sahne") or "cayir",
                  satirlar=giris_satirlar, oyunlar=["selam"] * len(giris_satirlar))
     veda = dict(tur="veda", sahne=sarki[-1]["bolumler"][-1].get("sahne") or "cayir",
                 satirlar=veda_satirlar, oyunlar=["selam"] * len(veda_satirlar))
+    if etkilesim:
+        veda["rewatch_call"] = True
+        veda["etkilesim"] = ["", "", "kapanis"]
     sarki[0]["bolumler"].insert(0, giris)
     sarki[-1]["bolumler"].append(veda)
     for q in (sarki[0], sarki[-1]):
@@ -893,6 +932,34 @@ def plan_hatalari(bolum, q, ad):
     return list(dict.fromkeys(hatalar))[:8]
 
 
+def _etkilesim_yapi_hatalari(bolum):
+    """Yeni formatın tam üç soru → 3 sn → cevap zincirini denetler."""
+    from .etkilesim import CEVAP, HAREKET, SORU, formatli_mi, gorev_ozeti, tur
+
+    if not formatli_mi(bolum):
+        return []
+    hatalar = []
+    gorevler = gorev_ozeti(bolum)
+    if len(gorevler) != 3:
+        hatalar.append(f"etkileşimli format: tam 3 görev sorusu olmalı, şimdi {len(gorevler)}")
+    kayitlar = [(x, li, satir)
+                for q in bolum.get("sarkilar") or []
+                for x in q.get("bolumler") or []
+                if x.get("tur") not in ("giris", "veda")
+                for li, satir in enumerate(x.get("satirlar") or [])]
+    for i, (x, li, satir) in enumerate(kayitlar):
+        if tur(x, li) != SORU:
+            continue
+        if i + 1 >= len(kayitlar) or tur(kayitlar[i + 1][0], kayitlar[i + 1][1]) != CEVAP:
+            hatalar.append(f"etkileşimli görev: '{str(satir)[:36]}' sorusundan hemen sonra doğru cevap satırı olmalı")
+    cevaplar = sum(1 for x, li, _ in kayitlar if tur(x, li) == CEVAP)
+    if cevaplar != 3:
+        hatalar.append(f"etkileşimli format: tam 3 doğru cevap satırı olmalı, şimdi {cevaplar}")
+    if not any(tur(x, li) == HAREKET for x, li, _ in kayitlar):
+        hatalar.append("etkileşimli format: görevler arasında kısa bir hareket molası satırı işaretlenmeli")
+    return hatalar
+
+
 def denetle(bolum):
     """Bölüm dosyasındaki sorunların listesi. Boşsa bölüm kullanılabilir."""
     from .cizim import KAHRAMAN, KARAKTERLER, cizilir
@@ -930,10 +997,18 @@ def denetle(bolum):
             s.append(f"kapak_nesneler: '{ad}' diş fırçası ama konu diş fırçalama değil")
         elif _kapak_tipi == "dis" and str(_r).startswith("boya_fircasi"):
             s.append(f"kapak_nesneler: '{ad}' boya fırçası ama konu diş fırçalama")
-    _sorulu = [x for q in bolum["sarkilar"] for y in q.get("bolumler") or []
-               if y.get("tur") not in ("giris", "veda") for x in y.get("satirlar") or [] if "?" in x]
+    from .etkilesim import tur as _etkilesim_tur
+    _sorulu = []
+    for q in bolum["sarkilar"]:
+        for y in q.get("bolumler") or []:
+            if y.get("tur") in ("giris", "veda"):
+                continue
+            for li, x in enumerate(y.get("satirlar") or []):
+                if "?" in x and _etkilesim_tur(y, li) != "soru":
+                    _sorulu.append(x)
     if _sorulu:
-        s.append(f"{len(_sorulu)} satırda soru işareti var (\"{str(_sorulu[0])[:36]}\"): soru-cevap bloğu kaldırıldı, anlatım cümlesi yazılmalı")
+        s.append(f"{len(_sorulu)} satırda işaretlenmemiş soru işareti var (\"{str(_sorulu[0])[:36]}\"): eski anlatım cümlesi yazılmalı veya etkileşimli görev olarak işaretlenmeli")
+    s.extend(_etkilesim_yapi_hatalari(bolum))
     hedef, toplam = bolum.get("hedef"), sum(q.get("sure", 0) for q in bolum["sarkilar"])
     etkili = hedef or (VARSAYILAN_SURE if bolum.get("konu") else None)   # konusuz/hedefsiz eski hazır bölümler tarihsel uzun kuralda kalır
     if etkili:
@@ -1020,7 +1095,13 @@ def denetle(bolum):
         if satirlar < 8:
             s.append(f"{ad}: en az 8 satır söz olmalı")
         # Şarkıya sığacak kadar süre var mı? Giriş 12 sn, satır başına kabaca 8 vuruş.
-        gerek = 12 + satirlar * 8 * 60 / q["bpm"]
+        # Yeni görevlerin gerçek 3 sn'lik WAV pencereleri de süre bütçesine girer;
+        # eski işaretsiz sorularda bu ek pay uygulanmaz (geriye uyumluluk).
+        from .etkilesim import INTERACTIVE_PAUSE
+        etkileşimli_sorular = sum(1 for b in q.get("bolumler") or []
+                                  for li in range(len(b.get("satirlar") or []))
+                                  if _etkilesim_tur(b, li) == "soru")
+        gerek = 12 + satirlar * 8 * 60 / q["bpm"] + etkileşimli_sorular * INTERACTIVE_PAUSE
         if q["sure"] < gerek - 0.5:
             s.append(f"{ad}: {satirlar} satır için {q['sure']} sn kısa, en az {round(gerek)} sn olmalı")
     return s

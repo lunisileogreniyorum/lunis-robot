@@ -41,6 +41,23 @@ KALIP = {
     "minnos": r"\bmöö+\b|\bmoo+\b",
     "zipzip": r"\bv[ıi]rak\b",
 }
+# Hayvan türü veya karakter adı ilgili sahneyi işaretler. Değerler gerçek
+# kayıt önbelleğindeki karakter anahtarlarıdır.
+AD_KALIP = (
+    ("karamel", r"\b(köpek|kopek|karamel)\b"),
+    ("boncuk", r"\b(kedi|boncuk)\b"),
+    ("bulut", r"\b(koyun|kuzu|bulut)\b"),
+    ("minnos", r"\b(inek|minnos)\b"),
+    ("vakvak", r"\b(ördek|ordek|vakvak)\b"),
+    ("zipzip", r"\b(kurbağa|kurbaga|zipzip)\b"),
+    ("sincap", r"\b(sincap)\b"),
+)
+AD_DEN_KARAKTER = {
+    "kopek": "karamel", "köpek": "karamel", "kedi": "boncuk", "koyun": "bulut", "kuzu": "bulut",
+    "inek": "minnos", "ordek": "vakvak", "ördek": "vakvak", "kurbaga": "zipzip", "kurbağa": "zipzip",
+    "karamel": "karamel", "boncuk": "boncuk", "bulut": "bulut", "minnos": "minnos",
+    "vakvak": "vakvak", "zipzip": "zipzip", "sincap": "sincap",
+}
 
 _onbellek = {}
 _yok = set()
@@ -57,7 +74,21 @@ def _bul(metin):
     for ad, desen in KALIP.items():
         if re.search(desen, m):
             return ad
+    for ad, desen in AD_KALIP:
+        if re.search(desen, m):
+            return ad
     return None
+
+
+def _karakter_ad(ad):
+    return AD_DEN_KARAKTER.get(str(ad or "").strip().lower())
+
+
+def _kayit_hazir(ad):
+    """Gerçek kaydın bellekte hazır olup olmadığını kontrol eder (indirme yapmaz)."""
+    ad = _karakter_ad(ad) or ad
+    klip = _onbellek.get(ad)
+    return klip is not None and len(klip) > 0
 
 
 def _oku(yol):
@@ -126,16 +157,39 @@ def _klip(ad):
     return ses
 
 
-def karistir(ses, satirlar):
-    """Şarkı sesine (stereo float32 @48k) satır başlarında gerçek hayvan seslerini karıştırır.
+def karistir(ses, satirlar, sarki=None):
+    """İlgili söz/beat sahnelerinde gerçek hayvan kayıtlarını karıştırır.
 
+    ``sarki`` verildiğinde beat'teki ``animal_sound`` metadata'sı da kullanılır;
+    böylece hayvan adı sözde geçmese bile ilgili karakter sahnesi kaçmaz.
     (ses, kullanılan karakter anahtarları) döner; kayıt bulunamazsa ses aynen kalır.
     """
     kullanilan = []
     if not ses.flags.writeable:          # salt-okunur girdi gelirse bir kez kopyala
         ses = np.array(ses, dtype=np.float32, copy=True)
+    sayaclar = {}
+    bolumler = (sarki or {}).get("bolumler") or []
     for satir in satirlar or []:
-        ad = _bul(satir.get("metin", ""))
+        metin = str(satir.get("metin") or satir.get("spoken_text") or "")
+        ad = _bul(metin)
+        try:
+            bi = int(satir.get("bolum", 0) or 0)
+        except (TypeError, ValueError):
+            bi = 0
+        li = satir.get("satir")
+        if li is None:
+            li = sayaclar.get(bi, 0)
+        try:
+            li = int(li)
+        except (TypeError, ValueError):
+            li = sayaclar.get(bi, 0)
+        sayaclar[bi] = li + 1
+        if sarki is not None and 0 <= bi < len(bolumler):
+            x = bolumler[bi]
+            beatler = x.get("beatler") or []
+            bt = beatler[li] if 0 <= li < len(beatler) and isinstance(beatler[li], dict) else {}
+            if bt.get("sfx") == "animal_sound":
+                ad = _karakter_ad(bt.get("sfx_varyant")) or ad
         if not ad:
             continue
         klip = _klip(ad)
@@ -152,7 +206,7 @@ def karistir(ses, satirlar):
         son = min(len(ses), bas + len(klip))
         ses[bas:son] += klip[:son - bas] * kazanc
         kullanilan.append(ad)
-        yaz(f"  gerçek {BASLIK[ad]} sesi eklendi ({bas / HZ:.1f}. sn: {satir.get('metin', '')[:40]})")
+        yaz(f"  gerçek {BASLIK[ad]} sesi eklendi ({bas / HZ:.1f}. sn: {metin[:40]})")
     if kullanilan:
         np.clip(ses, -1.0, 1.0, out=ses)
     return ses, sorted(set(kullanilan))

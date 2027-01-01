@@ -110,9 +110,119 @@ def _en_benzer(vektorler):
     return en, ci, cj
 
 
-def _sessizlikler(video):
+def _sessizlik_olaylari(video):
+    """ffmpeg silencedetect çıktısını (başlangıç, bitiş, süre) üçlüleri yapar."""
     yazi = _ffmpeg_yazisi(["-i", str(video), "-af", "silencedetect=noise=-45dB:d=3", "-f", "null", "-"])
-    return [float(x) for x in re.findall(r"silence_duration:\s*([\d.]+)", yazi) if float(x) > SESSIZ_SURE]
+    olaylar = []
+    bas = None
+    for satir in yazi.splitlines():
+        m = re.search(r"silence_start:\s*([\d.]+)", satir)
+        if m:
+            bas = float(m.group(1))
+            continue
+        m = re.search(r"silence_end:\s*([\d.]+).*?silence_duration:\s*([\d.]+)", satir)
+        if m and bas is not None:
+            olaylar.append((bas, float(m.group(1)), float(m.group(2))))
+            bas = None
+    return olaylar
+
+
+def _sessizlikler(video, beklemeler=None):
+    """Uzun sessizlikleri döner.
+
+    ``beklemeler`` verildiğinde yalnız açık 3 sn etkileşimli pencere içinde
+    kalan ve o pencerede gerçek ses kanıtı bulunan sessizlikler muaf tutulur.
+    Kanıt yoksa eski kapı aynen çalışır; timestamp uydurup kapı geçilmez.
+    """
+    olaylar = _sessizlik_olaylari(video)
+    if beklemeler is None:
+        return [sure for _, _, sure in olaylar if sure > SESSIZ_SURE]
+    kalan = []
+    for bas, bitis, sure in olaylar:
+        if sure <= SESSIZ_SURE:
+            continue
+        muaf = False
+        for p in beklemeler:
+            # Pencereden belirgin taşan sessizlikleri tamamen silmez; yalnız
+            # pencereye sığan ve ses kanıtı olan kısa olayları muaf tutar.
+            if bas >= p["bas"] - 0.20 and bitis <= p["son"] + 0.20 and _ses_kaniti(video, p):
+                muaf = True
+                break
+        if not muaf:
+            kalan.append(sure)
+    return kalan
+
+
+def _etkilesim_beklemeleri(*kaynaklar):
+    """Açık metadata taşıyan gerçek 3 sn pencereleri döner.
+
+    Eski 2.5 sn Q3 pencereleri asla muafiyet listesine girmez. ``question_wait``
+    yoksa zaman uydurulmaz; bu kayıt normal QA kurallarına tabi kalır.
+    """
+    from .etkilesim import INTERACTIVE_PAUSE, etkileşimli_mi
+
+    bulunan = {}
+    for kaynak in kaynaklar:
+        for kayit in kaynak or []:
+            if not isinstance(kayit, dict) or not etkileşimli_mi(kayit):
+                continue
+            q = kayit.get("question_wait")
+            if not isinstance(q, dict):
+                continue
+            try:
+                bas, son = float(q["bas"]), float(q["son"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if abs((son - bas) - INTERACTIVE_PAUSE) > 0.03:
+                continue
+            bulunan[(round(bas, 3), round(son, 3))] = {"bas": bas, "son": son}
+    return [bulunan[k] for k in sorted(bulunan)]
+
+
+def _pencere_icinde(pencereler, t):
+    return next((p for p in pencereler if p["bas"] <= t < p["son"]), None)
+
+
+def _ses_kaniti(video, pencere):
+    """Etkileşimli pencerede -45 dB sessizlik eşiğinin üstünde ses var mı?"""
+    sure = max(0.10, float(pencere["son"]) - float(pencere["bas"]))
+    yazi = _ffmpeg_yazisi(["-ss", f"{float(pencere['bas']):.3f}", "-i", str(video),
+                           "-t", f"{sure:.3f}", "-af", "volumedetect", "-f", "null", "-"])
+    m = re.search(r"mean_volume:\s*(-?[\d.]+)\s*dB", yazi)
+    return bool(m and float(m.group(1)) > -45.0)
+
+
+def _rgb_kare(video, t, w=96, h=54):
+    """Tam kareyi düşük çözünürlüklü RGB dizisi olarak okur (hareket kanıtı)."""
+    import numpy as np
+
+    r = subprocess.run([str(FFMPEG), "-v", "error", "-ss", f"{t:.3f}", "-i", str(video),
+                        "-frames:v", "1", "-vf", f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    a = np.frombuffer(r.stdout, dtype=np.uint8)
+    if a.size < w * h * 3 * 0.9:
+        return None
+    return a[:w * h * 3].reshape(h, w, 3).astype(float)
+
+
+def _hareket_kaniti(video, pencere, onbellek=None):
+    """Hedef objenin sallanması/parlaması gerçek kare farkı üretiyor mu?"""
+    import numpy as np
+
+    anahtar = (round(float(pencere["bas"]), 3), round(float(pencere["son"]), 3))
+    if onbellek is not None and anahtar in onbellek:
+        return onbellek[anahtar]
+    bas, son = float(pencere["bas"]), float(pencere["son"])
+    anlar = [bas + (son - bas) * i / 4 for i in (1, 2, 3)]
+    kareler = [_rgb_kare(video, t) for t in anlar]
+    kareler = [k for k in kareler if k is not None]
+    farklar = [float(np.abs(a - b).mean()) for a, b in zip(kareler, kareler[1:])] if len(kareler) >= 2 else []
+    # Yalnız küçük bir eşik: bu, genel donuk-kare kapısını gevşetmez; etkileşim
+    # penceresinde gerçek hedef hareketi kanıtlanmışsa o örnek sayılmaz.
+    sonuc = bool(farklar and max(farklar) >= 0.03)
+    if onbellek is not None:
+        onbellek[anahtar] = sonuc
+    return sonuc
 
 
 def _dict_liste(deger):
@@ -212,6 +322,11 @@ def denetle(satirlar=None):
     else:
         ek(False, "şarkı anlaşılırlığı", "puan kaydı yok")
 
+    # Açık işaretli 3 sn görev pencereleri; eski 2.5 sn Q3 pencereleri
+    # bu listeye girmez. Muafiyet yalnız gerçek ses/hareket kanıtıyla verilir.
+    beklemeler = _etkilesim_beklemeleri(sb, ses_satirlar)
+    hareket_onbellek = {}
+
     # Kare örneklemesi: boş/siyah ya da donuk kare var mı?
     if sure and coz:
         w, h = coz
@@ -222,10 +337,17 @@ def denetle(satirlar=None):
         if okunan:
             ek(min(m for m, _ in okunan) >= 6, "siyah kare", f"en koyu kare ort. {min(m for m, _ in okunan):.0f}")
             ek(min(s for _, s in okunan) >= 4, "tekdüze kare", f"en düşük değişkenlik {min(s for _, s in okunan):.0f}")
-            farklar = [abs(a[0] - b[0]) for a, b in zip(okunan, okunan[1:])]
+            zamanli_okunan = [(t, x) for t, x in zip(anlar, ist) if x]
+            farklar = []
+            for (t0, a), (t1, b) in zip(zamanli_okunan, zamanli_okunan[1:]):
+                p = _pencere_icinde(beklemeler, t0) or _pencere_icinde(beklemeler, t1)
+                if p and _hareket_kaniti(video, p, hareket_onbellek):
+                    continue
+                farklar.append(abs(a[0] - b[0]))
             donuk = sum(1 for f in farklar if f < 1.0)
             ek(not farklar or donuk < max(3, len(farklar) * 3 // 5), "donuk kare",
-               f"{donuk}/{len(farklar)} ardışık örnek neredeyse aynı")
+               f"{donuk}/{len(farklar)} ardışık örnek neredeyse aynı" +
+               (f"; {len(beklemeler)} etkileşimli bekleme hareket kanıtıyla değerlendirildi" if beklemeler else ""))
 
     # Sahne çeşitliliği (beat-by-beat): zamanlı storyboard varsa her beat'in ortası örneklenir ve
     # ardışık beat renk farkları ölçülür. Aynı arka plan üst üste iki beat'te sürerse kapı kalır
@@ -236,6 +358,12 @@ def denetle(satirlar=None):
         for bt in sb:
             bas_z, son_z = float(bt.get("bas") or 0), float(bt.get("son") or 0)
             if son_z - bas_z < 2.0:
+                continue
+            # Etkileşimli soru beat'i sabit bir arka plan örneği olarak
+            # sayılmaz; yalnız hedef objede gerçek sallanma/parlama kanıtı
+            # varsa bu örnek sahne çeşitliliği kapısından çıkarılır.
+            bp = _etkilesim_beklemeleri([bt])
+            if bp and _hareket_kaniti(video, bp[0], hareket_onbellek):
                 continue
             r = _renk_kare(video, (bas_z + son_z) / 2)
             if r is not None:
@@ -262,8 +390,10 @@ def denetle(satirlar=None):
                 else:
                     ek(False, "sahne çeşitliliği", f"yalnız {len(okunanlar)} bölüm karesi okundu")
 
-    # Uzun sessizlik
-    sessiz = _sessizlikler(video)
+    # Uzun sessizlik. Açık etkileşimli pencerede tik_tak/müzik kanıtı varsa
+    # pencereye sığan sessizlik olayları muaf tutulur; kanıtsız sessizlik
+    # yine kapıda kalır.
+    sessiz = _sessizlikler(video, beklemeler) if beklemeler else _sessizlikler(video)
     ek(not sessiz, "sessizlik", "temiz" if not sessiz else f"{len(sessiz)} uzun sessizlik ({max(sessiz):.0f} sn)")
 
     # Kapak

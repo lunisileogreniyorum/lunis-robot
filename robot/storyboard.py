@@ -12,6 +12,9 @@ import re
 
 from . import sfx as _sfx
 from .canlandir import OYUNLAR
+from .etkilesim import (CEVAP, HAREKET, INTERACTIVE_PAUSE, KAPANIS, SORU, TEKRAR,
+                        etkileşimli_mi as _etkilesimli, satirlari_isaretle as _satirlari_isaretle,
+                        tur as _etkilesim_tur)
 from .oyun_gunluk import RECYCLING_MAP, recycling_satirda
 from .sahneler import SAHNELER
 from .sozler import kelime_nesnesi, kelimeler, sayi_oku, yalin
@@ -317,6 +320,24 @@ def _aksiyon(ad):
     return "dans eder ve şarkıya ritimle eşlik eder"
 
 
+def _etkilesim_hedef(satir, oyun, bagla, sem, ek):
+    """Soru beat'inde sallanacak/parlayacak çizilebilir hedef nesnesi."""
+    from .cizim import cizilir
+
+    adaylar = [bagla.get("object_key"), bagla.get("concept_key"), sem.get("prop")]
+    for kelime in kelimeler(satir):
+        adaylar.append(kelime_nesnesi(kelime, ek))
+    # Oyun adındaki nesne ipucunu da deneyelim; soru metninde nesne adı
+    # çekimli olsa bile kanonik bağ aynı hedefi verir.
+    for parça in re.split(r"[:+]", str(oyun or "")):
+        if parça:
+            adaylar.append(kelime_nesnesi(parça, ek))
+    for ad in adaylar:
+        if ad and cizilir(ad):
+            return ad
+    return "yildiz"       # çizilebilir güvenli yedek; hedef metadata'sı her zaman var
+
+
 def storyboard_uret(b, havuz=None):
     """Planın her bölümüne satırlarla paralel 'beatler' listesi ekler (idempotent).
 
@@ -381,6 +402,7 @@ def storyboard_uret(b, havuz=None):
     sayac, onceki_bg, onceki_kamera, sira = {}, None, -1, 0
     tekrar_sayaci = 0           # aynı sahnenin üst üste kaçıncı tekrarı
     son_efektler = []
+    gorev_sayaci, son_gorev = 0, None
     for si, q in enumerate(b.get("sarkilar") or []):
         for bi, x in enumerate(q.get("bolumler") or []):
             gorseller = x.get("gorseller") if isinstance(x.get("gorseller"), list) else []
@@ -447,6 +469,14 @@ def storyboard_uret(b, havuz=None):
                 visual += f" | {STIL_KILIDI}"
                 # SFX + duygu: yazarın "sesler"/"duygular" alanı varsa o, yoksa otomatik seçim.
                 soru_mu = "?" in satir
+                etkilesim_soru = _etkilesim_tur(x, li) == SORU
+                etkilesim_cevap = _etkilesim_tur(x, li) == CEVAP
+                etkilesim_tekrar = _etkilesim_tur(x, li) == TEKRAR
+                hareket_molasi = _etkilesim_tur(x, li) == HAREKET
+                kapanis_cagrisi = _etkilesim_tur(x, li) == KAPANIS or bool(x.get("rewatch_call"))
+                if etkilesim_soru:
+                    gorev_sayaci += 1
+                    son_gorev = gorev_sayaci
                 ovgu_mu = any(k in yalin(satir) for k in _OVGU_KELIMELERI)
                 efekt_yazar = str(sesler_x[li]).strip().lower() if li < len(sesler_x) else ""
                 if efekt_yazar in _sfx.EFEKTLER:
@@ -502,6 +532,8 @@ def storyboard_uret(b, havuz=None):
                         popup_label = str(kanonik_etiket)
                         popup_tur = ("renk" if bagla.get("kind") in {"recycling", "color"}
                                      else "sayi" if bagla.get("kind") == "number" else "nesne")
+                etkilesim_hedef = (_etkilesim_hedef(satir, oyun, bagla, sem, b.get("nesneler") or {})
+                                   if etkilesim_soru else "")
                 beat = dict(
                     spoken_text=satir, duration=beat_sure, background=bg, camera_angle=kamera,
                     action=action, visual_prompt=visual, oyun=oyun or "", sarki=si, bolum=bi, satir=li,
@@ -532,9 +564,22 @@ def storyboard_uret(b, havuz=None):
                     beat["popup_zone"] = "top"
                     beat["popup_pos"] = list(POPUP_POSITIONS[sira % 2])
                 if soru_mu:
-                    beat["question_wait_seconds"] = QUESTION_PAUSE
+                    beat["question_wait_seconds"] = INTERACTIVE_PAUSE if etkilesim_soru else QUESTION_PAUSE
                     beat["question_marker_zone"] = "top_center"
                     beat["question_marker_pos"] = list(QUESTION_MARK_POS)
+                if etkilesim_soru:
+                    beat.update(interactive_wait=True, question_mode="interactive",
+                                interaction_id=son_gorev, interactive_visual="shake_glow",
+                                interactive_target=etkilesim_hedef)
+                if etkilesim_cevap or etkilesim_tekrar:
+                    beat["interactive_answer"] = etkilesim_cevap
+                    beat["interactive_repeat"] = etkilesim_tekrar
+                    if son_gorev is not None:
+                        beat["interaction_id"] = son_gorev
+                if hareket_molasi:
+                    beat["movement_break"] = True
+                if kapanis_cagrisi:
+                    beat["rewatch_call"] = True
                 beatler.append(beat)
                 sayac[bg] = sayac.get(bg, 0) + 1
                 tekrar_sayaci = tekrar_sayaci + 1 if bg == onceki_bg else 1
@@ -554,6 +599,7 @@ def zamanli(b, sarki_sonuclari, baslangiclar):
     for si, q in enumerate(b.get("sarkilar") or []):
         if si >= len(sarki_sonuclari or []) or si >= len(baslangiclar or []):
             continue
+        _satirlari_isaretle(q, sarki_sonuclari[si].get("satirlar") or [])
         gbas = float(baslangiclar[si])
         sayaclar = {}
         for s in sarki_sonuclari[si].get("satirlar") or []:
@@ -567,9 +613,9 @@ def zamanli(b, sarki_sonuclari, baslangiclar):
                 camera_angle=KAMERALAR[sira % len(KAMERALAR)], action="",
                 visual_prompt=f"{KARAKTER_TANIMI} | {STIL_KILIDI}",
                 oyun="", sarki=si, bolum=bi, satir=li)
-            temel["bas"] = round(gbas + float(s["bas"]), 2)
-            temel["son"] = round(gbas + float(s["son"]), 2)
-            temel["duration"] = round(float(s["son"]) - float(s["bas"]), 2)
+            temel["bas"] = round(gbas + float(s["bas"]), 4)
+            temel["son"] = round(gbas + float(s["son"]), 4)
+            temel["duration"] = round(float(s["son"]) - float(s["bas"]), 4)
             if not temel.get("sfx"):
                 _ef, _hv = _sfx.sec(str(s.get("metin") or ""), temel.get("oyun", ""),
                                     bolum_basi=(li == 0), varyant=sira)
@@ -590,12 +636,32 @@ def zamanli(b, sarki_sonuclari, baslangiclar):
             if "popup_label" not in temel:
                 temel["popup_label"], temel["popup_tur"] = _popup_sec(
                     temel["spoken_text"], "", b.get("nesneler") or {})
+            # Ses satırındaki işaret, plan beat'inden önce gelir; böylece
+            # eski 2.5 sn Q3 ile yeni 3 sn etkileşimli pencere karışmaz.
+            etkilesim_soru = (_etkilesimli(temel) or _etkilesimli(s)
+                              or _etkilesim_tur(x, li) == SORU)
+            for alan in ("interaction_id", "interactive_target", "interactive_target_label",
+                         "interactive_answer", "interactive_repeat", "movement_break", "rewatch_call"):
+                if s.get(alan) is not None:
+                    temel[alan] = s[alan]
             if "?" in temel["spoken_text"]:
                 from .kalite_kurallari import QUESTION_MARK_POS, QUESTION_PAUSE
-                temel["question_wait_seconds"] = QUESTION_PAUSE
+                pause = INTERACTIVE_PAUSE if etkilesim_soru else QUESTION_PAUSE
+                temel["question_wait_seconds"] = s.get("question_wait_seconds", pause)
                 temel["question_marker_zone"] = "top_center"
                 temel["question_marker_pos"] = list(QUESTION_MARK_POS)
-                temel["question_wait"] = {"bas": temel["son"], "son": round(temel["son"] + QUESTION_PAUSE, 2)}
+                if etkilesim_soru:
+                    temel.update(interactive_wait=True, question_mode="interactive", interactive_visual="shake_glow")
+                # Gerçek WAV penceresini kaydır; planın tahmini penceresini
+                # veya yeni bir uydurma 2.5/3 sn aralığını asla yazma.
+                gercek_q = s.get("question_wait")
+                if isinstance(gercek_q, dict) and gercek_q.get("bas") is not None and gercek_q.get("son") is not None:
+                    temel["question_wait"] = {
+                        "bas": round(gbas + float(gercek_q["bas"]), 4),
+                        "son": round(gbas + float(gercek_q["son"]), 4),
+                    }
+                else:
+                    temel.pop("question_wait", None)
             else:
                 temel.pop("question_wait", None)
             if temel.get("popup_label"):

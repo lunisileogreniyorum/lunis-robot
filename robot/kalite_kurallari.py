@@ -19,6 +19,8 @@ import unicodedata
 from pathlib import Path
 from typing import Iterable
 
+from .etkilesim import soru_suresi as _soru_suresi
+
 # Q1 — 1920x1080 karenin merkez %80'i. Kamera ölçeği en fazla 1.05 olabilir.
 FRAME_WIDTH, FRAME_HEIGHT = 1920, 1080
 SAFE_ZONE_PX = (192, 108, 1728, 972)  # sol, üst, sağ, alt
@@ -810,10 +812,11 @@ def beat_hatalari(bt: dict, bolum: dict | None = None, sira: int = 0) -> list[st
             and bt.get("object_motion") != "parabolic_arc":
         hatalar.append(f"Q7 {ad}: hedefli/uçan nesne parabolic_arc hareketiyle bağlanmalı")
 
-    # Q3 — soru işareti yalnız gerçek ses bitimindeki 2.5 sn pencerede.
+    # Q3 — eski sorularda 2.5 sn; işaretli etkileşimli görevde 3.0 sn.
     if soru:
-        if bt.get("question_wait_seconds") not in (None, QUESTION_PAUSE):
-            hatalar.append(f"Q3 {ad}: soru beklemesi 2.5 sn değil")
+        pause = _soru_suresi(bt)
+        if bt.get("question_wait_seconds") not in (None, pause):
+            hatalar.append(f"Q3 {ad}: soru beklemesi {pause:.1f} sn değil")
         if bt.get("question_marker_zone") not in (None, "top", "top_center"):
             hatalar.append(f"Q3 {ad}: soru işareti üst boş alana alınmalı")
         if bt.get("question_marker_pos") is not None and tuple(bt["question_marker_pos"]) != QUESTION_MARK_POS:
@@ -822,12 +825,12 @@ def beat_hatalari(bt: dict, bolum: dict | None = None, sira: int = 0) -> list[st
         zamanli = _numara(bt.get("bas")) is not None and _numara(bt.get("son")) is not None
         if zamanli and bt.get("question_marker_zone") != "top_center":
             hatalar.append(f"Q3 {ad}: zamanlı soru beat'inde işaret üst boş alana (top_center) alınmalı")
-        if zamanli and bt.get("question_wait_seconds") != QUESTION_PAUSE:
-            hatalar.append(f"Q3 {ad}: zamanlı soru beat'inde question_wait_seconds=2.5 zorunlu")
+        if zamanli and bt.get("question_wait_seconds") != pause:
+            hatalar.append(f"Q3 {ad}: zamanlı soru beat'inde question_wait_seconds={pause:.1f} zorunlu")
         if isinstance(q, dict):
             qb, qs = _numara(q.get("bas")), _numara(q.get("son"))
-            if qb is None or qs is None or abs((qs - qb) - QUESTION_PAUSE) > 0.03:
-                hatalar.append(f"Q3 {ad}: question_wait penceresi tam 2.5 sn olmalı")
+            if qb is None or qs is None or abs((qs - qb) - pause) > 0.03:
+                hatalar.append(f"Q3 {ad}: question_wait penceresi tam {pause:.1f} sn olmalı")
             elif _numara(bt.get("son")) is not None and abs(qb - float(bt["son"])) > 0.03:
                 hatalar.append(f"Q3 {ad}: soru işareti ses bitiminden önce başlıyor")
         elif zamanli:
@@ -836,11 +839,10 @@ def beat_hatalari(bt: dict, bolum: dict | None = None, sira: int = 0) -> list[st
 
 
 def soru_zamanlama_kontrolu(satirlar: Iterable[dict], sure=None) -> list[str]:
-    """Gerçek ses hizalamasında soru sonrası tam 2.5 sn penceresini denetler.
+    """Gerçek ses hizalamasında eski 2.5 sn / yeni 3 sn penceresini denetler.
 
-    Sonraki satır varsa boşluk 2.5 sn'den farklı olamaz; fazla boşluk da
-    sessizce kabul edilmez. Son satırda ise videonun outro'su korunabilir,
-    fakat işaret penceresi için en az 2.5 sn ses boşluğu gerekir.
+    Eski işaretsiz soruların sözleşmesi değişmez. Yeni görevler açık metadata
+    ile 3.0 sn pencere ister; sonraki satırın boşluğu da aynı süre olmalıdır.
     """
     satirlar = list(satirlar or [])
     hatalar = []
@@ -848,6 +850,7 @@ def soru_zamanlama_kontrolu(satirlar: Iterable[dict], sure=None) -> list[str]:
         metin = str(s.get("metin") or s.get("spoken_text") or "")
         if "?" not in metin:
             continue
+        pause = _soru_suresi(s)
         son = _numara(s.get("son"))
         if son is None:
             hatalar.append(f"Q3 '{metin}': soru satırının son zamanı yok")
@@ -860,19 +863,19 @@ def soru_zamanlama_kontrolu(satirlar: Iterable[dict], sure=None) -> list[str]:
         sinir = _numara(sonraki.get("bas")) if sonraki else _numara(sure)
         if sinir is not None:
             bosluk = sinir - son
-            if sonraki is not None and abs(bosluk - QUESTION_PAUSE) > 0.03:
-                hatalar.append(f"Q3 '{metin}': soru sonrası boşluk {bosluk:.2f} sn, tam 2.5 sn olmalı")
-            elif sonraki is None and bosluk < QUESTION_PAUSE - 0.03:
-                hatalar.append(f"Q3 '{metin}': ses bitiminden sonraki boşluk {bosluk:.2f} sn, en az 2.5 sn olmalı")
+            if sonraki is not None and abs(bosluk - pause) > 0.03:
+                hatalar.append(f"Q3 '{metin}': soru sonrası boşluk {bosluk:.2f} sn, tam {pause:.1f} sn olmalı")
+            elif sonraki is None and bosluk < pause - 0.03:
+                hatalar.append(f"Q3 '{metin}': ses bitiminden sonraki boşluk {bosluk:.2f} sn, en az {pause:.1f} sn olmalı")
         q = s.get("question_wait")
-        if s.get("question_wait_seconds") != QUESTION_PAUSE:
-            hatalar.append(f"Q3 '{metin}': gerçek sesli soru satırında question_wait_seconds=2.5 zorunlu")
+        if s.get("question_wait_seconds") != pause:
+            hatalar.append(f"Q3 '{metin}': gerçek sesli soru satırında question_wait_seconds={pause:.1f} zorunlu")
         if not isinstance(q, dict):
-            hatalar.append(f"Q3 '{metin}': gerçek sesli soru satırında 2.5 sn question_wait penceresi zorunlu")
+            hatalar.append(f"Q3 '{metin}': gerçek sesli soru satırında {pause:.1f} sn question_wait penceresi zorunlu")
         else:
             qb, qs = _numara(q.get("bas")), _numara(q.get("son"))
-            if qb is None or qs is None or abs(qb - son) > 0.03 or abs((qs - qb) - QUESTION_PAUSE) > 0.03:
-                hatalar.append(f"Q3 '{metin}': question_wait gerçek ses bitişi ve tam 2.5 sn ile eşleşmeli")
+            if qb is None or qs is None or abs(qb - son) > 0.03 or abs((qs - qb) - pause) > 0.03:
+                hatalar.append(f"Q3 '{metin}': question_wait gerçek ses bitişi ve tam {pause:.1f} sn ile eşleşmeli")
             if s.get("question_marker_zone") not in (None, "top", "top_center"):
                 hatalar.append(f"Q3 '{metin}': soru işareti üst boş alanda olmalı")
     return hatalar
@@ -996,20 +999,21 @@ def storyboard_hatalari(veri, bolum: dict | None = None) -> list[str]:
         for i, bt in enumerate(beatler):
             if "?" not in str(bt.get("spoken_text") or bt.get("metin") or ""):
                 continue
+            pause = _soru_suresi(bt)
             son = float(bt["son"])
             sonraki = beatler[i + 1] if i + 1 < len(beatler) else None
             sinir = _numara(sonraki.get("bas")) if sonraki else toplam
             if sinir is not None:
                 bosluk = sinir - son
-                if sonraki is not None and abs(bosluk - QUESTION_PAUSE) > 0.03:
-                    hatalar.append(f"Q3 beat {i}: soru bitişi {son:.2f}, sonraki sahne {sinir:.2f}; tam 2.5 sn boşluk olmalı")
-                elif sonraki is None and bosluk < QUESTION_PAUSE - 0.03:
-                    hatalar.append(f"Q3 beat {i}: soru bitişi {son:.2f}, video sonu {sinir:.2f}; en az 2.5 sn boşluk yok")
+                if sonraki is not None and abs(bosluk - pause) > 0.03:
+                    hatalar.append(f"Q3 beat {i}: soru bitişi {son:.2f}, sonraki sahne {sinir:.2f}; tam {pause:.1f} sn boşluk olmalı")
+                elif sonraki is None and bosluk < pause - 0.03:
+                    hatalar.append(f"Q3 beat {i}: soru bitişi {son:.2f}, video sonu {sinir:.2f}; en az {pause:.1f} sn boşluk yok")
             q = bt.get("question_wait")
             if isinstance(q, dict):
                 qb, qs = _numara(q.get("bas")), _numara(q.get("son"))
-                if qb is None or qs is None or abs(qb - son) > 0.03 or abs((qs - qb) - QUESTION_PAUSE) > 0.03:
-                    hatalar.append(f"Q3 beat {i}: question_wait gerçek ses bitişi ve tam 2.5 sn ile eşleşmeli")
+                if qb is None or qs is None or abs(qb - son) > 0.03 or abs((qs - qb) - pause) > 0.03:
+                    hatalar.append(f"Q3 beat {i}: question_wait gerçek ses bitişi ve tam {pause:.1f} sn ile eşleşmeli")
                 elif sinir is not None and _numara(q.get("son")) is not None and abs(float(q["son"]) - sinir) > 0.03 and sonraki is not None:
                     hatalar.append(f"Q3 beat {i}: soru işareti cevap sahnesinden farklı zamanda bitiyor")
     return list(dict.fromkeys(hatalar))
@@ -1159,7 +1163,7 @@ def onar_metadata(bolum: dict) -> dict:
         for x in q.get("bolumler") or []:
             if not sahne_temaya_uygun(bolum, x.get("sahne")):
                 x["sahne"] = havuz[0]
-            for bt in x.get("beatler") or []:
+            for li, bt in enumerate(x.get("beatler") or []):
                 metin = str(bt.get("spoken_text") or bt.get("metin") or "")
                 soru = "?" in metin
                 from .storyboard import apply_semantic_lock, semantic_prompt
@@ -1189,9 +1193,18 @@ def onar_metadata(bolum: dict) -> dict:
                     bt.pop("popup_zone", None)
                     bt.pop("popup_pos", None)
                     bt.pop("quality_binding", None)
-                    bt["question_wait_seconds"] = QUESTION_PAUSE
+                    # Onarım eski 2.5 sn sorusunu yeni etkileşimli göreve
+                    # dönüştürmez; işaret metadata'sını ve gerçek pencereyi korur.
+                    from .etkilesim import (INTERACTIVE_PAUSE, SORU,
+                                            etkileşimli_mi as _etkilesimli,
+                                            tur as _etkilesim_tur)
+                    etkileşimli_soru = _etkilesim_tur(x, li) == SORU or _etkilesimli(bt)
+                    bt["question_wait_seconds"] = INTERACTIVE_PAUSE if etkileşimli_soru else QUESTION_PAUSE
                     bt["question_marker_zone"] = "top_center"
                     bt["question_marker_pos"] = list(QUESTION_MARK_POS)
+                    if etkileşimli_soru:
+                        bt.update(interactive_wait=True, question_mode="interactive",
+                                  interactive_visual="shake_glow")
                 elif bagla and not bagla.get("error") and bagla.get("popup_label"):
                     # Popup yalnızca yeniden üretilen kanonik bağdan gelir;
                     # eski/yanlış etiket ve yüz bölgesine yerleşim taşınmaz.

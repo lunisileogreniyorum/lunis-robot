@@ -10,6 +10,7 @@ import numpy as np
 import skia
 
 from .cizim import KAHRAMAN, NESNELER, SAYI_RENK, Poz, isik, karakter_ciz, nesne, oval, yazi, yazi_gen
+from .etkilesim import pencere as _question_pencere
 from .klip import FPS, Klip, acilis, kart_sahnesi
 from .ortam import FFMPEG, ayarlar, yaz
 from .sahneler import G, Y, sahne
@@ -61,8 +62,9 @@ SORU_SEVIYESI = 0.7          # soru beklemesinde müzik seviyesi (tam sessizlik 
 def _ducking(ses, satirlar):
     """Soru-cevap beklemesinde müziği kesmeden kısar (sidechain benzeri yumuşak zarf).
 
-    Konuşma anında seviye %85; soru satırından sonra 2.5 sn beklemede %70;
-    diğer yerlerde tam. Müzik kesintisiz akar, hız/ton değişmez. Hata olursa ses aynen kalır.
+    Konuşma anında seviye %85; eski soru beklemesinde 2.5 sn, yeni etkileşimli
+    görevde 3 sn boyunca %70; diğer yerlerde tam. Müzik kesintisiz akar, hız/ton
+    değişmez. Hata olursa ses aynen kalır.
     """
     try:
         n = len(ses)
@@ -75,10 +77,8 @@ def _ducking(ses, satirlar):
             if son > bas:
                 zarf[bas:son] = np.minimum(zarf[bas:son], KONUSMA_SEVIYESI)
             if "?" in str(s.get("metin") or s.get("spoken_text") or ""):
-                from .kalite_kurallari import QUESTION_PAUSE
-                q = s.get("question_wait") if isinstance(s.get("question_wait"), dict) else {}
-                qb = float(q.get("bas") if q.get("bas") is not None else (s.get("son") or 0))
-                qs = float(q.get("son") if q.get("son") is not None else qb + QUESTION_PAUSE)
+                q = _question_pencere(s)
+                qb, qs = q["bas"], q["son"]
                 b1 = max(0, min(n, int(max(0, qb - 0.15) * HZ)))
                 b2 = max(0, min(n, int(qs * HZ)))
                 if i + 1 < len(satirlar) and satirlar[i + 1].get("bas") is not None:
@@ -384,11 +384,13 @@ def video(bolum, klasor):
              konuklar, varyant=varyant, konu=konu_etiketi).yaz(yol, lambda p: yaz(f"  %{p * 100:.0f}"))
         zaman.append((t if i else 0.0, q["ad"]))        # YouTube bölümleri 00:00 ile başlamalı ve 10 sn'den uzun olmalı
         ses = _wav(b["wav"])
-        ses, kullanilan = hayvanses.karistir(ses, b["satirlar"])   # satır başlarında gerçek hayvan sesleri
+        # Önce yalnız müzik/konuşma ducking'i uygulansın; tik_tak/ding ve gerçek
+        # hayvan sesleri sonra eklensin ki beklemedeki efektler kısılmasın.
+        ses = _ducking(ses, b["satirlar"])
+        ses, kullanilan = hayvanses.karistir(ses, b["satirlar"], sarki=q)  # ilgili sahnelerde gerçek hayvan sesleri
         hayvan_sesleri.extend(kullanilan)
-        ses, sfx_kull = sfx.karistir(ses, q, b["satirlar"])        # beat başlarında sentez efektler (%25)
+        ses, sfx_kull = sfx.karistir(ses, q, b["satirlar"])        # beat + etkileşim efektleri (%25)
         sfx_efektleri.extend(sfx_kull)
-        ses = _ducking(ses, b["satirlar"])                          # soru beklemesinde müzik kısık ama kesintisiz
         ekle(yol, ses, sure)
     if ayri:
         sure_v = round(len(_wav(veda_yol)) / HZ * FPS) / FPS

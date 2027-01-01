@@ -39,11 +39,11 @@ def _model():
 def _soyle(metin, yol):
     """Metni klon sesle okur; Q6: her TTS girdisi sanitizer+telaffuz sözlüğünden geçer."""
     import torchaudio
-    from .sozler import _telaffuz, text_sanitizer
+    from .sozler import _telaffuz, text_sanitizer, tts_metni_duzenle
 
     # Ses fonetiği değişir; ekran/altyazı kaynağı olan orijinal metin değişmez.
     orijinal = str(metin or "")
-    metin = text_sanitizer(_telaffuz(metin))
+    metin = text_sanitizer(tts_metni_duzenle(_telaffuz(metin)))
     from .kalite_kurallari import tts_metni_kontrolu
     tts_hatalar = tts_metni_kontrolu(orijinal, metin)
     if tts_hatalar:
@@ -83,17 +83,16 @@ def hazirla(bolum, klasor):
     try:
         not_yol = klasor / "anons.json"
         onceki = json.loads(not_yol.read_text(encoding="utf-8")) if not_yol.exists() else {}
-        # Cache v3: klon metni artık yalnızca bir kez telaffuz+sanitizer'den
-        # geçer. Eski çift dönüştürülmüş WAV'ları kullanmayız.
-        if onceki.get("cache_version") != 3:
+        # Cache v4: telaffuz + ritmik duraklama + sanitizer aynı sırayla uygulanır.
+        if onceki.get("cache_version") != 4:
             onceki = {}
         sonuc = {}
-        from .sozler import _telaffuz, text_sanitizer
+        from .sozler import _telaffuz, text_sanitizer, tts_metni_duzenle
         for ad, bol in (("giris", giris_b), ("veda", veda_b)):
             orijinal_metin = " ".join(" ".join(bol["satirlar"]).split())
             # Önbellek anahtarı da sanitize edilmiş ses metnini kullanır; eski
             # ham metinle üretilmiş bir anons sessizce yeniden kullanılmaz.
-            metin = text_sanitizer(_telaffuz(orijinal_metin))
+            metin = text_sanitizer(tts_metni_duzenle(_telaffuz(orijinal_metin)))
             iz = hashlib.md5(metin.encode()).hexdigest()
             yol = klasor / f"anons_{ad}.wav"
             if onceki.get(ad) != iz or not yol.exists():
@@ -126,7 +125,7 @@ def hazirla(bolum, klasor):
             if not all(kelime_timestamp_gecerli(s) for s in satirlar):
                 raise ValueError(f"Q6: {ad} klon anonsu gerçek timestamp kanıtı taşımıyor")
             sonuc[ad] = yol
-        onceki["cache_version"] = 3
+        onceki["cache_version"] = 4
         not_yol.write_text(json.dumps(onceki, ensure_ascii=False), encoding="utf-8")
         return sonuc["giris"], sonuc["veda"], giris_b, veda_b
     except Exception as e:  # klon kurulu değilse/indirmediyse eski yol çalışsın, video yine çıksın
