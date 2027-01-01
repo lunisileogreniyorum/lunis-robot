@@ -7,14 +7,16 @@ import subprocess
 import skia
 
 from . import oyunlar
+from . import video_kalite as vk
 from .cizim import RENK_HEX, Poz, cizilir, dolgu, isik, karakter_ciz, nesne, oval, yazi, yazi_gen, kutu, koyu, NESNELER, SAYI_RENK
-from .ortam import FFMPEG
 from .sahneler import G, SAHNELER, Y, ZEMIN, sahne
 from .sozler import _duz, dis_baglam, firca_nesnesi, hece_agzi, hecele, kelime_hareketi, kelime_nesnesi, renkli_firca, satir_firca_rengi, sayi_oku
 from .kalite_kurallari import (MAX_ZOOM, MIN_ZOOM, POPUP_POSITIONS, POPUP_WIDTH, POPUP_HEIGHT, QUESTION_MARK_POS, QUESTION_PAUSE,
                                KaliteKuraliHatasi, kamera_merkezi_kilitle, klip_render_kontrolu)
 
-FPS = 25
+# Kare hızı video_kalite.py'den gelir (varsayılan 50). Zamanlama saniye cinsindendir;
+# yumuşatma katsayıları `exp(-hız / FPS)` olduğu için FPS ile birlikte doğru ölçeklenir.
+FPS = vk.cikis_fps()
 SAYI_AD = ["", "BİR", "İKİ", "ÜÇ", "DÖRT", "BEŞ", "ALTI", "YEDİ", "SEKİZ", "DOKUZ", "ON"]
 GECIT = 10.0                # bir geçidin süresi
 SOZ_RENK = ["#ffd84a", "#7df0c8", "#ff9ec4", "#8fdcff"]
@@ -43,12 +45,14 @@ class Yazici:
     """Kareleri ffmpeg'e akıtır."""
 
     def __init__(self, yol):
-        self.yuzey = skia.Surface(G, Y)
-        self.s = subprocess.Popen(
-            [FFMPEG, "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra" if self.yuzey.imageInfo().colorType() == skia.kBGRA_8888_ColorType else "rgba",
-             "-s", f"{G}x{Y}", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-preset", "veryfast", "-tune", "animation",
-             "-crf", "19", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-             "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-g", str(FPS * 2), str(yol)], stdin=subprocess.PIPE)
+        # Süper örnekleme: sahne SSAA katı büyük yüzeye çizilir, ffmpeg LANCZOS ile
+        # 1080p'ye indirir. Tuval bir kez ölçeklenir; çizim kodu 1920x1080
+        # koordinatında kalır (save/restore dengeli olduğu için dönüşüm kalıcıdır).
+        gw, gh = vk.yuzey_boyu()
+        self.yuzey = skia.Surface(gw, gh)
+        self.yuzey.getCanvas().scale(vk.SSAA, vk.SSAA)
+        piksel = "bgra" if self.yuzey.imageInfo().colorType() == skia.kBGRA_8888_ColorType else "rgba"
+        self.s = subprocess.Popen(vk.komut(yol, piksel), stdin=subprocess.PIPE)
 
     def kare(self):
         self.s.stdin.write(self.yuzey.makeImageSnapshot().tobytes())
