@@ -115,9 +115,36 @@ def _sessizlikler(video):
     return [float(x) for x in re.findall(r"silence_duration:\s*([\d.]+)", yazi) if float(x) > SESSIZ_SURE]
 
 
-def denetle():
-    """(satırlar, hepsi_ok) döner; satırlar (ok, ad, bilgi) üçlüleridir."""
-    satirlar = []
+def _dict_liste(deger):
+    """Karışık gelen liste içinden yalnız ``dict`` kayıtları döner.
+
+    ``son.json`` eski/bozuk bir üretimden kaldıysa storyboard ya da ses satırı
+    listesinin içinde metin kayıtları olabilir. Denetim bu yüzden çökmemeli:
+    yalnız sözlük kayıtlar ölçülür, geri kalanı raporda açıkça bildirilir.
+    """
+    if isinstance(deger, dict):
+        return [deger]
+    if not isinstance(deger, (list, tuple)):
+        return []
+    return [x for x in deger if isinstance(x, dict)]
+
+
+def _atilanlar(deger):
+    """Liste içinde sözlük olmayan kayıt sayısı (teşhis için)."""
+    if isinstance(deger, (list, tuple)):
+        return sum(1 for x in deger if not isinstance(x, dict))
+    return 0 if isinstance(deger, (dict, type(None))) else 1
+
+
+def denetle(satirlar=None):
+    """Denetimleri çalıştırır; ``satirlar`` listesi (ok, ad, bilgi) üçlüleriyle dolar.
+
+    Liste dışarıdan verilir: bir denetim beklenmedik veri yüzünden hata verse
+    bile o ana kadar tamamlanan satırlar raporda kalır (hangi denetimde
+    durduğu görünür). Dönüş değeri aynı listedir.
+    """
+    if satirlar is None:
+        satirlar = []
 
     def ek(ok, ad, bilgi=""):
         satirlar.append((bool(ok), ad, bilgi))
@@ -127,6 +154,16 @@ def denetle():
         ek(False, "son.json", "üretim çıktısı yok")
         return satirlar
     bilgi = json.loads(son_yol.read_text(encoding="utf-8"))
+    if not isinstance(bilgi, dict):
+        ek(False, "son.json", f"beklenen sözlük değil: {type(bilgi).__name__}")
+        return satirlar
+    ham_sb = bilgi.get("storyboard") or []
+    ham_ses = bilgi.get("ses_satirlar") or []
+    sb = _dict_liste(ham_sb)
+    ses_satirlar = _dict_liste(ham_ses)
+    atilan = _atilanlar(ham_sb) + _atilanlar(ham_ses)
+    if atilan:
+        ek(False, "veri şekli", f"{atilan} kayıt sözlük değil (storyboard/ses satırı); yalnız sözlükler denetlendi")
     kimlik = bilgi.get("kimlik") or ""
     video = Path(str(bilgi.get("video") or ""))
     if not video.exists():
@@ -156,13 +193,12 @@ def denetle():
     # Yeni üretimlerde zamanlı storyboard ve gerçek ses satırları varsa 7 kalıcı
     # kuralı render sonrası yeniden denetle ve kanıt raporunu yaz. Eski kayıtlarda
     # bu metadata bulunmadığı için legacy QA sonucu değiştirilmez.
-    sb = bilgi.get("storyboard") or []
-    if sb and any(isinstance(bt, dict) and bt.get("spoken_text") for bt in sb):
+    if sb and any(bt.get("spoken_text") for bt in sb):
         from .kalite_kurallari import rapor_yaz
 
         rapor_bolum = dict(b_plan or {}, toplam_sure_sn=bilgi.get("sure"))
         rapor = rapor_yaz(CALISMA / "kalite-raporu.json", sb, rapor_bolum,
-                          bilgi.get("ses_satirlar"), toplam_sure=bilgi.get("sure"))
+                          ses_satirlar, toplam_sure=bilgi.get("sure"))
         for kod, sonuc in rapor["rules"].items():
             ek(sonuc["ok"], f"kalite {kod} · {sonuc['ad']}",
                "geçti" if sonuc["ok"] else "; ".join(sonuc["errors"][:3]))
@@ -197,7 +233,7 @@ def denetle():
     # Storyboard yoksa (eski kayıtlar) bölüm bazlı eski ölçüm yedek olarak kullanılır.
     if sure:
         ornekler = []
-        for bt in bilgi.get("storyboard") or []:
+        for bt in sb:
             bas_z, son_z = float(bt.get("bas") or 0), float(bt.get("son") or 0)
             if son_z - bas_z < 2.0:
                 continue
@@ -207,9 +243,12 @@ def denetle():
         if len(ornekler) >= 6:
             farklar = [sum(abs(a - b) for a, b in zip(ornekler[i][1], ornekler[i + 1][1])) / len(ornekler[i][1]) for i in range(len(ornekler) - 1)]
             zayif = sum(1 for f in farklar if f < 2.0)
-            ok, bilgi, cift = _sahne_cesitliligi(ornekler, farklar, zayif)
+            # DİKKAT: burada `bilgi` adı kullanılmaz. Aynı ad son.json sözlüğü
+            # için de kullanılıyor; gölgelenirse kapak denetimi
+            # "'str' object has no attribute 'get'" ile düşer (koşu #69).
+            ok, sahne_bilgi, cift = _sahne_cesitliligi(ornekler, farklar, zayif)
             globals()["SON_SAHNE_ESI"] = [(c.get("sarki", 0), c.get("bolum", 0), c.get("satir", 0)) for c in cift]
-            ek(ok, "sahne çeşitliliği", bilgi)
+            ek(ok, "sahne çeşitliliği", sahne_bilgi)
         elif b_plan is not None:
             anlar = _bolum_anlari(b_plan, sure)
             if len(anlar) >= 4:
@@ -237,10 +276,19 @@ def denetle():
 def calistir():
     satirlar = []
     try:
-        satirlar = denetle()
-    except Exception:
-        son = traceback.format_exc(limit=3).strip().splitlines()
-        satirlar.append((False, "denetim hatası", " / ".join(son[-2:])))
+        denetle(satirlar)          # satırlar paylaşılan liste: hata olsa da kısmi rapor kalır
+    except Exception as e:
+        # Tam iz hem log'a hem dosyaya yazılır; özette son üç satır görünür.
+        iz = traceback.format_exc()
+        try:
+            (CALISMA / "denetim-hatasi.txt").write_text(iz, encoding="utf-8")
+        except OSError:
+            pass
+        yaz("Denetim beklenmedik şekilde durdu:")
+        for satir in iz.strip().splitlines()[-12:]:
+            yaz("  " + satir)
+        ozet = " / ".join(satir.strip()[:200] for satir in iz.strip().splitlines()[-3:])
+        satirlar.append((False, f"denetim hatası ({type(e).__name__})", ozet))
     hepsi_ok = bool(satirlar) and all(ok for ok, _, _ in satirlar)
 
     md = ["", "### Otomatik denetim", ""]
