@@ -1129,13 +1129,54 @@ def _iki_satir(m, boy):
     return [k[:i], k[i:]]
 
 
-def acilis(yol, metin, ekip, sure, sn="disko", ust=None, nesneler=(), konu=""):
-    """Video başı ve sonu kartları. Başta: kanal adı, konunun nesneleri ve merak cümlesi."""
+# Açılış/kapanış kartı da konunun mekân kilidine (Q5b) ve gündüz/mevsim
+# filtresine (Q5) uymak zorundadır. Kartın arka planı eskiden "disko" sabitiydi;
+# "Emniyet Kemeri" gibi mekânı kilitli konularda bu arka plan kapıdan geçmediği
+# için video daha ilk kare çizilmeden duruyordu (koşu #68).
+KART_SAHNELERI = ("gece", "disko", "yilbasi_gokyuzu", "uzay", "cayir", "park", "bahce",
+                  "sinif", "oda", "mutfak", "oyuncak", "piknik", "yol", "sehir")
+
+
+def kart_sahnesi(bolum, sahne=None):
+    """Açılış/kapanış kartı için temaya ve mekân kilidine uyan ilk sahneyi seçer.
+
+    Sıra: verilen sahne (ör. kapanışta son şarkı sahnesi) → bölümün kendi
+    sahneleri → konunun mekân havuzu → genel kart havuzu. Hiçbiri uymuyorsa
+    gündüz güvenli yedeği döner; o da yoksa "sinif" kalır ve Q5 kapısı
+    hatayı görünür biçimde bildirir (sessizce uygunsuz sahne çizilmez).
+    """
+    from .kalite_kurallari import GUNDUZ_GUVENLI_YEDEK, mekan_havuzu, sahne_temaya_uygun, temaya_gore_havuz
+
+    bolum = bolum or {}
+    adaylar = [sahne] if sahne else []
+    for q in bolum.get("sarkilar") or []:
+        for x in q.get("bolumler") or []:
+            adaylar.append(x.get("sahne"))
+    adaylar += list(mekan_havuzu(bolum)) + list(KART_SAHNELERI)
+    for aday in dict.fromkeys(str(a) for a in adaylar if a):
+        if sahne_temaya_uygun(bolum, aday):
+            return aday
+    yedek = temaya_gore_havuz(bolum, GUNDUZ_GUVENLI_YEDEK)
+    return yedek[0] if yedek else "sinif"
+
+
+def acilis(yol, metin, ekip, sure, sn=None, ust=None, nesneler=(), konu="", bolum=None):
+    """Video başı ve sonu kartları. Başta: kanal adı, konunun nesneleri ve merak cümlesi.
+
+    ``sn`` verilmezse sahne ``kart_sahnesi`` ile konunun temasına ve mekân
+    kilidine göre seçilir. Açıkça verilen uygunsuz sahne sessizce onarılmaz;
+    Q5/Q5b kapısı hatayı görünür biçimde bildirir.
+    """
     # Doğrudan bu yardımcı çağrılsa bile ffmpeg yüzeyi açılmadan Q1/Q2/Q4/Q5
     # metadata'sı denetlenir. Giriş/kapanış kartı konuşma içermediği için Q3/Q6
     # ses satırı istemez; şarkı kliplerinde aynı kapı Klip.yaz içinde çalışır.
     from .kalite_kurallari import beat_hatalari
 
+    bolum = bolum or {"konu": konu or metin}
+    if sn is None:
+        # Sahne verilmediyse konuya uyan sahne seçilir. Açıkça verilen uygunsuz
+        # sahne sessizce onarılmaz: Q5 kapısı hatayı görünür biçimde bildirir.
+        sn = kart_sahnesi(bolum)
     kart = dict(spoken_text="", background=sn, camera_angle="wide shot",
                 safe_zone="center_80", zoom=1.0,
                 object_keys=[k for k in nesneler if k])

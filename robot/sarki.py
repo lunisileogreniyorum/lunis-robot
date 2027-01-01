@@ -265,6 +265,20 @@ def _pause_kayit(b):
     return b
 
 
+def _zaman_kapisi(satirlar):
+    """Q6: gerçek/ara kelime kanıtı taşımayan satırları ``(sıra, metin)`` olarak döner.
+
+    ``altyazi_kontrolu`` bu satırları render kapısında reddeder; kapı burada,
+    şarkı üretilir üretilmez çalıştırılır ki bölümün tamamı yeniden çizilmeden
+    TTS denenebilsin. Tek bir satır bile gerçek word-level zaman taşımıyorsa
+    satırın altyazısı yazılamaz (uydurma zaman yasak).
+    """
+    from .altyazi import kelime_timestamp_gecerli
+
+    return [(i, str(s.get("metin") or s.get("spoken_text") or "")) for i, s in enumerate(satirlar or [])
+            if not kelime_timestamp_gecerli(s)]
+
+
 def _bitir(q, en, son, anons_ayri=False):
     """Boş kuyruğu keser, ses düzeyini eşitler, vuruşları bulur."""
     son_soz = en["satirlar"][-1]["son"]
@@ -311,13 +325,18 @@ def yap(q, klasor, no, ayar, anons_ayri=False):
                        if len(k) >= 4 and k[3] == "ara")
         kayip = sum(1 for s in satirlar for k in (s.get("k") or [])
                     if not (len(k) >= 4 and (k[3] is True or k[3] == "ara")))
-        iyi = puan >= ayar["iyi_puan"] and kap >= KAPSAM_ESIK
+        eksik = _zaman_kapisi(satirlar)               # satır bazında gerçek kelime kanıtı
+        iyi = puan >= ayar["iyi_puan"] and kap >= KAPSAM_ESIK and not eksik
         ad = ad_sirasi(wav, satirlar, ayar["dinleme_modeli"]) if iyi else 0
         sagir()
         yaz(f"  {q['ad']} | deneme {d + 1}: söz doğruluğu %{puan * 100:.0f}, kelime %{bulunan * 100:.0f}"
             f", zaman kapsamı %{kap * 100:.0f}"
             f"{f' ({aralikli} ara, {kayip} eşleşmedi)' if aralikli or kayip else ''}"
             f"{f', Luniş adının netliği {ad}. sıra' if ad else ''}, {time.time() - t:.0f} sn")
+        if eksik:
+            i0, m0 = eksik[0]
+            yaz(f"  Q6: {q['ad']} deneme {d + 1} | {len(eksik)} satırda gerçek kelime kanıtı yok "
+                f"(satır {i0 + 1}: '{m0[:48]}'); bu deneme kabul edilmedi, TTS yeniden denenecek")
         if aralikli:
             yaz(f"  Q6 uyarı: {q['ad']} deneme {d + 1} | {aralikli} kelime gerçek gözlem yerine "
                 f"komşu zamanları arasında ara değerle dolduruldu (kapsam %{kap * 100:.0f}); TTS yeniden üretilmedi")
@@ -326,7 +345,8 @@ def yap(q, klasor, no, ayar, anons_ayri=False):
         deger = (iyi, -max(ad, ayar["iyi_ad"]) if iyi else 0, puan)        # önce sözler, sonra adın netliği
         if en is None or deger > en["deger"]:
             en = dict(deger=deger, ham=str(wav), puan=round(puan, 3), bulunan=round(bulunan, 3), satirlar=satirlar, sure=sure,
-                      kapsam=round(kap, 3), aralikli=aralikli, kayip=kayip,
+                      kapsam=round(kap, 3), aralikli=aralikli, kayip=kayip, eksik=len(eksik),
+                      eksik_ornek=(eksik[0] if eksik else None),
                       timestamp_kaynagi=kaynak, sozler=tts_sozler, tts_rate=rate)
         if kap < KAPSAM_ESIK:
             # Kelimelerin %70'inden azı zamanlanabildi: gerçekten bozuk üretim.
@@ -343,6 +363,10 @@ def yap(q, klasor, no, ayar, anons_ayri=False):
         oran = 100 * float(en.get("kapsam", 0) or 0) if en else 0.0
         raise SarkiHatasi(f"Q6: kelimelerin yalnızca %{oran:.0f}'i için gerçek/ara word-level timestamp alınabildi "
                           f"(en az %{KAPSAM_ESIK * 100:.0f} gerekli); TTS yeniden üretilecek")
+    if en.get("eksik"):
+        ornek = en.get("eksik_ornek") or (0, "")
+        raise SarkiHatasi(f"Q6: '{q['ad']}' şarkısında {en['eksik']} satır gerçek word-level zaman taşımıyor "
+                          f"(satır {ornek[0] + 1}: '{ornek[1][:48]}'); TTS yeniden üretilecek")
     if en["puan"] < ayar["en_az_puan"]:
         raise SarkiHatasi(f"'{q['ad']}' şarkısı anlaşılır çıkmadı (en iyi %{en['puan'] * 100:.0f}). Bölüm yayınlanmadı.")
     _bitir(q, en, klasor / f"sarki{no}.wav", anons_ayri)

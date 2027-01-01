@@ -10,7 +10,7 @@ import numpy as np
 import skia
 
 from .cizim import KAHRAMAN, NESNELER, SAYI_RENK, Poz, isik, karakter_ciz, nesne, oval, yazi, yazi_gen
-from .klip import FPS, Klip, acilis
+from .klip import FPS, Klip, acilis, kart_sahnesi
 from .ortam import FFMPEG, ayarlar, yaz
 from .sahneler import G, Y, sahne
 from .sarki import yap
@@ -362,8 +362,11 @@ def video(bolum, klasor):
     # Luniş, arkadaşlar ve ses aynı kalır; animasyon her videoda değişir (YouTube tekrarlı içerik cezası olmasın).
     varyant = int(hashlib.md5(f"{bolum['kimlik']}|{bolum.get('konu', '')}|{bolum['baslik']}".encode()).hexdigest()[:8], 16)
     konu_etiketi = f"{bolum['kimlik']} {bolum['baslik']} {bolum.get('konu', '')}"
+    # Kartın arka planı sabit değil: konunun mekân kilidine/temasına uyan sahne
+    # `kart_sahnesi` ile seçilir (mekânı kilitli konularda Q5b kapısı için şart).
     acilis(klasor / "k0.mp4", bolum.get("kanca") or bolum["baslik"], _ekip(bolum), ACILIS,
-           ust=ayar["kanal_adi"], nesneler=konuklar, konu=bolum.get("konu") or bolum.get("baslik") or "")
+           ust=ayar["kanal_adi"], nesneler=konuklar, konu=bolum.get("konu") or bolum.get("baslik") or "",
+           bolum=bolum)
     ekle(klasor / "k0.mp4", cingil(ACILIS), ACILIS)
     if ayri:
         giris_yol, veda_yol, giris_b, veda_b = anons
@@ -393,9 +396,12 @@ def video(bolum, klasor):
         _anons_klip(klasor / "kg9.mp4", bolum, bolum["sarkilar"][-1], veda_b, sure_v, RENK[len(sarkilar) % len(RENK)], konuklar, varyant, konu_etiketi,
                     satirlar=sesklon.anons_satirlari(klasor, "veda"))
         ekle(klasor / "kg9.mp4", _wav(veda_yol), sure_v)
-    son_sahne = "gece" if bolum["sarkilar"][-1]["bolumler"][-1]["sahne"] == "gece" else "disko"
+    # Kapanış kartı videonun bittiği sahnede kapanır; o sahne konunun
+    # temasına/mekân kilidine uymuyorsa yerine uygun sahne seçilir. (Eskiden
+    # sabit "disko" idi ve mekânı kilitli konularda Q5b kapısına takılıyordu.)
+    son_sahne = kart_sahnesi(bolum, (bolum["sarkilar"][-1]["bolumler"][-1] or {}).get("sahne"))
     acilis(klasor / "k9.mp4", ayar["kapanis_yazi"], _ekip(bolum), KAPANIS, son_sahne,
-           ust=ayar["kanal_adi"], konu=bolum.get("konu") or bolum.get("baslik") or "")
+           ust=ayar["kanal_adi"], konu=bolum.get("konu") or bolum.get("baslik") or "", bolum=bolum)
     ekle(klasor / "k9.mp4", cingil(KAPANIS, True), KAPANIS)
 
     tum = np.concatenate(sesler)
