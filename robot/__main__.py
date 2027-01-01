@@ -58,8 +58,15 @@ def _ayni(a, b):
 
 
 def _uretilebilir(b):
-    """Üretim öncesi son kontrol: giriş/veda eklenmiş hâli denetleden geçiyor mu? (süre + konu süzgeci dahil)"""
+    """Üretim öncesi son kontrol: giriş/veda eklenmiş hâli denetleden geçiyor mu? (süre + konu süzgeci dahil)
+
+    Soru-cevap bloğu kaldırıldığı için eski planlardaki "?" ve baştaki kalıp övgü
+    önce sadeleştirilir; hazır bölüm bu yüzden gereksiz yere "uygun değil" sayılmaz.
+    """
+    from .sozler import sorucevap_sadelestir
+
     c = json.loads(json.dumps(b, ensure_ascii=False))
+    sorucevap_sadelestir(c)
     giris_veda_ekle(c)
     return not denetle(c)
 

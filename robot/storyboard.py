@@ -259,9 +259,16 @@ def semantic_lock(metin, nesneler=None):
     if theme and "?" not in str(metin or "") and objects:
         chosen = (preferred or objects)[0]
         popup_label = chosen["word"]
+    # Araç güvenliği: "ön koltukta oturulmaz" satırı ön koltuğu değil ARKA sırayı
+    # gösterir; arka koltuk çizimi + araba içi kadraj zorunlu olur.
+    duz_metin = " ".join(t[1] for t in tokens)
+    arka_koltuk = "on koltuk" in duz_metin or "arka koltuk" in duz_metin
+    if arka_koltuk:
+        prop = "arka_koltuk"
+        props = list(dict.fromkeys(["arka_koltuk"] + props))
     return {
         "theme": theme["id"] if theme else "",
-        "background": theme["background"] if theme else _anahtar_sahne(metin),
+        "background": "araba" if arka_koltuk else (theme["background"] if theme else _anahtar_sahne(metin)),
         "prop": prop or "", "props": props,
         "popup_label": popup_label, "popup_tur": "nesne" if popup_label else "",
     }

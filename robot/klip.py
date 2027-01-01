@@ -185,15 +185,62 @@ class Oyuncu:
         c.restore()
 
 
+# Karakter güvenli bölgesi: kenar sütunları ve altyazı bandı boş kalır.
+SAFE_X = (320, 1600)          # 1920 genişlikte karakter merkezlerinin girebileceği alan
+X_SPACING = 300               # iki karakterin merkezi en az bu kadar ayrı olur (ölçek 1.0'da)
+ALTYAZI_BANDI = 980           # bu çizginin altına karakter ayağı inmez
+
+
+def _aralik_duzelt(oyuncular):
+    """Karakterler birbirinin arkasına tamamen saklanmasın.
+
+    - Merkezler arası en az ``X_SPACING * ölçek`` olacak şekilde yatay aralık açılır.
+    - Hepsi güvenli bölgede kalır; sığmıyorsa ölçekler orantılı küçültülür.
+    - Hiçbir karakter altyazı bandının altına inmez.
+    """
+    if not oyuncular:
+        return oyuncular
+    for o in oyuncular:
+        o.y = min(o.y, ALTYAZI_BANDI)
+    sira = sorted(oyuncular, key=lambda o: o.x)
+    # soldan sağa: gereken en küçük aralığı koru
+    for i in range(1, len(sira)):
+        onceki, simdiki = sira[i - 1], sira[i]
+        gerek = X_SPACING * max(0.55, min(onceki.olcek, simdiki.olcek))
+        if simdiki.x - onceki.x < gerek:
+            simdiki.x = onceki.x + gerek
+    tasma = sira[-1].x - SAFE_X[1]
+    if tasma > 0:                       # sağa taştıysa topluca sola çek
+        for o in sira:
+            o.x -= tasma
+    tasma = SAFE_X[0] - sira[0].x
+    if tasma > 0:                       # sola taştıysa topluca sağa çek
+        for o in sira:
+            o.x += tasma
+    tasma = sira[-1].x - SAFE_X[1]
+    if tasma > 0:                       # hâlâ sığmıyorsa ölçekleri küçült
+        k = max(0.55, (SAFE_X[1] - SAFE_X[0]) / max(1.0, sum(X_SPACING * max(0.55, o.olcek) for o in sira) or 1.0))
+        if k < 1.0:
+            for o in sira:
+                o.olcek *= k
+            return _aralik_duzelt(oyuncular)
+    return oyuncular
+
+
 def yerlesim(ekip):
-    """Şarkıcı ortada, arkadaşlar yanlarda."""
+    """Şarkıcı ortada, arkadaşlar yanlarda; aralık ve güvenli bölge korunur."""
     n = len(ekip)
     yer = {1: [], 2: [(1430, 0.86)], 3: [(490, 0.86), (1430, 0.86)], 4: [(560, 0.84), (1360, 0.84), (360, 0.68)],
            5: [(590, 0.82), (1330, 0.82), (360, 0.68), (1560, 0.68)]}[min(5, max(1, n))]
     o = [Oyuncu(ekip[0], 960 if n != 2 else 640, ZEMIN + 6, 0.97, 0)]
-    for i, (x, s) in enumerate(yer, 1):
-        o.append(Oyuncu(ekip[i], x, ZEMIN - 24 - (22 if s < 0.8 else 0), s, i))
-    return o
+    for i, (x, s2) in enumerate(yer, 1):
+        o.append(Oyuncu(ekip[i], x, ZEMIN - 24 - (22 if s2 < 0.8 else 0), s2, i))
+    return _aralik_duzelt(o)
+
+
+# Araç içi sahnelerde karakterler bir tık küçük çizilir: başları tavanın altında,
+# ayakları torpidonun arkasında kalır (arabanın üstünde duruyor görüntüsü olmaz).
+SAHNE_KARAKTER_OLCEK = {"araba": 0.9, "otopark": 0.96}
 
 
 # Sahnenin kendisinde zaten çizili olanlar; üstüne ikincisi konmaz.
@@ -772,12 +819,13 @@ class Klip:
             sh.ciz(c, t, v)
             if not soru_bekleme:
                 self.gecit_ciz(c, t, vn)
+            sahne_olcek = SAHNE_KARAKTER_OLCEK.get(bg, 1.0)   # araç içi kadrajda tavan/torpido payı
             sira = sorted(self.oyuncular, key=lambda o: o.y)
             for o in sira:
                 # Soru penceresinde üst boş bandı koruyan nötr geniş plan:
                 # işaret/geri sayım kulak, yüz veya nesne overlay'iyle
                 # çakışmasın. Cevap başladığında normal kompozisyon geri gelir.
-                olcek = o.olcek * (0.82 if soru_bekleme else 1.0)
+                olcek = o.olcek * (0.82 if soru_bekleme else 1.0) * sahne_olcek
                 o.ciz(c, self.pozlar[o.i], olcek=olcek)
             if not soru_bekleme:
                 sh.on(c, t, v)

@@ -235,9 +235,38 @@ def baglam_sahnesi(metin, havuz: Iterable[str] = (), haric: Iterable[str] = ()) 
     return ""
 
 
+# Konu/mekan kilidi: konu araç/trafik ise yalnız yol ve araç sahneleri kullanılır.
+# (Banyo, mutfak, pazar, kütüphane, çayır gibi mekânlar bu konuda tamamen yasak.)
+MEKAN_KILITLERI = (
+    (("emniyet kemeri", "kemer", "trafik", "araba", "arac", "otopark", "kavsak",
+      "yaya gecidi", "ehliyet", "trafik isigi"),
+     ("araba", "otopark", "yol", "trafik", "kavsak", "yaya", "sehir")),
+)
+
+
+def _kelimeler(metin):
+    return re.findall(r"[a-z0-9]+", _sade_metin(metin))
+
+
+def mekan_havuzu(bolum):
+    """Konu tipine göre izinli sahne kümesi; kilit yoksa boş demet.
+
+    Kilit, sahne seçiminin tek kaynağıdır: ``sahne_temaya_uygun`` üzerinden
+    havuz filtresi, storyboard ve kalite kapıları aynı kuralı görür.
+    """
+    kel = _kelimeler(" ".join(str((bolum or {}).get(k) or "") for k in ("konu", "baslik", "kimlik", "kategori")))
+    for anahtarlar, sahneler in MEKAN_KILITLERI:
+        if any(any(w.startswith(a) for a in anahtarlar) for w in kel):
+            return tuple(sahneler)
+    return ()
+
+
 def sahne_temaya_uygun(bolum, sahne) -> bool:
-    """Q5 (gündüz/gece) + Q5b (mevsim) kilidi birlikte uygulanır."""
+    """Q5 (gündüz/gece) + Q5b (mevsim) + mekân kilidi birlikte uygulanır."""
     if gunduz_tema(bolum) and any(_ifade_var(sahne, yasak) for yasak in GUNDUZ_YASAK):
+        return False
+    kilit = mekan_havuzu(bolum)
+    if kilit and sahne not in kilit:
         return False
     return sahne_mevsime_uygun(bolum, sahne)
 

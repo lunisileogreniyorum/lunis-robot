@@ -36,6 +36,10 @@ NESNE_KOK = [
     ("noelbaba", "noel =noelbaba"), ("yilbasi_agaci", "yılbaşı yilbasi yılbaşını"), ("kartopu", "kartopu"),
     ("kizak", "kızak kızağ kizak"),
     ("agac", "ağa"), ("ev", "=ev =evim =evimiz =evde =eve"), ("sut", "=süt =sütü =sütüm =sütler"), ("davul", "davul"),
+    # Emniyet kemeri seti: "kemer" sarı kurdela değil, çapraz kayış + metal tokadır.
+    ("kemer", "=kemer kemeri kemerini kemerler kemerde kemerle kemerimizi emniyet"),
+    ("kemer_tokasi", "toka tokası tokayı tokada tokanın toka klik kliği"),
+    ("cocuk_koltugu", "koltuk koltuğ koltukta koltuğa koltuklar koltuğu"),
     ("nota", "şarkı müzi melodi"), ("el", "=el =elini =elleri =ellerini =ellerimi =elim =elinde alkış avuc avuç"),
     ("parmak", "parma tırna"), ("mum", "=mum =mumlar =mumu"), ("hediye", "hediye"), ("dilim", "dilim"),
     ("bas_tavsan", "tavşan"), ("bas_kedi", "kedi"), ("bas_kopek", "köpe"), ("bas_ordek", "örde"), ("bas_koyun", "koyun kuzu"),
@@ -512,6 +516,46 @@ def ace_sozu(sarki, anons_ayri=False):
     return "\n\n".join(parca)
 
 
+# Soru-cevap bloğu kaldırıldı: şarkıda cevap bekleyen soru (2.5 sn sessizlik) ve
+# kalıp övgü cevabı ("Evet! Harikasın!") artık istenmiyor. Eski planlar da
+# otomatik sadeleşsin diye soru işareti kaldırılır, baştaki övgü atılır.
+SORU_CEVAP_KALIPLARI = ("evet", "aferin", "harikasin", "harika", "bravo", "super", "dogru", "yasasin")
+
+
+def _ovgu_basini_sil(satir):
+    """Satır başındaki kalıp övgüyü ("Evet!", "Aferin,") atar; kısa saf övgü satırına dokunmaz."""
+    s = str(satir or "")
+    m = re.match(r"^\s*(" + "|".join(SORU_CEVAP_KALIPLARI) + r")\s*[!,.]\s*", s, re.IGNORECASE)
+    if m and len(s) - m.end() >= 12:
+        kalan = s[m.end():].strip()
+        return kalan[:1].upper() + kalan[1:]
+    return s
+
+
+def sorucevap_sadelestir(bolum):
+    """Bölüm sözlerinden soru-cevap bloğunu temizler (yerinde, idempotent).
+
+    - Soru işareti kaldırılır: ACE'de 2.5 sn bekleme, soru işareti işareti ve
+      cevap bekleme penceresi böylece hiç oluşmaz; satır anlatım cümlesi olarak akar.
+    - Baştaki kalıp övgü ("Evet!", "Harikasın!") atılır.
+    Döner: değişen satır sayısı.
+    """
+    degisen = 0
+    for q in bolum.get("sarkilar") or []:
+        for x in q.get("bolumler") or []:
+            if x.get("tur") in ("giris", "veda"):
+                continue
+            yeni = []
+            for satir in x.get("satirlar") or []:
+                t = _ovgu_basini_sil(satir).replace("?", "").replace(" !", "!").strip()
+                t = re.sub(r"\s{2,}", " ", t)
+                if t != satir:
+                    degisen += 1
+                yeni.append(t)
+            x["satirlar"] = yeni
+    return degisen
+
+
 GIRIS_SATIR = "Luniş ile Öğreniyorum."     # marka satırı: giriş bölümünün ikinci satırı (selamlama ile konu arasinda)
 VEDA_SATIRLARI = [                         # videonun sonundaki veda: kısa ve net söylenen satırlar; son satır hep aynı tek kapanış
     ["Görüşmek üzere canım arkadaşım.", "Bir sonraki videoda görüşelim.", "Hoşça kal!"],
@@ -886,6 +930,10 @@ def denetle(bolum):
             s.append(f"kapak_nesneler: '{ad}' diş fırçası ama konu diş fırçalama değil")
         elif _kapak_tipi == "dis" and str(_r).startswith("boya_fircasi"):
             s.append(f"kapak_nesneler: '{ad}' boya fırçası ama konu diş fırçalama")
+    _sorulu = [x for q in bolum["sarkilar"] for y in q.get("bolumler") or []
+               if y.get("tur") not in ("giris", "veda") for x in y.get("satirlar") or [] if "?" in x]
+    if _sorulu:
+        s.append(f"{len(_sorulu)} satırda soru işareti var (\"{str(_sorulu[0])[:36]}\"): soru-cevap bloğu kaldırıldı, anlatım cümlesi yazılmalı")
     hedef, toplam = bolum.get("hedef"), sum(q.get("sure", 0) for q in bolum["sarkilar"])
     etkili = hedef or (VARSAYILAN_SURE if bolum.get("konu") else None)   # konusuz/hedefsiz eski hazır bölümler tarihsel uzun kuralda kalır
     if etkili:

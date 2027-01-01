@@ -1215,6 +1215,67 @@ def _stetoskop(c, t):
     oval(c, 66, 42, 16, 16, dolgu("#5b7a99"))
 
 
+# ---------------------------------------------- emniyet kemeri / oto koltuğu
+# Sarı farkındalık kurdelesi yerine gerçek kemer: çapraz kayış + metal toka.
+def _kemer(c, t):
+    c.save()
+    c.rotate(20)
+    kayis = skia.Path()
+    kayis.moveTo(-104, -46)
+    kayis.lineTo(104, 46)
+    c.drawPath(kayis, cizgi("#2f3d54", 40))
+    c.drawPath(kayis, cizgi("#eef3f8", 30))
+    c.drawPath(kayis, cizgi("#c9d6e4", 6))
+    c.restore()
+    kutu(c, 26, -18, 96, 62, 14, dolgu("#c3d0de"))
+    kutu(c, 32, -12, 84, 50, 11, dolgu("#9fb0c4"))
+    kutu(c, 46, 4, 56, 18, 7, dolgu("#2b2140"))            # kayışın girdiği yuva
+    oval(c, 112, 13, 15, 15, dolgu("#ffd84a"))              # metal dil
+    oval(c, 112, 13, 15, 15, cizgi("#c9a227", 5))
+
+
+def _kemer_tokasi(c, t):
+    """Yakın plan toka: dil yuvaya girer, "klik" parıltısı çıkar."""
+    kutu(c, -104, -56, 132, 112, 20, dolgu("#c3d0de"))
+    kutu(c, -96, -48, 116, 96, 16, dolgu("#9fb0c4"))
+    kutu(c, -78, -18, 78, 34, 10, dolgu("#2b2140"))         # yuva
+    kutu(c, 44, -12, 74, 24, 8, dolgu("#eef3f8"))           # dil
+    oval(c, 60, 0, 10, 10, dolgu("#ffd84a"))
+    for i, (dx, dy, r) in enumerate(((-58, 54, 9), (-24, 68, 7), (16, 58, 6))):
+        oval(c, dx, dy, r, r, dolgu("#ffe98a", 230))
+    for i, (dx, dy) in enumerate(((96, -58), (116, -34), (84, -34))):
+        c.drawLine(dx - 14, dy, dx + 14, dy, cizgi("#ffd84a", 7))
+        c.drawLine(dx, dy - 14, dx, dy + 14, cizgi("#ffd84a", 7))
+
+
+def _cocuk_koltugu(c, t):
+    """Çocuk oto koltuğu: sırt, baş desteği ve beş noktalı kemer."""
+    kutu(c, -96, -104, 192, 196, 34, dolgu("#3d95f5"))
+    kutu(c, -80, -90, 160, 168, 26, dolgu("#5fb0ff"))
+    kutu(c, -56, -46, 112, 74, 20, dolgu("#2b6fc4"))        # oturma yeri
+    kutu(c, -54, -84, 108, 46, 18, dolgu("#a8d4ff"))        # baş desteği
+    for dx in (-46, 46):                                     # omuz kayışları
+        c.drawLine(dx, -60, 0, 20, cizgi("#eef3f8", 13))
+    c.drawLine(-52, 34, 52, 34, cizgi("#eef3f8", 13))
+    oval(c, 0, 30, 15, 15, dolgu("#c3d0de"))                # toka
+    kutu(c, -104, 84, 208, 34, 16, dolgu("#2f4a6b"))        # taban
+
+
+def _arka_koltuk(c, t):
+    """Arka koltuk vurgusu: iki çocuk koltuğu yan yana, ön koltuk boş."""
+    kutu(c, -118, -70, 236, 120, 26, dolgu("#8fb4d8"))      # arka sıra
+    for dx in (-58, 58):
+        kutu(c, dx - 44, -100, 88, 132, 22, dolgu("#3d95f5"))
+        kutu(c, dx - 34, -88, 68, 108, 16, dolgu("#5fb0ff"))
+        kutu(c, dx - 26, -58, 52, 40, 12, dolgu("#a8d4ff"))
+        c.drawLine(dx - 20, -46, dx + 20, 26, cizgi("#eef3f8", 10))
+    kutu(c, -128, 54, 256, 30, 14, dolgu("#2f4a6b"))
+    # arka koltuğu gösteren ok
+    c.drawLine(-150, 0, -186, 0, cizgi("#ffd84a", 12))
+    c.drawLine(-186, 0, -168, -16, cizgi("#ffd84a", 12))
+    c.drawLine(-186, 0, -168, 16, cizgi("#ffd84a", 12))
+
+
 def _fener(c, t):
     p = skia.Path()
     p.moveTo(-78, -20)
@@ -1846,6 +1907,8 @@ NESNELER = {
     "renk_turuncu": boya("#ff8a1f"), "renk_mor": boya("#9457eb"), "renk_pembe": boya("#ff7fb8"), "renk_beyaz": boya("#ffffff"),
     "corap": _corap, "ayakkabi": _ayakkabi, "priz": _priz, "stetoskop": _stetoskop, "fener": _fener, "daire": _daire, "kare": _kare,
     "ucgen": _ucgen, "dikdortgen": _dikdortgen, "geridonusum": _geridonusum, "ordek": _ordek, "lazimlik": _lazimlik, "mendil": _mendil,
+    # Emniyet kemeri seti: kurdela/emoji yerine gerçek kemer, toka ve çocuk oto koltuğu.
+    "kemer": _kemer, "kemer_tokasi": _kemer_tokasi, "cocuk_koltugu": _cocuk_koltugu, "arka_koltuk": _arka_koltuk,
     "ekmek": _ekmek, "findik": _findik, "ot": _ot, "tabak": _tabak, "bardak": _bardak, "dondurma": _dondurma, "suluk": _suluk, "polis": _polis,
     **{f"disfircasi_{k[5:]}": (lambda renk: lambda c, t: _fircasi(c, t, renk))(v) for k, v in RENK_HEX.items()},
     **{f"boya_fircasi_{k[5:]}": (lambda renk: lambda c, t: _boya_fircasi(c, t, renk))(v) for k, v in RENK_HEX.items()},

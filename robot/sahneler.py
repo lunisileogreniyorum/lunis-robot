@@ -1125,6 +1125,31 @@ class Araba(Sahne):
         for x in (700, 960, 1220):
             oval(c, x, 856, 26, 26, dolgu("#ffd84a", 200))
 
+    def on(self, c, t, v):
+        """Ön/yan katman: tavan kaplaması, A sütunları ve torpido KARAKTERLERİN ÖNÜNDE.
+
+        Böylece karakterler arabanın çatısının üstünde duruyor gibi görünmez;
+        iç mekânda, koltukta oturuyormuş gibi kadraja girer (foreground_car_frame).
+        """
+        # tavan kaplaması ve güneşlikler
+        c.drawRect(skia.Rect.MakeLTRB(-PX, -PY, G + PX, 190), dolgu("#46596f"))
+        kutu(c, 700, 150, 520, 46, 18, dolgu("#5b7089"))
+        # yan direkler (A sütunu): karakterlerin omuz hizasından dışarısı görünmez
+        for x0 in (-PX, G - 150):
+            c.drawRect(skia.Rect.MakeLTRB(x0, -PY, x0 + 150 + PX, Y + PY), dolgu("#3f5169"))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, -PY, G + PX, 190), dolgu("#46596f"))
+        # torpido ve direksiyon karakterlerin önünde
+        kutu(c, -PX, 828, G + 2 * PX, 260, 0, dolgu("#55677c"))
+        kutu(c, -PX, 812, G + 2 * PX, 26, 0, dolgu("#6a7e94"))
+        c.save()
+        c.translate(360, 892)
+        c.rotate(4 * math.sin(t * 1.8))
+        c.drawOval(skia.Rect.MakeLTRB(-124, -124, 124, 124), cizgi("#22303f", 30))
+        c.drawOval(skia.Rect.MakeLTRB(-84, -84, 84, 84), cizgi("#2e4258", 16))
+        c.restore()
+        for x in (700, 960, 1220):
+            oval(c, x, 866, 26, 26, dolgu("#ffd84a", 210))
+
     def canli(self, c, t, v):
         c.save()
         c.clipPath(self._cam(), True)
@@ -1141,6 +1166,69 @@ class Araba(Sahne):
         c.rotate(4 * math.sin(t * 1.8))
         c.drawOval(skia.Rect.MakeLTRB(-120, -120, 120, 120), cizgi("#22303f", 26))
         c.restore()
+
+
+class Yol(Sahne):
+    """Yol: araç yolculuğu için şeritli asfalt, yol kenarı ağaçları ve tabela."""
+
+    def arka(self, c):
+        boyali(c, "#aee3ff", "#eef9ff")
+        c.drawPath(tepe([(0, 620), (430, 540), (980, 610), (1500, 530), (1920, 600)]),
+                   gecis("#bfe7a8", "#8ed07f", 530, 760))
+        c.drawPath(tepe([(0, 700), (520, 660), (1120, 710), (1700, 650), (1920, 690)]),
+                   gecis("#8edb84", "#6cc46e", 650, 880))
+        for x, y, sc in ((120, 726, 0.62), (330, 700, 0.46), (1600, 704, 0.5), (1830, 730, 0.7)):
+            agac(c, x, y, sc, "#4fb75c")
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 720, G + PX, Y + PY), gecis("#8b93a6", "#5d6579", 720, 1200))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 720, G + PX, 748), dolgu("#cfd8e2"))
+        # şerit çizgileri: kesikli orta şerit + kenar şeritleri
+        for x in range(-PX, G + PX, 260):
+            kutu(c, x, 930, 140, 22, 10, dolgu("#ffffff", 235))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 780, -PX + 2400, 796), dolgu("#ffffff", 150))
+        # yol tabelası sağ üst köşede: karakterlerin yüzü ve altyazı boş kalır
+        kutu(c, 1720, 250, 24, 470, 10, dolgu("#9aa3b5"))
+        kutu(c, 1620, 190, 226, 116, 20, dolgu("#3dbb5b"))
+        kutu(c, 1646, 216, 174, 64, 13, dolgu("#ffffff"))
+        for i in range(3):
+            kutu(c, 1666, 232 + i * 18, 134, 9, 5, dolgu("#3dbb5b"))
+
+    def canli(self, c, t, v):
+        bulutlar(c, t, 7, 4, 60, 250)
+        kuslar(c, t, 2, 160)
+        for i in range(5):
+            x = (i * 420 - t * 190) % 2100 - 90
+            kutu(c, x, 866, 120, 14, 7, dolgu("#ffffff", 225))
+
+
+class Otopark(Sahne):
+    """Otopark: park çizgileri, park etmiş araçlar ve beton zemin."""
+
+    def arka(self, c):
+        boyali(c, "#d7ecf7", "#f2f8fc")
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 300, G + PX, 700), dolgu("#cfd8e2"))
+        for x in range(-PX, G + PX, 160):
+            c.drawLine(x, 300, x, 700, cizgi("#bcc6d4", 6))
+        c.drawRect(skia.Rect.MakeLTRB(-PX, 690, G + PX, Y + PY), gecis("#a9b2c2", "#8b93a6", 690, 1200))
+        # park çizgileri (beyaz, eğik) ve park etmiş araçlar
+        for i, x in enumerate(range(-40, 1960, 300)):
+            c.drawLine(x, 730, x - 70, 990, cizgi("#ffffff", 14))
+            if i % 2 == 0:
+                c.save()
+                c.translate(x + 110, 800)
+                c.scale(1.15, 1.15)
+                nesne(c, "araba", 0.0)
+                c.restore()
+        # otopark tabelası sağ üstte (karakter yüzleri ve altyazı açık kalır)
+        kutu(c, 1700, 340, 26, 380, 10, dolgu("#9aa3b5"))
+        kutu(c, 1600, 190, 226, 150, 22, dolgu("#3d95f5"))
+        oval(c, 1713, 250, 42, 42, dolgu("#ffffff"))
+        yazi(c, "P", 1713, 278, 62, "#3d95f5")
+
+    def canli(self, c, t, v):
+        bulutlar(c, t, 13, 3, 60, 200, "#ffffff")
+        for i in range(3):
+            x = (i * 620 - t * 70) % 2100 - 120
+            kutu(c, x, 1010, 200, 12, 6, dolgu("#ffffff", 170))
 
 
 class Kutuphane(Sahne):
@@ -2027,10 +2115,10 @@ class Trafik(Sahne):
                 k = z.choice(["#ff8fb2", "#ffd84a", "#ffffff", "#c9a7ff"])
                 oval(c, fx, fy, 9, 9, dolgu(k))
                 oval(c, fx, fy, 4, 4, dolgu("#ffb52e"))
-        # dev direk (kutuyu canli çizer)
-        oval(c, 960, 888, 105, 16, dolgu("#1d1838", 45))
-        kutu(c, 902, 852, 116, 30, 10, dolgu("#454e6e"))
-        kutu(c, 946, 690, 28, 170, 10, dolgu("#59637f"))
+        # dev direk solda: merkez karakterlere ve altyazıya açık kalır (güvenli bölge)
+        oval(c, 300, 888, 105, 16, dolgu("#1d1838", 45))
+        kutu(c, 242, 852, 116, 30, 10, dolgu("#454e6e"))
+        kutu(c, 286, 690, 28, 170, 10, dolgu("#59637f"))
 
     def canli(self, c, t, v):
         c.save()
@@ -2039,7 +2127,7 @@ class Trafik(Sahne):
         c.restore()
         bulutlar(c, t, 11, 4, 50, 210)
         kuslar(c, t, 2, 130)
-        _isik_kutu(c, 795, 140, 330, 560, t)
+        _isik_kutu(c, 135, 140, 330, 560, t)
         for i, renk in enumerate(("#ff9ec4", "#8fd9ff")):
             x = 520 + 300 * math.sin(t * 0.7 + i * 2.1)
             y = 750 + 62 * math.sin(t * 1.3 + i * 1.7)
@@ -2622,7 +2710,7 @@ SAHNELER = {"cayir": Cayir, "oda": Oda, "banyo": Banyo, "bahce": Bahce, "gece": 
             "park": Park, "klinik": Klinik, "araba": Araba, "kutuphane": Kutuphane, "piknik": Piknik,
             "sonbahar": Sonbahar, "sera": Sera, "lamba": Lamba, "mikrop": Mikrop, "geri": Geri,
             "polis": Polis, "kamp": Kamp, "pazar": Pazar,
-            "kavsak": Kavsak, "yaya": Yaya, "trafik": Trafik,
+            "kavsak": Kavsak, "yaya": Yaya, "trafik": Trafik, "yol": Yol, "otopark": Otopark,
             "cilek": Cilek, "balon": Balon, "tren": Tren, "gokkusagi": Gokkusagi,
             # Yılbaşı / kış özel sahneleri (32-yilbasi-sarkisi).
             # Adlar Q5 gündüz yasağındaki sözcükleri içermez: tema ne olursa olsun seçilebilirler.

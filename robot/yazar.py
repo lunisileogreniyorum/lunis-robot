@@ -13,7 +13,7 @@ from .cizim import KAHRAMAN, KARAKTERLER, NESNELER, cizilir
 from .ortam import KOK, yaz
 from .sahneler import SAHNELER
 from .sozler import (SURE_TAVANI, VARSAYILAN_SURE, denetle, giris_veda_ekle, kelime_nesnesi, kelimeler, kucuk,
-                     oku, sure_hedefi, yalin)
+                     oku, sorucevap_sadelestir, sure_hedefi, yalin)
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 KISILIK = {"lunis": "Luniş, tavşan, meraklı ve neşeli", "boncuk": "Boncuk, kedi, titiz", "tonton": "Tonton, ayı, yumuşak kalpli",
@@ -170,7 +170,7 @@ Görüntü:
 - Beat storyboard (robot satırları tek tek böler ve her birini 3-5 saniyelik kendi sahnesi yapar; her beat kendi arka planını sözdeki anahtar kelimeye göre, kendi kamerasını alır): İsteğe bağlı olarak her bölümde "gorseller" alanı yazabilirsin; "satirlar" ile aynı sayıda, her satırda ekranda tam olarak ne görünmesi gerektiğini anlatan kısa İngilizce bir görsel tanım (ör. "close-up of a shiny red bottle dropping into the blue recycling bin"). Görsel tanım genel konuyu değil, o satırın sözünü aynen görselleştirsin.
 - "sesler" alanı (isteğe bağlı, "satirlar" ile aynı sayıda): her satırda çalacak ses efekti anahtarı: pop (nesne belirme/sayı), boing (zıplama/dans), sparkle (parlama/renk gösterimi), applause (övgü/alkış), giggle (komik an), animal_sound (hayvan satırı), whoosh (yeni konuya/bölüme geçiş), chime (soru sorulurken). Soru satırına chime, övgü satırına applause yaz. Yazmazsan robot satırın olayına göre otomatik seçer.
 - "duygular" alanı (isteğe bağlı, "satirlar" ile aynı sayıda): her beat'in duygusu: neşeli, mutlu, meraklı, heyecanlı, sakin, şaşkın. Soru satırına meraklı, övgü satırına mutlu yaz. Yazmazsan robot otomatik seçer.
-- İnteraktif öğretmen formatı (aktif hatırlama): Her 20-25 saniyede bir (yaklaşık her 5-6 satırda bir) çocuğa doğrudan soru sor; soru satırı soru işaretiyle bitsin (ör. "Peki sence bu elma hangi renk?"). Hemen sonraki satırda coşkuyla cevabı söyleyip öv (ör. "Evet! Kırmızı! Harikasın!"); cevap satırı övgü kelimesi içersin (Evet! / Harikasın! / Aferin! / Bravo! / Süper!). Her şarkıda en az bir soru-cevap çifti olsun.
+- Akıcı anlatım (soru-cevap YOK): Soru soran satır yazma, satırları soru işaretiyle bitirme, cevap bekleyen ifade kullanma. "Evet! / Aferin! / Harikasın! / Bravo! / Süper!" gibi kalıp övgüyle başlayan cevap satırı da yazma. Merakı soru yerine merak cümlesiyle kur (ör. "Elmanın rengi kıpkırmızı parlıyor, Luniş şaşırdı"). Her satır tek başına anlaşılan, akıcı bir anlatım cümlesi olsun; kavram yine en az 3 farklı bağlamda geçsin.
 - Ana kavram tekrarı: Konunun ana kavramı (renk, sayı, hayvan, nesne ya da beceri adı) video boyunca en az 3 farklı satırda ve farklı örneklerle geçsin (ör. kırmızı elma, kırmızı araba, kırmızı çanta). Kavramı bir kez söyleyip geçme.
 - Yaş filtresi (2-6 yaş): Her satır en fazla 7 kelime olsun; kısa, basit cümleler, gündelik kelimeler, bol tekrar, neşeli ve pozitif dil. Korkutucu, cezalandırıcı ya da olumsuz ifade yok; yasaklamak yerine doğrusunu söyle ("sakın koşma" yerine "yavaş yavaş yürü"). Soyut kavram ve uzun açıklamalı satır yazma.
 - Oyun, satırda söylenen işin aynısını göstersin. Konunun asıl işi (ör. diş fırçalama, araca binme, hayvan besleme) adım adım ve en az 3 satırda canlandırılsın.
@@ -242,8 +242,8 @@ SAHNE_HAVUZ = {"oyuncak": ["oyuncak", "oda", "sinif", "park", "bahce", "cayir", 
                "sekil": ["sinif", "oda", "oyuncak", "park", "bahce", "kutuphane", "pazar", "cayir", "balon", "tren"],
                "renk": ["sinif", "oyuncak", "bahce", "park", "pazar", "cilek", "balon", "gokkusagi", "cayir", "piknik"],
                "duygu": ["sinif", "park", "kamp", "bahce", "cayir", "oda", "piknik", "gokkusagi", "ciftlik", "orman"],
-               "trafikisik": ["kavsak", "yaya", "trafik", "sehir", "polis", "araba", "park", "cayir", "pazar", "tren"],
-               "yaya": ["yaya", "kavsak", "trafik", "sehir", "polis", "araba", "park", "pazar", "cayir", "tren"],
+               "trafikisik": ["araba", "yol", "trafik", "kavsak", "sehir", "otopark", "yaya"],
+               "yaya": ["araba", "yol", "trafik", "kavsak", "sehir", "otopark", "yaya"],
                "polis": ["polis", "kavsak", "sehir", "park", "yaya", "trafik", "araba", "cayir", "pazar", "tren"],
                "sira": ["park", "sehir", "cayir", "bahce", "piknik", "oyuncak", "sinif", "pazar", "kamp", "tren"],
                "dis": ["banyo", "oda", "mutfak", "sinif", "bahce", "park", "oyuncak", "cayir", "kutuphane", "pazar"],
@@ -254,7 +254,8 @@ SAHNE_HAVUZ = {"oyuncak": ["oyuncak", "oda", "sinif", "park", "bahce", "cayir", 
                "aksam": ["lamba", "gece", "oda", "oyuncak", "kutuphane", "bahce", "kamp", "park", "cayir", "piknik"],
                "sakin": ["kutuphane", "kamp", "bahce", "cayir", "orman", "park", "piknik", "gokkusagi", "deniz", "sinif"],
                "golge": ["lamba", "gece", "orman", "oda", "kamp", "bahce", "park", "cayir", "kutuphane", "piknik"],
-               "kemer": ["araba", "sehir", "cayir", "kavsak", "trafik", "park", "tren", "bahce", "pazar", "yaya"],
+               # Araç/trafik konusu: yalnız araç içi, yol, cadde, kavşak ve otopark.
+               "kemer": ["araba", "yol", "trafik", "kavsak", "sehir", "otopark", "yaya"],
                "doktoroyun": ["klinik", "oda", "sinif", "bahce", "park", "cayir", "oyuncak", "kutuphane", "pazar", "piknik"],
                "balon": ["park", "cayir", "bahce", "gokkusagi", "balon", "piknik", "pazar", "tren", "deniz", "cilek"],
                "giyin": ["oda", "oyuncak", "banyo", "sinif", "park", "bahce", "cayir", "pazar", "piknik", "kutuphane"],
@@ -296,6 +297,7 @@ def _ayarla(b, hedef):
             ilk_icerik[0]["sahne"] = ipucu
         if son_icerik and son_icerik[-1].get("sahne") not in SAHNELER:
             son_icerik[-1]["sahne"] = ipucu
+    sorucevap_sadelestir(b)   # soru-cevap bloğu kaldırıldı: "?" ve baştaki kalıp övgü temizlenir
     giris_veda_ekle(b)     # sesli açılış ("Luniş ile Öğreniyorum" + konu) ve veda anonsu robotun işi: modelin yazdığını yeniler
     # Sahne seçimi TÜM bölümlere (giriş/veda dahil) uygulanır: ardışık aynı sahne yok, son iki sahne
     # hemen tekrar etmez, konu havuzundaki sahne bölüm başına en çok azami kez kullanılır (havuz dışı havuza döner).
@@ -552,11 +554,13 @@ def _sorunlar(b, eski_satirlar, hedef=None, eski_oyunlar=()):
         if kavram and ksayi < 3:
             s.append(f"ana kavram '{kavram}' en az 3 farklı satırda/bağlamda geçmeli, şimdi {ksayi} kez")
         tum_satirlar = [x for q in b["sarkilar"] for y in q["bolumler"] if y["tur"] not in ("giris", "veda") for x in y["satirlar"]]
+        # Soru-cevap bloğu kaldırıldı: soru satırı ve kalıp övgü cevabı istenmiyor.
         soru_idx = [i for i, x in enumerate(tum_satirlar) if "?" in x]
-        if not soru_idx:
-            s.append("çocuğa doğrudan soru soran interaktif satır yok (ör. \"Peki sence ...?\")")
-        elif not any(i + 1 < len(tum_satirlar) and any(w in kucuk(tum_satirlar[i + 1]) for w in OVGU_KELIMELERI) for i in soru_idx):
-            s.append("soru satırından hemen sonra cevap + övgü satırı gelmeli (ör. \"Evet! ... Harikasın!\")")
+        if soru_idx:
+            s.append(f"soru satırı yazma: {len(soru_idx)} satır soru işaretiyle bitiyor (ör. \"{tum_satirlar[soru_idx[0]][:40]}\")")
+        kalip = [x for x in tum_satirlar if any(kucuk(x).strip().startswith(w) for w in OVGU_KELIMELERI)]
+        if kalip:
+            s.append(f"kalıp övgü cevabı yazma (\"{kalip[0][:40]}\"): cevabı doğal anlatım cümlesiyle söyle")
         # Giriş/veda satırları her bölümde bilerek aynıdır (kanal adı, selamlama, "Hoşça kal!"); tekrar sayılmazlar.
         yeni = [yalin(x) for q in b["sarkilar"] for y in q["bolumler"] if y["tur"] not in ("giris", "veda") for x in y["satirlar"]]
         tekrar = sum(x in eski_satirlar for x in yeni) / len(yeni) if yeni else 0
