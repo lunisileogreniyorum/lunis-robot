@@ -357,6 +357,17 @@ def storyboard_uret(b, havuz=None):
     _gunduz = gunduz_tema(b)
     kaynak = temaya_gore_havuz(b, kaynak)
     toplam_satir = sum(len(x.get("satirlar") or []) for q in b.get("sarkilar") or [] for x in q.get("bolumler") or [])
+    # Küçük sahne havuzu (ör. 9 sahne / 38 beat) aynı arka planı zorunlu tekrara düşürür.
+    # Tema/mevsim filtresinden geçen ek sahnelerle rotasyon genişletilir: bölüm başına
+    # farklı arka plan sayısı artar, tekrar azalır, sahne kimliği (tema) korunur.
+    if toplam_satir > len(kaynak):
+        # Mevsim ve semantik arka planlar yalnızca kendi kilidiyle girer: yaz
+        # bölümüne kış sahnesi, gündüz bölümüne gece göğü eklenmez.
+        haric = set(SEMANTIC_BACKGROUNDS) | {"kis", "karli_orman", "sonbahar", "yilbasi",
+                                            "yilbasi_gokyuzu", "noel_atolyesi", "kutlama"}
+        ekstra = [s_ for s_ in temaya_gore_havuz(b, [x for x in list(SAHNELER) if x not in kaynak])
+                  if s_ not in haric and sahne_temaya_uygun(b, s_)]
+        kaynak = kaynak + ekstra[:max(0, toplam_satir - len(kaynak))]
     az, cok = b.get("hedef") or (120, 180)
     sure_tahmin = (az + cok) / 2
     beat_sure = round(max(2.0, min(6.0, sure_tahmin / toplam_satir)), 2) if toplam_satir else 4.0
@@ -458,6 +469,18 @@ def storyboard_uret(b, havuz=None):
                     bagla = kavram_bagla(satir, oyun or "", popup_label, b.get("nesneler") or {})
                 except Exception as e:
                     bagla = {"error": f"kavram bağ çözülemedi: {type(e).__name__}"}
+                # Q2 tek kaynak: rozet etiketi kanonik bağdan okunur. Yazarın etiketi
+                # satırda/oyunda doğrulanmıyorsa (ör. "yatağa" -> 'yatak') rozet
+                # düşürülür ve satırdaki doğrulanabilir kavramdan yeniden seçilir;
+                # farklı yazımla doğrulanıyorsa kanonik yazım kullanılır ('el' -> 'elini').
+                if popup_label and bagla.get("error"):
+                    popup_label, popup_tur = _popup_sec(satir, "", b.get("nesneler") or {})
+                    try:
+                        bagla = kavram_bagla(satir, oyun or "", popup_label, b.get("nesneler") or {})
+                    except Exception as e:
+                        bagla = {"error": f"kavram bağ çözülemedi: {type(e).__name__}"}
+                elif popup_label and bagla.get("popup_label") and str(bagla["popup_label"]) != popup_label:
+                    popup_label = str(bagla["popup_label"])
                 if bagla and not soru_mu and not bagla.get("error") and (popup_label or bagla.get("kind") in {"recycling", "color", "number"}):
                     # Metinde açık etiket olmasa bile kanonik renk/sayı/
                     # geri dönüşüm bağından etiket üretilebilir. Nesne bağında

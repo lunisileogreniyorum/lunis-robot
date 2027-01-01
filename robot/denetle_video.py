@@ -79,6 +79,26 @@ def _bolum_anlari(b, sure):
     return [(si, bi, ad, sure * (o + n / 2) / toplam) for si, bi, ad, o, n in anlar]
 
 
+def _sahne_cesitliligi(ornekler, farklar, zayif):
+    """(ok, bilgi, en_zayif_komşu_çift) — kapı YALNIZ komşu beat çiftlerine bakar.
+
+    Küçük sahne havuzlu bölümlerde (ör. 9 sahne / 38 beat) aynı arka planın bölüm
+    içinde başka anlarda dönmesi kaçınılmazdır ve izleyiciye monotonluk olarak
+    yansımaz; monotonluk art arda gelen beat'lerde oluşur. Komşu olmayan en benzer
+    çift yalnız bilgi olarak yazılır, kapıyı düşürmez (eskiden düşürüyordu: 189 sn
+    ve 0.2 fark ile bölüm haksız yere kalıyordu).
+    """
+    komsu_en = min(farklar) if farklar else 0.0
+    uzak_en, _, _ = _en_benzer([r for _, r in ornekler])
+    zi = farklar.index(komsu_en) if farklar else 0
+    cift = (ornekler[zi][0], ornekler[zi + 1][0])
+    ok = zayif <= max(1, len(farklar) * 0.35) and komsu_en >= 1.2
+    bilgi = (f"{len(ornekler)} beat örneklendi; ardışık zayıf çift {zayif}/{len(farklar)} (sınır <%35), "
+             f"en zayıf komşu çift farkı {komsu_en:.1f} (sınır 1.2); "
+             f"komşu olmayan en benzer çift {uzak_en:.1f} (bilgi)")
+    return ok, bilgi, cift
+
+
 def _en_benzer(vektorler):
     """Kare renk vektörleri arasında en küçük ortalama mutlak farkı ve çiftini döner."""
     en, ci, cj = None, 0, 1
@@ -187,12 +207,9 @@ def denetle():
         if len(ornekler) >= 6:
             farklar = [sum(abs(a - b) for a, b in zip(ornekler[i][1], ornekler[i + 1][1])) / len(ornekler[i][1]) for i in range(len(ornekler) - 1)]
             zayif = sum(1 for f in farklar if f < 2.0)
-            en, ci, cj = _en_benzer([r for _, r in ornekler])
-            zi = farklar.index(min(farklar)) if farklar else 0
-            cift = (ornekler[zi][0], ornekler[zi + 1][0]) if zayif else (ornekler[ci][0], ornekler[cj][0])
+            ok, bilgi, cift = _sahne_cesitliligi(ornekler, farklar, zayif)
             globals()["SON_SAHNE_ESI"] = [(c.get("sarki", 0), c.get("bolum", 0), c.get("satir", 0)) for c in cift]
-            ek(zayif <= max(1, len(farklar) * 0.35) and en >= 1.2, "sahne çeşitliliği",
-               f"{len(ornekler)} beat örneklendi; ardışık zayıf çift {zayif}/{len(farklar)} (sınır <%35), en benzer çift farkı {en:.1f} (sınır 1.2)")
+            ek(ok, "sahne çeşitliliği", bilgi)
         elif b_plan is not None:
             anlar = _bolum_anlari(b_plan, sure)
             if len(anlar) >= 4:

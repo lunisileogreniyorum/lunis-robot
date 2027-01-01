@@ -10,6 +10,11 @@ UNLU = "aeıioöuüâîû"
 AGIZ = {"a": "a", "â": "a", "e": "e", "ı": "i", "i": "i", "î": "i", "o": "o", "ö": "o", "u": "u", "ü": "u", "û": "u"}
 SAYILAR = {"bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10}
 VARSAYILAN_SURE = [124, 174]   # konu süre yazmasa da video ~2-3 dakika: şarkıların "sure" toplamı aralığı (sn)
+# Video üst sınırı: denetle_video.SURE_MAX (185 sn) ile aynı olmalı. Açılış/kapanış ve
+# başlık kartı videoya ~15 sn ekler; 174 sn şarkı + 15 sn = 189 sn kapıdan düşüyordu.
+VIDEO_SURE_UST = 185
+KART_PAYI = 17                                  # ölçülen ~15 sn + emniyet payı
+SURE_TAVANI = VIDEO_SURE_UST - KART_PAYI        # şarkı "sure" toplamının üst sınırı (168 sn)
 TUR_KELIME = {"köpek": "kopek", "kedi": "kedi", "eşek": "esek", "tavuk": "tavuk", "koyun": "koyun",
               "inek": "inek", "ördek": "ordek", "kurbağa": "kurbaga", "ayı": "ayi", "tavşan": "tavsan", "sincap": "sincap"}  # anahtarlar _duz biçiminde, değerler KARAKTERLER tür adları
 
@@ -404,6 +409,15 @@ PRONUNCIATION_FIXES = {
     "yavaş yavaş": "yavaş, yavaş",
     "pırıl pırıl": "pırıl, pırıl",
     "renk renk": "renk, renk",
+    # Son hecesi yutulan kısa fiiller: şarkıda "yürür" -> "yür" duyuluyordu.
+    # Heceleri ayırmak (boşluk) son heceyi net söyletir; ekrandaki söz değişmez.
+    "yürür": "yü rür",
+    "yürüdü": "yü rü dü",
+    "yürüdük": "yü rü dük",
+    "yürüyor": "yü rü yor",
+    "yürüyelim": "yü rü ye lim",
+    "yürüyüş": "yü rü yüş",
+    "yürürken": "yü rür ken",
 }
 
 
@@ -879,6 +893,9 @@ def denetle(bolum):
             s.append("en fazla 6 şarkı olmalı")
         if not etkili[0] <= toplam <= etkili[1]:
             s.append(f"şarkıların \"sure\" toplamı {etkili[0]}-{etkili[1]} saniye olmalı (video yaklaşık 2-3 dakika), şimdi {toplam}: şarkı ya da kıta {'ekle' if toplam < etkili[0] else 'çıkar'}")
+        # Video üst kapısı: şarkı toplamı + açılış/kapanış/kart payı SURE_MAX'ı aşamaz.
+        elif toplam > SURE_TAVANI and etkili[1] > SURE_TAVANI:
+            s.append(f"şarkıların \"sure\" toplamı en çok {SURE_TAVANI} saniye olmalı (video üst sınırı {VIDEO_SURE_UST} sn, açılış/kapanış/kart payı {KART_PAYI} sn), şimdi {toplam}: kıta çıkar")
     else:
         if not 3 <= len(bolum["sarkilar"]) <= 6:
             s.append("3-6 şarkı olmalı")

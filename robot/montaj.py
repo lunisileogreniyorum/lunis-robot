@@ -54,10 +54,14 @@ def _wav(yol):
     ham = subprocess.run([FFMPEG, "-v", "error", "-i", str(yol), "-ac", "2", "-ar", str(HZ), "-f", "f32le", "-", ], capture_output=True, check=True).stdout
     return np.frombuffer(ham, np.float32).reshape(-1, 2).copy()
 
+KONUSMA_SEVIYESI = 0.85      # konuşma/vokal anında müzik seviyesi
+SORU_SEVIYESI = 0.7          # soru beklemesinde müzik seviyesi (tam sessizlik yok)
+
+
 def _ducking(ses, satirlar):
     """Soru-cevap beklemesinde müziği kesmeden kısar (sidechain benzeri yumuşak zarf).
 
-    Konuşma anında seviye %85; soru satırından sonra 2.5 sn beklemede %35;
+    Konuşma anında seviye %85; soru satırından sonra 2.5 sn beklemede %70;
     diğer yerlerde tam. Müzik kesintisiz akar, hız/ton değişmez. Hata olursa ses aynen kalır.
     """
     try:
@@ -69,7 +73,7 @@ def _ducking(ses, satirlar):
             bas = max(0, int(float(s.get("bas") or 0) * HZ))
             son = min(n, int(float(s.get("son") or 0) * HZ))
             if son > bas:
-                zarf[bas:son] = np.minimum(zarf[bas:son], 0.85)
+                zarf[bas:son] = np.minimum(zarf[bas:son], KONUSMA_SEVIYESI)
             if "?" in str(s.get("metin") or s.get("spoken_text") or ""):
                 from .kalite_kurallari import QUESTION_PAUSE
                 q = s.get("question_wait") if isinstance(s.get("question_wait"), dict) else {}
@@ -80,7 +84,9 @@ def _ducking(ses, satirlar):
                 if i + 1 < len(satirlar) and satirlar[i + 1].get("bas") is not None:
                     b2 = min(b2, max(0, min(n, int(float(satirlar[i + 1]["bas"]) * HZ))))
                 if b2 > b1:
-                    zarf[b1:b2] = np.minimum(zarf[b1:b2], 0.35)
+                    # Soru beklemesinde müzik %70'te kalır: tam sessizlik küçük
+                    # çocukları tedirgin ediyordu. Melodi hiç kesilmez.
+                    zarf[b1:b2] = np.minimum(zarf[b1:b2], SORU_SEVIYESI)
         p = max(1, int(0.15 * HZ))           # yumuşak kenarlar (0.15 sn)
         if p > 1:
             dolgu = p // 2

@@ -12,7 +12,8 @@ from .canlandir import OYUNLAR
 from .cizim import KAHRAMAN, KARAKTERLER, NESNELER, cizilir
 from .ortam import KOK, yaz
 from .sahneler import SAHNELER
-from .sozler import VARSAYILAN_SURE, denetle, giris_veda_ekle, kelime_nesnesi, kelimeler, kucuk, oku, sure_hedefi, yalin
+from .sozler import (SURE_TAVANI, VARSAYILAN_SURE, denetle, giris_veda_ekle, kelime_nesnesi, kelimeler, kucuk,
+                     oku, sure_hedefi, yalin)
 
 API = "https://generativelanguage.googleapis.com/v1beta"
 KISILIK = {"lunis": "Luniş, tavşan, meraklı ve neşeli", "boncuk": "Boncuk, kedi, titiz", "tonton": "Tonton, ayı, yumuşak kalpli",
@@ -362,6 +363,12 @@ def _ayarla(b, hedef):
         q["ara"] = [o for o in (_oyun_kap(o) for o in (q.get("ara") if isinstance(q.get("ara"), list) else [])) if o][:4]
         q["bpm"] = min(132, max(72, round(float(q["bpm"]))))
     az, cok = hedef or VARSAYILAN_SURE
+    # Video üst kapısı: şarkı süreleri toplamı açılış/kapanış/kart payıyla birlikte
+    # denetle_video.SURE_MAX'ı aşamaz. Hedef daha geniş yazılsa da tavan uygulanır.
+    cok = min(cok, SURE_TAVANI)
+    az = max(60, min(az, cok - 10))
+    if b.get("konu"):
+        b["hedef"] = [az, cok]
     # Sözler istenen süreye sığmıyorsa önce en yavaş şarkı hızlanır.
     sure = lambda q: math.ceil(12 + sum(len(x["satirlar"]) for x in q["bolumler"]) * 480 / q["bpm"])
     while sum(map(sure, b["sarkilar"])) > cok and any(q["bpm"] < 132 for q in b["sarkilar"]):
