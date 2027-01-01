@@ -29,6 +29,38 @@ from .sozler import VARSAYILAN_SURE, denetle, giris_veda_ekle, oku, sure_hedefi,
 BOLUM = KOK / "bolumler"
 
 
+def _hazir_bolum_sec(tum, yapilan, i, hedef):
+    """İstenen konuya uyan yazılmış planı seçer; yoksa None.
+
+    Önce süre hedefi birebir tutan plan aranır (eski davranış). Bulunamazsa konu
+    adı birebir uyan plan kabul edilir: yazılmış bir planın kendi ``hedef`` alanı
+    geçerlidir. Böylece varsayılan süre hedefi (``VARSAYILAN_SURE``) yüzünden hazır
+    plan bir kenarda kalıp aynı konu Gemini'ye yeniden yazdırılmaz.
+    """
+
+    def temel(b):
+        return (b.get("kimlik") not in yapilan and b.get("konu")
+                and "oyunlar" in b["sarkilar"][0]["bolumler"][0])
+
+    def konu_uyuyor(b):
+        return ((i.get("no") and b.get("konu_no") == i["no"])
+                or (i.get("konu_id") and b.get("konu_no") == i["konu_id"])
+                or _ayni(b["konu"], i["konu"]))
+
+    # Aynı başlığı taşıyan eski bir kopya (ör. 37-emniyet-kemeri) depoda kalmış
+    # olabilir; düzeltilmiş plan her zaman daha yüksek numaralıdır, o yüzden
+    # adaylar yeniden eskiye taranır.
+    for hedef_kapisi in (True, False):
+        for y, b in reversed(tum):
+            if not temel(b) or not konu_uyuyor(b):
+                continue
+            if hedef_kapisi and b.get("hedef") != hedef:
+                continue
+            if _uretilebilir(b):
+                return y, b
+    return None
+
+
 def _yeni_yaz(tum, konu=None, yapilan=()):
     from .yazar import yeni_bolum
 
@@ -88,8 +120,10 @@ def bolum_hazirla():
             except Exception:
                 pass
             # "oyunlar"ı olmayan yazılmış bölümler eski sürümden kalmadır, yeniden yazılır
-            y = next((y for y, b in tum if b["kimlik"] not in yapilan and b.get("konu") and b.get("hedef") == hedef and "oyunlar" in b["sarkilar"][0]["bolumler"][0] and
-                      ((i.get("no") and b.get("konu_no") == i["no"]) or (i.get("konu_id") and b.get("konu_no") == i["konu_id"]) or _ayni(b["konu"], i["konu"])) and _uretilebilir(b)), None)
+            secim = _hazir_bolum_sec(tum, yapilan, i, hedef)
+            y = secim[0] if secim else None
+            if y is not None:
+                yaz(f"Yazılmış plan kullanılıyor: {y.name}")
         else:
             y = next((y for y, b in tum if b["kimlik"] not in yapilan and not b.get("konu")
                       and sum(q.get("sure", 0) for q in b.get("sarkilar") or []) <= VARSAYILAN_SURE[1] and _uretilebilir(b)), None)
