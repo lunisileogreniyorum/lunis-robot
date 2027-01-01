@@ -53,6 +53,10 @@ jobs:
     outputs:
       yuklenecek: ${{ steps.hazir.outputs.yuklenecek }}
       qa_ok: ${{ steps.kalite.outputs.qa_ok }}
+      # Onay/yükleme işleri yalnız gerçekten video üretildiyse açılır. Üretim
+      # denemeleri tükendiyse bu çıktı 'false' kalır: onaylayacak videosu olmayan
+      # "Waiting" koşusu oluşmaz (koşu #68'de olan buydu).
+      video: ${{ steps.paket.outputs.video }}
     # Depo değişkeni MAKINE=self-hosted yapılırsa GitHub'ın sunucusu yerine kendi bilgisayarın kullanılır.
     runs-on: ${{ vars.MAKINE || 'ubuntu-24.04' }}
     timeout-minutes: 340
@@ -182,6 +186,7 @@ jobs:
         id: paket
         if: (!cancelled()) && steps.bolum.outputs.var == '1'
         run: |
+          echo "video=false" >> "$GITHUB_OUTPUT"
           [ -f calisma/son.json ] || exit 0
           python3 - <<'PY'
           import json, pathlib, shutil
@@ -198,6 +203,8 @@ jobs:
           v = pathlib.Path(str(b.get('video', '')))
           if v.exists(): shutil.copy(v, pathlib.Path('onay-paketi') / v.name)
           PY
+          # Paket gerçekten hazırlandıysa onay işine "video var" bilgisi geçer.
+          echo "video=true" >> "$GITHUB_OUTPUT"
 
       - name: Videoyu sakla
         if: (!cancelled()) && steps.bolum.outputs.var == '1'
@@ -223,7 +230,8 @@ jobs:
   yukle-onay:
     name: Onay ve YouTube'a yükle
     needs: uret
-    if: ${{ needs.uret.outputs.yuklenecek == 'true' && (github.event_name == 'workflow_dispatch' || needs.uret.outputs.qa_ok != 'true') }}
+    # Video üretilmediyse onay kapısı hiç açılmaz (onaylanacak dosya yok).
+    if: ${{ needs.uret.outputs.yuklenecek == 'true' && needs.uret.outputs.video == 'true' && (github.event_name == 'workflow_dispatch' || needs.uret.outputs.qa_ok != 'true') }}
     environment: onay
     runs-on: ${{ vars.MAKINE || 'ubuntu-24.04' }}
     timeout-minutes: 60
