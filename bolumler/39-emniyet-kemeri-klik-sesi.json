@@ -1,0 +1,2334 @@
+{
+  "kimlik": "39-emniyet-kemeri-klik-sesi",
+  "baslik": "Emniyet Kemeri: Klik Sesi Neden Önemli?",
+  "kategori": "Trafikte Güvenlik",
+  "kazanim": "Çocuğunuz çocuk koltuğuna oturup emniyet kemerini takmayı ve klik sesinin koruyuculuğunu öğrenecek.",
+  "kanca": "Arabada neden klik sesini duyarız?",
+  "kapak_yazi": "EMNİYET KEMERİ",
+  "kapak_sahne": "araba",
+  "kapak_nesneler": [
+    "araba",
+    "kemer"
+  ],
+  "thumbnail_prompt": "16:9 YouTube thumbnail: on the left Lunis the cute white bunny sitting safely in a colorful booster car seat smiling happily close-up, on the right a giant shiny seatbelt buckle clicking into place with sparkling stars, bright pastel background, ultra vibrant colors, clean composition, much empty space, no text",
+  "aciklama": "Çocuğunuz çocuk koltuğuna oturup emniyet kemerini takmayı ve klik sesinin koruyuculuğunu öğrenecek.\nOynatma listesi: Trafikte Güvenlik\nLuniş sevimli arabaya biniyor, çocuk koltuğuna oturup emniyet kemerini çekip takıyor. Klik sesini duyarak yolculukta güvende kalmayı neşeyle öğreniyor.",
+  "etiketler": [
+    "emniyet kemeri şarkısı",
+    "çocuk koltuğu şarkısı",
+    "emniyet kemeri çizgi film",
+    "trafikte güvenlik çocuk",
+    "klik sesi şarkısı",
+    "araba güvenliği çocuk",
+    "luniş emniyet kemeri",
+    "okul öncesi trafik kuralları",
+    "bebek şarkıları eğitici"
+  ],
+  "nesneler": {
+    "koltuk": "💺",
+    "kemer": "🎗️",
+    "toka": "🔘"
+  },
+  "sarkilar": [
+    {
+      "ad": "Arabada Kim Zıplıyor?",
+      "bpm": 127,
+      "ton": "C major",
+      "sure": 84,
+      "tarz": "Turkish children's song, bouncy acoustic pop, bright ukulele, acoustic guitar, gentle marimba, sweet gentle young female singing voice, soft innocent tone, playful rhythm",
+      "bas": "lunis",
+      "ekip": [
+        "karamel",
+        "boncuk"
+      ],
+      "ara": [
+        "halka"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "sehir",
+          "satirlar": [
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Emniyet kemeri zamanı."
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 3098854168
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Merhaba canım arkadaşım.",
+              "duration": 3.84,
+              "background": "sehir",
+              "camera_angle": "zoom out",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sehir background, zoom out: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Semantic lock: spoken_text='Merhaba canım arkadaşım.'; background=sehir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Luniş ile Öğreniyorum.",
+              "duration": 3.84,
+              "background": "araba",
+              "camera_angle": "close-up",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | araba background, close-up: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Semantic lock: spoken_text='Luniş ile Öğreniyorum.'; background=araba; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Emniyet kemeri zamanı.",
+              "duration": 3.84,
+              "background": "cayir",
+              "camera_angle": "low angle",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, low angle: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Emniyet kemeri zamanı.\" | Semantic lock: spoken_text='Emniyet kemeri zamanı.'; background=cayir; held_prop=🎗️. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "şaşkın",
+              "prop": "🎗️",
+              "props": [
+                "🎗️"
+              ],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🎗️",
+                "object_key": "🎗️",
+                "popup_label": "kemeri",
+                "object_keys": [
+                  "🎗️"
+                ]
+              },
+              "object_key": "🎗️",
+              "object_keys": [
+                "🎗️"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "araba",
+          "satirlar": [
+            "Gülerek bindi Luniş",
+            "Oturdu koltuğuna",
+            "Arabada kim zıplıyor?",
+            "Baktı hemen yanına"
+          ],
+          "oyunlar": [
+            "bin:araba",
+            "kemertak:otur",
+            "dusun:araba",
+            "gor:araba"
+          ],
+          "gorseller": [
+            "Lunis the cute white bunny happily climbing into a friendly colorful car",
+            "Lunis sitting down neatly in the child safety booster seat",
+            "Lunis wondering with a curious head tilt who could be jumping in the car",
+            "Lunis turning his head to look beside him at his friends"
+          ],
+          "sesler": [
+            "whoosh",
+            "pop",
+            "chime",
+            "sparkle"
+          ],
+          "duygular": [
+            "neşeli",
+            "mutlu",
+            "meraklı",
+            "sakin"
+          ],
+          "popup_etiketleri": [
+            "Araba",
+            "Koltuk",
+            "",
+            ""
+          ],
+          "oyun_plan": [
+            {
+              "ad": "bin",
+              "ns": [
+                "araba"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "otur"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "dusun",
+              "ns": [
+                "araba"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "gor",
+              "ns": [
+                "araba"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            }
+          ],
+          "oyunlar_kanonik": [
+            "bin:araba",
+            "kemertak:otur",
+            "dusun:araba",
+            "gor:araba"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Gülerek bindi Luniş",
+              "duration": 3.84,
+              "background": "araba",
+              "camera_angle": "pan right",
+              "action": "karakterler araca binip yola çıkar (araba, otobüs, tren, uçak, gemi...); nesne araç olmalı",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | araba background, pan right: karakterler araca binip yola çıkar (araba, otobüs, tren, uçak, gemi...); nesne araç olmalı. Lunis the cute white bunny happily climbing into a friendly colorful car | Semantic lock: spoken_text='Gülerek bindi Luniş'; background=araba; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "bin:araba",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "bin",
+              "oyun_nesneleri": [
+                "araba"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "araba",
+                "object_key": "araba",
+                "popup_label": "",
+                "object_keys": [
+                  "araba"
+                ]
+              },
+              "object_key": "araba",
+              "object_keys": [
+                "araba"
+              ]
+            },
+            {
+              "spoken_text": "Oturdu koltuğuna",
+              "duration": 3.84,
+              "background": "kavsak",
+              "camera_angle": "low angle",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kavsak background, low angle: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Lunis sitting down neatly in the child safety booster seat | Semantic lock: spoken_text='Oturdu koltuğuna'; background=kavsak; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:otur",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "otur"
+              ]
+            },
+            {
+              "spoken_text": "Arabada kim zıplıyor?",
+              "duration": 3.84,
+              "background": "araba",
+              "camera_angle": "close-up",
+              "action": "karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | araba background, close-up: karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler. Lunis wondering with a curious head tilt who could be jumping in the car | Semantic lock: spoken_text='Arabada kim zıplıyor?'; background=araba; held_prop=araba. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dusun:araba",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "araba",
+              "props": [
+                "araba"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "dusun",
+              "oyun_nesneleri": [
+                "araba"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "araba",
+                "object_key": "araba",
+                "popup_label": "Arabada",
+                "object_keys": [
+                  "araba"
+                ]
+              },
+              "object_key": "araba",
+              "object_keys": [
+                "araba"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Baktı hemen yanına",
+              "duration": 3.84,
+              "background": "trafik",
+              "camera_angle": "pan right",
+              "action": "karakter yürürken nesneyi fark eder, ona hayranlıkla bakar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | trafik background, pan right: karakter yürürken nesneyi fark eder, ona hayranlıkla bakar. Lunis turning his head to look beside him at his friends | Semantic lock: spoken_text='Baktı hemen yanına'; background=trafik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "gor:araba",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "gor",
+              "oyun_nesneleri": [
+                "araba"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "araba",
+                "object_key": "araba",
+                "popup_label": "",
+                "object_keys": [
+                  "araba"
+                ]
+              },
+              "object_key": "araba",
+              "object_keys": [
+                "araba"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "cayir",
+          "satirlar": [
+            "Koltuk seni koruyor",
+            "Kemer göğsü sarıyor",
+            "Güvenlik pek önemli",
+            "Yolculuk çok güvenli"
+          ],
+          "oyunlar": [
+            "kemertak:tak",
+            "dur",
+            "bin:araba",
+            "sevin:araba"
+          ],
+          "gorseller": [
+            "The booster car seat gently supporting Lunis safely",
+            "Seatbelt strap resting snugly and comfortably across chest",
+            "The cute car moving smoothly along the peaceful street",
+            "Lunis cheering happily with sparkling stars of safety"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "whoosh",
+            "applause"
+          ],
+          "duygular": [
+            "mutlu",
+            "sakin",
+            "neşeli",
+            "mutlu"
+          ],
+          "popup_etiketleri": [
+            "Koltuk",
+            "Kemer",
+            "Önemli",
+            "Güvenli"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "kemertak",
+              "ns": [
+                "tak"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "tak"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "bin",
+              "ns": [
+                "araba"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "sevin",
+              "ns": [
+                "araba"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            }
+          ],
+          "oyunlar_kanonik": [
+            "kemertak:tak",
+            "kemertak:tak",
+            "bin:araba",
+            "sevin:araba"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Koltuk seni koruyor",
+              "duration": 3.84,
+              "background": "oda",
+              "camera_angle": "close-up",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, close-up: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). The booster car seat gently supporting Lunis safely | Semantic lock: spoken_text='Koltuk seni koruyor'; background=oda; held_prop=💺. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:tak",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "💺",
+              "props": [
+                "💺"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Koltuk",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "tak"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "💺",
+                "object_key": "💺",
+                "popup_label": "Koltuk",
+                "object_keys": [
+                  "💺"
+                ]
+              },
+              "object_key": "💺",
+              "object_keys": [
+                "💺"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Kemer göğsü sarıyor",
+              "duration": 3.84,
+              "background": "park",
+              "camera_angle": "wide shot",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, wide shot: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Seatbelt strap resting snugly and comfortably across chest | Semantic lock: spoken_text='Kemer göğsü sarıyor'; background=park; held_prop=🎗️. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:tak",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "🎗️",
+              "props": [
+                "🎗️"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Kemer",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "tak"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🎗️",
+                "object_key": "🎗️",
+                "popup_label": "Kemer",
+                "object_keys": [
+                  "🎗️"
+                ]
+              },
+              "object_key": "🎗️",
+              "object_keys": [
+                "🎗️"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Güvenlik pek önemli",
+              "duration": 3.84,
+              "background": "tren",
+              "camera_angle": "pan right",
+              "action": "karakterler araca binip yola çıkar (araba, otobüs, tren, uçak, gemi...); nesne araç olmalı",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, pan right: karakterler araca binip yola çıkar (araba, otobüs, tren, uçak, gemi...); nesne araç olmalı. The cute car moving smoothly along the peaceful street | Semantic lock: spoken_text='Güvenlik pek önemli'; background=tren; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "bin:araba",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "bin",
+              "oyun_nesneleri": [
+                "araba"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "araba",
+                "object_key": "araba",
+                "popup_label": "",
+                "object_keys": [
+                  "araba"
+                ]
+              },
+              "object_key": "araba",
+              "object_keys": [
+                "araba"
+              ]
+            },
+            {
+              "spoken_text": "Yolculuk çok güvenli",
+              "duration": 3.84,
+              "background": "bahce",
+              "camera_angle": "wide shot",
+              "action": "karakter konfetiler içinde sevinçle zıplar; nesne varsa başının üstünde kaldırır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, wide shot: karakter konfetiler içinde sevinçle zıplar; nesne varsa başının üstünde kaldırır. Lunis cheering happily with sparkling stars of safety | Semantic lock: spoken_text='Yolculuk çok güvenli'; background=bahce; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "sevin:araba",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "sevin",
+              "oyun_nesneleri": [
+                "araba"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "araba",
+                "object_key": "araba",
+                "popup_label": "",
+                "object_keys": [
+                  "araba"
+                ]
+              },
+              "object_key": "araba",
+              "object_keys": [
+                "araba"
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "kavsak",
+          "satirlar": [
+            "Araba giderken zıplanır mı?",
+            "Hayır! Oturmak gerek, aferin!",
+            "Öne doğru hiç kaymaz",
+            "Peki kemer nasıl takılır?"
+          ],
+          "oyunlar": [
+            "dusun:araba",
+            "",
+            "dur",
+            ""
+          ],
+          "gorseller": [
+            "Lunis thinking and asking if anyone should jump while car is moving",
+            "Lunis nodding with praise stars showing sitting properly is best",
+            "Hand gesture showing stay still and seated firmly in place",
+            "Lunis pointing down at the seatbelt wondering how to buckle it"
+          ],
+          "sesler": [
+            "chime",
+            "applause",
+            "pop",
+            "chime"
+          ],
+          "duygular": [
+            "meraklı",
+            "mutlu",
+            "sakin",
+            "meraklı"
+          ],
+          "popup_etiketleri": [
+            "Soru?",
+            "Aferin!",
+            "Önemli",
+            "Kemer?"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "dusun",
+              "ns": [
+                "araba"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "otur"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "dur",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "tak"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 3098854168
+            }
+          ],
+          "oyunlar_kanonik": [
+            "dusun:araba",
+            "kemertak:otur",
+            "dur",
+            "kemertak:tak"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Araba giderken zıplanır mı?",
+              "duration": 3.84,
+              "background": "araba",
+              "camera_angle": "close-up",
+              "action": "karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | araba background, close-up: karakter düşünür; düşünce balonunda nesne ve soru işareti çıkar; çocuğa soruyu sorar, cevabı bekler. Lunis thinking and asking if anyone should jump while car is moving | Semantic lock: spoken_text='Araba giderken zıplanır mı?'; background=araba; held_prop=araba. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dusun:araba",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "araba",
+              "props": [
+                "araba"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "dusun",
+              "oyun_nesneleri": [
+                "araba"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "araba",
+                "object_key": "araba",
+                "popup_label": "Araba",
+                "object_keys": [
+                  "araba"
+                ]
+              },
+              "object_key": "araba",
+              "object_keys": [
+                "araba"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Hayır! Oturmak gerek, aferin!",
+              "duration": 3.84,
+              "background": "pazar",
+              "camera_angle": "low angle",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, low angle: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Lunis nodding with praise stars showing sitting properly is best | Semantic lock: spoken_text='Hayır! Oturmak gerek, aferin!'; background=pazar; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:otur",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "otur"
+              ]
+            },
+            {
+              "spoken_text": "Öne doğru hiç kaymaz",
+              "duration": 3.84,
+              "background": "yaya",
+              "camera_angle": "zoom out",
+              "action": "arkadaşı elini kaldırıp durdurur: tehlike ya da yanlış davranış uyarısı; nesne karakterin elindedir",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yaya background, zoom out: arkadaşı elini kaldırıp durdurur: tehlike ya da yanlış davranış uyarısı; nesne karakterin elindedir. Hand gesture showing stay still and seated firmly in place | Semantic lock: spoken_text='Öne doğru hiç kaymaz'; background=yaya; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dur",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "dur",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Peki kemer nasıl takılır?",
+              "duration": 3.84,
+              "background": "banyo",
+              "camera_angle": "close-up",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | banyo background, close-up: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar); çocuğa soruyu sorar, cevabı bekler. Lunis pointing down at the seatbelt wondering how to buckle it | Semantic lock: spoken_text='Peki kemer nasıl takılır?'; background=banyo; held_prop=🎗️. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:tak",
+              "sarki": 0,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "🎗️",
+              "props": [
+                "🎗️"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "tak"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🎗️",
+                "object_key": "🎗️",
+                "popup_label": "kemer",
+                "object_keys": [
+                  "🎗️"
+                ]
+              },
+              "object_key": "🎗️",
+              "object_keys": [
+                "🎗️"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "trafik",
+          "satirlar": [
+            "Koltuk seni koruyor",
+            "Kemer göğsü sarıyor",
+            "Güvenlik pek önemli",
+            "Yolculuk çok güvenli"
+          ],
+          "oyunlar": [
+            "goster:koltuk+araba",
+            "",
+            "halka",
+            "dans"
+          ],
+          "gorseller": [
+            "Close-up of the booster seat protecting the child inside the car",
+            "Seatbelt holding Lunis securely and gently over shoulder",
+            "Friends joining hands happily showing teamwork and safety",
+            "Lunis doing a cheerful seated dance waving his hands"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "whoosh",
+            "boing"
+          ],
+          "duygular": [
+            "mutlu",
+            "sakin",
+            "neşeli",
+            "heyecanlı"
+          ],
+          "popup_etiketleri": [
+            "Koltuk",
+            "Kemer",
+            "Önemli",
+            "Güvenli"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "goster",
+              "ns": [
+                "💺",
+                "araba"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "tak"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "halka",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            null
+          ],
+          "oyunlar_kanonik": [
+            "goster:koltuk+araba",
+            "kemertak:tak",
+            "halka",
+            "dans"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Koltuk seni koruyor",
+              "duration": 3.84,
+              "background": "oda",
+              "camera_angle": "pan right",
+              "action": "nesneler sırayla ortada büyüyerek belirir, karakterler onları tanıtır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, pan right: nesneler sırayla ortada büyüyerek belirir, karakterler onları tanıtır. Close-up of the booster seat protecting the child inside the car | Semantic lock: spoken_text='Koltuk seni koruyor'; background=oda; held_prop=💺. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "goster:koltuk+araba",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "💺",
+              "props": [
+                "💺"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Koltuk",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "goster",
+              "oyun_nesneleri": [
+                "💺",
+                "araba"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "💺",
+                "object_key": "💺",
+                "popup_label": "Koltuk",
+                "object_keys": [
+                  "💺",
+                  "araba"
+                ]
+              },
+              "object_key": "💺",
+              "object_keys": [
+                "💺",
+                "araba"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Kemer göğsü sarıyor",
+              "duration": 3.84,
+              "background": "ciftlik",
+              "camera_angle": "low angle",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | ciftlik background, low angle: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Seatbelt holding Lunis securely and gently over shoulder | Semantic lock: spoken_text='Kemer göğsü sarıyor'; background=ciftlik; held_prop=🎗️. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:tak",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "🎗️",
+              "props": [
+                "🎗️"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Kemer",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "tak"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🎗️",
+                "object_key": "🎗️",
+                "popup_label": "Kemer",
+                "object_keys": [
+                  "🎗️"
+                ]
+              },
+              "object_key": "🎗️",
+              "object_keys": [
+                "🎗️"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Güvenlik pek önemli",
+              "duration": 3.84,
+              "background": "deniz",
+              "camera_angle": "pan left",
+              "action": "bütün karakterler el ele tutuşup halka olur, birlikte sallanır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | deniz background, pan left: bütün karakterler el ele tutuşup halka olur, birlikte sallanır. Friends joining hands happily showing teamwork and safety | Semantic lock: spoken_text='Güvenlik pek önemli'; background=deniz; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "halka",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "halka",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Yolculuk çok güvenli",
+              "duration": 3.84,
+              "background": "disko",
+              "camera_angle": "zoom in",
+              "action": "dans eder ve şarkıya ritimle eşlik eder",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | disko background, zoom in: dans eder ve şarkıya ritimle eşlik eder. Lunis doing a cheerful seated dance waving his hands | Semantic lock: spoken_text='Yolculuk çok güvenli'; background=disko; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dans",
+              "sarki": 0,
+              "bolum": 4,
+              "satir": 3,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "",
+              "oyun_nesneleri": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Çek, Tak, Klik Sesini Duy",
+      "bpm": 127,
+      "ton": "G major",
+      "sure": 84,
+      "tarz": "Turkish children's song, lively sing-along march, cheerful xylophone, clapping beats, sweet gentle young female singing voice, soft innocent tone, upbeat and motivating",
+      "bas": "lunis",
+      "ekip": [
+        "karamel",
+        "tonton"
+      ],
+      "ara": [
+        "incele:toka"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "park",
+          "satirlar": [
+            "Kemeri tuttun eline",
+            "Çektin yavaşça göğsüne",
+            "Tokayı yerine yaklaştır",
+            "Klik sesi neden önemli?"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            "incele:toka",
+            "yakin:araba"
+          ],
+          "gorseller": [
+            "Close-up of Lunis little paws holding the seatbelt strap",
+            "Pulling the seatbelt strap smoothly across the chest",
+            "Magnifying glass zooming in on the shiny buckle slot",
+            "Lunis looking curious with a question mark about the click sound"
+          ],
+          "sesler": [
+            "pop",
+            "whoosh",
+            "sparkle",
+            "chime"
+          ],
+          "duygular": [
+            "heyecanlı",
+            "sakin",
+            "meraklı",
+            "meraklı"
+          ],
+          "popup_etiketleri": [
+            "Kemer",
+            "Çek",
+            "Toka",
+            "Önemli?"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "kemertak",
+              "ns": [
+                "tak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "dur",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "incele",
+              "ns": [
+                "🔘"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "klik"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 3098854168
+            }
+          ],
+          "oyunlar_kanonik": [
+            "kemertak:tak",
+            "dur",
+            "incele:toka",
+            "kemertak:klik"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Kemeri tuttun eline",
+              "duration": 3.84,
+              "background": "park",
+              "camera_angle": "pan left",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, pan left: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Close-up of Lunis little paws holding the seatbelt strap | Semantic lock: spoken_text='Kemeri tuttun eline'; background=park; held_prop=🎗️. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:tak",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "🎗️",
+              "props": [
+                "🎗️"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Kemeri",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "tak"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🎗️",
+                "object_key": "🎗️",
+                "popup_label": "Kemeri",
+                "object_keys": [
+                  "🎗️"
+                ]
+              },
+              "object_key": "🎗️",
+              "object_keys": [
+                "🎗️"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Çektin yavaşça göğsüne",
+              "duration": 3.84,
+              "background": "oyuncak",
+              "camera_angle": "zoom in",
+              "action": "arkadaşı elini kaldırıp durdurur: tehlike ya da yanlış davranış uyarısı; nesne karakterin elindedir",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oyuncak background, zoom in: arkadaşı elini kaldırıp durdurur: tehlike ya da yanlış davranış uyarısı; nesne karakterin elindedir. Pulling the seatbelt strap smoothly across the chest | Semantic lock: spoken_text='Çektin yavaşça göğsüne'; background=oyuncak; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dur",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "dur",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Tokayı yerine yaklaştır",
+              "duration": 3.84,
+              "background": "mutfak",
+              "camera_angle": "pan right",
+              "action": "karakter büyüteçle nesneye yakından bakar; ikinci nesne varsa merceğin içinde çevresinde dolaşır",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | mutfak background, pan right: karakter büyüteçle nesneye yakından bakar; ikinci nesne varsa merceğin içinde çevresinde dolaşır. Magnifying glass zooming in on the shiny buckle slot | Semantic lock: spoken_text='Tokayı yerine yaklaştır'; background=mutfak; held_prop=🔘. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "incele:toka",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "🔘",
+              "props": [
+                "🔘"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Tokayı",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "incele",
+              "oyun_nesneleri": [
+                "🔘"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🔘",
+                "object_key": "🔘",
+                "popup_label": "Tokayı",
+                "object_keys": [
+                  "🔘"
+                ]
+              },
+              "object_key": "🔘",
+              "object_keys": [
+                "🔘"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Klik sesi neden önemli?",
+              "duration": 3.84,
+              "background": "orman",
+              "camera_angle": "close-up",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | orman background, close-up: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar); çocuğa soruyu sorar, cevabı bekler. Lunis looking curious with a question mark about the click sound | Semantic lock: spoken_text='Klik sesi neden önemli?'; background=orman; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:klik",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 3,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "klik"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "tren",
+          "satirlar": [
+            "Çek, tak, klik sesini duy!",
+            "Kemer takmak çok önemli",
+            "Klik sesi güvende demek",
+            "Gülümse artık yollarda"
+          ],
+          "oyunlar": [
+            "",
+            "",
+            "sevin:araba",
+            "selam"
+          ],
+          "gorseller": [
+            "The buckle clicking firmly into socket with shining golden stars",
+            "Lunis sitting upright with the locked seatbelt fastened",
+            "Lunis clapping happily feeling safe and protected",
+            "Lunis smiling and waving through the car window"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "applause",
+            "giggle"
+          ],
+          "duygular": [
+            "heyecanlı",
+            "mutlu",
+            "mutlu",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "KLİK!",
+            "Önemli",
+            "Güvende",
+            "Yolculuk"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "kemertak",
+              "ns": [
+                "klik"
+              ],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "tak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "klik"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 3098854168
+            }
+          ],
+          "oyunlar_kanonik": [
+            "kemertak:klik",
+            "kemertak:tak",
+            "kemertak:klik",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Çek, tak, klik sesini duy!",
+              "duration": 3.84,
+              "background": "tren",
+              "camera_angle": "zoom in",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | tren background, zoom in: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). The buckle clicking firmly into socket with shining golden stars | Semantic lock: spoken_text='Çek, tak, klik sesini duy!'; background=tren; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:klik",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "klik"
+              ]
+            },
+            {
+              "spoken_text": "Kemer takmak çok önemli",
+              "duration": 3.84,
+              "background": "sinif",
+              "camera_angle": "zoom out",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sinif background, zoom out: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Lunis sitting upright with the locked seatbelt fastened | Semantic lock: spoken_text='Kemer takmak çok önemli'; background=sinif; held_prop=🎗️. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:tak",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "🎗️",
+              "props": [
+                "🎗️"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Kemer",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "tak"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🎗️",
+                "object_key": "🎗️",
+                "popup_label": "Kemer",
+                "object_keys": [
+                  "🎗️"
+                ]
+              },
+              "object_key": "🎗️",
+              "object_keys": [
+                "🎗️"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Klik sesi güvende demek",
+              "duration": 3.84,
+              "background": "klinik",
+              "camera_angle": "zoom in",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | klinik background, zoom in: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Lunis clapping happily feeling safe and protected | Semantic lock: spoken_text='Klik sesi güvende demek'; background=klinik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:klik",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "klik"
+              ]
+            },
+            {
+              "spoken_text": "Gülümse artık yollarda",
+              "duration": 3.84,
+              "background": "kutuphane",
+              "camera_angle": "pan right",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kutuphane background, pan right: karakterler sırayla öne çıkıp ekrana el sallar. Lunis smiling and waving through the car window | Semantic lock: spoken_text='Gülümse artık yollarda'; background=kutuphane; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "giggle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "yaya",
+          "satirlar": [
+            "Klik sesi ne anlatır?",
+            "Evet! Kemer takıldı, harika!",
+            "Ön koltukta oturulmaz",
+            "Kemerini taktı Luniş"
+          ],
+          "oyunlar": [
+            "yakin:araba",
+            "",
+            "",
+            ""
+          ],
+          "gorseller": [
+            "Lunis looking directly forward asking an engaging question",
+            "Confetti popping around Lunis with praise word Harikasın",
+            "Clear visual showing children safely seated in the back seat",
+            "Lunis proudly fastening his seatbelt completely on his own"
+          ],
+          "sesler": [
+            "chime",
+            "applause",
+            "pop",
+            "sparkle"
+          ],
+          "duygular": [
+            "meraklı",
+            "mutlu",
+            "sakin",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "Soru?",
+            "Harikasın!",
+            "Arka Koltuk",
+            "Kemer"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "kemertak",
+              "ns": [
+                "klik"
+              ],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "tak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "otur"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "tak"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 8,
+              "renk": "",
+              "varyant": 3098854168
+            }
+          ],
+          "oyunlar_kanonik": [
+            "kemertak:klik",
+            "kemertak:tak",
+            "kemertak:otur",
+            "kemertak:tak"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Klik sesi ne anlatır?",
+              "duration": 3.84,
+              "background": "yaya",
+              "camera_angle": "close-up",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | yaya background, close-up: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar); çocuğa soruyu sorar, cevabı bekler. Lunis looking directly forward asking an engaging question | Semantic lock: spoken_text='Klik sesi ne anlatır?'; background=yaya; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:klik",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "klik"
+              ],
+              "question_wait_seconds": 2.5,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ]
+            },
+            {
+              "spoken_text": "Evet! Kemer takıldı, harika!",
+              "duration": 3.84,
+              "background": "piknik",
+              "camera_angle": "wide shot",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, wide shot: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Confetti popping around Lunis with praise word Harikasın | Semantic lock: spoken_text='Evet! Kemer takıldı, harika!'; background=piknik; held_prop=🎗️. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:tak",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "🎗️",
+              "props": [
+                "🎗️"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Kemer",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "tak"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🎗️",
+                "object_key": "🎗️",
+                "popup_label": "Kemer",
+                "object_keys": [
+                  "🎗️"
+                ]
+              },
+              "object_key": "🎗️",
+              "object_keys": [
+                "🎗️"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Ön koltukta oturulmaz",
+              "duration": 3.84,
+              "background": "oda",
+              "camera_angle": "low angle",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, low angle: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Clear visual showing children safely seated in the back seat | Semantic lock: spoken_text='Ön koltukta oturulmaz'; background=oda; held_prop=💺. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:otur",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "💺",
+              "props": [
+                "💺"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "koltukta",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "otur"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "💺",
+                "object_key": "💺",
+                "popup_label": "koltukta",
+                "object_keys": [
+                  "💺"
+                ]
+              },
+              "object_key": "💺",
+              "object_keys": [
+                "💺"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Kemerini taktı Luniş",
+              "duration": 3.84,
+              "background": "sera",
+              "camera_angle": "wide shot",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | sera background, wide shot: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Lunis proudly fastening his seatbelt completely on his own | Semantic lock: spoken_text='Kemerini taktı Luniş'; background=sera; held_prop=🎗️. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:tak",
+              "sarki": 1,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "🎗️",
+              "props": [
+                "🎗️"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Kemerini",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "tak"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🎗️",
+                "object_key": "🎗️",
+                "popup_label": "Kemerini",
+                "object_keys": [
+                  "🎗️"
+                ]
+              },
+              "object_key": "🎗️",
+              "object_keys": [
+                "🎗️"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "bahce",
+          "satirlar": [
+            "Çek, tak, klik sesini duy!",
+            "Kemer takmak çok önemli",
+            "Klik sesi güvende demek",
+            "Gülümse artık yollarda"
+          ],
+          "oyunlar": [
+            "",
+            "goster:koltuk+araba",
+            "",
+            "dans"
+          ],
+          "gorseller": [
+            "Buckle snapping shut with big bold glowing KLİK letters",
+            "Showcasing the safe car seat and protective seatbelt",
+            "Friends celebrating safety together with happy high-fives",
+            "All friends dancing happily on the lawn as the car rests safely"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "applause",
+            "boing"
+          ],
+          "duygular": [
+            "heyecanlı",
+            "mutlu",
+            "mutlu",
+            "neşeli"
+          ],
+          "popup_etiketleri": [
+            "KLİK!",
+            "Önemli",
+            "Güvende",
+            "Dans!"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "kemertak",
+              "ns": [
+                "klik"
+              ],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 9,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "tak"
+              ],
+              "bas": "karamel",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 10,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "kemertak",
+              "ns": [
+                "klik"
+              ],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "karamel"
+              ],
+              "tek": 11,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            null
+          ],
+          "oyunlar_kanonik": [
+            "kemertak:klik",
+            "kemertak:tak",
+            "kemertak:klik",
+            "dans"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Çek, tak, klik sesini duy!",
+              "duration": 3.84,
+              "background": "bahce",
+              "camera_angle": "low angle",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, low angle: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Buckle snapping shut with big bold glowing KLİK letters | Semantic lock: spoken_text='Çek, tak, klik sesini duy!'; background=bahce; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:klik",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "klik"
+              ]
+            },
+            {
+              "spoken_text": "Kemer takmak çok önemli",
+              "duration": 3.84,
+              "background": "mikrop",
+              "camera_angle": "close-up",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | mikrop background, close-up: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Showcasing the safe car seat and protective seatbelt | Semantic lock: spoken_text='Kemer takmak çok önemli'; background=mikrop; held_prop=🎗️. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:tak",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "🎗️",
+              "props": [
+                "🎗️"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Kemer",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "tak"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🎗️",
+                "object_key": "🎗️",
+                "popup_label": "Kemer",
+                "object_keys": [
+                  "🎗️"
+                ]
+              },
+              "object_key": "🎗️",
+              "object_keys": [
+                "🎗️"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Klik sesi güvende demek",
+              "duration": 3.84,
+              "background": "geri",
+              "camera_angle": "zoom in",
+              "action": "karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, zoom in: karakter araba koltuğuna oturup emniyet kemerini takar; nesne adım olur: otur (koltuğa oturur), tak (kemeri göğsünden geçirir), klik (kemer klik der, yıldızlar parlar). Friends celebrating safety together with happy high-fives | Semantic lock: spoken_text='Klik sesi güvende demek'; background=geri; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "kemertak:klik",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 2,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "kemertak",
+              "oyun_nesneleri": [
+                "klik"
+              ]
+            },
+            {
+              "spoken_text": "Gülümse artık yollarda",
+              "duration": 3.84,
+              "background": "polis",
+              "camera_angle": "zoom out",
+              "action": "dans eder ve şarkıya ritimle eşlik eder",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | polis background, zoom out: dans eder ve şarkıya ritimle eşlik eder. All friends dancing happily on the lawn as the car rests safely | Semantic lock: spoken_text='Gülümse artık yollarda'; background=polis; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "dans",
+              "sarki": 1,
+              "bolum": 3,
+              "satir": 3,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "pazar",
+          "satirlar": [
+            "Görüşmek üzere canım arkadaşım.",
+            "Bir sonraki videoda görüşelim.",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 3098854168
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "karamel",
+                "tonton"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 3098854168
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Görüşmek üzere canım arkadaşım.",
+              "duration": 3.84,
+              "background": "pazar",
+              "camera_angle": "pan left",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | pazar background, pan left: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Görüşmek üzere canım arkadaşım.\" | Semantic lock: spoken_text='Görüşmek üzere canım arkadaşım.'; background=pazar; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Bir sonraki videoda görüşelim.",
+              "duration": 3.84,
+              "background": "cilek",
+              "camera_angle": "wide shot",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cilek background, wide shot: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Bir sonraki videoda görüşelim.\" | Semantic lock: spoken_text='Bir sonraki videoda görüşelim.'; background=cilek; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Hoşça kal!",
+              "duration": 3.84,
+              "background": "balon",
+              "camera_angle": "zoom in",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | balon background, zoom in: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Hoşça kal!\" | Semantic lock: spoken_text='Hoşça kal!'; background=balon; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 1,
+              "bolum": 4,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "Emniyet Kemeri: Klik Sesi Neden Önemli?",
+  "hedef": [
+    124,
+    168
+  ]
+}

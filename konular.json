@@ -117,7 +117,7 @@
     "sarki_2": "Dev ve Minik, Hızlı ve Yavaş",
     "ana_obje": "büyük kahverengi ayı ve minik sevimli karınca",
     "thumbnail_metin": "BÜYÜK MÜ KÜÇÜK MÜ?",
-    "durum": "bekliyor"
+    "durum": "tamamlandi"
   },
   {
     "gun": 14,
@@ -132,18 +132,6 @@
     "durum": "bekliyor"
   },
   {
-    "gun": 5,
-    "konu_id": 19,
-    "kategori": "Duygular ve Sosyal",
-    "baslik": "Duygular Şarkısı: Kızdığında Ejderha mı Olursun?",
-    "kazanim": "Mutlu, üzgün, kızgın, şaşkın ve korkmuş ifadelerini tanıma",
-    "sarki_1": "Kule Yıkılınca Ne Hissettim?",
-    "sarki_2": "Yüzüne Bak, Duygunu Sözle Söyle",
-    "ana_obje": "duygu yüz ifadeli balonlar ve yıkılan blok kulesi",
-    "thumbnail_metin": "SEN NE HİSSETTİN?",
-    "durum": "bekliyor"
-  },
-  {
     "gun": 11,
     "konu_id": 3,
     "kategori": "Öz Bakım ve Hijyen",
@@ -153,6 +141,18 @@
     "sarki_2": "Pijamanı Giy, Işıkları Kıs, İyi Geceler",
     "ana_obje": "hilal ay dede, yıldızlar, yastık ve uyku lambası",
     "thumbnail_metin": "İYİ GECELER!",
+    "durum": "bekliyor"
+  },
+  {
+    "gun": 5,
+    "konu_id": 19,
+    "kategori": "Duygular ve Sosyal",
+    "baslik": "Duygular Şarkısı: Kızdığında Ejderha mı Olursun?",
+    "kazanim": "Mutlu, üzgün, kızgın, şaşkın ve korkmuş ifadelerini tanıma",
+    "sarki_1": "Kule Yıkılınca Ne Hissettim?",
+    "sarki_2": "Yüzüne Bak, Duygunu Sözle Söyle",
+    "ana_obje": "duygu yüz ifadeli balonlar ve yıkılan blok kulesi",
+    "thumbnail_metin": "SEN NE HİSSETTİN?",
     "durum": "bekliyor"
   },
   {
@@ -312,6 +312,18 @@
     "durum": "bekliyor"
   },
   {
+    "gun": 27,
+    "konu_id": 30,
+    "kategori": "Kavramlar ve Doğa",
+    "baslik": "Tohumdan Çiçeğe: Küçük Tanecik Nasıl Büyüdü?",
+    "kazanim": "Bitki yaşam döngüsü (tohum, toprak, su, güneş) ve doğa sevgisi",
+    "sarki_1": "Toprağın Altındaki Uykucu Tohum",
+    "sarki_2": "Kaz, Ek, Sula, Güneşe Bırak",
+    "ana_obje": "saksı, minik tohum, filiz ve çiçek açmış bitki",
+    "thumbnail_metin": "NASIL BÜYÜDÜ?",
+    "durum": "bekliyor"
+  },
+  {
     "gun": 16,
     "konu_id": 4,
     "kategori": "Öz Bakım ve Hijyen",
@@ -321,18 +333,6 @@
     "sarki_2": "Kırmızı, Yeşil, Turuncu: Güçlü Tabağım",
     "ana_obje": "havuç, brokoli, domates ve renkli yemek tabağı",
     "thumbnail_metin": "SÜPER TABAK!",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 7,
-    "konu_id": 26,
-    "kategori": "Kavramlar ve Doğa",
-    "baslik": "Şekiller Dedektifi: Odada Kaç Daire Var?",
-    "kazanim": "Daire, kare, üçgen ve dikdörtgeni günlük nesnelerde bulma",
-    "sarki_1": "Şekiller Nereye Saklandı?",
-    "sarki_2": "Yuvarlak Saat, Köşeli Pencere, Sivri Çatı",
-    "ana_obje": "büyüteç, daire, kare, üçgen ve dikdörtgen şekiller",
-    "thumbnail_metin": "KAÇ DAİRE VAR?",
     "durum": "bekliyor"
   },
   {
@@ -348,6 +348,18 @@
     "durum": "tamamlandi"
   },
   {
+    "gun": 7,
+    "konu_id": 26,
+    "kategori": "Kavramlar ve Doğa",
+    "baslik": "Şekiller Dedektifi: Odada Kaç Daire Var?",
+    "kazanim": "Daire, kare, üçgen ve dikdörtgeni günlük nesnelerde bulma",
+    "sarki_1": "Şekiller Nereye Saklandı?",
+    "sarki_2": "Yuvarlak Saat, Köşeli Pencere, Sivri Çatı",
+    "ana_obje": "büyüteç, daire, kare, üçgen ve dikdörtgen şekiller",
+    "thumbnail_metin": "KAÇ DAİRE VAR?",
+    "durum": "bekliyor"
+  },
+  {
     "gun": 20,
     "konu_id": 22,
     "kategori": "Duygular ve Sosyal",
@@ -357,18 +369,6 @@
     "sarki_2": "Gülümse, Sil Baştan Bir Daha Dene",
     "ana_obje": "renkli lego/blok kulesi ve yıldız konfeti",
     "thumbnail_metin": "TEKRAR DENE!",
-    "durum": "bekliyor"
-  },
-  {
-    "gun": 27,
-    "konu_id": 30,
-    "kategori": "Kavramlar ve Doğa",
-    "baslik": "Tohumdan Çiçeğe: Küçük Tanecik Nasıl Büyüdü?",
-    "kazanim": "Bitki yaşam döngüsü (tohum, toprak, su, güneş) ve doğa sevgisi",
-    "sarki_1": "Toprağın Altındaki Uykucu Tohum",
-    "sarki_2": "Kaz, Ek, Sula, Güneşe Bırak",
-    "ana_obje": "saksı, minik tohum, filiz ve çiçek açmış bitki",
-    "thumbnail_metin": "NASIL BÜYÜDÜ?",
     "durum": "bekliyor"
   }
 ]
