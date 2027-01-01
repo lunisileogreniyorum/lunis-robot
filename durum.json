@@ -235,6 +235,43 @@
           "satir": "Güm güm patlar fişekler,"
         }
       ]
+    },
+    {
+      "kimlik": "39-emniyet-kemeri-klik-sesi",
+      "baslik": "Emniyet Kemeri: Klik Sesi Neden Önemli? | Trafikte Güvenlik | Luniş İle Çocuk Şarkıları",
+      "video": "https://youtu.be/WanKGbTXMGQ",
+      "gun": "2027-01-01",
+      "tarih": "2027-01-01 19:31",
+      "gizlilik": "public",
+      "shortlar": [
+        "https://youtu.be/5QYSLV4-vsU",
+        "https://youtu.be/awwv-ZeDvh0",
+        "https://youtu.be/bu5cYXWabcg"
+      ],
+      "short": "https://youtu.be/5QYSLV4-vsU",
+      "short_detay": [
+        {
+          "id": "5QYSLV4-vsU",
+          "bas": 120.45,
+          "son": 166.54,
+          "sarki": "Çek, Tak, Klik Sesini Duy",
+          "satir": "Çek, tak, klik sesini duy!"
+        },
+        {
+          "id": "awwv-ZeDvh0",
+          "bas": 41.98,
+          "son": 88.24,
+          "sarki": "Arabada Kim Zıplıyor?",
+          "satir": "Koltuk seni koruyor"
+        },
+        {
+          "id": "bu5cYXWabcg",
+          "bas": 154.27,
+          "son": 180.58,
+          "sarki": "Çek, Tak, Klik Sesini Duy",
+          "satir": "Çek, tak, klik sesini duy!"
+        }
+      ]
     }
   ]
 }
