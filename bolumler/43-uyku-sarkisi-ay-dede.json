@@ -1,0 +1,1885 @@
+{
+  "kimlik": "43-uyku-sarkisi-ay-dede",
+  "etkilesim_formati": true,
+  "baslik": "Uyku Şarkısı: Ay Dede Nereye Gidiyor?",
+  "kategori": "Günlük Rutinler",
+  "kazanim": "Çocuğunuz Luniş ile akşam rutinini tamamlamayı ve uykunun büyümeye etkisini öğrenecek.",
+  "kanca": "Ay Dede gökyüzünden kime gülümsüyor?",
+  "kapak_yazi": "UYKU VAKTİ",
+  "kapak_sahne": "gece",
+  "kapak_nesneler": [
+    "ay",
+    "yastik"
+  ],
+  "thumbnail_prompt": "16:9 YouTube thumbnail: on the left Lunis the cute white bunny close-up with a sleepy happy face hugging a fluffy pillow, on the right a giant glowing yellow crescent moon and twinkling stars, plain dark blue pastel background, ultra vibrant colors, clean composition, much empty space, no text",
+  "aciklama": "Çocuğunuz Luniş ile akşam rutinini tamamlamayı ve uykunun büyümeye etkisini öğrenecek.\nOynatma listesi: Günlük Rutinler\nLuniş ve Tonton ile pijamamızı giyiyor, uyku lambasını yakıp tatlı rüyalara dalıyoruz. Düzenli uykunun bizi nasıl dinlendirip büyüttüğünü keşfediyoruz.",
+  "etiketler": [
+    "uyku şarkısı",
+    "ay dede şarkısı",
+    "akşam rutini",
+    "bebek uyku şarkısı",
+    "çocuk uyku şarkısı",
+    "iyi geceler şarkısı",
+    "lullaby türkçe",
+    "ninni dinle",
+    "uyku vakti"
+  ],
+  "nesneler": {
+    "pijama": "👕",
+    "lamba": "💡",
+    "ayicik": "🧸"
+  },
+  "sarkilar": [
+    {
+      "ad": "Esneyen Ayıcık ve Yıldızlar",
+      "bpm": 118,
+      "ton": "C major",
+      "sure": 57,
+      "tarz": "Turkish children's song, sweet gentle young female singing voice, soft innocent tone, soothing bedtime lullaby, acoustic guitar, celeste, glockenspiel, peaceful tempo",
+      "bas": "lunis",
+      "ekip": [
+        "tonton",
+        "bulut"
+      ],
+      "ara": [
+        "gor:ay",
+        "saril"
+      ],
+      "bolumler": [
+        {
+          "tur": "giris",
+          "sahne": "gece",
+          "satirlar": [
+            "Merhaba canım arkadaşım.",
+            "Luniş ile Öğreniyorum.",
+            "Uyku zamanı."
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "etkilesim": [
+            "",
+            "",
+            ""
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "bulut"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "bulut"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "bulut"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2988686075
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Merhaba canım arkadaşım.",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "pan right",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, pan right: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Merhaba canım arkadaşım.\" | Semantic lock: spoken_text='Merhaba canım arkadaşım.'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Luniş ile Öğreniyorum.",
+              "duration": 5.3,
+              "background": "lamba",
+              "camera_angle": "zoom in",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | lamba background, zoom in: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Luniş ile Öğreniyorum.\" | Semantic lock: spoken_text='Luniş ile Öğreniyorum.'; background=lamba; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Uyku zamanı.",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "zoom out",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, zoom out: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Uyku zamanı.\" | Semantic lock: spoken_text='Uyku zamanı.'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 0,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "giris",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "kita",
+          "sahne": "lamba",
+          "satirlar": [
+            "Gökte parlar sarı Ay Dede,",
+            "Esner Tonton kendi evinde.",
+            "Yıldızlar el sallar gökyüzünden,",
+            "Yumuşakça esner tatlı Luniş."
+          ],
+          "oyunlar": [
+            "gor:ay",
+            "saril",
+            "selam",
+            "dans"
+          ],
+          "gorseller": [
+            "close-up of the bright yellow crescent moon smiling in the dark garden night sky",
+            "Tonton the friendly brown bear yawning gently near his wooden cottage",
+            "twinkling golden stars waving happily from the deep blue sky",
+            "Lunis the cute white bunny stretching arms and yawning peacefully"
+          ],
+          "sesler": [
+            "sparkle",
+            "pop",
+            "sparkle",
+            "giggle"
+          ],
+          "duygular": [
+            "sakin",
+            "sakin",
+            "mutlu",
+            "sakin"
+          ],
+          "etkilesim": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "popup_etiketleri": [
+            "Ay Dede",
+            "Tonton",
+            "Yıldızlar",
+            "Luniş"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "bulut"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "bulut"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "bulut",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "bulut"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 2988686075
+            }
+          ],
+          "oyunlar_kanonik": [
+            "aksamrutini",
+            "aksamrutini",
+            "aksamrutini",
+            "aksamrutini"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Gökte parlar sarı Ay Dede,",
+              "duration": 5.3,
+              "background": "uzay",
+              "camera_angle": "pan right",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | uzay background, pan right: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). close-up of the bright yellow crescent moon smiling in the dark garden night sky | Semantic lock: spoken_text='Gökte parlar sarı Ay Dede,'; background=uzay; held_prop=ay. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "ay",
+              "props": [
+                "ay"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "sarı",
+              "popup_tur": "renk",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "color",
+                "concept_key": "sarı",
+                "popup_label": "sarı",
+                "color": "#ffb52e",
+                "object_key": "ay",
+                "object_keys": [
+                  "ay"
+                ]
+              },
+              "object_key": "ay",
+              "object_keys": [
+                "ay"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Esner Tonton kendi evinde.",
+              "duration": 5.3,
+              "background": "oda",
+              "camera_angle": "low angle",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, low angle: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Tonton the friendly brown bear yawning gently near his wooden cottage | Semantic lock: spoken_text='Esner Tonton kendi evinde.'; background=oda; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Yıldızlar el sallar gökyüzünden,",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "wide shot",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, wide shot: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). twinkling golden stars waving happily from the deep blue sky | Semantic lock: spoken_text='Yıldızlar el sallar gökyüzünden,'; background=gece; held_prop=yildiz. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "yildiz",
+              "props": [
+                "yildiz",
+                "el"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Yıldızlar",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "yildiz",
+                "object_key": "yildiz",
+                "popup_label": "Yıldızlar",
+                "object_keys": [
+                  "yildiz",
+                  "el"
+                ]
+              },
+              "object_key": "yildiz",
+              "object_keys": [
+                "yildiz",
+                "el"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Yumuşakça esner tatlı Luniş.",
+              "duration": 5.3,
+              "background": "oyuncak",
+              "camera_angle": "pan left",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oyuncak background, pan left: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Lunis the cute white bunny stretching arms and yawning peacefully | Semantic lock: spoken_text='Yumuşakça esner tatlı Luniş.'; background=oyuncak; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 0,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "giggle",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "oda",
+          "satirlar": [
+            "Esner sevimli koca ayıcık,",
+            "Gözler dinlenmek ister azıcık.",
+            "Hilal Ay Dede yüksekte parlar,",
+            "Bizi bekler çok tatlı rüyalar."
+          ],
+          "oyunlar": [
+            "incele:ayicik",
+            "uyu:ay",
+            "yakin:ay",
+            "uyu:yildiz"
+          ],
+          "gorseller": [
+            "Tonton the bear holding a cute tiny plush bear while yawning",
+            "Lunis gently rubbing sleepy eyes ready for bedtime",
+            "beautiful crescent moon glowing warmly in the dark night sky",
+            "dreamy pastel clouds floating with soft glowing dream bubbles"
+          ],
+          "sesler": [
+            "pop",
+            "pop",
+            "sparkle",
+            "sparkle"
+          ],
+          "duygular": [
+            "sakin",
+            "sakin",
+            "mutlu",
+            "sakin"
+          ],
+          "etkilesim": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "popup_etiketleri": [
+            "Ayıcık",
+            "Uyku Vakti",
+            "Hilal Ay",
+            "Rüyalar"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "bulut"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "bulut",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "bulut"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "bulut"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 2988686075
+            }
+          ],
+          "oyunlar_kanonik": [
+            "aksamrutini",
+            "aksamrutini",
+            "aksamrutini",
+            "aksamrutini"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Esner sevimli koca ayıcık,",
+              "duration": 5.3,
+              "background": "oda",
+              "camera_angle": "close-up",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, close-up: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Tonton the bear holding a cute tiny plush bear while yawning | Semantic lock: spoken_text='Esner sevimli koca ayıcık,'; background=oda; held_prop=🧸. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "🧸",
+              "props": [
+                "🧸"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "ayıcık",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "🧸",
+                "object_key": "🧸",
+                "popup_label": "ayıcık",
+                "object_keys": [
+                  "🧸"
+                ]
+              },
+              "object_key": "🧸",
+              "object_keys": [
+                "🧸"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Gözler dinlenmek ister azıcık.",
+              "duration": 5.3,
+              "background": "kutuphane",
+              "camera_angle": "zoom in",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kutuphane background, zoom in: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Lunis gently rubbing sleepy eyes ready for bedtime | Semantic lock: spoken_text='Gözler dinlenmek ister azıcık.'; background=kutuphane; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": []
+            },
+            {
+              "spoken_text": "Hilal Ay Dede yüksekte parlar,",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "close-up",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, close-up: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). beautiful crescent moon glowing warmly in the dark night sky | Semantic lock: spoken_text='Hilal Ay Dede yüksekte parlar,'; background=gece; held_prop=ay. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "ay",
+              "props": [
+                "ay"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Ay",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "ay",
+                "object_key": "ay",
+                "popup_label": "Ay",
+                "object_keys": [
+                  "ay"
+                ]
+              },
+              "object_key": "ay",
+              "object_keys": [
+                "ay"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Bizi bekler çok tatlı rüyalar.",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "low angle",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, low angle: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). dreamy pastel clouds floating with soft glowing dream bubbles | Semantic lock: spoken_text='Bizi bekler çok tatlı rüyalar.'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 0,
+              "bolum": 2,
+              "satir": 3,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Pijamanı Giy, Işıkları Kıs, İyi Geceler",
+      "bpm": 118,
+      "ton": "F major",
+      "sure": 51,
+      "tarz": "Turkish children's song, sweet gentle young female singing voice, soft innocent tone, warm cozy bedtime routine, acoustic guitar, soft piano, light chimes, rhythmic calm melody",
+      "bas": "lunis",
+      "ekip": [
+        "tonton",
+        "boncuk"
+      ],
+      "ara": [
+        "sevin"
+      ],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "oyuncak",
+          "satirlar": [
+            "Pijamanı giydi tatlı Luniş,",
+            "Yatağına koştu neşeli Luniş.",
+            "Uykudan önce ne giyeriz biz?",
+            "Yumuşak pijama giyeriz biz!"
+          ],
+          "oyunlar": [
+            "aksamrutini:pijama",
+            "kos:yatak",
+            "dusun:pijama",
+            "goster:pijama"
+          ],
+          "gorseller": [
+            "Lunis putting on cute soft cozy pajamas in the warm bedroom",
+            "Lunis happily hopping towards the neat comfortable bed",
+            "Lunis thinking with a sparkling question mark above pajamas",
+            "Lunis proudly showing colorful soft bedtime pajamas"
+          ],
+          "sesler": [
+            "pop",
+            "boing",
+            "chime",
+            "ding"
+          ],
+          "duygular": [
+            "neşeli",
+            "mutlu",
+            "meraklı",
+            "mutlu"
+          ],
+          "etkilesim": [
+            "",
+            "",
+            "soru",
+            "cevap"
+          ],
+          "popup_etiketleri": [
+            "1 · Pijamanı Giy",
+            "Yatak",
+            "Ne Giyilir?",
+            "Pijama!"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "aksamrutini",
+              "ns": [
+                "pijama"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "boncuk"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [
+                "yat"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "boncuk"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [
+                "pijama"
+              ],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "boncuk"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 2988686075
+            }
+          ],
+          "oyunlar_kanonik": [
+            "aksamrutini:pijama",
+            "aksamrutini:yat",
+            "aksamrutini",
+            "aksamrutini:pijama"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Pijamanı giydi tatlı Luniş,",
+              "duration": 5.3,
+              "background": "oyuncak",
+              "camera_angle": "pan right",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oyuncak background, pan right: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Lunis putting on cute soft cozy pajamas in the warm bedroom | Semantic lock: spoken_text='Pijamanı giydi tatlı Luniş,'; background=oyuncak; held_prop=👕. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini:pijama",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "👕",
+              "props": [
+                "👕"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "Pijamanı",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [
+                "pijama"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "👕",
+                "object_key": "👕",
+                "popup_label": "Pijamanı",
+                "object_keys": [
+                  "👕"
+                ]
+              },
+              "object_key": "👕",
+              "object_keys": [
+                "👕"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Yatağına koştu neşeli Luniş.",
+              "duration": 5.3,
+              "background": "bahce",
+              "camera_angle": "zoom in",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | bahce background, zoom in: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Lunis happily hopping towards the neat comfortable bed | Semantic lock: spoken_text='Yatağına koştu neşeli Luniş.'; background=bahce; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini:yat",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [
+                "yat"
+              ]
+            },
+            {
+              "spoken_text": "Uykudan önce ne giyeriz biz?",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "close-up",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, close-up: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler); çocuğa soruyu sorar, cevabı bekler. Lunis thinking with a sparkling question mark above pajamas | Semantic lock: spoken_text='Uykudan önce ne giyeriz biz?'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "question_wait_seconds": 3.0,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ],
+              "interactive_wait": true,
+              "question_mode": "interactive",
+              "interaction_id": 1,
+              "interactive_visual": "shake_glow",
+              "interactive_target": "yildiz"
+            },
+            {
+              "spoken_text": "Yumuşak pijama giyeriz biz!",
+              "duration": 5.3,
+              "background": "kamp",
+              "camera_angle": "zoom in",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kamp background, zoom in: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Lunis proudly showing colorful soft bedtime pajamas | Semantic lock: spoken_text='Yumuşak pijama giyeriz biz!'; background=kamp; held_prop=👕. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini:pijama",
+              "sarki": 1,
+              "bolum": 0,
+              "satir": 3,
+              "sfx": "ding",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "👕",
+              "props": [
+                "👕"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "pijama",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [
+                "pijama"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "👕",
+                "object_key": "👕",
+                "popup_label": "pijama",
+                "object_keys": [
+                  "👕"
+                ]
+              },
+              "object_key": "👕",
+              "object_keys": [
+                "👕"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ],
+              "interactive_answer": true,
+              "interactive_repeat": false,
+              "interaction_id": 1
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "kutuphane",
+          "satirlar": [
+            "Şimdi kollarını salla neşeyle,",
+            "Işıkları kıs, huzur gelsin eve.",
+            "Odayı loş yapan lamba hangisi?",
+            "Başucundaki uyku lambası!"
+          ],
+          "oyunlar": [
+            "dans",
+            "aksamrutini:isik",
+            "incele:lamba",
+            "goster:lamba"
+          ],
+          "gorseller": [
+            "Lunis and friends waving arms gently in a relaxing stretch dance",
+            "dimming the room lights to a warm gentle glow",
+            "a curious look at the bedside table with glowing question mark",
+            "close-up of the cute soft night lamp casting warm soothing light"
+          ],
+          "sesler": [
+            "boing",
+            "pop",
+            "chime",
+            "ding"
+          ],
+          "duygular": [
+            "neşeli",
+            "sakin",
+            "meraklı",
+            "mutlu"
+          ],
+          "etkilesim": [
+            "hareket",
+            "",
+            "soru",
+            "cevap"
+          ],
+          "popup_etiketleri": [
+            "Kolları Salla",
+            "2 · Işıkları Kıs",
+            "Hangi Lamba?",
+            "Uyku Lambası!"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [
+                "isik"
+              ],
+              "bas": "boncuk",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "tonton",
+                "boncuk"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "boncuk"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 2988686075
+            }
+          ],
+          "oyunlar_kanonik": [
+            "aksamrutini",
+            "aksamrutini:isik",
+            "aksamrutini",
+            "aksamrutini"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Şimdi kollarını salla neşeyle,",
+              "duration": 5.3,
+              "background": "kutuphane",
+              "camera_angle": "pan right",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | kutuphane background, pan right: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Lunis and friends waving arms gently in a relaxing stretch dance | Semantic lock: spoken_text='Şimdi kollarını salla neşeyle,'; background=kutuphane; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "movement_break": true
+            },
+            {
+              "spoken_text": "Işıkları kıs, huzur gelsin eve.",
+              "duration": 5.3,
+              "background": "winter_snow",
+              "camera_angle": "zoom in",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | winter_snow background, zoom in: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). dimming the room lights to a warm gentle glow | Semantic lock: spoken_text='Işıkları kıs, huzur gelsin eve.'; background=winter_snow; held_prop=kar. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini:isik",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "kar",
+              "props": [
+                "kar",
+                "ev"
+              ],
+              "semantic_theme": "winter_snow",
+              "section_type": "nakarat",
+              "popup_label": "eve",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [
+                "isik"
+              ],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "ev",
+                "object_key": "ev",
+                "popup_label": "eve",
+                "object_keys": [
+                  "ev"
+                ]
+              },
+              "object_key": "ev",
+              "object_keys": [
+                "ev"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Odayı loş yapan lamba hangisi?",
+              "duration": 5.3,
+              "background": "oda",
+              "camera_angle": "close-up",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | oda background, close-up: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler); çocuğa soruyu sorar, cevabı bekler. a curious look at the bedside table with glowing question mark | Semantic lock: spoken_text='Odayı loş yapan lamba hangisi?'; background=oda; held_prop=💡. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "💡",
+              "props": [
+                "💡"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "💡",
+                "object_key": "💡",
+                "popup_label": "lamba",
+                "object_keys": [
+                  "💡"
+                ]
+              },
+              "object_key": "💡",
+              "object_keys": [
+                "💡"
+              ],
+              "question_wait_seconds": 3.0,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ],
+              "interactive_wait": true,
+              "question_mode": "interactive",
+              "interaction_id": 2,
+              "interactive_visual": "shake_glow",
+              "interactive_target": "💡"
+            },
+            {
+              "spoken_text": "Başucundaki uyku lambası!",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "pan left",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, pan left: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). close-up of the cute soft night lamp casting warm soothing light | Semantic lock: spoken_text='Başucundaki uyku lambası!'; background=gece; held_prop=💡. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 1,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "ding",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "💡",
+              "props": [
+                "💡"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "lambası",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "💡",
+                "object_key": "💡",
+                "popup_label": "lambası",
+                "object_keys": [
+                  "💡"
+                ]
+              },
+              "object_key": "💡",
+              "object_keys": [
+                "💡"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ],
+              "interactive_answer": true,
+              "interactive_repeat": false,
+              "interaction_id": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ad": "Ay Dede ile Tatlı Rüyalar",
+      "bpm": 118,
+      "ton": "G major",
+      "sure": 60,
+      "tarz": "Turkish children's song, sweet gentle young female singing voice, soft innocent tone, tender orchestral lullaby, harp, soft strings, music box, calm warm sleepy atmosphere",
+      "bas": "lunis",
+      "ekip": [
+        "bulut",
+        "tonton"
+      ],
+      "ara": [],
+      "bolumler": [
+        {
+          "tur": "kita",
+          "sahne": "bahce",
+          "satirlar": [
+            "Yavaşça gerinip sarıl yastığa,",
+            "Yatağa yat, dal güzel uykuna.",
+            "Uykuda çocuklar nasıl büyürler?",
+            "Dinlenip uzayarak güçlenirler!"
+          ],
+          "oyunlar": [
+            "sevin",
+            "",
+            "dusun:yildiz",
+            "buyu"
+          ],
+          "gorseller": [
+            "Lunis stretching arms slowly and hugging a fluffy white pillow",
+            "Lunis tucking under the cozy blanket smiling peacefully",
+            "thought bubble showing a measuring ruler and growing stars",
+            "a magical sparkling glow showing healthy growth and strength during sleep"
+          ],
+          "sesler": [
+            "boing",
+            "pop",
+            "chime",
+            "ding"
+          ],
+          "duygular": [
+            "sakin",
+            "sakin",
+            "meraklı",
+            "mutlu"
+          ],
+          "etkilesim": [
+            "hareket",
+            "",
+            "soru",
+            "cevap"
+          ],
+          "popup_etiketleri": [
+            "Yastığa Sarıl",
+            "3 · Yatağa Yat",
+            "Nasıl Büyürüz?",
+            "Dinlenip Büyürüz!"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "bulut",
+                "tonton"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [
+                "yat"
+              ],
+              "bas": "bulut",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "bulut"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "bulut",
+                "tonton"
+              ],
+              "tek": 3,
+              "renk": "",
+              "varyant": 2988686075
+            }
+          ],
+          "oyunlar_kanonik": [
+            "aksamrutini",
+            "aksamrutini:yat",
+            "aksamrutini",
+            "aksamrutini"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Yavaşça gerinip sarıl yastığa,",
+              "duration": 5.3,
+              "background": "geri",
+              "camera_angle": "zoom in",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | geri background, zoom in: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Lunis stretching arms slowly and hugging a fluffy white pillow | Semantic lock: spoken_text='Yavaşça gerinip sarıl yastığa,'; background=geri; held_prop=yastik. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 2,
+              "bolum": 0,
+              "satir": 0,
+              "sfx": "boing",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "yastik",
+              "props": [
+                "yastik"
+              ],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "yastığa",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "yastik",
+                "object_key": "yastik",
+                "popup_label": "yastığa",
+                "object_keys": [
+                  "yastik"
+                ]
+              },
+              "object_key": "yastik",
+              "object_keys": [
+                "yastik"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ],
+              "movement_break": true
+            },
+            {
+              "spoken_text": "Yatağa yat, dal güzel uykuna.",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "zoom out",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, zoom out: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Lunis tucking under the cozy blanket smiling peacefully | Semantic lock: spoken_text='Yatağa yat, dal güzel uykuna.'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini:yat",
+              "sarki": 2,
+              "bolum": 0,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [
+                "yat"
+              ]
+            },
+            {
+              "spoken_text": "Uykuda çocuklar nasıl büyürler?",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "close-up",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler); çocuğa soruyu sorar, cevabı bekler",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, close-up: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler); çocuğa soruyu sorar, cevabı bekler. thought bubble showing a measuring ruler and growing stars | Semantic lock: spoken_text='Uykuda çocuklar nasıl büyürler?'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 2,
+              "bolum": 0,
+              "satir": 2,
+              "sfx": "chime",
+              "sfx_varyant": "",
+              "emotion": "meraklı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "question_wait_seconds": 3.0,
+              "question_marker_zone": "top_center",
+              "question_marker_pos": [
+                960,
+                175
+              ],
+              "interactive_wait": true,
+              "question_mode": "interactive",
+              "interaction_id": 3,
+              "interactive_visual": "shake_glow",
+              "interactive_target": "yildiz"
+            },
+            {
+              "spoken_text": "Dinlenip uzayarak güçlenirler!",
+              "duration": 5.3,
+              "background": "uzay",
+              "camera_angle": "zoom in",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | uzay background, zoom in: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). a magical sparkling glow showing healthy growth and strength during sleep | Semantic lock: spoken_text='Dinlenip uzayarak güçlenirler!'; background=uzay; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 2,
+              "bolum": 0,
+              "satir": 3,
+              "sfx": "ding",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "kita",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "interactive_answer": true,
+              "interactive_repeat": false,
+              "interaction_id": 3
+            }
+          ]
+        },
+        {
+          "tur": "nakarat",
+          "sahne": "kamp",
+          "satirlar": [
+            "İyi geceler der parlak ışıklar,",
+            "Gökyüzünde dans eder yıldızlar.",
+            "Yorganı üstüne çekti Luniş,",
+            "Tatlı rüyalara daldı Luniş."
+          ],
+          "oyunlar": [
+            "yakin:ay",
+            "",
+            "yatakyap:yorgan",
+            ""
+          ],
+          "gorseller": [
+            "crescent moon smiling warmly in space surrounded by sparkling stardust",
+            "golden stars twinkling and softly dancing across the tranquil night sky",
+            "Lunis pulling the soft blanket up to the chin feeling cozy",
+            "Lunis peacefully asleep dreaming of floating happily among the stars"
+          ],
+          "sesler": [
+            "sparkle",
+            "sparkle",
+            "pop",
+            "applause"
+          ],
+          "duygular": [
+            "sakin",
+            "mutlu",
+            "sakin",
+            "sakin"
+          ],
+          "etkilesim": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "popup_etiketleri": [
+            "İyi Geceler",
+            "Yıldızlar",
+            "Yorgan",
+            "Tatlı Rüyalar"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "aksamrutini",
+              "ns": [
+                "isik"
+              ],
+              "bas": "bulut",
+              "es": [
+                "lunis",
+                "tonton"
+              ],
+              "tek": 4,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "tonton",
+              "es": [
+                "lunis",
+                "bulut"
+              ],
+              "tek": 5,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "bulut",
+                "tonton"
+              ],
+              "tek": 6,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "aksamrutini",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "bulut",
+                "tonton"
+              ],
+              "tek": 7,
+              "renk": "",
+              "varyant": 2988686075
+            }
+          ],
+          "oyunlar_kanonik": [
+            "aksamrutini:isik",
+            "aksamrutini",
+            "aksamrutini",
+            "aksamrutini"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "İyi geceler der parlak ışıklar,",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "pan left",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, pan left: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). crescent moon smiling warmly in space surrounded by sparkling stardust | Semantic lock: spoken_text='İyi geceler der parlak ışıklar,'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini:isik",
+              "sarki": 2,
+              "bolum": 1,
+              "satir": 0,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [
+                "isik"
+              ]
+            },
+            {
+              "spoken_text": "Gökyüzünde dans eder yıldızlar.",
+              "duration": 5.3,
+              "background": "uzay",
+              "camera_angle": "wide shot",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | uzay background, wide shot: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). golden stars twinkling and softly dancing across the tranquil night sky | Semantic lock: spoken_text='Gökyüzünde dans eder yıldızlar.'; background=uzay; held_prop=yildiz. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 2,
+              "bolum": 1,
+              "satir": 1,
+              "sfx": "sparkle",
+              "sfx_varyant": "",
+              "emotion": "mutlu",
+              "prop": "yildiz",
+              "props": [
+                "yildiz"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "yıldızlar",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "yildiz",
+                "object_key": "yildiz",
+                "popup_label": "yıldızlar",
+                "object_keys": [
+                  "yildiz"
+                ]
+              },
+              "object_key": "yildiz",
+              "object_keys": [
+                "yildiz"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Yorganı üstüne çekti Luniş,",
+              "duration": 5.3,
+              "background": "park",
+              "camera_angle": "close-up",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, close-up: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Lunis pulling the soft blanket up to the chin feeling cozy | Semantic lock: spoken_text='Yorganı üstüne çekti Luniş,'; background=park; held_prop=yorgan. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 2,
+              "bolum": 1,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "yorgan",
+              "props": [
+                "yorgan"
+              ],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "Yorganı",
+              "popup_tur": "nesne",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "object",
+                "concept_key": "yorgan",
+                "object_key": "yorgan",
+                "popup_label": "Yorganı",
+                "object_keys": [
+                  "yorgan"
+                ]
+              },
+              "object_key": "yorgan",
+              "object_keys": [
+                "yorgan"
+              ],
+              "popup_zone": "top",
+              "popup_pos": [
+                1620,
+                110
+              ]
+            },
+            {
+              "spoken_text": "Tatlı rüyalara daldı Luniş.",
+              "duration": 5.3,
+              "background": "gece",
+              "camera_angle": "pan right",
+              "action": "akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler)",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | gece background, pan right: akşam rutini adımları; nesne adım olur: pijama (pijamayı giyer ayıcığını alır), isik (ışıkları kısar ay ışığı kalır), yat (yatağa yatar iyi geceler). Lunis peacefully asleep dreaming of floating happily among the stars | Semantic lock: spoken_text='Tatlı rüyalara daldı Luniş.'; background=gece; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "aksamrutini",
+              "sarki": 2,
+              "bolum": 1,
+              "satir": 3,
+              "sfx": "applause",
+              "sfx_varyant": "",
+              "emotion": "sakin",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "nakarat",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "aksamrutini",
+              "oyun_nesneleri": []
+            }
+          ]
+        },
+        {
+          "tur": "veda",
+          "sahne": "park",
+          "satirlar": [
+            "Tekrar izlemek için buradayız!",
+            "Bir... İki... Üç, birlikte söyleyelim!",
+            "Hoşça kal!"
+          ],
+          "oyunlar": [
+            "selam",
+            "",
+            "selam"
+          ],
+          "rewatch_call": true,
+          "etkilesim": [
+            "",
+            "",
+            "kapanis"
+          ],
+          "oyun_plan": [
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "bulut",
+                "tonton"
+              ],
+              "tek": 0,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "bulut",
+                "tonton"
+              ],
+              "tek": 1,
+              "renk": "",
+              "varyant": 2988686075
+            },
+            {
+              "ad": "selam",
+              "ns": [],
+              "bas": "lunis",
+              "es": [
+                "bulut",
+                "tonton"
+              ],
+              "tek": 2,
+              "renk": "",
+              "varyant": 2988686075
+            }
+          ],
+          "oyunlar_kanonik": [
+            "selam",
+            "selam",
+            "selam"
+          ],
+          "beatler": [
+            {
+              "spoken_text": "Tekrar izlemek için buradayız!",
+              "duration": 5.3,
+              "background": "park",
+              "camera_angle": "close-up",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | park background, close-up: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Tekrar izlemek için buradayız!\" | Semantic lock: spoken_text='Tekrar izlemek için buradayız!'; background=park; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 2,
+              "bolum": 2,
+              "satir": 0,
+              "sfx": "whoosh",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": [],
+              "rewatch_call": true
+            },
+            {
+              "spoken_text": "Bir... İki... Üç, birlikte söyleyelim!",
+              "duration": 5.3,
+              "background": "cayir",
+              "camera_angle": "pan left",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | cayir background, pan left: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Bir... İki... Üç, birlikte söyleyelim!\" | Semantic lock: spoken_text='Bir... İki... Üç, birlikte söyleyelim!'; background=cayir; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 2,
+              "bolum": 2,
+              "satir": 1,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "heyecanlı",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "1",
+              "popup_tur": "sayi",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": [],
+              "quality_binding": {
+                "kind": "number",
+                "concept_key": "1",
+                "popup_label": "1"
+              },
+              "popup_zone": "top",
+              "popup_pos": [
+                300,
+                110
+              ],
+              "rewatch_call": true
+            },
+            {
+              "spoken_text": "Hoşça kal!",
+              "duration": 5.3,
+              "background": "piknik",
+              "camera_angle": "zoom out",
+              "action": "karakterler sırayla öne çıkıp ekrana el sallar",
+              "visual_prompt": "Luniş the cute white bunny with long pink ears, blue overalls and a yellow star, and Boncuk the small orange cat with a green scarf; colorful flat 2D children's cartoon style | piknik background, zoom out: karakterler sırayla öne çıkıp ekrana el sallar. Sahnede söylenen söz canlanır: \"Hoşça kal!\" | Semantic lock: spoken_text='Hoşça kal!'; background=piknik; held_prop=none. | Pixar/Cocomelon/NuNu TV inspired 3D cartoon style, ultra vibrant pastel colors, soft volumetric lighting, clean uncluttered composition, child-friendly rounded shapes, high contrast main subject.",
+              "oyun": "selam",
+              "sarki": 2,
+              "bolum": 2,
+              "satir": 2,
+              "sfx": "pop",
+              "sfx_varyant": "",
+              "emotion": "neşeli",
+              "prop": "",
+              "props": [],
+              "semantic_theme": "",
+              "section_type": "veda",
+              "popup_label": "",
+              "popup_tur": "",
+              "safe_zone": "center_80",
+              "oyun_adi": "selam",
+              "oyun_nesneleri": [],
+              "rewatch_call": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "konu": "Uyku Şarkısı: Ay Dede Nereye Gidiyor?",
+  "kanca_nakarat_20sn": true,
+  "kapanis_cagrisi": true,
+  "hedef": [
+    150,
+    168
+  ]
+}
