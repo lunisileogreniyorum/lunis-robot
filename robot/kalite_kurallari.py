@@ -847,6 +847,8 @@ def soru_zamanlama_kontrolu(satirlar: Iterable[dict], sure=None) -> list[str]:
     satirlar = list(satirlar or [])
     hatalar = []
     for i, s in enumerate(satirlar):
+        if s.get("anons"):
+            continue                 # klon anonsundaki soru işareti etkileşimli görev değildir
         metin = str(s.get("metin") or s.get("spoken_text") or "")
         if "?" not in metin:
             continue
@@ -924,13 +926,15 @@ def _tts_normal(metin):
     return re.sub(r"[^a-z0-9]+", "", _sade_metin(metin))
 
 
-def tts_metni_kontrolu(orijinal_metin, tts_metni) -> list[str]:
+def tts_metni_kontrolu(orijinal_metin, tts_metni, anahtar_kelimeler=None) -> list[str]:
     """Tek TTS girdisinin sözlük+sanitizer ve ekran metniyle uyumunu denetler."""
     from .sozler import PRONUNCIATION_DICT, PRONUNCIATION_FIXES, _telaffuz, text_sanitizer, tts_metni_duzenle
 
     orijinal = str(orijinal_metin or "")
     ses = str(tts_metni or "")
-    beklenen = text_sanitizer(tts_metni_duzenle(_telaffuz(orijinal)))
+    beklenen = text_sanitizer(tts_metni_duzenle(
+        _telaffuz(orijinal), anahtar_kelimeler=anahtar_kelimeler,
+    ))
     hatalar = []
     if _tts_normal(ses) != _tts_normal(beklenen):
         hatalar.append("Q6 TTS: girdi PRONUNCIATION_DICT + text_sanitizer çıktısı ile eşleşmiyor")
@@ -954,7 +958,10 @@ def tts_girdi_kontrolu(sarki, tts_metni=None, anons_ayri=False) -> list[str]:
             continue
         for satir in bolum.get("satirlar") or []:
             orijinal = str(satir or "")
-            beklenen = text_sanitizer(tts_metni_duzenle(_telaffuz(orijinal)))
+            beklenen = text_sanitizer(tts_metni_duzenle(
+                _telaffuz(orijinal),
+                anahtar_kelimeler=sarki.get("anahtar_kelime_telaffuz"),
+            ))
             if _tts_normal(beklenen) not in _tts_normal(ses):
                 hatalar.append(f"Q6 TTS: '{orijinal}' için sanitize/telaffuz girdisi ACE metninde yok")
             for dogru, sesli in PRONUNCIATION_DICT.items():
@@ -1128,9 +1135,56 @@ def kalite_raporu(veri, bolum: dict | None = None, satirlar: Iterable[dict] | No
         if kod == "Q1":
             ilgili += [h for h in hatalar if h.startswith(("sahne tekrarı", "kamera tekrarı"))]
         rules[kod] = {"ad": ad, "ok": not ilgili, "errors": ilgili, "beats_checked": len(beatler)}
+    gelecek_rules = {}
+    from . import video_kurallari as vk
+    plan_yeni = vk.gelecek_kurallari_istendi(bolum) or any(
+        bt.get("gelecek_kurallari") for bt in beatler)
+    if plan_yeni:
+        from .sozler import _telaffuz, text_sanitizer, tts_metni_duzenle
+
+        # Kısmi bayraklı kaydedilmiş planda eksik üst-level metadata'yı da
+        # aynı üretim yükseltmesiyle tamamla; caller'ın JSON'ını değiştirme.
+        bolum = vk.gelecek_bayragi(copy.deepcopy(bolum))
+        yeni = beatler
+        zamanli_mod = bool(satirlar is not None and any(
+            vk._sayi(bt.get("bas")) is not None and vk._sayi(bt.get("son")) is not None for bt in yeni))
+        gelecek_hatalar = {
+            "word_visual": vk.soz_gorsel_hatalari(yeni, bolum, yeni_kurallar=plan_yeni),
+            "scene_repeat": vk.sahne_tekrar_hatalari(
+                beatler, max_repeat=bolum.get("max_scene_repeat", vk.MAX_SCENE_REPEAT),
+                max_total=bolum.get("max_scene_total", vk.MAX_SCENE_TOTAL)),
+            "variant": vk.varyant_hatalari(beatler),
+            "character_metadata": vk.karakter_ad_metadata_hatalari(bolum),
+        }
+        # Plan aşamasında gerçek ses kanıtı henüz yoktur; kanca/SFX kapısını
+        # zamanlı rapor açar. Böylece tahmini zaman uydurulmaz.
+        if zamanli_mod:
+            gelecek_hatalar["hook"] = vk.ilk_kanca_hatalari(bolum, satirlar)
+            gelecek_hatalar["sfx"] = vk.sfx_zaman_hatalari(
+                yeni, satirlar, [bt.get("sfx_olay") for bt in yeni if isinstance(bt.get("sfx_olay"), dict)],
+                yeni_kurallar=plan_yeni)
+        telaffuz_hatalari = []
+        for bt in yeni:
+            metin = str(bt.get("spoken_text") or bt.get("metin") or "")
+            ses = text_sanitizer(tts_metni_duzenle(
+                _telaffuz(metin), anahtar_kelimeler=bolum.get("anahtar_kelime_telaffuz") or {}))
+            telaffuz_hatalari.extend(vk.karakter_ad_hatalari(
+                metin, ses, bolum.get("anahtar_kelime_telaffuz") or {}))
+        gelecek_hatalar["pronunciation"] = list(dict.fromkeys(telaffuz_hatalari))
+        adlar_yeni = {
+            "hook": "ilk 3 saniye kancası", "word_visual": "söz–görsel eşleşmesi",
+            "scene_repeat": "max_scene_repeat", "variant": "5–7 sn varyantı",
+            "sfx": "anahtar kelimeye tam zamanlı SFX", "character_metadata": "karakter adı metadata",
+            "pronunciation": "Türkçe telaffuz/karakter adı kilidi",
+        }
+        for kod, hatalar_yeni in gelecek_hatalar.items():
+            gelecek_rules[kod] = {"ad": adlar_yeni[kod], "ok": not hatalar_yeni,
+                                  "errors": hatalar_yeni, "beats_checked": len(yeni)}
+            hatalar.extend(f"Q8/{kod}: {h}" for h in hatalar_yeni)
     return {
         "ok": not hatalar,
         "rules": rules,
+        "gelecek_rules": gelecek_rules,
         "passed": sum(1 for r in rules.values() if r["ok"]),
         "total": 7,
         "errors": hatalar,
@@ -1156,6 +1210,11 @@ def onar_metadata(bolum: dict) -> dict:
     from .storyboard import storyboard_uret
 
     if not any(x.get("beatler") for q in bolum.get("sarkilar") or [] for x in q.get("bolumler") or []):
+        storyboard_uret(bolum)
+    from .video_kurallari import gelecek_kurallari_istendi
+    if gelecek_kurallari_istendi(bolum):
+        # Yeni kurallarda yalnız popup'ı yamamak yeterli değil; söz/eylem,
+        # overlay ve sahne tekrarı birlikte yeniden storyboard'dan üretilsin.
         storyboard_uret(bolum)
     havuz = temaya_gore_havuz(bolum, GUNDUZ_GUVENLI_YEDEK + ("geri", "deniz", "tren", "sehir"))
     onceki_bg, onceki_kamera = None, None

@@ -311,6 +311,12 @@ def video(bolum, klasor):
     """Bölümün tamamını üretir, bilgilerini döner."""
     from .kalite_kurallari import (KaliteKuraliHatasi, altyazi_kontrolu, on_render_kontrol,
                                    onar_metadata, rapor_yaz, soru_zamanlama_kontrolu)
+    from .video_kurallari import gelecek_bayragi, gelecek_kurallari_istendi
+
+    # Doğrudan montaj.video çağrısında da kısmi bayraklı plan aynı whole-plan
+    # metadata'sıyla yükselir; diske burada ayrıca yazılmaz.
+    if gelecek_kurallari_istendi(bolum):
+        gelecek_bayragi(bolum)
 
     # Doğrudan montaj.video çağrısı da aynı render öncesi kapıdan geçmelidir.
     if not any(x.get("beatler") for q in bolum.get("sarkilar") or [] for x in q.get("bolumler") or []):
@@ -326,6 +332,7 @@ def video(bolum, klasor):
     klasor.mkdir(parents=True, exist_ok=True)
     parca, sesler, zaman, t = [], [], [], 0.0
     hayvan_sesleri, sarki_baslari, sfx_efektleri = [], [], []
+    anons_giris_satirlari = []
 
     def ekle(yol, ses, sure):
         nonlocal t
@@ -350,6 +357,12 @@ def video(bolum, klasor):
     for i, q in enumerate(bolum["sarkilar"]):
         yaz(f"Şarkı {i + 1}/{len(bolum['sarkilar'])}: {q['ad']}")
         sarkilar.append(yap(q, klasor, i + 1, ayar["sarki"], anons_ayri=ayri))
+        if gelecek_kurallari_istendi(bolum):
+            # Yeni kuraldaki SFX karışımı zamanlı storyboard'dan önce yapılır;
+            # bu erken geçiş aynı beat'i şarkı-içi kelime zamanlarıyla günceller.
+            from .storyboard import zamanli
+
+            zamanli(dict(bolum, sarkilar=[q]), [sarkilar[-1]], [t])
         # Q3/Q6: gerçek ses ve kelime timestamp'leri geldi; animasyon karesi/ffmpeg
         # açılmadan önce soru boşluğu ve altyazı zamanlaması denetlenir.
         ses_satirlar = sarkilar[-1].get("satirlar") or []
@@ -368,8 +381,10 @@ def video(bolum, klasor):
            ust=ayar["kanal_adi"], nesneler=konuklar, konu=bolum.get("konu") or bolum.get("baslik") or "",
            bolum=bolum)
     ekle(klasor / "k0.mp4", cingil(ACILIS), ACILIS)
+    acilis_bitis = t
     if ayri:
         giris_yol, veda_yol, giris_b, veda_b = anons
+        anons_giris_satirlari = sesklon.anons_satirlari(klasor, "giris")
         sure_g = round(len(_wav(giris_yol)) / HZ * FPS) / FPS
         yaz(f"Klon giriş anonsu çiziliyor ({sure_g:.0f} sn)")
         _anons_klip(klasor / "kg0.mp4", bolum, bolum["sarkilar"][0], giris_b, sure_g, RENK[0], konuklar, varyant, konu_etiketi,
@@ -389,7 +404,7 @@ def video(bolum, klasor):
         ses = _ducking(ses, b["satirlar"])
         ses, kullanilan = hayvanses.karistir(ses, b["satirlar"], sarki=q)  # ilgili sahnelerde gerçek hayvan sesleri
         hayvan_sesleri.extend(kullanilan)
-        ses, sfx_kull = sfx.karistir(ses, q, b["satirlar"])        # beat + etkileşim efektleri (%25)
+        ses, sfx_kull = sfx.karistir(ses, q, b["satirlar"], yeni_kurallar=gelecek_kurallari_istendi(bolum))  # beat + etkileşim efektleri (%25)
         sfx_efektleri.extend(sfx_kull)
         ekle(yol, ses, sure)
     if ayri:
@@ -446,10 +461,33 @@ def video(bolum, klasor):
     (klasor / "storyboard.json").write_text(json.dumps(bilgi["storyboard"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Q1–Q7 render sonrası kanıtı: zamanlı beat JSON'u + gerçek ses satırları.
+    # Klon girişinin sidecar zamanları da uzun video eksenine taşınır; hook
+    # denetimi yalnız şarkı gövdesindeki geç bir satıra bakmasın.
     global_satirlar = []
-    for q, b_s, bas0 in zip(bolum["sarkilar"], sarkilar, sarki_baslari):
+    for li, s in enumerate(anons_giris_satirlari):
+        g = copy.deepcopy(s)
+        g["anons"] = True
+        g["sarki"] = -1                 # şarkı beat'i/SFX eşleşmesine girmez
+        g["satir"] = li
+        for alan in ("bas", "son"):
+            if g.get(alan) is not None:
+                g[alan] = round(float(g[alan]) + float(acilis_bitis), 4)
+        if g.get("bas") is not None:
+            g["video_bas"] = g["bas"]
+        for k in g.get("k") or []:
+            if len(k) >= 3 and k[1] is not None and k[2] is not None:
+                k[1] = round(float(k[1]) + float(acilis_bitis), 4)
+                k[2] = round(float(k[2]) + float(acilis_bitis), 4)
+        pencere = g.get("question_wait")
+        if isinstance(pencere, dict):
+            for alan in ("bas", "son"):
+                if pencere.get(alan) is not None:
+                    pencere[alan] = round(float(pencere[alan]) + float(acilis_bitis), 4)
+        global_satirlar.append(g)
+    for si, (q, b_s, bas0) in enumerate(zip(bolum["sarkilar"], sarkilar, sarki_baslari)):
         for s in b_s.get("satirlar") or []:
             g = copy.deepcopy(s)
+            g["sarki"] = si
             for alan in ("bas", "son"):
                 if g.get(alan) is not None:
                     g[alan] = round(float(g[alan]) + float(bas0), 4)

@@ -3343,6 +3343,59 @@ def selam(a):
     c.restore()
 
 
+@oyun("zipla", "sözdeki zıplama eylemi: karakter yerinde zıplar, nesneler sabit kalır")
+def zipla_eylemi(a):
+    """Zıplama sözünü nesneye değil karaktere uygulayan güvenli oyun."""
+    c = a.c
+    kamera(a, 960, 540, 1, 1.05)
+    a.sh.ciz(c, a.t, a.v)
+    from .cizim import cizilir
+
+    for i, ad in enumerate(a.ns[:2]):
+        if cizilir(ad):
+            koy(c, ad, 350 + i * 1220, 940, 0.82, a.t, 0, False)
+    q = abs(sn(pi * a.vn))
+    aktor(a, a.bas, 960, 905, 1.08, zipla=125 * q, yat=0, ezil=0.5 * (1 - q),
+          goz="mutlu", kol=[126, 16, 126, 16])
+    a.sh.on(c, a.t, a.v)
+    c.restore()
+
+
+@oyun("otur", "sözdeki oturma eylemi: karakter koltuğa oturur, çevredeki nesneler sabit kalır")
+def otur_eylemi(a):
+    c = a.c
+    kamera(a, 960, 560, 1, 1.05)
+    a.sh.ciz(c, a.t, a.v)
+    from .cizim import cizilir
+
+    # Koltuk hedefi metindeki kanonik nesneyle aynıdır; rastgele sandalye seçilmez.
+    kutu(c, 710, 790, 500, 42, 14, dolgu("#b97b52"))
+    kutu(c, 735, 825, 34, 180, 10, dolgu("#8b593d"))
+    kutu(c, 1150, 825, 34, 180, 10, dolgu("#8b593d"))
+    for i, ad in enumerate(a.ns[:2]):
+        if ad not in {"cocuk_koltugu", "koltuk"} and cizilir(ad):
+            koy(c, ad, 300 + i * 1320, 940, 0.78, a.t, 0, False)
+    aktor(a, a.bas, 960, 1000, 1.08, yat=7, zipla=0, ezil=0.25,
+          goz="acik", kol=[70, 35, 70, 35])
+    a.sh.on(c, a.t, a.v)
+    c.restore()
+
+
+@oyun("alkis", "sözdeki alkış eylemi: karakter ellerini çırpar, nesneler sabit kalır")
+def alkis_eylemi(a):
+    c = a.c
+    kamera(a, 960, 540, 1, 1.05)
+    a.sh.ciz(c, a.t, a.v)
+    from .cizim import cizilir
+
+    for i, ad in enumerate(a.ns[:2]):
+        if cizilir(ad):
+            koy(c, ad, 350 + i * 1220, 940, 0.82, a.t, 0, False)
+    aktor(a, a.bas, 960, 905, 1.08, goz="mutlu", zipla=0, **ALKIS(a))
+    a.sh.on(c, a.t, a.v)
+    c.restore()
+
+
 @oyun("sevin", "karakter konfetiler içinde sevinçle zıplar; nesne varsa başının üstünde kaldırır", True)
 def sevin(a):
     c = a.c

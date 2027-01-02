@@ -280,11 +280,22 @@ class Klip:
                 if o:
                     o["varyant"] = self.varyant
         self.gece = all(b["sahne"] in ("gece",) for b in sarki["bolumler"])
-        # bölüm sınırları
+        # Bölüm sınırları. Klon anonsunda giriş/veda satırları şarkıya dahil
+        # değildir; bu boş bölümler görsel zaman çizelgesine de uydurulmaz.
+        # ``satirlar`` orijinal bölüm indekslerini taşıdığı için boş bölümleri
+        # atlayıp orijinal indeksleri ayrıca saklıyoruz. Normal planda bütün
+        # bölümler satırlı olduğu için önceki sınır algoritması aynı kalır.
+        self._bolum_indeksleri = []
+        for b, x in enumerate(sarki["bolumler"]):
+            if any(s.get("bolum") == b for s in satirlar):
+                self._bolum_indeksleri.append(b)
+        if not self._bolum_indeksleri:
+            self._bolum_indeksleri = list(range(len(sarki["bolumler"])))
         self.bolum = []
-        for b in range(len(sarki["bolumler"])):
-            ilk = next(s for s in satirlar if s["bolum"] == b)
-            self.bolum.append(0.0 if b == 0 else max(self.bolum[-1] + 0.5, ilk["bas"] - 0.45))
+        for b in self._bolum_indeksleri:
+            ilk = next(s for s in satirlar if s.get("bolum") == b)
+            self.bolum.append(0.0 if not self.bolum else max(self.bolum[-1] + 0.5, ilk["bas"] - 0.45))
+
         # Beat-by-beat storyboard: (bolum, satır) -> beat (background + kamera + aksiyon)
         self.beatler = {}
         for _bi, _x in enumerate(sarki["bolumler"]):
@@ -311,6 +322,12 @@ class Klip:
                 continue
             _pencere = _question_pencere(_s)
             self.sorular.append((_pencere["bas"], _pencere["son"]))
+
+    def _bolum_indeks(self, zaman_indeksi):
+        """Zaman çizelgesi indeksini orijinal plan bölüm indeksine çevirir."""
+        if not self._bolum_indeksleri:
+            return 0
+        return self._bolum_indeksleri[max(0, min(int(zaman_indeksi), len(self._bolum_indeksleri) - 1))]
 
     def _nesne_bul(self, k, soz=False):
         """Sözdeki kelime (soz) ya da bölüm dosyasındaki ad -> çizilebilen nesne."""
@@ -408,7 +425,7 @@ class Klip:
                     k = n // len(ara) % len(hep)
                     x = a + (b - a) * j / adet
                     cizelge.append((x, a + (b - a) * (j + 1) / adet,
-                                    dict(bolum=max(0, bisect.bisect_right(self.bolum, x) - 1), ad=ad, ns=ns, bas=hep[k], es=hep[:k] + hep[k + 1:], tek=n // len(ara), renk="", varyant=self.varyant)))
+                                    dict(bolum=self._bolum_indeks(max(0, bisect.bisect_right(self.bolum, x) - 1)), ad=ad, ns=ns, bas=hep[k], es=hep[:k] + hep[k + 1:], tek=n // len(ara), renk="", varyant=self.varyant)))
                 n += 1
         return sorted(cizelge, key=lambda x: x[0])
 
@@ -848,8 +865,9 @@ class Klip:
         return ("sallan", "zipla", "alkis", "don")[int(vn // 4) % 4], (vn % 4) * 60 / self.q["bpm"]
 
     def kare(self, c, t):
-        b = bisect.bisect_right(self.bolum, t) - 1
-        nakarat = self.q["bolumler"][b]["tur"] == "nakarat"
+        b = max(0, bisect.bisect_right(self.bolum, t) - 1)
+        ob = self._bolum_indeks(b)
+        nakarat = self.q["bolumler"][ob]["tur"] == "nakarat"
         vn = self.vurus_no(t)
         v = math.exp(-4.5 * (vn % 1))
         st = self.satir(t)
@@ -895,8 +913,10 @@ class Klip:
         self.kam[2] = min(MAX_ZOOM, max(MIN_ZOOM, self.kam[2]))
 
         def cizdir(bn):
+            bn = max(0, min(int(bn), len(self.bolum) - 1))
+            obn = self._bolum_indeks(bn)
             bt = self._beat_for_st(st) if bn == b else None
-            bg = bt.get("background") if bt and bt.get("background") in SAHNELER else self.q["bolumler"][bn]["sahne"]
+            bg = bt.get("background") if bt and bt.get("background") in SAHNELER else self.q["bolumler"][obn]["sahne"]
             sh = sahne(bg)
             c.save()
             kx, ky, z = self.kam
@@ -919,7 +939,7 @@ class Klip:
                 sh.on(c, t, v)
             c.restore()
 
-        gece = self.q["bolumler"][b]["sahne"] == "gece"
+        gece = self.q["bolumler"][ob]["sahne"] == "gece"
         self.pozlar = {}
         for o in self.oyuncular:
             if o.i == 0 or nakarat:
@@ -942,7 +962,7 @@ class Klip:
         gec = t - self.bolum[b]
         if (b and gec < 0.6 and not soru_bekleme
                 and not self.oyun_bul(self.bolum[b] - 0.05)
-                and self.q["bolumler"][b]["sahne"] != self.q["bolumler"][b - 1]["sahne"]):
+                and self.q["bolumler"][ob]["sahne"] != self.q["bolumler"][self._bolum_indeks(b - 1)]["sahne"]):
             cizdir(b - 1)
             p = skia.Path()
             p.addCircle(G / 2, 560, 1220 * yumusak(gec / 0.6))
@@ -966,8 +986,9 @@ class Klip:
 
     def yazilar(self, c, t, st):
         """Sözler başlamadan şarkının adı, sonra sözler. Girişte (selamlama) başlık kartı çıkmaz: selamlama altyazısı hemen görünür."""
-        b = bisect.bisect_right(self.bolum, t) - 1
-        giriste = 0 <= b < len(self.q["bolumler"]) and self.q["bolumler"][b]["tur"] == "giris"
+        b = max(0, bisect.bisect_right(self.bolum, t) - 1)
+        ob = self._bolum_indeks(b)
+        giriste = self.q["bolumler"][ob]["tur"] == "giris"
         bitis = min(3.2, self.ilk_soz - 0.8)   # şarkı adı kartı uzun durmasın; ilk söz erken ekranda olsun
         if not giriste and bitis > 1.2 and t < bitis + 0.4:
             afis(c, self.q["ad"], 985, 92, self.renk, (t - 0.5) / 0.7 if t < bitis else (1 - (t - bitis) / 0.25) * 0.3)

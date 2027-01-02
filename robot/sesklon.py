@@ -36,16 +36,18 @@ def _model():
     return _MODEL
 
 
-def _soyle(metin, yol):
+def _soyle(metin, yol, anahtar_kelimeler=None):
     """Metni klon sesle okur; Q6: her TTS girdisi sanitizer+telaffuz sözlüğünden geçer."""
     import torchaudio
     from .sozler import _telaffuz, text_sanitizer, tts_metni_duzenle
 
     # Ses fonetiği değişir; ekran/altyazı kaynağı olan orijinal metin değişmez.
     orijinal = str(metin or "")
-    metin = text_sanitizer(tts_metni_duzenle(_telaffuz(metin)))
+    metin = text_sanitizer(tts_metni_duzenle(
+        _telaffuz(metin), anahtar_kelimeler=anahtar_kelimeler,
+    ))
     from .kalite_kurallari import tts_metni_kontrolu
-    tts_hatalar = tts_metni_kontrolu(orijinal, metin)
+    tts_hatalar = tts_metni_kontrolu(orijinal, metin, anahtar_kelimeler=anahtar_kelimeler)
     if tts_hatalar:
         raise ValueError("Ses klonu TTS ön-kontrolü: " + " | ".join(tts_hatalar))
     wav = _model().generate(metin, language_id="tr", audio_prompt_path=str(ORNEK), exaggeration=0.4)
@@ -83,8 +85,8 @@ def hazirla(bolum, klasor):
     try:
         not_yol = klasor / "anons.json"
         onceki = json.loads(not_yol.read_text(encoding="utf-8")) if not_yol.exists() else {}
-        # Cache v4: telaffuz + ritmik duraklama + sanitizer aynı sırayla uygulanır.
-        if onceki.get("cache_version") != 4:
+        # Cache v5: yeni planın anahtar kelime telaffuz sözlüğü de anahtardadır.
+        if onceki.get("cache_version") != 5:
             onceki = {}
         sonuc = {}
         from .sozler import _telaffuz, text_sanitizer, tts_metni_duzenle
@@ -92,14 +94,17 @@ def hazirla(bolum, klasor):
             orijinal_metin = " ".join(" ".join(bol["satirlar"]).split())
             # Önbellek anahtarı da sanitize edilmiş ses metnini kullanır; eski
             # ham metinle üretilmiş bir anons sessizce yeniden kullanılmaz.
-            metin = text_sanitizer(tts_metni_duzenle(_telaffuz(orijinal_metin)))
+            metin = text_sanitizer(tts_metni_duzenle(
+                _telaffuz(orijinal_metin),
+                anahtar_kelimeler=bolum.get("anahtar_kelime_telaffuz"),
+            ))
             iz = hashlib.md5(metin.encode()).hexdigest()
             yol = klasor / f"anons_{ad}.wav"
             if onceki.get(ad) != iz or not yol.exists():
                 yaz(f"Ses klonuyla {ad} anonsu üretiliyor...")
                 # Metni bir kez orijinalden dönüştür; çift telaffuz/sanitizer
                 # uygulanmasın ve ekran kaynağı orijinal metin kalsın.
-                _soyle(orijinal_metin, yol)
+                _soyle(orijinal_metin, yol, anahtar_kelimeler=bolum.get("anahtar_kelime_telaffuz"))
                 onceki[ad] = iz
             from .altyazi import kelime_timestamp_gecerli
             satirlar = (onceki.get(f"{ad}_satirlar") or []
@@ -125,7 +130,7 @@ def hazirla(bolum, klasor):
             if not all(kelime_timestamp_gecerli(s) for s in satirlar):
                 raise ValueError(f"Q6: {ad} klon anonsu gerçek timestamp kanıtı taşımıyor")
             sonuc[ad] = yol
-        onceki["cache_version"] = 4
+        onceki["cache_version"] = 5
         not_yol.write_text(json.dumps(onceki, ensure_ascii=False), encoding="utf-8")
         return sonuc["giris"], sonuc["veda"], giris_b, veda_b
     except Exception as e:  # klon kurulu değilse/indirmediyse eski yol çalışsın, video yine çıksın

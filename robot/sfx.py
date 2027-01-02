@@ -396,26 +396,46 @@ def _etkilesim_olaylari(sarki, satirlar):
     return olaylar
 
 
-def beat_olaylari(sarki, satirlar):
+def beat_olaylari(sarki, satirlar, yeni_kurallar=None):
     """Şarkının beat'lerinden [(bas_sn, efekt, varyant, sarki_ici_sira)] üretir.
 
     Beat bilgisi storyboard_uret ile planın x["beatler"] alanına yazılır;
     satırlardaki bas zamanlarıyla eşleştirilir. Hayvan taklidi satırında
     gerçek kayıt (hayvanses) öncelikli olduğundan animal_sound atlanır.
+    ``yeni_kurallar`` bütün şarkının/planın sürümünü taşıyabilir; kısmi
+    beat bayraklarında timed olay bütün şarkıya aynı şekilde uygulanır.
     """
+    if yeni_kurallar is None:
+        yeni_kurallar = any(
+            isinstance(bt, dict) and bool(bt.get("gelecek_kurallari") or bt.get("max_scene_repeat") or bt.get("sfx_kelime"))
+            for x in sarki.get("bolumler") or [] for bt in x.get("beatler") or []
+        )
     olaylar = []
     sayaclar = {}
     for s in satirlar or []:
-        bi = s.get("bolum", 0)
-        li = sayaclar.get(bi, 0)
+        try:
+            bi = int(s.get("bolum", 0) or 0)
+        except (TypeError, ValueError):
+            bi = 0
+        li = s.get("satir")
+        if li is None:
+            li = sayaclar.get(bi, 0)
+        try:
+            li = int(li)
+        except (TypeError, ValueError):
+            li = sayaclar.get(bi, 0)
         sayaclar[bi] = li + 1
         bolumler = sarki.get("bolumler") or []
-        x = bolumler[bi] if isinstance(bi, int) and 0 <= bi < len(bolumler) else {}
+        x = bolumler[bi] if 0 <= bi < len(bolumler) else {}
         beatler = x.get("beatler") or []
-        beat = beatler[li] if li < len(beatler) else {}
+        beat = beatler[li] if 0 <= li < len(beatler) else {}
         efekt = beat.get("sfx") or ""
         hv = beat.get("sfx_varyant") or ""
         metin = s.get("metin", "") or beat.get("spoken_text", "")
+        zaman_kaydi = beat.get("sfx_olay") if isinstance(beat.get("sfx_olay"), dict) else None
+        if zaman_kaydi and yeni_kurallar:
+            # Yeni kural: efekt, kelimenin gerçek timestamp'inde çalınır.
+            efekt = zaman_kaydi.get("efekt") or efekt
         if not efekt:
             efekt, hv = sec(metin, beat.get("oyun", ""), bolum_basi=(li == 0),
                             soru="?" in metin, varyant=bi * 10 + li)
@@ -430,10 +450,14 @@ def beat_olaylari(sarki, satirlar):
             except Exception:
                 pass
         try:
-            bas = float(s.get("bas") or 0.0)
+            if zaman_kaydi and zaman_kaydi.get("tam_zamanli") and yeni_kurallar:
+                bas = float(zaman_kaydi.get("sarki_ici_bas", zaman_kaydi.get("bas")) or 0.0)
+            else:
+                bas = float(s.get("bas") or 0.0)
         except (TypeError, ValueError):
             continue
-        olaylar.append((round(bas, 2), efekt if efekt in EFEKTLER else "pop", hv or varyant0(li, bi)))
+        olaylar.append((round(bas, 3 if zaman_kaydi and zaman_kaydi.get("tam_zamanli") else 2),
+                        efekt if efekt in EFEKTLER else "pop", hv or varyant0(li, bi)))
     for olay in _etkilesim_olaylari(sarki, satirlar):
         # Yazar ding seçtiyse aynı anda ikinci ding çalmasın.
         if not any(abs(float(existing[0]) - float(olay[0])) < 0.03 and existing[1] == olay[1]
@@ -446,13 +470,13 @@ def varyant0(li, bi):
     return bi * 100 + li
 
 
-def karistir(ses, sarki, satirlar):
+def karistir(ses, sarki, satirlar, yeni_kurallar=None):
     """Şarkı sesine (stereo float32 @48k) beat başlangıçlarında sfx'leri karıştırır.
 
     (ses, kullanılan efekt adları) döner; hata olursa ses aynen kalır.
     """
     try:
-        olaylar = beat_olaylari(sarki, satirlar)
+        olaylar = beat_olaylari(sarki, satirlar, yeni_kurallar=yeni_kurallar)
         if not olaylar:
             return ses, []
         dizi = np.array(ses, copy=True)

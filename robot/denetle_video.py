@@ -7,6 +7,7 @@ zamanlanmış koşu beklemeden yükleyebilir; biri bile kalırsa qa_ok=false:
 yükleme onay işine gider, kullanıcı dinleyip karar verir. Denetim kendi
 içinde hata verirse de false yazar; şüphe durumunda yükleme sana kalır.
 """
+import copy
 import json
 import os
 import re
@@ -303,6 +304,7 @@ def denetle(satirlar=None):
     # Yeni üretimlerde zamanlı storyboard ve gerçek ses satırları varsa 7 kalıcı
     # kuralı render sonrası yeniden denetle ve kanıt raporunu yaz. Eski kayıtlarda
     # bu metadata bulunmadığı için legacy QA sonucu değiştirilmez.
+    rapor_bolum = dict(b_plan or {}, toplam_sure_sn=bilgi.get("sure"))
     if sb and any(bt.get("spoken_text") for bt in sb):
         from .kalite_kurallari import rapor_yaz
 
@@ -312,6 +314,49 @@ def denetle(satirlar=None):
         for kod, sonuc in rapor["rules"].items():
             ek(sonuc["ok"], f"kalite {kod} · {sonuc['ad']}",
                "geçti" if sonuc["ok"] else "; ".join(sonuc["errors"][:3]))
+
+    # Sürümlü gelecek-video kapıları. Eski kayıtlı planlarda bu metadata
+    # bulunmadığı için yukarıdaki legacy QA davranışını değiştirmez.
+    from . import video_kurallari as vk
+    plan_yeni = bool((b_plan and vk.gelecek_kurallari_istendi(b_plan))
+                     or any(bt.get("gelecek_kurallari") for bt in sb))
+    yeni_beatler = sb if plan_yeni else []
+    if plan_yeni:
+        # Kısmi bayraklı eski kaydı bellekte aynı üretim yükseltmesinden geçir;
+        # disk üzerindeki planı veya son.json'u değiştirme.
+        if b_plan is not None:
+            b_plan = vk.gelecek_bayragi(copy.deepcopy(b_plan))
+            rapor_bolum = dict(b_plan, toplam_sure_sn=bilgi.get("sure"))
+        else:
+            rapor_bolum = vk.gelecek_bayragi(copy.deepcopy(rapor_bolum))
+
+        def gelecek_kontrolu(ad, hatalar):
+            ek(not hatalar, f"gelecek · {ad}", "geçti" if not hatalar else "; ".join(hatalar[:4]))
+
+        gelecek_kontrolu("ilk 3 saniye kancası", vk.ilk_kanca_hatalari(rapor_bolum, ses_satirlar))
+        gelecek_kontrolu("söz–görsel eşleşmesi", vk.soz_gorsel_hatalari(
+            yeni_beatler, rapor_bolum, yeni_kurallar=plan_yeni))
+        gelecek_kontrolu("max_scene_repeat", vk.sahne_tekrar_hatalari(
+            sb, max_repeat=(b_plan or {}).get("max_scene_repeat", vk.MAX_SCENE_REPEAT),
+            max_total=(b_plan or {}).get("max_scene_total", vk.MAX_SCENE_TOTAL)))
+        gelecek_kontrolu("5–7 sn varyantı", vk.varyant_hatalari(sb))
+        gelecek_kontrolu("anahtar kelimeye tam zamanlı SFX", vk.sfx_zaman_hatalari(
+            yeni_beatler, ses_satirlar,
+            [bt.get("sfx_olay") for bt in yeni_beatler if isinstance(bt.get("sfx_olay"), dict)],
+            yeni_kurallar=plan_yeni))
+        gelecek_kontrolu("karakter adı metadata", vk.karakter_ad_metadata_hatalari(rapor_bolum))
+        # TTS ön-kontrolü de aynı sözlüğü kullanır; ses dosyası üretilemese
+        # bile planın karakter adı kilidi burada açıkça denetlenir.
+        from .sozler import _telaffuz, text_sanitizer, tts_metni_duzenle
+
+        tts_hatalar = []
+        for bt in yeni_beatler:
+            metin = str(bt.get("spoken_text") or bt.get("metin") or "")
+            ses = text_sanitizer(tts_metni_duzenle(
+                _telaffuz(metin), anahtar_kelimeler=(rapor_bolum.get("anahtar_kelime_telaffuz") or {})))
+            tts_hatalar.extend(vk.karakter_ad_hatalari(
+                metin, ses, rapor_bolum.get("anahtar_kelime_telaffuz") or {}))
+        gelecek_kontrolu("Türkçe telaffuz/karakter adı kilidi", list(dict.fromkeys(tts_hatalar)))
 
     # Şarkı puanları (üretimde dinlenip seçilen denemelerin puanları)
     en_az = float(ayarlar()["sarki"]["en_az_puan"])

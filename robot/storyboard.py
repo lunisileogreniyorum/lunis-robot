@@ -10,7 +10,10 @@ zamanlarıyla zamanlı storyboard'u son.json'a yazar (denetim onu ölçer).
 import hashlib
 import re
 
+import json
+
 from . import sfx as _sfx
+from . import video_kurallari as _vk
 from .canlandir import OYUNLAR
 from .etkilesim import (CEVAP, HAREKET, INTERACTIVE_PAUSE, KAPANIS, SORU, TEKRAR,
                         etkileşimli_mi as _etkilesimli, satirlari_isaretle as _satirlari_isaretle,
@@ -320,6 +323,11 @@ def _aksiyon(ad):
     return "dans eder ve şarkıya ritimle eşlik eder"
 
 
+def _yeni_kurallar(bolum, sarki=None, bolum_plan=None):
+    """Any saved future flag upgrades the whole plan consistently."""
+    return _vk.gelecek_kurallari_istendi(bolum)
+
+
 def _etkilesim_hedef(satir, oyun, bagla, sem, ek):
     """Soru beat'inde sallanacak/parlayacak çizilebilir hedef nesnesi."""
     from .cizim import cizilir
@@ -400,6 +408,7 @@ def storyboard_uret(b, havuz=None):
     sure_tahmin = (az + cok) / 2
     beat_sure = round(max(2.0, min(6.0, sure_tahmin / toplam_satir)), 2) if toplam_satir else 4.0
     sayac, onceki_bg, onceki_kamera, sira = {}, None, -1, 0
+    uretilen_beatler = []
     tekrar_sayaci = 0           # aynı sahnenin üst üste kaçıncı tekrarı
     son_efektler = []
     gorev_sayaci, son_gorev = 0, None
@@ -417,6 +426,10 @@ def storyboard_uret(b, havuz=None):
                 sem = semantic_lock(satir, b.get("nesneler") or {})
                 plan_liste = x.get("oyun_plan") if isinstance(x.get("oyun_plan"), list) else []
                 plan_oyun = plan_liste[li] if li < len(plan_liste) else None
+                if _yeni_kurallar(b, q, x) and isinstance(plan_oyun, dict):
+                    _vk.oyun_hati(plan_oyun, dict(metin=satir, bolum=bi, satir=li),
+                                  nesneler=b.get("nesneler") or {}, sem=sem)
+                    ad = plan_oyun.get("ad") or ad
                 semantic_bg = sem.get("background")
                 if semantic_bg and not sahne_temaya_uygun(b, semantic_bg):
                     semantic_bg = None       # Q5 gece/gündüz kısıtı semantic lock'tan üstün
@@ -461,7 +474,12 @@ def storyboard_uret(b, havuz=None):
                     ki = h if onceki_kamera != h else KAMERALAR.index("wide shot")
                 kamera = KAMERALAR[ki]
                 onceki_kamera = ki
-                action = _aksiyon(ad) + ("; çocuğa soruyu sorar, cevabı bekler" if "?" in satir else "")
+                if _yeni_kurallar(b, q, x) and isinstance(plan_oyun, dict) and plan_oyun.get("action_key"):
+                    action = _vk.eylem_metni(satir)
+                else:
+                    action = _aksiyon(ad)
+                if "?" in satir:
+                    action += "; çocuğa soruyu sorar, cevabı bekler"
                 literal = str(gorseller[li]).strip() if li < len(gorseller) and str(gorseller[li]).strip() else ""
                 visual = f"{KARAKTER_TANIMI} | {bg} background, {kamera}: {action}"
                 visual += f". {literal}" if literal else f". Sahnede söylenen söz canlanır: \"{satir}\""
@@ -532,6 +550,41 @@ def storyboard_uret(b, havuz=None):
                         popup_label = str(kanonik_etiket)
                         popup_tur = ("renk" if bagla.get("kind") in {"recycling", "color"}
                                      else "sayi" if bagla.get("kind") == "number" else "nesne")
+                if _yeni_kurallar(b, q, x):
+                    semantic_kilitli = bool(
+                        semantic_bg or any(sahne_temaya_uygun(b, a) for a in adaylar_baglam))
+
+                    def _aday_beat(bg_aday):
+                        aday = dict(background=bg_aday, spoken_text=satir,
+                                    prop=sem.get("prop") or "",
+                                    object_key=(bagla or {}).get("object_key") or "",
+                                    semantic_locked=semantic_kilitli)
+                        return _vk.sahne_hati(aday, nesneler=b.get("nesneler") or {},
+                                              bagla=bagla, plan=plan_oyun)
+
+                    secilen = _aday_beat(bg)
+                    if not semantic_kilitli and _vk.sahne_tekrar_ihlali(
+                        uretilen_beatler, secilen,
+                        max_repeat=x.get("max_scene_repeat", _vk.MAX_SCENE_REPEAT),
+                        max_total=x.get("max_scene_total", _vk.MAX_SCENE_TOTAL)):
+                        # Semantik arka plan kilidi bozulmaz. Kilitsiz bir satırda
+                        # uygun alternatif varsa deterministik rotasyonla değişir;
+                        # yoksa QA'nın açık reddi korunur.
+                        alternatifler = sorted(
+                            (s for s in kaynak if s != bg and sahne_temaya_uygun(b, s)),
+                            key=lambda s: (sayac.get(s, 0), kaynak.index(s)))
+                        for alternatif in alternatifler:
+                            aday = _aday_beat(alternatif)
+                            if not _vk.sahne_tekrar_ihlali(
+                                uretilen_beatler, aday,
+                                max_repeat=x.get("max_scene_repeat", _vk.MAX_SCENE_REPEAT),
+                                max_total=x.get("max_scene_total", _vk.MAX_SCENE_TOTAL)):
+                                bg = alternatif
+                                visual = f"{KARAKTER_TANIMI} | {bg} background, {kamera}: {action}"
+                                visual += f". {literal}" if literal else f". Sahnede söylenen söz canlanır: \"{satir}\""
+                                visual = semantic_prompt(visual, dict(sem, background=bg), satir)
+                                visual += f" | {STIL_KILIDI}"
+                                break
                 etkilesim_hedef = (_etkilesim_hedef(satir, oyun, bagla, sem, b.get("nesneler") or {})
                                    if etkilesim_soru else "")
                 beat = dict(
@@ -541,6 +594,9 @@ def storyboard_uret(b, havuz=None):
                     prop=sem.get("prop") or "", props=list(sem.get("props") or []),
                     semantic_theme=sem.get("theme") or "", section_type=x.get("tur") or "",
                     popup_label=popup_label, popup_tur=popup_tur, safe_zone="center_80")
+                if _yeni_kurallar(b, q, x):
+                    _vk.sahne_hati(beat, nesneler=b.get("nesneler") or {}, bagla=bagla, plan=plan_oyun)
+                    beat["semantic_locked"] = semantic_kilitli
                 # Beat'in görsel oyun kaydı da render planının aynısı olsun;
                 # yalnız insan okunur ``oyun`` metnine bakmak yeterli olmasın.
                 beat["oyun_adi"] = plan_oyun.get("ad") if plan_oyun else ""
@@ -581,6 +637,7 @@ def storyboard_uret(b, havuz=None):
                 if kapanis_cagrisi:
                     beat["rewatch_call"] = True
                 beatler.append(beat)
+                uretilen_beatler.append(beat)
                 sayac[bg] = sayac.get(bg, 0) + 1
                 tekrar_sayaci = tekrar_sayaci + 1 if bg == onceki_bg else 1
                 onceki_bg = bg
@@ -596,6 +653,7 @@ def zamanli(b, sarki_sonuclari, baslangiclar):
     baslangiclar: her şarkının uzun videodaki başlangıç saniyesi.
     """
     cikis, sira = [], 0
+    uretilen_zamanli = []
     for si, q in enumerate(b.get("sarkilar") or []):
         if si >= len(sarki_sonuclari or []) or si >= len(baslangiclar or []):
             continue
@@ -603,12 +661,21 @@ def zamanli(b, sarki_sonuclari, baslangiclar):
         gbas = float(baslangiclar[si])
         sayaclar = {}
         for s in sarki_sonuclari[si].get("satirlar") or []:
-            bi = s.get("bolum", 0)
-            li = sayaclar.get(bi, 0)
+            try:
+                bi = int(s.get("bolum", 0) or 0)
+            except (TypeError, ValueError):
+                bi = 0
+            li = s.get("satir")
+            if li is None:
+                li = sayaclar.get(bi, 0)
+            try:
+                li = int(li)
+            except (TypeError, ValueError):
+                li = sayaclar.get(bi, 0)
             sayaclar[bi] = li + 1
-            x = q["bolumler"][bi] if bi < len(q.get("bolumler") or []) else {}
+            x = q["bolumler"][bi] if 0 <= bi < len(q.get("bolumler") or []) else {}
             beatler = x.get("beatler") or []
-            temel = dict(beatler[li]) if li < len(beatler) else dict(
+            temel = dict(beatler[li]) if 0 <= li < len(beatler) else dict(
                 spoken_text=str(s.get("metin") or ""), background=x.get("sahne") or "park",
                 camera_angle=KAMERALAR[sira % len(KAMERALAR)], action="",
                 visual_prompt=f"{KARAKTER_TANIMI} | {STIL_KILIDI}",
@@ -633,6 +700,25 @@ def zamanli(b, sarki_sonuclari, baslangiclar):
                     temel["background"] = "park"
                 if temel.get("visual_prompt"):
                     temel["visual_prompt"] = semantic_prompt(temel["visual_prompt"], dict(sem, background=temel["background"]), temel["spoken_text"])
+            plan_liste = x.get("oyun_plan") if isinstance(x.get("oyun_plan"), list) else []
+            plan_oyun = plan_liste[li] if li < len(plan_liste) else None
+            if _yeni_kurallar(b, q, x):
+                from .kalite_kurallari import baglam_adaylari
+
+                semantic_kilitli = bool(
+                    sem.get("background") and sahne_temaya_uygun(b, sem["background"]))
+                if not semantic_kilitli:
+                    semantic_kilitli = any(
+                        sahne_temaya_uygun(b, a) for a in baglam_adaylari(temel["spoken_text"]))
+                temel["semantic_locked"] = semantic_kilitli
+                if isinstance(plan_oyun, dict):
+                    _vk.oyun_hati(plan_oyun, dict(metin=temel["spoken_text"], bolum=bi, satir=li),
+                                  nesneler=b.get("nesneler") or {}, sem=temel,
+                                  bagla=temel.get("quality_binding") or {})
+                    temel["oyun_adi"] = plan_oyun.get("ad") or temel.get("oyun_adi") or ""
+                    temel["oyun_nesneleri"] = list(plan_oyun.get("ns") or [])
+                _vk.sahne_hati(temel, nesneler=b.get("nesneler") or {},
+                               bagla=temel.get("quality_binding") or {}, plan=plan_oyun)
             if "popup_label" not in temel:
                 temel["popup_label"], temel["popup_tur"] = _popup_sec(
                     temel["spoken_text"], "", b.get("nesneler") or {})
@@ -668,6 +754,58 @@ def zamanli(b, sarki_sonuclari, baslangiclar):
                 from .kalite_kurallari import POPUP_POSITIONS
                 temel["popup_zone"] = "top"
                 temel.setdefault("popup_pos", list(POPUP_POSITIONS[sira % 2]))
+            if _yeni_kurallar(b, q, x) and not temel.get("semantic_locked"):
+                if _vk.sahne_tekrar_ihlali(
+                    uretilen_zamanli, temel,
+                    max_repeat=x.get("max_scene_repeat", _vk.MAX_SCENE_REPEAT),
+                    max_total=x.get("max_scene_total", _vk.MAX_SCENE_TOTAL)):
+                    alternatifler = sorted(
+                        s for s in SAHNELER
+                        if s != temel.get("background") and sahne_temaya_uygun(b, s))
+                    for alternatif in alternatifler:
+                        aday = dict(temel, background=alternatif)
+                        if not _vk.sahne_tekrar_ihlali(
+                            uretilen_zamanli, aday,
+                            max_repeat=x.get("max_scene_repeat", _vk.MAX_SCENE_REPEAT),
+                            max_total=x.get("max_scene_total", _vk.MAX_SCENE_TOTAL)):
+                            temel["background"] = alternatif
+                            if temel.get("visual_prompt"):
+                                temel["visual_prompt"] = semantic_prompt(
+                                    temel["visual_prompt"], dict(sem, background=alternatif), temel["spoken_text"])
+                            break
+            if _yeni_kurallar(b, q, x):
+                # Şarkı mikserinde şarkı-içi, denetlevideo'da uzun video
+                # eksenini kullanırız. Tahminli kelime zamanı asla tam zaman
+                # kanıtı olarak işaretlenmez.
+                kayit = _vk.sfx_zaman_kaydi(temel["spoken_text"], s, temel.get("sfx") or "pop", varyant=sira)
+                relatif_bas = kayit.get("bas")
+                relatif_kelime_bas = kayit.get("kelime_bas")
+                relatif_kelime_son = kayit.get("kelime_son")
+                kayit["sarki_ici_bas"] = relatif_bas
+                kayit["sarki_ici_kelime_bas"] = relatif_kelime_bas
+                kayit["sarki_ici_kelime_son"] = relatif_kelime_son
+                kayit["bas"] = round(gbas + float(relatif_bas or 0.0), 4)
+                kayit["kelime_bas"] = (round(gbas + float(relatif_kelime_bas), 4)
+                                       if relatif_kelime_bas is not None else None)
+                kayit["kelime_son"] = (round(gbas + float(relatif_kelime_son), 4)
+                                       if relatif_kelime_son is not None else None)
+                kayit["video_bas"] = kayit["bas"]
+                kayit["video_kelime_bas"] = kayit["kelime_bas"]
+                temel["sfx"] = kayit["efekt"]
+                temel["sfx_kelime"] = kayit["kelime"]
+                temel["sfx_kelime_bas"] = kayit["kelime_bas"]
+                temel["sfx_kelime_son"] = kayit["kelime_son"]
+                temel["sfx_olay_bas"] = kayit["bas"]
+                temel["sfx_olay"] = kayit
+                temel["sfx_tam_zamanli"] = bool(kayit["tam_zamanli"])
+                temel["sfx_kaynak"] = kayit["kaynak"]
+                if 0 <= li < len(beatler):
+                    beatler[li] = dict(temel)
+                else:
+                    beatler.append(dict(temel))
+                    x["beatler"] = beatler
+            if _yeni_kurallar(b, q, x):
+                uretilen_zamanli.append(temel)
             cikis.append(temel)
             sira += 1
     return cikis

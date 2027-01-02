@@ -26,7 +26,13 @@ from .sozler import VARSAYILAN_SURE, denetle as sozler_denetle, giris_veda_ekle,
 
 # Bunlardan biri kalırsa şarkı sesleri yeni çekimlerle yeniden üretilir.
 TAZE = {"şarkı anlaşılırlığı", "sessizlik", "donuk kare", "tekdüze kare", "siyah kare",
-        "kare örnekleri", "kapak dosyası", "ses akışı", "çözünürlük", "video dosyası"}
+        "kare örnekleri", "kapak dosyası", "ses akışı", "çözünürlük", "video dosyası",
+        # Yeni sürüm kapıları: ses/timestamp veya plan yeniden üretilmeden
+        # aynı kanıtla geçmek doğru olmaz.
+        "gelecek · ilk 3 saniye kancası", "gelecek · söz–görsel eşleşmesi",
+        "gelecek · max_scene_repeat", "gelecek · 5–7 sn varyantı",
+        "gelecek · anahtar kelimeye tam zamanlı SFX",
+        "gelecek · karakter adı metadata", "gelecek · Türkçe telaffuz/karakter adı kilidi"}
 
 
 def _is_bolum():

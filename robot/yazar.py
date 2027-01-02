@@ -299,6 +299,10 @@ SAHNE_HAVUZ = {"oyuncak": ["oyuncak", "oda", "sinif", "park", "bahce", "cayir", 
 
 def _ayarla(b, hedef):
     """Aritmetiği ve küçük kusurları modele sordurmadan düzeltir: tempo, süre, çizilemeyen nesne, bilinmeyen karakter ve sahne."""
+    from .video_kurallari import gelecek_kurallari_istendi, gelecek_bayragi
+
+    if gelecek_kurallari_istendi(b):
+        gelecek_bayragi(b)
     ek = b["nesneler"] = {k: v for k, v in (b.get("nesneler") or {}).items() if len(k.strip("= ")) > 1 and isinstance(v, str) and cizilir(v)}
     b["kapak_nesneler"] = [n for n in b.get("kapak_nesneler") or [] if cizilir(ek.get(n, n))]
     from .kalite_kurallari import sahne_temaya_uygun, temaya_gore_havuz
@@ -710,6 +714,9 @@ def yeni_bolum(eskiler, eski_satirlar, konu=None, not_="", eski_oyunlar=()):
         yaz(f"Küçük kusurla kabul edildi: {'; '.join(kalan[:4])}")
     b = _gozden_gecir(anahtar, aday, eski_satirlar, konu, hedef, eski_oyunlar)
     b["etkilesim_formati"] = True
+    from .video_kurallari import gelecek_bayragi
+
+    gelecek_bayragi(b)
     normalize_bolum(b)
     b["kimlik"] = re.sub(r"[^a-z0-9-]+", "-", kucuk(str(b["kimlik"])).translate(str.maketrans("ığüşöç", "igusoc"))).strip("-")[:50] or "bolum"
     return b

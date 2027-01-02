@@ -217,12 +217,17 @@ def konu_tipi(konu):
     return None
 
 
-def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="", varyant=0):
+def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="", varyant=0, yeni_kurallar=None):
     """Her satır için dict(ad, ns, bas, es, tek, renk, varyant) ya da None (sahnede dans). nesne_bul(yazı, soz): nesne adı ya da None.
 
     Söz-çizim uyumu burada zorlanır: satırdaki renk (pembe fırça) fırçaya, eylem (havluyla sil, macun sık)
     ilgili sahneye taşınır; konu dişse el-yıkama sahneleri dişe özel sahnelere çevrilir. Varyant tohumu
-    (bölüme özgü) aynı oyunun başka videoda başka türlü çizilmesini sağlar."""
+    (bölüme özgü) aynı oyunun başka videoda başka türlü çizilmesini sağlar.
+    ``yeni_kurallar`` bütün planın sürümüdür; kısmi bayraklı kayıtlarda tek bölümün değil,
+    bütün şarkının eylem kilidi aynı şekilde uygulanır."""
+    if yeni_kurallar is None:
+        # Doğrudan legacy çağrılarda mevcut bölüm bayrağı davranışı korunur.
+        yeni_kurallar = any(isinstance(x, dict) and x.get("gelecek_kurallari") for x in bolumler)
     tip = konu_tipi(konu)
     # Şarkının bütünü diş şarkısıysa (diş/macun/ağız geçen satır var) fırça o şarkıda diş fırçasıdır; boya şarkısında boya fırçası.
     sarkida_dis = tip == "dis" or any(_duz(w[0]).startswith(("diş", "macun", "ağız")) for s in satirlar for w in s.get("k") or [])
@@ -654,6 +659,15 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
                     ns = ["semsiye", *[n for n in tum_ns if n != "semsiye"]]
                 else:
                     ad, ns = "goster", tum_ns
+        if yeni_kurallar:
+            from .video_kurallari import eylem_kilidi
+
+            # Sözdeki somut eylem, bilinmeyen oyun adı veya varsayılan dans
+            # seçiminden önce geçer; böylece zıplama/alkış satırı None olmaz.
+            kilit = eylem_kilidi(metin)
+            if kilit:
+                ad = kilit[0]
+                ns = list(dict.fromkeys([*ns, *soz_ns]))
         if bolumler[b].get("tur") in ("giris", "veda"):      # sesli anonslarda hep birlikte el sallanır; rastgele oyun kesimi yok
             ad, ns, renk = "selam", [], ""
         if ad == "dans":
@@ -735,7 +749,12 @@ def plan(satirlar, bolumler, nesne_bul, konu_nesneleri, sayilan, bas, es, konu="
                 ad = "halka"                                  # el ele tutuş, birlikte sallan
         if ad == "yap" and any(w.startswith(("üst", "uste", "diz", "yığ", "yig")) for w in kel_duz):
             ns = ["kartopu" if mevsim == "kis" else (ns[0] if ns else "kartopu")]
-        out.append(dict(ad=ad, ns=ns, bas=oy, es=dost, tek=n - 1, renk=renk, varyant=varyant))
+        yeni_oyun = dict(ad=ad, ns=ns, bas=oy, es=dost, tek=n - 1, renk=renk, varyant=varyant)
+        if yeni_kurallar:
+            from .video_kurallari import oyun_hati
+
+            oyun_hati(yeni_oyun, dict(metin=metin, bolum=b, bas=0.0, son=0.0))
+        out.append(yeni_oyun)
         onceki = ad
     return out
 

@@ -432,6 +432,46 @@ PRONUNCIATION_FIXES = {
 }
 
 
+def anahtar_kelime_telaffuzlari(bolum):
+    """Yeni planın TTS girdisi için açık, geri döndürülebilir ses sözlüğü.
+
+    Karakter adları kanonik ekran yazımından ayrı ses biçimleriyle kilitlenir.
+    Konu/başlık/kanca kelimeleri de hecelenir; harf sırası değiştirilmez.
+    Eski planlarda bu sözlük yoktur ve ``tts_metni_duzenle`` varsayılan davranışını
+    aynen korur.
+    """
+    from .video_kurallari import KARAKTER_AD_KILIDI, _DUR_KELIMELERI, _metin_parcalari
+
+    bolum = bolum or {}
+    metin = _metin_parcalari(bolum)
+    out = {}
+    for ad, sesli in KARAKTER_AD_KILIDI.items():
+        if ad == "Luniş" or re.search(rf"(?<![\w]){re.escape(ad)}(?![\w])", metin):
+            out[ad] = sesli
+    dur = {yalin(k) for k in _DUR_KELIMELERI}
+    karakter_normal = {yalin(ad) for ad in KARAKTER_AD_KILIDI}
+    fixler = {yalin(k) for k in PRONUNCIATION_FIXES}
+    for kelime in kelimeler(metin):
+        temiz = kelime.strip(".,!?;:\"'“”()[]")
+        normal = yalin(temiz)
+        if (len(normal) < 3 or normal in dur or normal in karakter_normal or normal in fixler
+                or not re.fullmatch(r"[^\W\d_]+", temiz, flags=re.UNICODE)):
+            continue
+        parcalar = hecele(temiz)
+        if len(parcalar) < 2:
+            continue
+        kilit = "-".join(parcalar)
+        # Heceleme yalnız ses girdisini biçimlendirir; harf sırası/karakter
+        # içeriği değişmemeli. Aksi bir override sessizce uygulanmaz.
+        if kilit and yalin(kilit) == normal:
+            out[temiz] = kilit
+    return out
+
+
+# Kısa alias: çağrı yapan modüller için okunabilir ad.
+anahtar_kelime_telaffuz = anahtar_kelime_telaffuzlari
+
+
 def nefes_payi(metin):
     """Satır sonuna kısa nefes payı ekler; son heceler yutulmasın.
 
@@ -445,14 +485,24 @@ def nefes_payi(metin):
     return s + ","
 
 
-def tts_metni_duzenle(metin):
-    """Hece/vurgu, ritmik duraklama ve nefes düzeltmesini sanitizer'dan önce uygular.
+def tts_metni_duzenle(metin, anahtar_kelimeler=None):
+    """Hece/vurgu, ritmik duraklama ve isteğe bağlı kalıcı telaffuz kilidi.
 
-    Yalnız ses girdisi değişir. Özellikle ``Kır-mı-zı`` ve ``Bir... İki... Üç``
-    biçimlerindeki duraklamalar sanitizer'ın tekrar temizliğine yakalanmadan
-    önce açık hale getirilir; altyazı her zaman orijinal satırı kullanır.
+    ``anahtar_kelimeler`` yalnız yeni üretim planlarında verilir. Varsayılan
+    çağrıda eski planların TTS çıktısı değişmez; altyazı her zaman orijinal
+    satırı kullanır.
     """
     s = str(metin or "")
+    if anahtar_kelimeler:
+        for dogru, sesli in sorted(anahtar_kelimeler.items(), key=lambda kv: -len(kv[0])):
+            if not dogru or not sesli:
+                continue
+            # Karakter adlarında "Luniş" -> "Lunish" gibi bilinçli bir
+            # telaffuz farkı vardır; diğer kelimelerde harf değişikliği kabul
+            # edilmez. Boşluk/hece ayrımı ise yalin karşılaştırmasıyla korunur.
+            if yalin(dogru) != yalin(sesli) and str(dogru) not in KARAKTER_ADI.values():
+                continue
+            s = re.sub(rf"(?<![\w']){re.escape(str(dogru))}(?![\w'])", str(sesli), s, flags=re.IGNORECASE)
     for dogru, sesli in sorted(PRONUNCIATION_FIXES.items(), key=lambda kv: -len(kv[0])):
         s = re.sub(rf"(?<![\w']){re.escape(dogru)}(?![\w'])", sesli, s, flags=re.IGNORECASE)
     # Esnek boşluk/tire varyantlarını da aynı kanonik ses biçimine getir.
@@ -486,7 +536,19 @@ def text_sanitizer(metin):
     """
     import re as _re
     s = str(metin or "")
-    s = _re.sub(r"\b(\w+)( \1\b)+", r"\1", s, flags=_re.IGNORECASE)
+    # Karakter adlarının bilinçli hece ayrımı ("Ton ton", "Vak vak")
+    # ardışık kelime tekrarı değildir; sanitizer bunları tek kelimeye indirgememeli.
+    korunan_tekrarlar = {
+        _re.sub(r"\s+", " ", kucuk(deger).strip())
+        for deger in PRONUNCIATION_DICT.values()
+    }
+
+    def _tekrar(m):
+        if _re.sub(r"\s+", " ", kucuk(m.group(0)).strip()) in korunan_tekrarlar:
+            return m.group(0)
+        return m.group(1)
+
+    s = _re.sub(r"\b(\w+)( \1\b)+", _tekrar, s, flags=_re.IGNORECASE)
 
     def _duzelt(m):
         w = m.group(0)
@@ -521,7 +583,10 @@ def ace_sozu(sarki, anons_ayri=False):
         satirlar_ses = []
         from .etkilesim import SORU, tur as _etkilesim_tur
         for _li, _satir in enumerate(b["satirlar"]):
-            satirlar_ses.append(text_sanitizer(tts_metni_duzenle(_telaffuz(nefes_payi(_satir)))))
+            satirlar_ses.append(text_sanitizer(tts_metni_duzenle(
+            _telaffuz(nefes_payi(_satir)),
+            anahtar_kelimeler=sarki.get("anahtar_kelime_telaffuz"),
+        )))
             if "?" in _satir:
                 # Eski Q3 penceresi 2.5 sn; işaretli etkileşimli görevde motor
                 # üç boş satırla 3 sn'lik düşünme aralığına yaklaşır. Gerçek
@@ -639,7 +704,14 @@ def giris_veda_ekle(bolum):
     if not sarki[0]["bolumler"] or not sarki[-1]["bolumler"]:
         return False
     sec = int(hashlib.md5(str(bolum.get("kimlik", "")).encode()).hexdigest()[:8], 16)
-    giris_satirlar = ["Merhaba canım arkadaşım.", GIRIS_SATIR, _konu_satiri(bolum)]
+    from .video_kurallari import gelecek_kurallari_istendi
+    if gelecek_kurallari_istendi(bolum):
+        from .video_kurallari import giris_satirlari
+
+        giris_satirlar = giris_satirlari(bolum)
+    else:
+        # Eski kayıtlı planların açılışı bu görevde değiştirilmez.
+        giris_satirlar = ["Merhaba canım arkadaşım.", GIRIS_SATIR, _konu_satiri(bolum)]
     veda_satirlar = (list(ETKILESIM_VEDA_SATIRLARI[0]) if etkilesim
                      else list(VEDA_SATIRLARI[sec % len(VEDA_SATIRLARI)]))
     giris = dict(tur="giris", sahne=sarki[0]["bolumler"][0].get("sahne") or "cayir",
@@ -762,8 +834,11 @@ def kanonik_plan(bolum, q, bas=None, es=None, varyant=None):
     if es is None:
         es = [k for k in q.get("ekip") or [] if k != q.get("bas")]
     sayilan = _sayilan_satirlari(q, sahte, bolum)
+    from .video_kurallari import gelecek_kurallari_istendi
+
     plan = oyunlar.plan(sahte, q.get("bolumler") or [], _nesne_bulucu(bolum), konuklar, sayilan,
-                        bas or q.get("bas") or "lunis", es, etiket, varyant)
+                        bas or q.get("bas") or "lunis", es, etiket, varyant,
+                        yeni_kurallar=gelecek_kurallari_istendi(bolum))
 
     sonuc, indeks = [], 0
     for x in q.get("bolumler") or []:
@@ -888,7 +963,10 @@ def plan_hatalari(bolum, q, ad):
     varyant = int(hashlib.md5(f"{bolum.get('kimlik', '')}|{bolum.get('konu', '')}|{bolum.get('baslik', '')}".encode()).hexdigest()[:8], 16)
     konuklar = [nesne_adi(bolum, n) for n in bolum.get("kapak_nesneler") or []]
     es = [k for k in q.get("ekip") or [] if k != q.get("bas")]
-    plan = oyunlar.plan(sahte, q["bolumler"], bul, konuklar, set(), q.get("bas") or "lunis", es, etiket, varyant)
+    from .video_kurallari import gelecek_kurallari_istendi
+
+    plan = oyunlar.plan(sahte, q["bolumler"], bul, konuklar, set(), q.get("bas") or "lunis", es, etiket, varyant,
+                        yeni_kurallar=gelecek_kurallari_istendi(bolum))
     # Şarkının bütünü diş şarkısıysa (diş/macun/ağız geçen satır var ya da şarkı adı diş diyor) fırçalı satır da diş bağlamındadır.
     guclu_dis = any(_duz(w).startswith(("diş", "macun", "ağız")) for s in sahte for w in kelimeler(s["metin"])) or \
         any(_duz(w).startswith(("diş", "macun", "ağız")) for w in kelimeler(q.get("ad") or ""))

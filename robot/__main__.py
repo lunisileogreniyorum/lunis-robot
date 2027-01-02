@@ -87,6 +87,9 @@ def _yeni_yaz(tum, konu=None, yapilan=()):
     ornek_kimlik = (_ornek_bolum() or {}).get("kimlik")   # prompt'ta örnek gösterilen bölüm: oyun sırası ondan öğrenilir, "kopya" sayılmaz
     diziler = [_oyun_dizisi(b) for b in cikan if b["kimlik"] != ornek_kimlik]      # yeni bölümün animasyonu eskilerle aynı olmasın (tekrarlı içerik cezası)
     b = yeni_bolum(eski, satir, *((konu["konu"], konu.get("not", "")) if konu else ()), eski_oyunlar=diziler)
+    from .video_kurallari import gelecek_bayragi
+
+    gelecek_bayragi(b)
     no = 1 + max((int(y.name.split("-")[0]) for y, _ in tum if y.name.split("-")[0].isdigit()), default=0)
     b["kimlik"] = f"{no:02d}-{re.sub(r'^[0-9][0-9]-', '', b['kimlik'])}"      # model örnekteki sıra numarasını da taklit edebiliyor
     if konu:
@@ -154,6 +157,16 @@ def bolum_hazirla():
             konu.is_yaz(dict(i, bolum=None))
             konu._bildir(None)
             return None
+        # Yazdırılan/hazır seçilen her plan yeni üretim kurallarına geçer;
+        # bu işlem yalnız plan metadata'sını günceller, workflow'a dokunmaz.
+        from .video_kurallari import gelecek_bayragi
+
+        secilen = oku(y)
+        onceki = json.dumps(secilen, ensure_ascii=False, sort_keys=True)
+        gelecek_bayragi(secilen)
+        giris_veda_ekle(secilen)  # yazdir çıktısında da kanca ilk konuşulan satır olsun
+        if json.dumps(secilen, ensure_ascii=False, sort_keys=True) != onceki:
+            Path(y).write_text(json.dumps(secilen, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         konu.is_yaz(dict(i, bolum=str(y)))
         konu._bildir(True)
         return y
@@ -164,6 +177,10 @@ def uret(yol=None):
     if not y:
         return None
     b = oku(y)
+    from .video_kurallari import gelecek_bayragi
+
+    onceki_plan = json.dumps(b, ensure_ascii=False, sort_keys=True)
+    gelecek_bayragi(b)          # uret yolu yeni kurallara geçmeden önce intro'yu üretir
     _etkilesim_ses_varlikleri_hazirla()
     if giris_veda_ekle(b):     # eski bölüm dosyalarına da sesli giriş/vedayı ekle (dosya güncellenir)
         Path(y).write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -175,6 +192,9 @@ def uret(yol=None):
     if [x.get("sahne") for q in b["sarkilar"] for x in q["bolumler"]] != onceki_sahne:
         Path(y).write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         yaz("Sahne planı güncel kurallarla yenilendi.")
+    if json.dumps(b, ensure_ascii=False, sort_keys=True) != onceki_plan:
+        Path(y).write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        yaz("Bölüm yeni kalıcı video kurallarıyla güncellendi.")
     s = denetle(b)
     if s:
         sys.exit("Bölüm dosyasında sorun var:\n- " + "\n- ".join(s))

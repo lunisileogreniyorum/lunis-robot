@@ -55,7 +55,8 @@ def istek(q, tohum, ayar, anons_ayri=False):
         caption += (", with a smooth fluent sung greeting intro and farewell outro in the same sweet gentle young female singing voice, "
                     "gentle legato melody with small natural pitch movement, calm flowing pace, warm smiling friendly tone, "
                     "soft pauses between sentences and clear gentle emphasis on the final words of each sentence with a soft falling melody at sentence ends")
-    lyrics = tts_metni_duzenle(ace_sozu(q, anons_ayri))
+    lyrics = tts_metni_duzenle(ace_sozu(q, anons_ayri),
+                               anahtar_kelimeler=q.get("anahtar_kelime_telaffuz"))
     from .kalite_kurallari import tts_girdi_kontrolu
     tts_hatalar = tts_girdi_kontrolu(q, lyrics, anons_ayri)
     if tts_hatalar:
@@ -302,17 +303,42 @@ def _bitir(q, en, son, anons_ayri=False):
     en.update(wav=str(son), sure=kes, vurus=vuruslar(son, q["bpm"]))
 
 
+def _anons_bolum_plan(q, anons_ayri):
+    """Klon anonsunda hizalama için gövde bölümlerini ve orijinal indeksleri ayır."""
+    if not anons_ayri:
+        return q, None
+    orijinal = list(q.get("bolumler") or [])
+    indeksler = [i for i, b in enumerate(orijinal) if b.get("tur") not in ("giris", "veda")]
+    return dict(q, bolumler=[orijinal[i] for i in indeksler]), indeksler
+
+
+def _anons_satirlari_original(b, indeksler):
+    """Filtreli hizalama satırlarını orijinal bölüm indekslerine taşı."""
+    if not indeksler:
+        return b
+    out = copy.deepcopy(b)
+    for s in out.get("satirlar") or []:
+        try:
+            bi = int(s.get("bolum", 0) or 0)
+        except (TypeError, ValueError):
+            continue
+        if 0 <= bi < len(indeksler):
+            s["bolum"] = indeksler[bi]
+    return out
+
+
 def yap(q, klasor, no, ayar, anons_ayri=False):
     """Şarkıyı üretir; {wav, satirlar, vurus, puan, sure} döner. Yarım kalırsa kaldığı yerden sürer.
 
     anons_ayri: giriş/veda anonslarını klon ses ayrıca söyleyecek; şarkı yalnızca gövdeyi içerir.
+    Hizalama filtreli bölümler üzerinde yapılır; dönen satırlar orijinal plana geri eşlenir.
     """
-    if anons_ayri:
-        q = dict(q, bolumler=[b for b in q["bolumler"] if b["tur"] not in ("giris", "veda")])
+    q, anons_bolum_map = _anons_bolum_plan(q, anons_ayri)
     klasor = Path(klasor)
     bilgi = klasor / f"sarki{no}.json"
     rate = _tts_rate(ayar)
-    tts_sozler = tts_metni_duzenle(ace_sozu(q, anons_ayri))
+    tts_sozler = tts_metni_duzenle(
+        ace_sozu(q, anons_ayri), anahtar_kelimeler=q.get("anahtar_kelime_telaffuz"))
     if bilgi.exists():
         b = json.loads(bilgi.read_text(encoding="utf-8"))
         from .altyazi import kelime_timestamp_gecerli
@@ -325,7 +351,7 @@ def yap(q, klasor, no, ayar, anons_ayri=False):
             b["satirlar"] = _satirlari_isaretle(q, b.get("satirlar") or [])
             b = _pause_kayit(b)
             bilgi.write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
-            return b
+            return _anons_satirlari_original(b, anons_bolum_map)
     en, ad_icin, kapsam_kotu = None, 0, 0
     for d in range(ayar["deneme"]):
         t = time.time()
@@ -386,4 +412,4 @@ def yap(q, klasor, no, ayar, anons_ayri=False):
     en["satirlar"] = _satirlari_isaretle(q, en.get("satirlar") or [])
     en = _pause_kayit(en)
     bilgi.write_text(json.dumps(en, ensure_ascii=False), encoding="utf-8")
-    return en
+    return _anons_satirlari_original(en, anons_bolum_map)
