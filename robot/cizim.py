@@ -14,8 +14,15 @@ _emoji_resim = {}
 
 # ---------------------------------------------------------------- yardımcılar
 def rgb(h, a=255):
+    """Skia'nın beklediği 32-bit ARGB rengini üretir.
+
+    Animasyon hesaplarında alpha 0–255 aralığının dışına taşabiliyor.
+    Skia'ya aktarılmadan önce clamp edilmesi, pybind11'in "int ... C++ type"
+    hatasını ve renk taşmasını önler.
+    """
     h = h.lstrip("#")
-    return (a << 24) | int(h, 16)
+    a = max(0, min(255, int(a)))
+    return (a << 24) | (int(h, 16) & 0xFFFFFF)
 
 
 def karistir(h1, h2, o):
